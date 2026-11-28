@@ -39,18 +39,22 @@ async function signIn() {
   location.assign(api + '/auth/v1/authorize?' + new URLSearchParams({provider:'google',redirect_to:redirect.href,code_challenge:challenge,code_challenge_method:'s256'}));
 }
 login.onclick = () => {
-  if(teacher) { token=''; teacher=false; location.reload(); }
+  if(teacher) { token=''; teacher=false; try{sessionStorage.removeItem('dtm-teacher-session-v1');}catch(e){} location.reload(); }
   else signIn().catch(e => status.textContent=e.message);
 };
 async function auth() {
   const code = params.get('code'), verifier=sessionStorage.getItem('dtm-verifier');
-  if (!code || !verifier) return;
+  if (!code || !verifier) {
+    try{const saved=JSON.parse(sessionStorage.getItem('dtm-teacher-session-v1')||'null');if(saved&&typeof saved.token==='string'&&saved.expiry>Date.now()+30000){token=saved.token;teacher=await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'});if(teacher){login.textContent='Kilépés';status.textContent='Tanári szerkesztés engedélyezve.';return;}}}catch(e){}
+    token='';teacher=false;try{sessionStorage.removeItem('dtm-teacher-session-v1');}catch(e){}return;
+  }
   const clean=new URL(location.href); clean.searchParams.delete('code'); if (allowed) clean.searchParams.set('tananyag', material); sessionStorage.removeItem('dtm-return-material'); history.replaceState(null,'',clean);
   sessionStorage.removeItem('dtm-verifier');
   const result=await call('/auth/v1/token?grant_type=pkce',{method:'POST',body:JSON.stringify({auth_code:code,code_verifier:verifier})});
   token=result.access_token;
   teacher=await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'});
   if (!teacher) { token=''; throw Error('Ez a fiók csak tanulói nézetet használhat.'); }
+  try{sessionStorage.setItem('dtm-teacher-session-v1',JSON.stringify({token,expiry:Date.now()+Math.min(Number(result.expires_in)||3600,3600)*1000}));}catch(e){}
   login.textContent='Kilépés'; status.textContent='Tanári szerkesztés engedélyezve.';
 }
 function itemFor(doc, node, source) {
