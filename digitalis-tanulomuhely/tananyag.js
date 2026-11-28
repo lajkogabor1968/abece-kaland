@@ -254,7 +254,7 @@ async function start() {
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
   const back=el('a','Vissza a tananyagokhoz'); back.href=location.pathname; panel.prepend(back);
-  if(teacher && material!==new URL('nyelvtankaland-5.html',location.href).href) {
+  if(teacher && material!==new URL('nyelvtankaland-5.html',location.href).href && material!==new URL('irodalomkaland-5.html',location.href).href) {
     editButton=el('button','Szöveg javítása'); panel.append(editButton);
     editButton.onclick=()=>{editing=!editing;editButton.textContent=editing?'Javítás befejezése':'Szöveg javítása';status.textContent=editing?'Kattints a javítandó szövegre.':'';};
   }
@@ -262,6 +262,17 @@ async function start() {
   rows.forEach(r=>{if(typeof r.content?.text==='string') edits.set(r.item,r.content.text);});
   frame=el('iframe',''); frame.title='Megnyitott tananyag';frame.style.cssText='width:100%;height:80vh;border:0';
   const nk5Material=new URL('nyelvtankaland-5.html',location.href).href;
+  const iro5Material=new URL('irodalomkaland-5.html',location.href).href;
+  if(material===iro5Material&&teacher){
+    window.iro5Teacher=Object.freeze({
+      authorized:()=>teacher&&!!token,
+      publish:async (id,content)=>{
+        if(!teacher||!token||!/^test:[a-f0-9-]{36}$/.test(id))throw Error('Tanári belépés szükséges.');
+        if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Nincs szerkesztési jogosultság.');
+        await call('/rest/v1/lesson_edits?on_conflict=app,item',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({app:'iro5-test-v1',item:id,content})});
+      }
+    });
+  }
   if(material===nk5Material&&teacher){
     window.nk5TeacherEditor=Object.freeze({
       authorized:()=>teacher&&!!token,
