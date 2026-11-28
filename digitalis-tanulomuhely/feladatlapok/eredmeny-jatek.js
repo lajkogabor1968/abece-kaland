@@ -83,7 +83,7 @@ let nkEditRequest=0;
 function nkTeacherBridge(){try{const bridge=window.parent!==window?window.parent.nk5TeacherEditor:null;return bridge&&bridge.authorized()?bridge:null;}catch(err){return null;}}
 function nkGameValid(candidate,base){
  if(!candidate||!base||candidate.kind!==base.kind||typeof candidate.title!=='string'||!candidate.title.trim()||candidate.title.length>150||typeof candidate.rule!=='string'||!candidate.rule.trim()||candidate.rule.length>1000||!Array.isArray(candidate.rounds)||candidate.rounds.length!==base.rounds.length)return false;
- if(candidate.kind==='sort'&&JSON.stringify(candidate.groups)!==JSON.stringify(base.groups))return false;
+ if(candidate.kind==='sort'&&(!Array.isArray(candidate.groups)||candidate.groups.length!==base.groups.length||candidate.groups.some(t=>typeof t!=='string'||!t.trim()||t.length>150)||new Set(candidate.groups).size!==candidate.groups.length))return false;
  return candidate.rounds.every(q=>Array.isArray(q)&&typeof q[0]==='string'&&q[0].trim()&&q[0].length<=1000&&(candidate.kind==='sort'?Number.isInteger(q[1])&&q[1]>=0&&q[1]<base.groups.length&&(q.length<3||typeof q[2]==='string'&&q[2].length<=30):Array.isArray(q[1])&&q[1].length>=2&&q[1].length<=20&&q[1].every(t=>typeof t==='string'&&t.trim()&&t.length<=250)));
 }
 async function nkLoadGame(i){
@@ -126,18 +126,18 @@ function nkInlineGame(i){
  root.replaceChildren();const p=e(root,'section','');p.dataset.nkGuided='1';p.dataset.nkNativeEditor='1';p.className='nk-inline-editor';nkColors(p,nkTheme(i));
  const head=e(p,'div','');head.className='nk-inline-head';e(head,'strong','Tanári szerkesztés');b(head,'← Főoldal',()=>{if(!busy&&(!dirty()||window.confirm('A nem mentett javításokat elveted?')))map();});
  function field(parent,label,value,multi=false){const l=e(parent,'label',label);l.className='nk-inline-field';const x=e(l,multi?'textarea':'input','');x.value=value;if(multi)x.rows=2;return x;}
- const title=field(p,'Játék neve',draft.title),rule=field(p,'Utasítás',draft.rule,true);
+ const title=field(p,'Játék neve',draft.title),rule=field(p,'Utasítás',draft.rule,true);const groupFields=(draft.groups||[]).map((g,j)=>field(p,(j+1)+'. válaszlehetőség',g));
  const body=e(p,'div','');body.className='nk-inline-round';const counter=e(body,'strong','');
  const q=field(body,'Feladat', '',true);let answer;
- if(base.kind==='sort'){const l=e(body,'label','Helyes válasz');l.className='nk-inline-field';answer=e(l,'select','');base.groups.forEach((name,j)=>{const o=e(answer,'option',name);o.value=String(j);});}
+ if(base.kind==='sort'){const l=e(body,'label','Helyes válasz');l.className='nk-inline-field';answer=e(l,'select','');draft.groups.forEach((name,j)=>{const o=e(answer,'option',name);o.value=String(j);});groupFields.forEach((x,j)=>x.oninput=()=>{answer.options[j].textContent=x.value;});}
  else answer=field(body,'Helyes sorrend (egy elem soronként)','',true);
  const note=e(p,'p','');note.setAttribute('role','status');note.className='nk-inline-status';
  const save=b(p,'Mentés és közzététel',async()=>{if(busy||!nkTeacherBridge())return;capture();if(!nkGameValid(draft,base)){note.textContent='A mezők nem üresek lehetnek; ellenőrizd a megoldást.';return;}busy=true;sync();const payload=JSON.parse(JSON.stringify(draft));note.textContent='Mentés…';try{await bridge.save(i+1,{source:JSON.stringify(base),config:payload});saved=JSON.stringify(payload);nkGames[i+1]=payload;note.textContent='✓ Mentve. A tanulók a következő megnyitáskor ezt látják.';}catch(err){note.textContent='Mentés sikertelen. A javítás itt maradt: '+err.message;}finally{busy=false;sync();}});save.className='nk-continue';
  const nav=e(p,'div','');nav.className='nk-inline-nav';const prev=b(nav,'← Előző kör',()=>move(-1)),next=b(nav,'Következő kör →',()=>move(1));
  const preview=b(p,'Tanulói előnézet',()=>{if(busy)return;if(dirty()){note.textContent='Előbb mentsd a javításokat!';return;}nkRunGame(i,true,true,true);});preview.className='nk-small-back';
- function capture(){draft.title=title.value.trim();draft.rule=rule.value.trim();draft.rounds[pos][0]=q.value.trim();draft.rounds[pos][1]=base.kind==='sort'?Number(answer.value):answer.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
+ function capture(){draft.title=title.value.trim();draft.rule=rule.value.trim();if(groupFields.length)draft.groups=groupFields.map(x=>x.value.trim());draft.rounds[pos][0]=q.value.trim();draft.rounds[pos][1]=base.kind==='sort'?Number(answer.value):answer.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
  function dirty(){capture();return JSON.stringify(draft)!==saved;}
- function sync(){[title,rule,q,answer].forEach(x=>x.disabled=busy);save.disabled=busy;prev.disabled=busy||pos===0;next.disabled=busy||pos===draft.rounds.length-1;preview.disabled=busy;}
+ function sync(){[title,rule,q,answer,...groupFields].forEach(x=>x.disabled=busy);save.disabled=busy;prev.disabled=busy||pos===0;next.disabled=busy||pos===draft.rounds.length-1;preview.disabled=busy;}
  function show(){counter.textContent=(pos+1)+' / '+draft.rounds.length+'. kör';q.value=draft.rounds[pos][0];answer.value=base.kind==='sort'?String(draft.rounds[pos][1]):draft.rounds[pos][1].join('\n');sync();}
  function move(delta){if(busy)return;capture();const target=pos+delta;if(target<0||target>=draft.rounds.length)return;pos=target;show();if(dirty())note.textContent='Nem mentett javítások. Mentéskor az összes módosítás közzéteszhető.';}
  show();
