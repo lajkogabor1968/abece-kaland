@@ -272,7 +272,28 @@ async function start() {
       }
     });
   }
-  if(material===nk5Material&&teacher){status.textContent='Tanári szerkesztés engedélyezve. A játék és a lecke mezői közvetlenül írhatók.';const shortcut=el('button','Játék javítása');shortcut.type='button';panel.append(shortcut);shortcut.onclick=()=>{try{frame.contentWindow.nkBrowse('game');frame.scrollIntoView({block:'start'});}catch(err){status.textContent='A tananyag még nem töltődött be.';}};const lessons=el('button','Lecke és kérdések javítása');lessons.type='button';panel.append(lessons);lessons.onclick=()=>{try{frame.contentWindow.nkBrowse('lesson');frame.scrollIntoView({block:'start'});}catch(err){status.textContent='A tananyag még nem töltődött be.';}};const oldEditor=panel.querySelector('a[href*="szerkeszto.html"]');if(oldEditor)oldEditor.hidden=true;}
-  frame.onload=attach;const startUrl=new URL(material);if(material===nk5Material){const game=sessionStorage.getItem('nk5-return-game');if(teacher&&/^(?:[1-9]|[1-4][0-9]|50)$/.test(game||'')){startUrl.searchParams.set('lecke',game);startUrl.searchParams.set('kuldetes','jatek');}if(teacher)sessionStorage.removeItem('nk5-return-game');}frame.src=startUrl.href;panel.after(frame);
+  if(material===nk5Material){
+    document.body.classList.add('nk5-focus');
+    const main=document.querySelector('main');for(const child of [...main.children])if(child!==panel)child.hidden=true;
+    for(const child of [...panel.children])if(child!==login&&child!==status&&child!==back)child.hidden=true;
+    back.textContent='← Tanulóműhely';status.textContent=teacher?'Tanári mód · közvetlenül írható feladatok':'Jelentkezz be a szerkesztéshez.';
+    const extra=el('details','');extra.className='nk5-focus-more';extra.append(el('summary','Tanári eszközök'));
+    for(const id of ['nk5-dashboard','nk5-missions']){const node=panel.querySelector('#'+id);if(node){node.hidden=false;extra.append(node);}}
+    if(teacher&&extra.childElementCount>1)panel.append(extra);
+    const css=el('style',`
+      body.nk5-focus{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+      body.nk5-focus>header,body.nk5-focus>footer{display:none}
+      body.nk5-focus main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;padding:0}
+      body.nk5-focus .teacher{margin:0;padding:7px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:0;border:0;border-bottom:1px solid #d9e3e5;font-size:.88rem}
+      body.nk5-focus .teacher a{margin:0 auto 0 0;text-decoration:none}
+      body.nk5-focus .teacher p{margin:0}
+      body.nk5-focus .teacher button{min-height:40px;padding:6px 12px}
+      body.nk5-focus iframe{flex:1;min-height:0;height:100%!important;display:block}
+      body.nk5-focus .nk5-focus-more{position:relative;max-width:100%}
+      body.nk5-focus .nk5-focus-more[open]{flex-basis:100%;max-height:35vh;overflow:auto}
+      @media(max-width:650px){body.nk5-focus .teacher #teacher-status{flex-basis:100%;order:3;font-size:.78rem}}
+    `);document.head.append(css);
+  }
+  frame.onload=attach;const startUrl=new URL(material);if(material===nk5Material)startUrl.searchParams.set('v','20261128-easy3');if(material===nk5Material){const game=sessionStorage.getItem('nk5-return-game');if(teacher&&/^(?:[1-9]|[1-4][0-9]|50)$/.test(game||'')){startUrl.searchParams.set('lecke',game);startUrl.searchParams.set('kuldetes','jatek');}if(teacher)sessionStorage.removeItem('nk5-return-game');}frame.src=startUrl.href;panel.after(frame);
 }
 start().catch(e=>status.textContent=e.message);
