@@ -118,17 +118,43 @@ function nkOpenGameEditor(i,roundIndex=0){
  b(p,'Vissza a játékhoz',()=>nkRealGame(i));
 }
 
-function nkRunGame(i,practiceOnly=false,loaded=false){
- const cfg=nkGames[i+1];if(!cfg)return;current=i;if(!practiceOnly&&typeof nkRememberStep==='function')nkRememberStep(i,'game');const activeMode=mode.value;
+
+function nkInlineGame(i){
+ const bridge=nkTeacherBridge(),base=nkGameOriginal[i+1];if(!bridge||!base)return;
+ if(nkActiveLeave)nkActiveLeave.stop();current=i;
+ let draft=JSON.parse(JSON.stringify(nkGames[i+1])),saved=JSON.stringify(draft),pos=0,busy=false;
+ root.replaceChildren();const p=e(root,'section','');p.dataset.nkGuided='1';p.dataset.nkNativeEditor='1';p.className='nk-inline-editor';nkColors(p,nkTheme(i));
+ const head=e(p,'div','');head.className='nk-inline-head';e(head,'strong','Tanári szerkesztés');b(head,'← Főoldal',()=>{if(!busy&&(!dirty()||window.confirm('A nem mentett javításokat elveted?')))map();});
+ function field(parent,label,value,multi=false){const l=e(parent,'label',label);l.className='nk-inline-field';const x=e(l,multi?'textarea':'input','');x.value=value;if(multi)x.rows=2;return x;}
+ const title=field(p,'Játék neve',draft.title),rule=field(p,'Utasítás',draft.rule,true);
+ const body=e(p,'div','');body.className='nk-inline-round';const counter=e(body,'strong','');
+ const q=field(body,'Feladat', '',true);let answer;
+ if(base.kind==='sort'){const l=e(body,'label','Helyes válasz');l.className='nk-inline-field';answer=e(l,'select','');base.groups.forEach((name,j)=>{const o=e(answer,'option',name);o.value=String(j);});}
+ else answer=field(body,'Helyes sorrend (egy elem soronként)','',true);
+ const note=e(p,'p','');note.setAttribute('role','status');note.className='nk-inline-status';
+ const save=b(p,'Mentés és közzététel',async()=>{if(busy||!nkTeacherBridge())return;capture();if(!nkGameValid(draft,base)){note.textContent='A mezők nem üresek lehetnek; ellenőrizd a megoldást.';return;}busy=true;sync();const payload=JSON.parse(JSON.stringify(draft));note.textContent='Mentés…';try{await bridge.save(i+1,{source:JSON.stringify(base),config:payload});saved=JSON.stringify(payload);nkGames[i+1]=payload;note.textContent='✓ Mentve. A tanulók a következő megnyitáskor ezt látják.';}catch(err){note.textContent='Mentés sikertelen. A javítás itt maradt: '+err.message;}finally{busy=false;sync();}});save.className='nk-continue';
+ const nav=e(p,'div','');nav.className='nk-inline-nav';const prev=b(nav,'← Előző kör',()=>move(-1)),next=b(nav,'Következő kör →',()=>move(1));
+ const preview=b(p,'Tanulói előnézet',()=>{if(busy)return;if(dirty()){note.textContent='Előbb mentsd a javításokat!';return;}nkRunGame(i,true,true,true);});preview.className='nk-small-back';
+ function capture(){draft.title=title.value.trim();draft.rule=rule.value.trim();draft.rounds[pos][0]=q.value.trim();draft.rounds[pos][1]=base.kind==='sort'?Number(answer.value):answer.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
+ function dirty(){capture();return JSON.stringify(draft)!==saved;}
+ function sync(){[title,rule,q,answer].forEach(x=>x.disabled=busy);save.disabled=busy;prev.disabled=busy||pos===0;next.disabled=busy||pos===draft.rounds.length-1;preview.disabled=busy;}
+ function show(){counter.textContent=(pos+1)+' / '+draft.rounds.length+'. kör';q.value=draft.rounds[pos][0];answer.value=base.kind==='sort'?String(draft.rounds[pos][1]):draft.rounds[pos][1].join('\n');sync();}
+ function move(delta){if(busy)return;capture();const target=pos+delta;if(target<0||target>=draft.rounds.length)return;pos=target;show();if(dirty())note.textContent='Nem mentett javítások. Mentéskor az összes módosítás közzéteszhető.';}
+ show();
+}
+
+function nkRunGame(i,practiceOnly=false,loaded=false,previewOnly=false){
+ if(!previewOnly&&nkTeacherBridge()&&loaded)return nkInlineGame(i);
+ const cfg=nkGames[i+1];if(!cfg)return;current=i;if(!practiceOnly&&!previewOnly&&typeof nkRememberStep==='function')nkRememberStep(i,'game');const activeMode=mode.value;
  const shuffle=xs=>{const a=xs.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a};
  const scene=i===10?'train':i===28?'rescue':i===36||i===37?'factory':i===11?'bridge':i===13||i===16?'detective':i===45?'islands':i===25?'tower':i===29?'lab':'workshop';
  const special=scene!=='workshop';
  const sceneIcon={train:'🚂',rescue:'🌳',factory:'🏭',bridge:'🌉',detective:'🔎',islands:'🏝️',tower:'🏰',lab:'🧪',workshop:'🧩'}[scene];
  const mission={train:'A betűrendvonat csak akkor indulhat el, ha a vagonok a magyar ábécé szerinti sorrendben állnak.',rescue:'Segíts Szócskának hazavezetni minden állatot! A nevük hangrendje mutatja az utat.',factory:'A szóelemgyár megrendeléseit helyesen összeépített szavakkal teljesítheted.',bridge:'Építs szótagokból hidat Szócskának!',detective:'Javítsd ki a hiányos szavakat, és gyűjts nyomokat!',islands:'Juttasd el a szavakat a megfelelő jelentésszigetre!',tower:'Építsd fel a nyelvi szintek tornyát!',lab:'Válogasd szét a mássalhangzókat a laborban!',workshop:'Oldd meg a nyelvtani küldetést!'}[scene];
  root.replaceChildren();const panel=e(root,'section','');panel.classList.add('nk-game-panel');nkColors(panel,nkTheme(i));
- b(panel,'← Lecke',()=>lesson(i));e(panel,'h2',sceneIcon+' '+cfg.title);const editor=e(panel,'details','');editor.className='nk-guided-options';e(editor,'summary','Tanári lehetőségek');if(nkTeacherBridge()){if(loaded)b(editor,'Játék szerkesztése',()=>nkOpenGameEditor(i,Math.max(0,cfg.rounds.indexOf(rounds[pos]||cfg.rounds[0]))));else e(editor,'p','A mentett változat nem tölthető be; a biztonságos szerkesztéshez próbáld újra.');}else b(editor,'Tanári belépés',()=>nkGameEditorLogin(i));if(!loaded)e(panel,'small','A mentett javítások most nem érhetők el; az alapváltozat látható.');
+ b(panel,'← Lecke',()=>lesson(i));e(panel,'h2',sceneIcon+' '+cfg.title);if(previewOnly)b(panel,'← Vissza a szerkesztéshez',()=>nkInlineGame(i));else if(nkTeacherBridge()&&!loaded)e(panel,'p','A javítások betöltése sikertelen, szerkesztéshez nyisd meg újra a játékot.');if(!loaded)e(panel,'small','A mentett javítások most nem érhetők el; az alapváltozat látható.');
  const story=e(panel,'div','');story.className='nk-game-story';nkMascot(story);const copy=e(story,'div','');e(copy,'strong','4. állomás · Szócska küldetése');e(copy,'p',cfg.rule);
- const tracker=practiceOnly?null:nkBeginLeave(panel);let pageLeaves=null;
+ const tracker=practiceOnly||previewOnly?null:nkBeginLeave(panel);let pageLeaves=null;
  const cap=activeMode==='sni'?5:activeMode==='btmn'?8:12;
  const history=typeof nkGameHistory==='function'?nkGameHistory(nkRoute(),i):null;
  const weak=new Set(history?.weak||[]),mixed=shuffle(cfg.rounds),priority=mixed.filter(q=>weak.has(q[0])),fresh=mixed.filter(q=>!weak.has(q[0]));
@@ -143,7 +169,7 @@ function nkRunGame(i,practiceOnly=false,loaded=false){
  if(bins){bins.className='nk-game-bins';e(bins,'h3',scene==='rescue'?'Hangrendi menedékhelyek':'A megtöltött csoportok');const grid=e(bins,'div','');grid.className='nk-game-targets';cfg.groups.forEach((g,j)=>{const tray=e(grid,'div','');tray.className='nk-game-bin';const button=b(tray,(scene==='rescue'?['🏡 ','🛖 ','🏕️ '][j]:'')+g,()=>{if(activeChoice)activeChoice(j)});button.className='nk-bin-button';targetButtons.push(button);binRows.push(e(tray,'div',''));});}
  function next(moveFocus=false){
   area.replaceChildren();bar.value=pos;tally.textContent=pos+' / '+rounds.length+' teljesített küldetés';
-  if(pos===rounds.length){if(bins)bins.hidden=true;activeChoice=null;targetButtons.forEach(x=>x.disabled=true);const score=nkGameFirstScore(outcomes);if(!saved&&typeof nkRecordGame==='function'){nkRecordGame(i,rounds,outcomes,practiceOnly);saved=true;}const result=e(area,'div','');result.className='nk-game-finish';e(result,'h3',scene==='rescue'?'🏆 Minden állat menedékbe jutott!':scene==='train'?'🏆 Minden vonat elindult!':scene==='factory'?'🏆 Minden megrendelés elkészült!':'🏆 Küldetés teljesítve!');e(result,'p','Első próbálkozásra: '+score+' / '+rounds.length+' ('+Math.round(100*score/rounds.length)+'%)');e(result,'p','Kijavított feladatok: '+wrong.length+'. A javítás nem írja át az első próbálkozás pontját.');if(wrong.length){const d=e(result,'details','');e(d,'summary','Ismétlendő szavak és feladatok');wrong.forEach(w=>{e(d,'p',w[0]+' → '+w[1]);});}if(!practiceOnly){const send=e(area,'details','');send.className='nk-guided-options';e(send,'summary','Eredmény elküldése a tanárnak');nkSendPanel(send,i+1,'jatek',score,rounds.length,pageLeaves);}if(typeof nkTrail==='function')nkTrail(area,i,'game');const other=e(area,'details','');other.className='nk-guided-options';e(other,'summary','További lehetőségek');if(wrong.length)b(other,'Célzott ismétlés',()=>nkRealGame(i,true));b(other,'Új játék',()=>nkRealGame(i));b(other,'Vissza a leckéhez',()=>lesson(i));b(other,'Kalandtérkép',map);if(moveFocus){const h=result.querySelector('h3');h.tabIndex=-1;h.focus();}return;}
+  if(pos===rounds.length){if(bins)bins.hidden=true;activeChoice=null;targetButtons.forEach(x=>x.disabled=true);const score=nkGameFirstScore(outcomes);if(!previewOnly&&!saved&&typeof nkRecordGame==='function'){nkRecordGame(i,rounds,outcomes,practiceOnly);saved=true;}const result=e(area,'div','');result.className='nk-game-finish';e(result,'h3',scene==='rescue'?'🏆 Minden állat menedékbe jutott!':scene==='train'?'🏆 Minden vonat elindult!':scene==='factory'?'🏆 Minden megrendelés elkészült!':'🏆 Küldetés teljesítve!');e(result,'p','Első próbálkozásra: '+score+' / '+rounds.length+' ('+Math.round(100*score/rounds.length)+'%)');e(result,'p','Kijavított feladatok: '+wrong.length+'. A javítás nem írja át az első próbálkozás pontját.');if(wrong.length){const d=e(result,'details','');e(d,'summary','Ismétlendő szavak és feladatok');wrong.forEach(w=>{e(d,'p',w[0]+' → '+w[1]);});}if(!practiceOnly){const send=e(area,'details','');send.className='nk-guided-options';e(send,'summary','Eredmény elküldése a tanárnak');nkSendPanel(send,i+1,'jatek',score,rounds.length,pageLeaves);}if(typeof nkTrail==='function')nkTrail(area,i,'game');const other=e(area,'details','');other.className='nk-guided-options';e(other,'summary','További lehetőségek');if(wrong.length)b(other,'Célzott ismétlés',()=>nkRealGame(i,true));b(other,'Új játék',()=>nkRealGame(i));b(other,'Vissza a leckéhez',()=>lesson(i));b(other,'Kalandtérkép',map);if(moveFocus){const h=result.querySelector('h3');h.tabIndex=-1;h.focus();}return;}
   const q=rounds[pos],task=e(area,'div','');task.className='nk-game-task';const heading=e(task,'h3',q[0]);heading.tabIndex=-1;if(moveFocus)heading.focus();
   if(scene==='rescue'){const animal=e(task,'div',q[2]||'🐾');animal.className='nk-game-animal';animal.setAttribute('aria-hidden','true');}
   const status=e(task,'p','');status.className='nk-game-status';status.setAttribute('role','status');const controls=e(task,'div','');
