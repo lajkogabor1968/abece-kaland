@@ -62,7 +62,7 @@ function attach() {
   try { doc=frame.contentDocument; if (!doc?.body) return; } catch { return; }
   const selector='p,li,span,h1,h2,h3,h4,label,button,td,th,strong,em,option,summary,div';
   function apply(node) {
-    if(!node || !node.matches(selector) || node.childNodes.length!==1 || node.firstChild.nodeType!==3) return;
+    if(!node || node.closest('[data-nk-native-editor]') || !node.matches(selector) || node.childNodes.length!==1 || node.firstChild.nodeType!==3) return;
     const current=node.textContent;
     if(!current.trim()) return;
     let record=original.get(node);
@@ -83,7 +83,7 @@ function attach() {
   observer.observe(doc.body,{subtree:true,childList:true,characterData:true});
   doc.defaultView.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
   doc.addEventListener('click', async e=>{
-    if(!teacher || !editing) return;
+    if(!teacher || !editing || e.target.closest('[data-nk-native-editor]')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const node=e.target.closest(selector), record=node && original.get(node);
     if(!record) { status.textContent='Válassz egy önálló szövegrészt.'; return; }
@@ -250,7 +250,7 @@ async function start() {
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
   const back=el('a','Vissza a tananyagokhoz'); back.href=location.pathname; panel.prepend(back);
-  if(teacher) {
+  if(teacher && material!==new URL('nyelvtankaland-5.html',location.href).href) {
     editButton=el('button','Szöveg javítása'); panel.append(editButton);
     editButton.onclick=()=>{editing=!editing;editButton.textContent=editing?'Javítás befejezése':'Szöveg javítása';status.textContent=editing?'Kattints a javítandó szövegre.':'';};
   }
@@ -261,13 +261,14 @@ async function start() {
   if(material===nk5Material&&teacher){
     window.nk5TeacherEditor=Object.freeze({
       authorized:()=>teacher&&!!token,
-      save:async (lesson,content)=>{
-        if(!teacher||!token||!Number.isInteger(lesson)||lesson<1||lesson>50)throw Error('Tanári belépés szükséges.');
+      save:async (lesson,content,kind='game')=>{
+        if(!teacher||!token||!['game','lesson'].includes(kind)||!Number.isInteger(lesson)||lesson<1||lesson>50)throw Error('Tanári belépés szükséges.');
         if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Nincs szerkesztési jogosultság.');
-        await call('/rest/v1/lesson_edits?on_conflict=app,item',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({app:'nk5-game-v1',item:'game:'+lesson,content})});
+        await call('/rest/v1/lesson_edits?on_conflict=app,item',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({app:kind==='game'?'nk5-game-v1':'nk5-lesson-v1',item:kind+':'+lesson,content})});
       }
     });
   }
+  if(material===nk5Material&&teacher){status.textContent='Tanári szerkesztés engedélyezve. A játék és a lecke mezői közvetlenül írhatók.';const shortcut=el('button','Játék javítása');shortcut.type='button';panel.append(shortcut);shortcut.onclick=()=>{try{frame.contentWindow.nkBrowse('game');frame.scrollIntoView({block:'start'});}catch(err){status.textContent='A tananyag még nem töltődött be.';}};const lessons=el('button','Lecke és kérdések javítása');lessons.type='button';panel.append(lessons);lessons.onclick=()=>{try{frame.contentWindow.nkBrowse('lesson');frame.scrollIntoView({block:'start'});}catch(err){status.textContent='A tananyag még nem töltődött be.';}};const oldEditor=panel.querySelector('a[href*="szerkeszto.html"]');if(oldEditor)oldEditor.hidden=true;}
   frame.onload=attach;const startUrl=new URL(material);if(material===nk5Material){const game=sessionStorage.getItem('nk5-return-game');if(teacher&&/^(?:[1-9]|[1-4][0-9]|50)$/.test(game||'')){startUrl.searchParams.set('lecke',game);startUrl.searchParams.set('kuldetes','jatek');}if(teacher)sessionStorage.removeItem('nk5-return-game');}frame.src=startUrl.href;panel.after(frame);
 }
 start().catch(e=>status.textContent=e.message);
