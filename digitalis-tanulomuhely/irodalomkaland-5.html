@@ -54,9 +54,9 @@ const jvGroups=[[1,4],[5,6],[7,10],[11,13],[14,14],[15,18],[19,20],[21,22],[23,2
 const jvMem=[[1,1],[1,2],[4,8],[4,9],[6,6],[18,10],[18,11],[21,15],[25,1],[27,6],[27,11]];
 const jvAudio='https://mek.oszk.hu/08700/08789/mp3/';
 let jvText=null;
-async function jvLoad(){if(!jvText){const r=await fetch('./janos-vitez-tankonyv.json');if(!r.ok)throw Error('A szöveg nem tölthető be.');const v=await r.json();if(v.length!==27||v.reduce((n,x)=>n+x.length,0)!==362||v.some(c=>c.some(st=>st.length!==4)))throw Error('A szöveg ellenőrzése sikertelen.');jvText=v;}return jvText;}
+async function jvLoad(){if(!jvText){const r=await fetch('./janos-vitez-tankonyv.json?v=370');if(!r.ok)throw Error('A szöveg nem tölthető be.');const v=await r.json();if(v.length!==27||v.reduce((n,x)=>n+x.length,0)!==370||v.some((c,i)=>c.length!==[12,9,12,14,16,25,13,8,3,8,10,25,21,23,7,8,26,11,21,22,21,10,11,6,10,7,11][i])||v.some(c=>c.some(st=>st.length!==4)))throw Error('A szöveg ellenőrzése sikertelen.');jvText=v;}return jvText;}
 function jvLink(p){const a=el(p,'a','🎧 János vitéz – teljes hangoskönyv (MEK)','audio-link');a.href=jvAudio+'index.html';a.target='_blank';a.rel='noopener noreferrer';}
-function jvMenu(){const p=screen('János vitéz – a hős útja',()=>chapter(4));jvLink(p);btn(p,'🎵 Memoriterek',jvMemMenu);jvGroups.forEach(([a,b],i)=>btn(p,'⚔️ '+(a===b?a:a+'–'+b)+'. rész',()=>jvGroup(i)));}
+function jvMenu(){const p=screen('János vitéz – a hős útja',()=>chapter(4));el(p,'p','A teljes mű: 27 ének, 370 négysoros versszak, 1480 verssor.','reading');jvLink(p);const src=el(p,'a','📖 A teljes mű szövegforrása (MEK)','audio-link');src.href='https://mek.oszk.hu/01000/01010/01010.htm';src.target='_blank';src.rel='noopener noreferrer';el(p,'p','A 20. és 22. ének korábban hiányzó versszakai a Project Gutenberg 41504. számú kiadása alapján pótolva.','small');btn(p,'🎵 Memoriterek',jvMemMenu);jvGroups.forEach(([a,b],i)=>btn(p,'⚔️ '+(a===b?a:a+'–'+b)+'. rész',()=>jvGroup(i)));}
 function jvGroup(i){const [a,b]=jvGroups[i],p=screen((a===b?a:a+'–'+b)+'. rész',jvMenu);for(let n=a;n<=b;n++)btn(p,'📖 '+n+'. rész – olvasás és hallgatás',()=>jvRead(n,0,i));}
 function jvRead(n,page=0,group=jvGroups.findIndex(([a,b])=>n>=a&&n<=b)){
  const p=screen(n===1?'János vitéz – 1. ének':n+'. rész',()=>jvGroup(group));if(n!==1)jvLink(p);
