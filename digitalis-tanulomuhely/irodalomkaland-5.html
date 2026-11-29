@@ -43,7 +43,28 @@ function literatureSelectProfile(code){const v=code==='@guest'?code:literatureCo
 function literatureLeaveProfile(){try{sessionStorage.removeItem(profileSessionKey);if(sessionStorage.getItem(profileSessionKey)!==null)return false;}catch(e){return false;}return true;}
 function literatureProfileMenu(){const p=screen('Kinek a birodalmában járunk?',null);el(p,'p','Írd be a tanárodtól kapott egyéni azonosítót! Így ezen a tableten a saját haladásodat folytathatod. Ne írj be nevet, születési dátumot vagy más személyes adatot.','reading');const form=el(p,'form');const label=el(form,'label','Tanulói azonosító');const input=el(label,'input');input.type='text';input.maxLength=24;input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;input.required=true;input.placeholder='pl. K7M4Q9';input.style.cssText='display:block;width:100%;font:inherit;padding:12px;margin:8px 0';const submit=el(form,'button','Belépés a birodalmamba','primary');submit.type='submit';const fb=el(p,'p','','feedback');fb.setAttribute('role','status');form.onsubmit=ev=>{ev.preventDefault();const code=literatureCode(input.value);if(!code){fb.textContent='6–24 betű, szám vagy kötőjel szükséges. Ékezet és szóköz nélkül.';return;}if(!literatureSelectProfile(code)){fb.textContent='A böngésző nem engedi az azonosító tárolását. Használd a mentés nélküli módot.';return;}location.reload();};btn(p,'Gyakorlás mentés nélkül',()=>{if(literatureSelectProfile('@guest'))location.reload();else{activeLiteratureProfile='@guest';key=null;saved={};level='normal';home();}},'back');el(p,'p','Az azonosító nem jelszó, nem iskolai bejelentkezés. A haladás csak ezen a böngészőn érhető el. Ne add át az azonosítódat másnak.','small');}
 function literatureProfileBadge(p){const row=el(p,'div','','trail-resume');el(row,'strong',activeLiteratureProfile==='@guest'?'Vendég – mentés nélkül':'Tanulói profil: '+activeLiteratureProfile);el(row,'p',literatureSaveError?'A helyi tárolás nem működik megbízhatóan. A haladás elveszhet.':activeLiteratureProfile==='@guest'?'A böngésző bezárása vagy frissítése után nem marad meg a haladás.':'A haladás ehhez az azonosítóhoz és tanulási módhoz tartozik ezen az eszközön.','small');const fb=el(row,'p','','small');fb.setAttribute('role','status');btn(row,'Kilépés / tanulóváltás',()=>{if(literatureLeaveProfile()){location.reload();}else if(activeLiteratureProfile==='@guest'){activeLiteratureProfile='';key=null;saved={};level='normal';literatureProfileMenu();}else fb.textContent='Nem sikerült kilépni. Zárd be ezt a böngészőlapot!';},'back');}
-function literatureStart(){if(!activeLiteratureProfile)literatureProfileMenu();else home();}
+function literatureMissionFromUrl(){
+ const p=new URLSearchParams(location.search),activity=p.get('kuldetes'),raw=p.get('ora'),mode=p.get('feladat')||'practice';
+ if(!['year_test','jv_chapter_test','jv_final_test'].includes(activity)||!['study','practice','test'].includes(mode)||!/^\d{1,2}$/.test(raw||''))return null;
+ const n=Number(raw);if(activity==='year_test'&&(n<1||n>72)||activity==='jv_chapter_test'&&(n<1||n>27)||activity==='jv_final_test'&&n!==0)return null;
+ return {activity,n,mode};
+}
+function literatureAssignedMission(m){
+ const p=screen('📜 Tanári küldetés',home),{activity,n,mode}=m;
+ el(p,'h3',literatureReviewTitle(activity,n));el(p,'p','A tanárod ezt a tananyagot ajánlotta. A tudáspróba és a játék feloldásának szabályai nem változtak.','reading');
+ if(activity==='year_test'){
+  if(yearLessons[n]){btn(p,'Tananyag áttekintése',()=>yearStudy(n),mode==='study'?'primary':'');btn(p,'Gyakorlófeladatok',()=>yearQuiz(n,false),mode==='practice'?'primary':'');btn(p,'Tudáspróba',()=>yearQuiz(n,true),mode==='test'?'primary':'');}
+  else btn(p,'A tanóra megnyitása',()=>yearOpen(n),'primary');
+  if(yearState()[n]?.gate>=80&&yearLessons[n])btn(p,'Már feloldott játék',()=>yearGame(n));
+ }else if(activity==='jv_chapter_test'){
+  const group=jvGroups.findIndex(([a,b])=>n>=a&&n<=b);
+  btn(p,'Az eredeti ének újraolvasása',()=>jvRead(n),mode==='study'?'primary':'');
+  btn(p,'Gyakorlás',()=>n===1?jvFirstQuiz(group,false):jvExpandedQuiz(n,group,false),mode==='practice'?'primary':'');
+  btn(p,'Tudáspróba',()=>n===1?jvFirstQuiz(group,true):jvExpandedQuiz(n,group,true),mode==='test'?'primary':'');
+ }else{btn(p,'Összefoglaló gyakorlás',()=>jvFinalQuiz(false),mode!=='test'?'primary':'');btn(p,'Összefoglaló témazáró',()=>jvFinalQuiz(true),mode==='test'?'primary':'');}
+ el(p,'p','A küldetéslink nem tartalmaz személyes adatot, és önmagában nem igazolja a teljesítést.','small');
+}
+function literatureStart(){if(!activeLiteratureProfile)return literatureProfileMenu();const mission=literatureMissionFromUrl();if(mission)return literatureAssignedMission(mission);home();}
 function state(){if(!saved.routes||typeof saved.routes!=='object')saved.routes={};if(!saved.routes[level]||typeof saved.routes[level]!=='object')saved.routes[level]={};return saved.routes[level];}
 function put(){if(!key)return;try{localStorage.setItem(key,JSON.stringify(saved));literatureSaveError=false;}catch(e){literatureSaveError=true;}}
 function el(p,t,text,cls){const x=document.createElement(t);if(text)x.textContent=text;if(cls)x.className=cls;p.append(x);return x}
