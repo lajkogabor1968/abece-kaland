@@ -995,18 +995,20 @@ function literatureSpacedRound(){
    if(left)btn(a,'Következő ismétlő küldetés',literatureSpacedRound,'primary');
    btn(a,'Vissza az ismétlési naptárhoz',literatureSpacedMenu);return;
   }
-  const item=items[at],[q,right,wrong,why]=item.row,alt=literatureReviewVariants[item.key];
+  const item=items[at],[q,right,wrong,why]=item.row,alt=literatureReviewVariants[item.key],task=literatureReviewFormats[item.key],custom=!!task&&item.stage%2===0;
   el(a,'p',(at+1)+' / '+items.length+' · '+literatureReviewTitle(item.activity,item.n),'small');
-  el(a,'h3',item.stage%2===1&&alt?alt:q);
+  if(!custom)el(a,'h3',item.stage%2===1&&alt?alt:q);
   const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
-  function answer(v){
-   if(answered)return;answered=true;const ok=v===right;if(ok)score++;
-   literatureRecordReview(item.activity,item.n,[[q,right,v===''?'unknown':ok?'correct':'wrong']]);
-   tray.querySelectorAll('button').forEach(b=>b.disabled=true);
-   fb.textContent=ok?'Helyes!':'Helyes válasz: '+right+' – '+why;fb.className='feedback '+(ok?'good':'bad');
+  function record(ok,unknown=false){
+   if(answered)return;answered=true;if(ok)score++;
+   literatureRecordReview(item.activity,item.n,[[q,right,unknown?'unknown':ok?'correct':'wrong']]);
+   tray.querySelectorAll('button,input,select').forEach(b=>b.disabled=true);
+   fb.textContent=(ok?'Helyes! ':custom?'Megoldás: '+literatureFormatSolution(task)+' – ':'Helyes válasz: '+right+' – ')+(why||'Nézd át a tananyagot.');fb.className='feedback '+(ok?'good':'bad');
    const next=literatureSpacingStore()[item.key];if(next)el(a,'p','Következő ismétlés: '+literatureSpacingDate(next.due),'small');
    bar.value=at+1;btn(a,'Következő →',()=>{at++;draw();},'primary');
   }
+  if(custom){literatureFormatExercise(tray,task,record);return;}
+  function answer(v){record(v===right,v==='');}
   const opts=[...new Set(wrong.filter(v=>typeof v==='string'&&v&&v!==right&&v!=='Nem tudom'))];
   shuffle([right,...shuffle(opts).slice(0,level==='sni'?1:2)]).forEach(v=>btn(tray,v,()=>answer(v)));btn(tray,'Nem tudom',()=>answer(''),'back');
  }
