@@ -1,0 +1,17 @@
+{
+  "videoId": "9AMD0ISGbjg",
+  "segmentSeconds": 720,
+  "note": "Csak a meghallgatással ellenőrzött szakaszokat add meg. A start és end másodpercben értendő, mission 0–8, vagy null a szabad nyomozáshoz. A szakaszok nem fedhetik egymást. Üres lista: nincs igazolt időzítés. A tanulói felület automatikusan átveszi a mentett beosztást.",
+  "missions": [
+    "Levelek és ígéretek",
+    "A végrendelet",
+    "Bézseny és az új családtag",
+    "A titokzatos levél",
+    "Összefogás Bézsenyben",
+    "Fogság és segítség",
+    "A beteg vitéz",
+    "Aisa és László",
+    "A történet lezárása"
+  ],
+  "segments": []
+}
