@@ -371,7 +371,7 @@ function iro5MissionCreate(host,activity,n,title,defaultClass='',defaultCode='')
  const cls=el('input',''),codes=el('textarea',''),date=el('input',''),save=el('button','Küldetés mentése és link készítése'),msg=el('p','');
  cls.placeholder='Osztály (pl. 5.a)';cls.value=defaultClass;cls.maxLength=20;cls.setAttribute('aria-label','Osztály');
  codes.placeholder='Tanulói kódok szóközzel, vesszővel vagy soronként';codes.value=defaultCode;codes.rows=3;codes.setAttribute('aria-label','Kijelölt tanulói azonosítók');date.type='datetime-local';date.setAttribute('aria-label','Határidő (nem kötelező)');save.type='button';msg.setAttribute('role','status');
- box.append(el('p','Osztály'),cls,el('p','Tanulói azonosítók'),codes,el('p','Határidő (választható)'),date,save,msg);host.append(box);
+ box.append(el('p','Osztály'),cls,el('p','Tanulói azonosítók'),codes,el('p','Határidő (választható)'),date,save,msg);host.append(box);iro5RosterPicker(box,cls,codes,save);
  save.onclick=async()=>{
   if(!teacher||!token||save.disabled)return;
   const c=cls.value.trim(),roster=[...new Set(codes.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
@@ -428,11 +428,71 @@ function addIro5MissionLog(){
  refresh.onclick=load;
 }
 
+
+/* Állandó, kódalapú osztálynévsorok. A kiosztás pillanatfelvételt tárol. */
+function iro5ParseRoster(raw){
+ const list=[...new Set(raw.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+ if(!list.length||list.length>100||list.some(v=>!/^[A-Z0-9-]{6,24}$/.test(v)||!/[A-Z0-9]/.test(v)))throw Error('1–100 érvényes, 6–24 karakteres tanulói kód szükséges.');
+ return list;
+}
+async function iro5ReadRosters(){
+ if(!teacher||!token||!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári belépés szükséges.');
+ const rows=await call('/rest/v1/irodalom5_rosters?select=class_label,student_codes,updated_at&order=class_label.asc&limit=500');
+ if(!Array.isArray(rows)||rows.length===500)throw Error('A névsorlista nem tölthető be teljesen.');
+ return rows.filter(r=>typeof r.class_label==='string'&&Array.isArray(r.student_codes));
+}
+function iro5RosterPicker(box,cls,codes,save){
+ const row=el('div',''),select=el('select',''),load=el('button','Mentett osztályok betöltése'),apply=el('button','Teljes osztály kiválasztása'),msg=el('p','');let rows=[];
+ select.setAttribute('aria-label','Mentett osztály');load.type=apply.type='button';apply.disabled=true;msg.setAttribute('role','status');row.append(load,select,apply,msg);box.insertBefore(row,box.children[2]);
+ load.onclick=async()=>{
+  load.disabled=true;apply.disabled=true;msg.textContent='Betöltés…';
+  try{rows=await iro5ReadRosters();select.replaceChildren();const first=el('option','Válassz osztályt');first.value='';select.append(first);for(const r of rows){const o=el('option',r.class_label+' · '+r.student_codes.length+' tanuló');o.value=r.class_label;select.append(o);}
+   if(rows.some(r=>r.class_label===cls.value.trim()))select.value=cls.value.trim();apply.disabled=!select.value;msg.textContent=rows.length?'Válassz osztályt, majd töltsd be a kódokat.':'Még nincs mentett osztálynévsor.';
+  }catch(e){msg.textContent=e.message;}finally{load.disabled=false;}
+ };
+ select.onchange=()=>apply.disabled=!select.value;
+ apply.onclick=()=>{
+  if(!teacher||!token||save.disabled||cls.disabled||codes.disabled)return;
+  const r=rows.find(x=>x.class_label===select.value);if(!r)return;
+  cls.value=r.class_label;codes.value=r.student_codes.join('\n');msg.textContent=r.student_codes.length+' kód betöltve. Egyéni kiosztáshoz töröld a nem érintett kódokat. A mentett névsor ettől nem változik.';
+ };
+}
+function addIro5RosterManager(){
+ const host=document.querySelector('.teacher');if(!teacher||!token||!host||document.querySelector('#iro5-rosters'))return;
+ const p=el('details','');p.id='iro5-rosters';p.append(el('summary','(B)irodalom – állandó osztálynévsorok'),el('p','Egyszer rögzítsd az osztály tanulói kódjait. Ne adj meg nevet vagy más személyes adatot. A névsor módosítása nem írja át a már kiosztott küldetések címzettjeit.'));
+ const list=el('select',''),refresh=el('button','Osztálynévsorok betöltése'),cls=el('input',''),codes=el('textarea',''),save=el('button','Névsor mentése'),fresh=el('button','Új osztály'),msg=el('p','');let rows=[],loaded=false,editing=null,busy=false;
+ list.setAttribute('aria-label','Mentett osztálynévsor');cls.placeholder='pl. 5.a';cls.maxLength=20;cls.setAttribute('aria-label','Osztály');codes.rows=6;codes.placeholder='Tanulói kódok, soronként vagy vesszővel elválasztva';codes.setAttribute('aria-label','Tanulói kódok');msg.setAttribute('role','status');refresh.type=save.type=fresh.type='button';save.disabled=true;fresh.disabled=true;
+ p.append(refresh,list,fresh,el('p','Osztály'),cls,el('p','Tanulói kódok'),codes,save,msg);host.append(p);
+ function showRows(){
+  list.replaceChildren();const o=el('option','Válassz osztályt');o.value='';list.append(o);for(const r of rows){const x=el('option',r.class_label+' · '+r.student_codes.length+' tanuló');x.value=r.class_label;list.append(x);}
+ }
+ async function load(){
+  if(busy)return;busy=true;refresh.disabled=save.disabled=fresh.disabled=true;msg.textContent='Betöltés…';
+  try{rows=await iro5ReadRosters();loaded=true;showRows();editing=null;cls.value='';cls.disabled=false;codes.value='';msg.textContent=rows.length+' mentett osztály. Válassz egyet, vagy hozz létre újat.';}
+  catch(e){loaded=false;msg.textContent=e.message;}finally{busy=false;refresh.disabled=false;save.disabled=fresh.disabled=!loaded;}
+ }
+ refresh.onclick=load;fresh.onclick=()=>{if(busy||!loaded)return;editing=null;list.value='';cls.value='';cls.disabled=false;codes.value='';msg.textContent='Új osztály rögzítése.';};
+ list.onchange=()=>{if(busy||!loaded)return;const r=rows.find(x=>x.class_label===list.value);editing=r||null;cls.value=r?.class_label||'';cls.disabled=!!r;codes.value=r?r.student_codes.join('\n'):'';msg.textContent=r?r.student_codes.length+' tanulói kód. A lista szabadon javítható.':'';};
+ save.onclick=async()=>{
+  if(busy||!loaded||!teacher||!token)return;
+  const label=cls.value.trim();let roster;try{if(!label||label.length>20)throw Error('Adj meg osztályt!');roster=iro5ParseRoster(codes.value);}catch(e){msg.textContent=e.message;return;}
+  if(!editing&&rows.some(r=>r.class_label===label)){msg.textContent='Ez az osztály már létezik. Válaszd ki a listából a módosításhoz.';return;}
+  busy=true;save.disabled=refresh.disabled=fresh.disabled=true;msg.textContent='Mentés…';
+  try{
+   if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári jogosultság szükséges.');
+   const payload={student_codes:roster,updated_at:new Date().toISOString()};
+   const result=editing?await call('/rest/v1/irodalom5_rosters?'+new URLSearchParams({class_label:'eq.'+label,updated_at:'eq.'+editing.updated_at}),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(payload)}):await call('/rest/v1/irodalom5_rosters',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({class_label:label,...payload})});
+   if(!Array.isArray(result)||result.length!==1||result[0].class_label!==label)throw Error('A mentés nem igazolt. Lehet, hogy közben módosult a névsor; töltsd be újra.');
+   editing=result[0];rows=rows.filter(r=>r.class_label!==label).concat(editing).sort((a,b)=>a.class_label.localeCompare(b.class_label,'hu'));showRows();list.value=label;cls.disabled=true;codes.value=roster.join('\n');msg.textContent='Mentve: '+label+' – '+roster.length+' tanulói kód.';
+  }catch(e){msg.textContent=e.message;}finally{busy=false;save.disabled=refresh.disabled=fresh.disabled=false;}
+ };
+}
+
 async function start() {
   try {await auth();} catch(e){status.textContent=e.message;}
   const resultLink=el('button','Központi tanári eredménytábla');resultLink.type='button';document.querySelector('.teacher').append(resultLink);
   resultLink.onclick=()=>{if(teacher){const panel=document.querySelector('#nk5-dashboard');if(panel){panel.open=true;panel.scrollIntoView({block:'start'});}}else{sessionStorage.setItem('nk5-open-results','1');signIn().catch(e=>status.textContent=e.message);}};
-  if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();addIro5MissionLog();}
+  if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();addIro5MissionLog();addIro5RosterManager();}
   if(!allowed)return;
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
