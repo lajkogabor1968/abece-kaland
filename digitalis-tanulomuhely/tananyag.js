@@ -245,11 +245,100 @@ function addMissionBuilder(){
  type.onchange=rebuild;lesson.onchange=mode.onchange=update;copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.value);status.textContent='A küldetéslink másolva.';}catch(e){out.focus();out.select();status.textContent='A link kijelölve; másold a vágólapra.';}};rebuild();
 }
 
+
+/* (B)irodalom – tanári, csak olvasási jogosultságú eredményelemzés. */
+function iro5ActivityName(a,n){
+ if(a==='year_test')return n===72?'Év végi tudáspróba':n+'. tanóra';
+ if(a==='jv_chapter_test')return 'János vitéz – '+n+'. ének';
+ if(a==='jv_final_test')return 'János vitéz – témazáró';
+ return a+' · '+n;
+}
+function iro5Latest(rows){
+ const latest=new Map();
+ for(const r of rows){
+  const k=JSON.stringify([r.class_label,r.student_code,r.activity,r.lesson_no]),prev=latest.get(k);
+  if(!prev||r.submitted_at>prev.submitted_at||(r.submitted_at===prev.submitted_at&&r.id>prev.id))latest.set(k,r);
+ }
+ return [...latest.values()];
+}
+function iro5Summary(rows){
+ const latest=iro5Latest(rows),students=new Map(),questions=new Map(),topics=new Map();
+ for(const r of latest){
+  const k=JSON.stringify([r.class_label,r.student_code]),t=JSON.stringify([r.activity,r.lesson_no]);
+  if(!students.has(k))students.set(k,{cls:r.class_label,code:r.student_code,score:0,total:0,tests:0,weak:[]});
+  if(!topics.has(t))topics.set(t,{name:iro5ActivityName(r.activity,r.lesson_no),score:0,total:0,count:0});
+  const pupil=students.get(k),topic=topics.get(t);
+  pupil.score+=r.score;pupil.total+=r.total;pupil.tests++;topic.score+=r.score;topic.total+=r.total;topic.count++;
+  if(r.score/r.total<.8)pupil.weak.push(iro5ActivityName(r.activity,r.lesson_no)+' ('+Math.round(100*r.score/r.total)+'%)');
+  if(!Array.isArray(r.question_results))continue;
+  const seen=new Set();
+  for(const q of r.question_results){
+   if(!Array.isArray(q)||q.length!==3||typeof q[0]!=='string'||typeof q[1]!=='string'||!['correct','wrong','unknown'].includes(q[2]))continue;
+   const id=JSON.stringify([r.activity,r.lesson_no,q[0],q[1]]);if(seen.has(id))continue;seen.add(id);
+   if(!questions.has(id))questions.set(id,{topic:iro5ActivityName(r.activity,r.lesson_no),q:q[0],right:q[1],correct:0,wrong:0,unknown:0});
+   questions.get(id)[q[2]]++;
+  }
+ }
+ return {latest,students:[...students.values()],topics:[...topics.values()],questions:[...questions.values()]};
+}
+function addIro5Dashboard(){
+ const host=document.querySelector('.teacher');if(!teacher||!token||!host||document.querySelector('#iro5-dashboard'))return;
+ const panel=el('details','');panel.id='iro5-dashboard';panel.append(el('summary','(B)irodalom – tanári eredmények és tudáshiányok'));
+ panel.append(el('p','Kizárólag a központilag beküldött próbák adatai. A tanulói kód nem igazolt személyazonosság. A helyi játékok és ismétlések eredményei itt nem láthatók.'));
+ const controls=el('div',''),cls=el('input',''),student=el('input',''),activity=el('select','');
+ cls.placeholder='Osztály (pl. 5.a)';cls.setAttribute('aria-label','Osztály szűrése');student.placeholder='Tanulói azonosító';student.setAttribute('aria-label','Tanulói azonosító szűrése');
+ for(const [v,t] of [['year_test','Tanórai tudáspróbák'],['jv_chapter_test','János vitéz – énekek'],['jv_final_test','János vitéz – témazáró'],['','Minden támogatott próba']]){
+  const o=el('option',t);o.value=v;activity.append(o);
+ }
+ activity.setAttribute('aria-label','Próba típusa');
+ const refresh=el('button','Eredmények betöltése');refresh.type='button';controls.append(cls,student,activity,refresh);panel.append(controls);
+ const status=el('p','');status.setAttribute('role','status');const output=el('div','');panel.append(status,output);host.append(panel);
+ let busy=false;
+ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+ function table(title,headers,rows){
+  output.append(el('h3',title));
+  if(!rows.length){output.append(el('p','Nincs megjeleníthető adat.'));return;}
+  const wrap=el('div','');wrap.style.cssText='overflow-x:auto;max-width:100%';const t=el('table','');t.style.cssText='border-collapse:collapse;width:100%;font-size:.88rem';
+  const head=el('thead',''),hr=el('tr','');headers.forEach(x=>{const th=el('th',x);th.scope='col';th.style.cssText='text-align:left;padding:7px;border-bottom:2px solid #9eaaa5';hr.append(th);});head.append(hr);t.append(head);
+  const body=el('tbody','');for(const row of rows){const tr=el('tr','');row.forEach(v=>{const td=el('td',String(v));td.style.cssText='padding:7px;border-bottom:1px solid #d5ded8;vertical-align:top';tr.append(td);});body.append(tr);}t.append(body);wrap.append(t);output.append(wrap);
+ }
+ refresh.onclick=async()=>{
+  if(busy||!teacher||!token)return;busy=true;refresh.disabled=true;output.replaceChildren();status.textContent='Betöltés…';
+  try{
+   if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári jogosultság szükséges.');
+   const params=new URLSearchParams({select:'id,student_code,class_label,activity,lesson_no,score,total,page_leaves,submitted_at,question_results',order:'submitted_at.desc,id.desc',submitted_at:'lte.'+new Date().toISOString(),limit:'200'});
+   if(cls.value.trim())params.set('class_label','eq.'+cls.value.trim());
+   if(student.value.trim())params.set('student_code','eq.'+student.value.trim().toUpperCase());
+   if(activity.value)params.set('activity','eq.'+activity.value);else params.set('activity','in.(year_test,jv_chapter_test,jv_final_test)');
+   const all=[],ids=new Set();
+   for(let offset=0;;offset+=200){
+    params.set('offset',String(offset));const page=await call('/rest/v1/irodalom5_results?'+params.toString());
+    if(!Array.isArray(page)||page.some(r=>ids.has(r.id)))throw Error('Hiányos vagy ismétlődő eredménylista.');
+    for(const r of page){ids.add(r.id);all.push(r);}
+    if(page.length<200)break;if(all.length>=5000)throw Error('Túl sok eredmény. Szűkíts osztályra vagy tanulóra.');
+   }
+   if(!teacher||!token)throw Error('Jelentkezz be újra.');
+   const valid=all.filter(r=>Number.isInteger(r.score)&&Number.isInteger(r.total)&&r.total>0&&r.score>=0&&r.score<=r.total&&typeof r.student_code==='string'&&typeof r.class_label==='string');
+   const data=iro5Summary(valid),measured=valid.filter(r=>Number.isInteger(r.page_leaves)&&r.page_leaves>=0);
+   const leaves=measured.reduce((n,r)=>n+r.page_leaves,0);
+   status.textContent=valid.length+' értékelhető beküldés · '+data.students.length+' osztály/azonosító páros · '+data.latest.length+' legutóbbi próba'+(all.length!==valid.length?' · '+(all.length-valid.length)+' hibás rekord kihagyva':'');
+   if(!valid.length)return;
+   output.append(el('p','A statisztikák az adott tanuló, próbatípus és tanóra/ének legutóbbi eredményéből készülnek. Az átlag a helyes pontok és az elérhető pontok hányadosa, nem érdemjegy.'));
+   output.append(el('p','Oldalelhagyás: '+leaves+' összesen, '+measured.length+' mért beküldésből. Nem bizonyít szabálytalanságot.'));
+   table('Tanulónkénti eredmények',['Osztály','Azonosító','Legutóbbi próbák','Pontarány','Ismétlés ajánlott (80% alatt)'],data.students.sort((a,b)=>a.cls.localeCompare(b.cls,'hu')||a.code.localeCompare(b.code,'hu')).map(r=>[r.cls,r.code,r.tests,pct(r.score,r.total),r.weak.join('; ')||'–']));
+   table('Tanórák és énekek – a szűrt tanulók eredménye',['Téma','Tanulói eredmények','Pontarány'],data.topics.sort((a,b)=>a.score/a.total-b.score/b.total).map(r=>[r.name,r.count,pct(r.score,r.total)]));
+   const questions=data.questions.sort((a,b)=>a.correct/(a.correct+a.wrong+a.unknown)-b.correct/(b.correct+b.wrong+b.unknown));
+   table('Legnehezebb kérdések (legfeljebb 30)',['Téma','Kérdés','Helyes válasz','Helyes','Hibás','Nem tudom','Helyes arány'],questions.slice(0,30).map(q=>[q.topic,q.q,q.right,q.correct,q.wrong,q.unknown,pct(q.correct,q.correct+q.wrong+q.unknown)]));
+   output.append(el('p','A kevés válasz alapján számolt arány bizonytalan; a kérdésenkénti adatok hiánya nem számít hibának.'));
+  }catch(e){output.replaceChildren();status.textContent='Nem sikerült betölteni: '+e.message;}finally{busy=false;refresh.disabled=false;}
+ };
+}
+
 async function start() {
   try {await auth();} catch(e){status.textContent=e.message;}
   const resultLink=el('button','Központi tanári eredménytábla');resultLink.type='button';document.querySelector('.teacher').append(resultLink);
   resultLink.onclick=()=>{if(teacher){const panel=document.querySelector('#nk5-dashboard');if(panel){panel.open=true;panel.scrollIntoView({block:'start'});}}else{sessionStorage.setItem('nk5-open-results','1');signIn().catch(e=>status.textContent=e.message);}};
-  if(teacher){addResultsDashboard();addMissionBuilder();}
+  if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();}
   if(!allowed)return;
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
