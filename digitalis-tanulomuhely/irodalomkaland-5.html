@@ -57,7 +57,7 @@ function earned(){return buildings.filter(x=>count()>=x[3])}
 function built(){const allowed=new Set(earned().map(x=>x[0]));return [...new Set(Array.isArray(state().built)?state().built:[])].filter(x=>allowed.has(x))}
 function nextHour(i){const at=hours.findIndex(x=>x.index===i);return hours[at+1]||null}
 function resume(i){const t=state();if(t.current===i){if(t.stage==='reading'&&(i===0||i===1))return readingMenu(i);if(t.stage==='study')return study(i,t.page);if(t.stage==='reflection')return i===0?firstQuiz(false):fullLessons[i]?fullQuiz(i,false):reflect(i);if(['check','game','test'].includes(t.stage))return activity(i,t.stage);if(t.stage==='complete')return choose();}intro(i)}
-function home(){if(!activeLiteratureProfile)return literatureProfileMenu();const p=screen('Építsd fel a birodalmadat!',null);p.className='hero';literatureProfileBadge(p);literaturePendingPanel(p);const reviewCount=literatureReviewItems().length;btn(p,'🎯 Saját ismétlésem'+(reviewCount?' ('+reviewCount+' kérdés)':''),()=>literatureReviewMenu(),'primary');if(reviewCount)literatureRecommendedHome(p);trailCover(p,8,'(B)irodalom','5. osztály · 72 tanóra');el(p,'p',rank(count()),'rank');const stats=el(p,'div','','trail-stat');for(const [value,label] of [[count()+'/72','Teljesített tanóra'],[built().length,'Felépített épület']]){const item=el(stats,'div');el(item,'strong',value);el(item,'span',label);}const bar=el(p,'progress');bar.max=72;bar.value=count();bar.setAttribute('aria-label','Az éves tanulóösvény haladása');const recommended=yearNext(),selected=Number(yearState().selected),n=Number.isInteger(selected)&&selected>=1&&selected<=72?selected:recommended||1;const resumeBox=el(p,'div','','trail-resume');el(resumeBox,'strong',recommended?'Ajánlott következő lecke':'Gratulálunk!');if(recommended){el(resumeBox,'p',recommended+'. óra – '+hours[recommended-1].title);btn(resumeBox,'Folytatom a tanulást →',()=>trailResume(recommended),'primary');}else el(resumeBox,'p','Mind a 72 tanórát teljesítetted!');if(n!==recommended){el(resumeBox,'p','Utoljára kiválasztva: '+n+'. óra – '+hours[n-1].title,'small');btn(resumeBox,'Vissza a kiválasztott leckéhez',()=>trailResume(n));}btn(p,'📚 Irodalmi tanulóösvény – 72 óra',choose,'primary');el(p,'h3','Kiemelt olvasmányok');const readings=el(p,'div','','trail-readings');for(const [idx,label,fn] of [[4,'János vitéz – a hős útja',jvMenu],[6,'A Pál utcai fiúk – a grund hősei',palMenu],[7,'A koppányi aga testamentuma',koppanyMenu]]){const row=el(readings,'div','','trail-reading');trailCover(row,idx,'','');btn(row,label,fn);}btn(p,'🏰 Birodalmam · '+built().length+' épület · '+kingdomRewards().total+' játékjelvény',kingdom);btn(p,'🌲 A betűk rengetege',forest);const d=el(p,'details');el(d,'summary','Tanulási mód');const sel=el(d,'select');sel.setAttribute('aria-label','Tanulási mód');[['normal','Mester – önálló'],['btmn','Kalandor – támogatott'],['sni','Felfedező – segített']].forEach(([v,t])=>{const x=el(sel,'option',t);x.value=v});sel.value=level;sel.onchange=()=>{level=sel.value;saved.level=level;put();home()};}
+function home(){if(!activeLiteratureProfile)return literatureProfileMenu();const p=screen('Építsd fel a birodalmadat!',null);p.className='hero';literatureProfileBadge(p);literaturePendingPanel(p);const reviewCount=literatureReviewItems().length;btn(p,'🎯 Saját ismétlésem'+(reviewCount?' ('+reviewCount+' kérdés)':''),()=>literatureReviewMenu(),'primary');if(reviewCount)literatureRecommendedHome(p);literatureSpacedHome(p);trailCover(p,8,'(B)irodalom','5. osztály · 72 tanóra');el(p,'p',rank(count()),'rank');const stats=el(p,'div','','trail-stat');for(const [value,label] of [[count()+'/72','Teljesített tanóra'],[built().length,'Felépített épület']]){const item=el(stats,'div');el(item,'strong',value);el(item,'span',label);}const bar=el(p,'progress');bar.max=72;bar.value=count();bar.setAttribute('aria-label','Az éves tanulóösvény haladása');const recommended=yearNext(),selected=Number(yearState().selected),n=Number.isInteger(selected)&&selected>=1&&selected<=72?selected:recommended||1;const resumeBox=el(p,'div','','trail-resume');el(resumeBox,'strong',recommended?'Ajánlott következő lecke':'Gratulálunk!');if(recommended){el(resumeBox,'p',recommended+'. óra – '+hours[recommended-1].title);btn(resumeBox,'Folytatom a tanulást →',()=>trailResume(recommended),'primary');}else el(resumeBox,'p','Mind a 72 tanórát teljesítetted!');if(n!==recommended){el(resumeBox,'p','Utoljára kiválasztva: '+n+'. óra – '+hours[n-1].title,'small');btn(resumeBox,'Vissza a kiválasztott leckéhez',()=>trailResume(n));}btn(p,'📚 Irodalmi tanulóösvény – 72 óra',choose,'primary');el(p,'h3','Kiemelt olvasmányok');const readings=el(p,'div','','trail-readings');for(const [idx,label,fn] of [[4,'János vitéz – a hős útja',jvMenu],[6,'A Pál utcai fiúk – a grund hősei',palMenu],[7,'A koppányi aga testamentuma',koppanyMenu]]){const row=el(readings,'div','','trail-reading');trailCover(row,idx,'','');btn(row,label,fn);}btn(p,'🏰 Birodalmam · '+built().length+' épület · '+kingdomRewards().total+' játékjelvény',kingdom);btn(p,'🌲 A betűk rengetege',forest);const d=el(p,'details');el(d,'summary','Tanulási mód');const sel=el(d,'select');sel.setAttribute('aria-label','Tanulási mód');[['normal','Mester – önálló'],['btmn','Kalandor – támogatott'],['sni','Felfedező – segített']].forEach(([v,t])=>{const x=el(sel,'option',t);x.value=v});sel.value=level;sel.onchange=()=>{level=sel.value;saved.level=level;put();home()};}
 function choose(){const p=screen('Irodalmi tanulóösvény – 72 óra',home);el(p,'p','Bármelyik fejezetnél elkezdheted. A teljesített órákat megjelöltük.','reading');const grid=el(p,'div','','trail-chapters');schedule.forEach((g,j)=>{const card=el(grid,'div','','trail-chapter'),done=g.items.filter(yearDone).length;trailCover(card,j,g.title,g.items[0].no+'–'+g.items.at(-1).no+'. óra');const bar=el(card,'progress');bar.max=g.items.length;bar.value=done;bar.setAttribute('aria-label',g.title+' haladása');el(card,'p',done+' / '+g.items.length+' teljesítve','small');btn(card,done===g.items.length?'✓ Ismétlés':'Fejezet megnyitása →',()=>chapter(j));});}
 function chapter(j){const g=schedule[j];if(!g)return choose();const p=screen(g.title,choose),done=g.items.filter(yearDone).length;trailCover(p,j,g.title,done+' / '+g.items.length+' óra teljesítve');const bar=el(p,'progress');bar.max=g.items.length;bar.value=done;bar.setAttribute('aria-label','Fejezet haladása');if(j===4)btn(p,'📖 A teljes János vitéz – a hős útja',jvMenu);if(j===6)btn(p,'📖 A Pál utcai fiúk – a grund hősei',palMenu);if(j===7)btn(p,'🏰 A koppányi aga testamentuma – önálló modul',koppanyMenu);const next=g.items.find(h=>!yearDone(h));if(next){const box=el(p,'div','','trail-resume');el(box,'strong','Ajánlott következő lecke');el(box,'p',next.no+'. óra – '+next.title);btn(box,'Folytatom az ajánlott leckével →',()=>trailResume(next.no),'primary');}else el(p,'p','✓ A fejezetet teljesítetted!','reward');g.items.forEach(h=>{const completed=yearDone(h),tile=el(p,'div','','trail-lesson'+(completed?' done':h===next?' recommended':''));el(tile,'span',completed?'✓':String(h.no),'trail-number');const b=btn(tile,h.title,()=>trailResume(h.no));el(b,'small',completed?'Teljesítve · ismételhető':yearState()[h.no]?.gate>=80?'Játék feloldva':yearState()[h.no]?.stage?'Megkezdve':'Tanulható');});}
 function intro(i){if(i===0)return firstIntro();if(fullLessons[i])return fullIntro(i);mark(i,'intro');const l=data[i],r=reflection[l.id],p=screen(l.title,choose);el(p,'div',l.icon,'icon');el(p,'h3','A küldetésed');el(p,'p',r[1]);el(p,'p','Olvasd el a művet! A könyvben: '+r[0]+'. oldal.','reading');el(p,'p',r[5]);btn(p,'Megértéshez segítséget kérek →',()=>study(i,0),'primary');if(l.id==='fust')btn(p,'🎵 Verset tanulok',()=>verse(0,0));if(l.id==='mufaj'||l.id==='rim')btn(p,'🌲 Fogalomkihívások',forest)}
@@ -261,7 +261,7 @@ function literaturePendingPanel(host){const student=activeLiteratureProfile;if(!
 function literatureReviewBank(activity,n){if(activity==='jv_chapter_test'){if(n===1)return jvFirst.test.map(([q,opts,k,why])=>[q,opts[k],opts.filter((_,i)=>i!==k),why]);return (jvExpanded[n]?.q||[]).map(([q,right,b,c,why])=>[q,right,[b,c],why]);}if(activity==='jv_final_test'&&n===0)return jvFinalBank.map(([k,q,right,b,c,why])=>[q,right,[b,c],why]);if(activity==='year_test'&&yearLessons[n]){const bank=n===72?annualBank.flatMap(([topic,items])=>items):yearLessons[n][8].slice(5,10);return bank.map(([q,right,b,c])=>[q,right,[b,c],'Ismételd át a tanóra magyarázatát, és keresd meg a választ a tananyagban.']);}return [];}
 function literatureReviewKey(activity,n,q,right){return JSON.stringify([activity,n,q,right]);}
 function literatureReviewStore(){const t=state();return t.personalReview||(t.personalReview={});}
-function literatureRecordReview(activity,n,items){const bank=new Set(literatureReviewBank(activity,n).map(([q,right])=>literatureReviewKey(activity,n,q,right))),store=literatureReviewStore(),now=Date.now();for(const [q,right,outcome] of items){const k=literatureReviewKey(activity,n,q,right);if(!bank.has(k)||!['correct','wrong','unknown'].includes(outcome))continue;const old=store[k];if(outcome==='correct'){if(old){old.streak=(old.streak||0)+1;old.last=now;if(old.streak>=2)delete store[k];}}else store[k]={activity,n,q,right,misses:(old?.misses||0)+1,streak:0,last:now,lastOutcome:outcome};}put();}
+function literatureRecordReview(activity,n,items){const bank=new Set(literatureReviewBank(activity,n).map(([q,right])=>literatureReviewKey(activity,n,q,right))),store=literatureReviewStore(),now=Date.now();for(const [q,right,outcome] of items){const k=literatureReviewKey(activity,n,q,right);if(!bank.has(k)||!['correct','wrong','unknown'].includes(outcome))continue;literatureSpacedRecord(activity,n,q,right,outcome,now);const old=store[k];if(outcome==='correct'){if(old){old.streak=(old.streak||0)+1;old.last=now;if(old.streak>=2)delete store[k];}}else store[k]={activity,n,q,right,misses:(old?.misses||0)+1,streak:0,last:now,lastOutcome:outcome};}put();}
 function literatureReviewItems(activity=null,n=null){const out=[];for(const [k,v] of Object.entries(literatureReviewStore())){if(!v||typeof v!=='object'||(activity&&(v.activity!==activity||v.n!==n)))continue;const row=literatureReviewBank(v.activity,v.n).find(([q,right])=>literatureReviewKey(v.activity,v.n,q,right)===k);if(row)out.push({...v,key:k,row});}return out.sort((a,b)=>a.streak-b.streak||b.misses-a.misses||a.last-b.last||a.key.localeCompare(b.key));}
 function literatureReviewTitle(activity,n){return activity==='jv_chapter_test'?'János vitéz – '+n+'. ének':activity==='jv_final_test'?'János vitéz – összefoglalás':n+'. tanóra – '+(hours[n-1]?.title||'Irodalom');}
 function literatureReviewButton(host,activity=null,n=null){const count=literatureReviewItems(activity,n).length;if(count)btn(host,'🎯 Saját ismétlésem ('+count+' kérdés)',()=>literatureReviewMenu(activity,n),'primary');}
@@ -930,6 +930,87 @@ function literatureRecommendationScreen(activity,n,topic){
  const d=el(p,'details');el(d,'summary','Mely ismereteket gyakoroljam?');
  g.items.forEach(x=>el(d,'p',x.row[0]+(x.streak>0?' · egyszer már helyes':''),'small'));
  el(p,'p','Két egymást követő helyes válasz után egy kérdés kikerül az ismétlendők közül. A gyakorlás önmagában nem nyit meg játékot.','small');
+}
+
+
+/* Időben elosztott ismétlés – a korábbi hibajegyzék mellett. */
+const literatureSpacingDays=[1,3,7,14,30];
+const literatureDayMs=86400000;
+function literatureSpacingStore(){const t=state();return t.spacedReview||(t.spacedReview={});}
+function literatureSpacingNext(old,outcome,now){
+ const stage=old&&Number.isInteger(old.stage)?Math.min(4,Math.max(0,old.stage)):0;
+ if(outcome!=='correct')return {stage:0,due:now+literatureDayMs,last:now,misses:(Number(old?.misses)||0)+1};
+ if(!old||!Number.isFinite(old.due))return {stage:0,due:now+literatureDayMs,last:now,misses:0};
+ if(now<old.due)return {...old,last:now};
+ const next=Math.min(4,stage+1);
+ return {stage:next,due:now+literatureSpacingDays[next]*literatureDayMs,last:now,misses:Number(old.misses)||0};
+}
+function literatureSpacedRecord(activity,n,q,right,outcome,now){
+ const store=literatureSpacingStore(),key=literatureReviewKey(activity,n,q,right);
+ const next=literatureSpacingNext(store[key],outcome,now);
+ store[key]={...next,activity,n,q,right};
+}
+function literatureSpacedItems(now=Date.now()){
+ const store=literatureSpacingStore(),active=literatureReviewStore(),out=[];
+ for(const [key,v] of Object.entries(store)){
+  if(!v||!Number.isFinite(v.due)||typeof v.q!=='string')continue;
+  const row=literatureReviewBank(v.activity,v.n).find(([q,right])=>literatureReviewKey(v.activity,v.n,q,right)===key);
+  if(!row)continue;
+  out.push({...v,key,row,active:!!active[key],dueNow:v.due<=now});
+ }
+ return out.sort((a,b)=>a.due-b.due||b.misses-a.misses||a.key.localeCompare(b.key));
+}
+function literatureSpacingDate(t){return new Date(t).toLocaleDateString('hu-HU',{year:'numeric',month:'short',day:'numeric'});}
+function literatureSpacedHome(p){
+ const items=literatureSpacedItems(),due=items.filter(x=>x.dueNow);
+ const row=el(p,'div','','trail-resume');el(row,'strong','🗓️ Időzített ismétlés');
+ if(due.length)el(row,'p',due.length+' kérdés vár ismétlésre.','small');
+ else if(items.length)el(row,'p','Ma nincs esedékes kérdés. Következő: '+literatureSpacingDate(items[0].due),'small');
+ else el(row,'p','Az első támogatott tudáspróbád után itt jelennek meg az időzített kérdések.','small');
+ btn(row,due.length?'Mai ismétlés →':'Ismétlési naptár',literatureSpacedMenu,due.length?'primary':'');
+}
+function literatureSpacedMenu(){
+ const p=screen('🗓️ Időzített ismétlés',home),items=literatureSpacedItems(),due=items.filter(x=>x.dueNow),future=items.filter(x=>!x.dueNow);
+ el(p,'p','A megtanult ismereteket 1, 3, 7, 14, majd 30 nap elteltével idézzük fel. Hiba után egy nap múlva tér vissza a kérdés. Az esedékesség előtti gyakorlás nem tolja el a határidőt.','reading');
+ el(p,'p',due.length+' esedékes · '+future.length+' későbbre ütemezett kérdés','reward');
+ if(due.length)btn(p,'Kezdem a mai ismétlést',literatureSpacedRound,'primary');
+ else el(p,'p',future.length?'A mai ismétléssel készen vagy.':'Még nincs időzített kérdés. Végezz el egy támogatott tudáspróbát!','small');
+ if(future.length){
+  const calendar=new Map();for(const x of future){const date=literatureSpacingDate(x.due);calendar.set(date,(calendar.get(date)||0)+1);}
+  el(p,'h3','Közelgő ismétlések');for(const [date,n] of [...calendar.entries()].slice(0,7))el(p,'p',date+' – '+n+' kérdés','reading');
+ }
+ if(literatureReviewItems().length)btn(p,'A hibás válaszaim célzott gyakorlása',()=>literatureReviewMenu());
+ el(p,'p','Az ütemezés ezen a készüléken, a tanulói profilhoz és tanulási módhoz tartozik. A program megnyitásakor ellenőrizzük az esedékességet. Nincs külön értesítés.','small');
+}
+function literatureSpacedRound(){
+ const p=screen('🗓️ Mai emlékeztető küldetés',literatureSpacedMenu);
+ const max=level==='sni'?5:level==='btmn'?8:10,items=literatureSpacedItems().filter(x=>x.dueNow).slice(0,max);
+ if(!items.length){el(p,'p','Nincs esedékes kérdésed.','reward');return;}
+ const bar=el(p,'progress');bar.max=items.length;bar.setAttribute('aria-label','Az időzített ismétlés haladása');const a=el(p,'div');let at=0,score=0;
+ function draw(){
+  a.replaceChildren();bar.value=at;
+  if(at===items.length){
+   el(a,'h3',score+' / '+items.length+' helyes válasz');
+   const left=literatureSpacedItems().filter(x=>x.dueNow).length;el(a,'p',left?'Még '+left+' kérdés esedékes.':'A jelenleg esedékes kérdéseket befejezted!','reward');
+   if(left)btn(a,'Következő ismétlő küldetés',literatureSpacedRound,'primary');
+   btn(a,'Vissza az ismétlési naptárhoz',literatureSpacedMenu);return;
+  }
+  const item=items[at],[q,right,wrong,why]=item.row,alt=literatureReviewVariants[item.key];
+  el(a,'p',(at+1)+' / '+items.length+' · '+literatureReviewTitle(item.activity,item.n),'small');
+  el(a,'h3',item.stage%2===1&&alt?alt:q);
+  const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
+  function answer(v){
+   if(answered)return;answered=true;const ok=v===right;if(ok)score++;
+   literatureRecordReview(item.activity,item.n,[[q,right,v===''?'unknown':ok?'correct':'wrong']]);
+   tray.querySelectorAll('button').forEach(b=>b.disabled=true);
+   fb.textContent=ok?'Helyes!':'Helyes válasz: '+right+' – '+why;fb.className='feedback '+(ok?'good':'bad');
+   const next=literatureSpacingStore()[item.key];if(next)el(a,'p','Következő ismétlés: '+literatureSpacingDate(next.due),'small');
+   bar.value=at+1;btn(a,'Következő →',()=>{at++;draw();},'primary');
+  }
+  const opts=[...new Set(wrong.filter(v=>typeof v==='string'&&v&&v!==right&&v!=='Nem tudom'))];
+  shuffle([right,...shuffle(opts).slice(0,level==='sni'?1:2)]).forEach(v=>btn(tray,v,()=>answer(v)));btn(tray,'Nem tudom',()=>answer(''),'back');
+ }
+ draw();
 }
 
 literatureStart();
