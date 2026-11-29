@@ -71,7 +71,7 @@ function activity(i,stage){if(i===0)return stage==='game'?firstGame():firstQuiz(
  step();
 }
 function finishHour(i){const next=nextHour(i);mark(i,'complete');if(next)return yearOpen(next.no);return choose();}
-function kingdom(back=home){const p=screen('A saját birodalmad',back);el(p,'p',rank(count())+' · '+count()+' tudáspecsét','small');const map=el(p,'div','','kingdom-map');const present=built();for(const [id,icon,name,threshold] of buildings){const tile=el(map,'div','','land'+(present.includes(id)?' constructed':''));el(tile,'div',present.includes(id)?icon:'🌿','land-icon');el(tile,'strong',present.includes(id)?name:'Szabad terület');if(present.includes(id))continue;if(count()>=threshold){btn(tile,'Felépítem: '+name,()=>{state().built=[...built(),id];put();kingdom(back)},'build');}else el(tile,'small',threshold+' tudáspecséttel nyílik meg');}kingdomDistricts(p);kingdomBadgePanel(p);const keyCount=Object.values(state().skills||{}).filter(x=>x===true).length;el(p,'p','🔑 Mesterségkulcsok: '+keyCount+' / '+skillWorlds.length,'small');if(keyCount===skillWorlds.length){const gift=el(p,'div','🏛️ A költészet műhelye','reward');}el(p,'p','Minden épülethez valódi tudás kell. Egy tanóra után legfeljebb egy tudáspecsét szerezhető. A saját haladásod ezen a böngészőn marad.','small');btn(p,'Vissza a küldetéshez →',back,'primary')}
+function kingdom(back=home){const p=screen('A saját birodalmad',back);el(p,'p',rank(count())+' · '+count()+' tudáspecsét','small');const map=el(p,'div','','kingdom-map');const present=built();for(const [id,icon,name,threshold] of buildings){const tile=el(map,'div','','land'+(present.includes(id)?' constructed':''));el(tile,'div',present.includes(id)?icon:'🌿','land-icon');el(tile,'strong',present.includes(id)?name:'Szabad terület');if(present.includes(id))continue;if(count()>=threshold){btn(tile,'Felépítem: '+name,()=>{state().built=[...built(),id];put();kingdom(back)},'build');}else el(tile,'small',threshold+' tudáspecséttel nyílik meg');}kingdomAtlas(p);kingdomDistricts(p);kingdomBadgePanel(p);const keyCount=Object.values(state().skills||{}).filter(x=>x===true).length;el(p,'p','🔑 Mesterségkulcsok: '+keyCount+' / '+skillWorlds.length,'small');if(keyCount===skillWorlds.length){const gift=el(p,'div','🏛️ A költészet műhelye','reward');}el(p,'p','Minden épülethez valódi tudás kell. Egy tanóra után legfeljebb egy tudáspecsét szerezhető. A saját haladásod ezen a böngészőn marad.','small');btn(p,'Vissza a küldetéshez →',back,'primary')}
 const poem=[["Egész uton – hazafelé –","Azon gondolkodám:","Miként fogom szólítani","Rég nem látott anyám?"],["Mit mondok majd először is","Kedvest, szépet neki?","Midőn, mely bölcsőm ringatá,","A kart terjeszti ki."],["S jutott eszembe számtalan","Szebbnél-szebb gondolat,","Mig állni látszék az idő,","Bár a szekér szaladt."],["S a kis szobába toppanék...","Röpűlt felém anyám...","S én csüggtem ajkán... szótlanúl…","Mint a gyümölcs a fán."]],skillWorlds=[["Műnemek kapuja","📜","mufaj",[["Egy lány érzéseit fejezi ki egy dalban.","Líra","Epika","Dráma",0,"A dal érzelmeket fejez ki."],["Egy hős útnak indul, próbákon megy át, hazatér.","Líra","Epika","Dráma",1,"A cselekmény az epika jellegzetessége."],["A szereplők színpadon vitatkoznak, döntéseikből konfliktus bontakozik ki.","Líra","Epika","Dráma",2,"A színpadi cselekvés és párbeszéd a dráma jellemzője."],["János vitéz verses története","Líra","Epika","Dráma",1,"A verses forma önmagában nem tesz líraivá egy művet."]]],["Műfajok piactere","🏘️","mufaj",[["Ismeretlen szerzőjű történet, csodás segítővel.","Népmese","Eredetmonda","Dal",0,"A csodás segítő gyakori mesei motívum."],["A csodaszarvas a hunok és a magyarok eredetét magyarázza.","Népmese","Eredetmonda","Mítosz",1,"Az eredetmonda egy közösség eredetét magyarázza."],["A görög istenek és hősök története.","Regény","Dal","Mítosz",2,"A mítosz az ősi hitvilág története."],["Hosszabb prózai történet több szereplővel.","Dal","Regény","Monda",1,"A regény hosszabb epikai műfaj."]]],["Költői képek kovácsműhelye","⚒️","rim",[["A felhő olyan fehér, mint a hó.","Hasonlat","Metafora","Megszemélyesítés",0,"A két dolgot a mint kötőszó hasonlítja össze."],["Az idő tolvaj.","Hasonlat","Metafora","Megszemélyesítés",1,"Az időt azonosítja a tolvajjal."],["A szél mesét suttogott a fák között.","Hasonlat","Metafora","Megszemélyesítés",2,"A szél emberi tulajdonságot kap."],["A tó az ég tükre.","Hasonlat","Metafora","Ismétlés",1,"A tó és a tükör azonosítása metafora."]]],["Rímkristályok bányája","💎","rim",[["aabb","Páros rím","Keresztrím","Ölelkező rím",0,"Az egymást követő sorok párosával rímelnek."],["abab","Páros rím","Keresztrím","Ölelkező rím",1,"Az első a harmadikkal, a második a negyedikkel rímel."],["abba","Bokorrím","Félrím","Ölelkező rím",2,"A külső rímpár körülöleli a belsőt."],["xaxa","Bokorrím","Félrím","Páros rím",1,"A páros sorok rímelnek."]]]];
 
 function forest(){const p=screen('A betűk rengetege');el(p,'p','Válassz egy kihívást! Minden új tudás egy kulcs a birodalmadhoz.');btn(p,'🎵 Versek tornya – Füstbement terv',()=>verse(0,0),'primary');skillWorlds.forEach((w,i)=>btn(p,w[1]+' '+w[0]+(state().skills?.[i]?' ✓':''),()=>skill(i)));}
@@ -720,6 +720,63 @@ function kingdomBadgePanel(p){
  }
  if(r.possible>0&&r.total===r.possible)el(p,'p','🏆 A jelvénykincstár teljessé vált!','reward');
  el(p,'p','A jelvények a jelenlegi tanulói profilhoz és tanulási módhoz tartoznak, ezen a készüléken.','small');
+}
+
+
+/* Interaktív, a tanulói előrehaladást követő mesetérkép. */
+function kingdomAtlas(p){
+ el(p,'h3','A birodalom térképe');
+ el(p,'p','Érints meg egy tartományt! A szürke terület még felfedezésre vár, a színes már épül, az aranyzászlós elkészült.','small');
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 660 550');svg.setAttribute('aria-label','Az irodalmi birodalom kilenc tartományának interaktív térképe');
+ svg.style.cssText='width:100%;height:auto;display:block;border-radius:16px;background:#e9ddb3;border:1px solid #b6a075';
+ function shape(parent,tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.append(e);return e;}
+ const S=(tag,attrs)=>shape(svg,tag,attrs);
+ const defs=S('defs',{}),grad=shape(defs,'linearGradient',{id:'atlas-sea',x2:'0',y2:'1'});
+ shape(grad,'stop',{offset:'0%','stop-color':'#a8dbe2'});shape(grad,'stop',{offset:'100%','stop-color':'#69a7c1'});
+ S('rect',{width:660,height:550,fill:'url(#atlas-sea)'});
+ S('path',{d:'M19 104Q27 30 104 28L270 17Q326 47 397 26L543 30Q628 48 644 110L626 253Q650 318 631 391L605 503Q544 537 475 517L340 537L210 517Q111 545 44 477L17 348Q38 278 16 216Z',fill:'#d8d3a3',stroke:'#738b69','stroke-width':4});
+ const coords=[[18,28],[232,28],[446,28],[18,202],[232,202],[446,202],[18,376],[232,376],[446,376]];
+ const terrain=['#c4d8ac','#d9df99','#8fbf8a','#c4c4e9','#d6bca1','#b8d99b','#d3c09d','#d1b28c','#edcf8e'];
+ const dark='#665740';
+ const route=S('path',{d:'M116 110H330H544V284H330H116V458H330H544',fill:'none',stroke:'#f9e6b1','stroke-width':16,'stroke-linecap':'round','stroke-linejoin':'round'});
+ route.setAttribute('stroke-dasharray','4 7');
+ function art(g,j,stage){
+  const R=(x,y,w,h,fill,stroke=dark)=>shape(g,'rect',{x,y,width:w,height:h,rx:3,fill,stroke,'stroke-width':1.5});
+  const P=(points,fill,stroke=dark)=>shape(g,'polygon',{points,fill,stroke,'stroke-width':1.5});
+  const C=(cx,cy,r,fill)=>shape(g,'circle',{cx,cy,r,fill});
+  const L=(d,stroke,width=3)=>shape(g,'path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round'});
+  const tree=(x,y)=>{R(x-2,y,5,17,'#8c6b45','none');C(x,y-4,12,'#46885b');C(x-5,y-8,8,'#73b66c');};
+  const house=(x,y,w,h)=>{R(x,y,w,h,'#f4e0b1');P((x-4)+','+(y+1)+' '+(x+w/2)+','+(y-22)+' '+(x+w+4)+','+(y+1),'#bb6649');R(x+w/2-5,y+h-15,10,15,'#89654a');R(x+6,y+7,8,9,'#a3d6e3');};
+  const tower=(x,y,w,h)=>{R(x,y,w,h,'#dcb881');for(let k=0;k<3;k++)R(x+k*w/3,y-6,w/4,8,'#dcb881');R(x+w*.4,y+12,w*.2,11,'#665449');};
+  shape(g,'ellipse',{cx:98,cy:92,rx:68,ry:9,fill:'#6c9560',opacity:.38});
+  if(stage===0){L('M38 88L156 88','#8c906c',2);for(const x of [55,140]){R(x,54,3,34,'#897a5d','none');P((x+3)+',54 '+(x+23)+',59 '+(x+3)+',65','#b5b1a1');}return;}
+  if(j===0){R(45,48,105,43,'#efd9a6');P('36,48 98,20 159,48','#b06848');for(const x of [55,78,101,124])R(x,51,9,36,'#f5e7c4');R(82,69,32,22,'#896546');}
+  else if(j===1){tree(35,73);house(58,54,48,37);house(117,62,39,29);tree(169,74);}
+  else if(j===2){for(const [x,y] of [[40,74],[68,55],[100,69],[128,51],[157,76]])tree(x,y);L('M58 96Q91 72 126 94','#f7e5af',8);}
+  else if(j===3){C(98,60,27,'#85cde1');C(98,60,18,'#b9e8ec');L('M53 52Q98 5 144 52','#c97579',5);L('M59 52Q98 14 138 52','#e7bb58',5);L('M65 52Q98 23 132 52','#7db16c',5);for(const x of [39,157])tree(x,78);}
+  else if(j===4||j===7){R(58,59,80,34,'#dcb881');tower(37,36,28,57);tower(130,36,28,57);R(86,71,24,22,'#765843');if(j===4){tower(80,26,36,32);P('76,26 98,8 120,26','#b85b49');}else{L('M98 58V25','#7c6344');P('98,25 126,34 98,43','#b85b49');}}
+  else if(j===5){P('21,77 61,27 100,77','#8ba76c','none');P('82,77 126,39 174,77','#739e65','none');L('M25 89Q62 64 99 86T170 81','#75b6d6',8);C(152,22,14,'#ffe496');}
+  else if(j===6){R(40,49,116,43,'#c7a26d');for(const x of [45,116]){R(x,52,32,11,'#956e4a');R(x,67,32,11,'#956e4a');}L('M98 65V23','#735940');P('98,23 127,33 98,43','#b95e50');}
+  else {R(48,58,100,34,'#edd6a1');P('37,57 98,21 159,57','#ca9e51');for(const x of [57,81,105,129])R(x,59,8,29,'#f7e6bc');P('78,38 83,18 98,29 113,18 118,38','#efc84f');}
+  if(stage===1){R(147,76,13,12,'#dfc99a');L('M152 76V69','#8c714f',2);}
+  if(stage===2){L('M165 54V17','#80623d',2);P('165,17 188,24 165,31','#f4cf50');}
+ }
+ schedule.forEach((ch,j)=>{
+  const total=ch.items.length,done=ch.items.filter(yearDone).length,stage=done===total?2:done>0?1:0,[x,y]=coords[j];
+  const g=S('g',{transform:'translate('+x+' '+y+')',tabindex:0,role:'button','aria-label':districtNames[j]+': '+done+' per '+total+' tanóra. Megnyitás.'});
+  g.style.cursor='pointer';const outline=shape(g,'rect',{width:196,height:146,rx:18,fill:stage?terrain[j]:'#e2decb',stroke:stage===2?'#b1842c':'#8b987f','stroke-width':stage===2?3:1.5});
+  art(g,j,stage);
+  shape(g,'rect',{x:5,y:100,width:186,height:41,rx:8,fill:'#fff9e9',opacity:.96});
+  const label=shape(g,'text',{x:98,y:114,'text-anchor':'middle',fill:'#31443d','font-size':12,'font-weight':700});label.textContent=districtNames[j];
+  shape(g,'rect',{x:15,y:120,width:166,height:6,rx:3,fill:'#dedbd0'});
+  shape(g,'rect',{x:15,y:120,width:166*done/total,height:6,rx:3,fill:stage===2?'#b38b35':'#48865c'});
+  const status=shape(g,'text',{x:98,y:137,'text-anchor':'middle',fill:'#31443d','font-size':11});status.textContent=(stage===2?'✓ ':'')+done+'/'+total+' tanóra';
+  g.addEventListener('click',()=>chapter(j));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chapter(j);}});
+  g.addEventListener('focus',()=>outline.setAttribute('stroke','#214f85'));g.addEventListener('blur',()=>outline.setAttribute('stroke',stage===2?'#b1842c':'#8b987f'));
+ });
+ p.append(svg);
+ el(p,'p','A térképes tartományok a fejezeti tudáspecsétekből épülnek. A korábbi, külön felépíthető épületek és a jelvények is megmaradnak.','small');
 }
 
 literatureStart();
