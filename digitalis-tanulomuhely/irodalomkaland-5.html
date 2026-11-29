@@ -368,7 +368,7 @@ function jvEscapeGates(n,host,finish){
  const total=rooms.length*max;
  function draw(){
   host.replaceChildren();jvGameMeter(host,room*max+step,total,'Megoldott rejtvények');
-  const grid=el(host,'div');grid.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px';
+  const grid=el(host,'div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:6px';
   rooms.forEach(([icon,name],i)=>{const b=btn(grid,(i<room?'🔓 ':icon+' ')+name,()=>{if(i===room&&!active){active=true;draw();}});b.className='jv-game-tile';b.style.cssText='min-height:105px;overflow-wrap:anywhere;white-space:normal;margin:0;';b.disabled=i!==room||active;b.setAttribute('aria-label',name+(i<room?' – teljesítve':i===room?' – következő':' – zárva'));});
   if(n===21){const light=el(host,'div','☀️ '.repeat(room)+'🌑 '.repeat(3-room));light.style.cssText='padding:18px;border-radius:12px;text-align:center;background:hsl(47 75% '+(22+room/3*65)+'%);color:'+(room>=2?'#243b38':'white');light.setAttribute('aria-label',room+' megvilágított terem');}
   if(room===rooms.length){el(host,'h3',n===25?'Megnyílt Tündérország!':n===21?'Újra világít a nap!':n===8?'Szabad az út!':'Kiálltad a hűség próbáját!','reward');el(host,'p',total+' rejtvény megoldva · '+tries+' újrapróbálkozás','small');btn(host,'Jelvény átvétele →',finish,'primary');return;}
@@ -376,7 +376,7 @@ function jvEscapeGates(n,host,finish){
   const [icon,name,first,task,last]=rooms[room],box=el(host,'div','','jv-question-panel');el(box,'h3',icon+' '+name);el(box,'p',(step+1)+' / '+max+'. rejtvény','small');
   const tray=el(box,'div'),fb=el(box,'p','','feedback');fb.setAttribute('role','status');
   const custom=step===1;let current=task;
-  if(custom&&level==='sni'&&(task.kind==='order'||task.kind==='pair')&&task.args[0].length>3)current={...task,args:[task.args[0].slice(0,3)]};
+  // A sorrendi feladatban minden történeti állomás megmarad valamennyi tanulási módban.
   function next(){step++;if(step===max){room++;step=0;active=false;}draw();}
   function result(ok,solution){if(ok){fb.textContent='Helyes! '+solution;fb.className='feedback good';btn(box,'Tovább →',next,'primary');}else{tries++;fb.textContent='Ez még nem sikerült. Megoldás: '+solution;fb.className='feedback bad';btn(box,'Újrapróbálom',draw,'primary');}}
   if(custom){literatureFormatExercise(tray,current,(ok)=>result(ok,literatureFormatSolution(current)));return;}
