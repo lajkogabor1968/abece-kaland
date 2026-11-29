@@ -71,7 +71,7 @@ function activity(i,stage){if(i===0)return stage==='game'?firstGame():firstQuiz(
  step();
 }
 function finishHour(i){const next=nextHour(i);mark(i,'complete');if(next)return yearOpen(next.no);return choose();}
-function kingdom(back=home){const p=screen('A saját birodalmad',back);el(p,'p',rank(count())+' · '+count()+' tudáspecsét','small');const map=el(p,'div','','kingdom-map');const present=built();for(const [id,icon,name,threshold] of buildings){const tile=el(map,'div','','land'+(present.includes(id)?' constructed':''));el(tile,'div',present.includes(id)?icon:'🌿','land-icon');el(tile,'strong',present.includes(id)?name:'Szabad terület');if(present.includes(id))continue;if(count()>=threshold){btn(tile,'Felépítem: '+name,()=>{state().built=[...built(),id];put();kingdom(back)},'build');}else el(tile,'small',threshold+' tudáspecséttel nyílik meg');}kingdomAtlas(p);kingdomDistricts(p);kingdomBadgePanel(p);const keyCount=Object.values(state().skills||{}).filter(x=>x===true).length;el(p,'p','🔑 Mesterségkulcsok: '+keyCount+' / '+skillWorlds.length,'small');if(keyCount===skillWorlds.length){const gift=el(p,'div','🏛️ A költészet műhelye','reward');}el(p,'p','Minden épülethez valódi tudás kell. Egy tanóra után legfeljebb egy tudáspecsét szerezhető. A saját haladásod ezen a böngészőn marad.','small');btn(p,'Vissza a küldetéshez →',back,'primary')}
+function kingdom(back=home){const p=screen('A saját birodalmad',back);el(p,'p',rank(count())+' · '+count()+' tudáspecsét','small');const map=el(p,'div','','kingdom-map');const present=built();for(const [id,icon,name,threshold] of buildings){const tile=el(map,'div','','land'+(present.includes(id)?' constructed':''));el(tile,'div',present.includes(id)?icon:'🌿','land-icon');el(tile,'strong',present.includes(id)?name:'Szabad terület');if(present.includes(id))continue;if(count()>=threshold){btn(tile,'Felépítem: '+name,()=>{state().built=[...built(),id];put();kingdom(back)},'build');}else el(tile,'small',threshold+' tudáspecséttel nyílik meg');}kingdomAtlas(p);buildingReviewPanel(p);kingdomDistricts(p);kingdomBadgePanel(p);const keyCount=Object.values(state().skills||{}).filter(x=>x===true).length;el(p,'p','🔑 Mesterségkulcsok: '+keyCount+' / '+skillWorlds.length,'small');if(keyCount===skillWorlds.length){const gift=el(p,'div','🏛️ A költészet műhelye','reward');}el(p,'p','Minden épülethez valódi tudás kell. Egy tanóra után legfeljebb egy tudáspecsét szerezhető. A saját haladásod ezen a böngészőn marad.','small');btn(p,'Vissza a küldetéshez →',back,'primary')}
 const poem=[["Egész uton – hazafelé –","Azon gondolkodám:","Miként fogom szólítani","Rég nem látott anyám?"],["Mit mondok majd először is","Kedvest, szépet neki?","Midőn, mely bölcsőm ringatá,","A kart terjeszti ki."],["S jutott eszembe számtalan","Szebbnél-szebb gondolat,","Mig állni látszék az idő,","Bár a szekér szaladt."],["S a kis szobába toppanék...","Röpűlt felém anyám...","S én csüggtem ajkán... szótlanúl…","Mint a gyümölcs a fán."]],skillWorlds=[["Műnemek kapuja","📜","mufaj",[["Egy lány érzéseit fejezi ki egy dalban.","Líra","Epika","Dráma",0,"A dal érzelmeket fejez ki."],["Egy hős útnak indul, próbákon megy át, hazatér.","Líra","Epika","Dráma",1,"A cselekmény az epika jellegzetessége."],["A szereplők színpadon vitatkoznak, döntéseikből konfliktus bontakozik ki.","Líra","Epika","Dráma",2,"A színpadi cselekvés és párbeszéd a dráma jellemzője."],["János vitéz verses története","Líra","Epika","Dráma",1,"A verses forma önmagában nem tesz líraivá egy művet."]]],["Műfajok piactere","🏘️","mufaj",[["Ismeretlen szerzőjű történet, csodás segítővel.","Népmese","Eredetmonda","Dal",0,"A csodás segítő gyakori mesei motívum."],["A csodaszarvas a hunok és a magyarok eredetét magyarázza.","Népmese","Eredetmonda","Mítosz",1,"Az eredetmonda egy közösség eredetét magyarázza."],["A görög istenek és hősök története.","Regény","Dal","Mítosz",2,"A mítosz az ősi hitvilág története."],["Hosszabb prózai történet több szereplővel.","Dal","Regény","Monda",1,"A regény hosszabb epikai műfaj."]]],["Költői képek kovácsműhelye","⚒️","rim",[["A felhő olyan fehér, mint a hó.","Hasonlat","Metafora","Megszemélyesítés",0,"A két dolgot a mint kötőszó hasonlítja össze."],["Az idő tolvaj.","Hasonlat","Metafora","Megszemélyesítés",1,"Az időt azonosítja a tolvajjal."],["A szél mesét suttogott a fák között.","Hasonlat","Metafora","Megszemélyesítés",2,"A szél emberi tulajdonságot kap."],["A tó az ég tükre.","Hasonlat","Metafora","Ismétlés",1,"A tó és a tükör azonosítása metafora."]]],["Rímkristályok bányája","💎","rim",[["aabb","Páros rím","Keresztrím","Ölelkező rím",0,"Az egymást követő sorok párosával rímelnek."],["abab","Páros rím","Keresztrím","Ölelkező rím",1,"Az első a harmadikkal, a második a negyedikkel rímel."],["abba","Bokorrím","Félrím","Ölelkező rím",2,"A külső rímpár körülöleli a belsőt."],["xaxa","Bokorrím","Félrím","Páros rím",1,"A páros sorok rímelnek."]]]];
 
 function forest(){const p=screen('A betűk rengetege');el(p,'p','Válassz egy kihívást! Minden új tudás egy kulcs a birodalmadhoz.');btn(p,'🎵 Versek tornya – Füstbement terv',()=>verse(0,0),'primary');skillWorlds.forEach((w,i)=>btn(p,w[1]+' '+w[0]+(state().skills?.[i]?' ✓':''),()=>skill(i)));}
@@ -777,6 +777,87 @@ function kingdomAtlas(p){
  });
  p.append(svg);
  el(p,'p','A térképes tartományok a fejezeti tudáspecsétekből épülnek. A korábbi, külön felépíthető épületek és a jelvények is megmaradnak.','small');
+}
+
+
+/* Épületi ismétlő küldetések: kizárólag a már teljesített órákból. */
+const buildingReviewThemes={
+ library:['Az olvasás őrzője',[0,1]],
+ tower:['A történetek krónikása',[2,4,6,7]],
+ bridge:['A mondák és mítoszok hídja',[2]],
+ garden:['A mesék kertésze',[2]],
+ hall:['A jelképek és fogalmak őrzője',[1,3,8]],
+ castle:['János vitéz emlékezete',[4]],
+ harbor:['A tájak felfedezője',[5]],
+ arena:['A regényhősök ismerője',[6,7]],
+ university:['A birodalom tudásmestere',[0,1,2,3,4,5,6,7,8]]
+};
+function buildingReviewStore(){const t=state();return t.buildingReviews||(t.buildingReviews={});}
+function buildingReviewPool(id){
+ const theme=buildingReviewThemes[id];if(!theme||!built().includes(id))return [];
+ const groups=[];
+ for(const j of theme[1]){
+  const rows=[];
+  for(const h of schedule[j].items.filter(yearDone)){
+   if(yearLessons[h.no]){
+    const list=yearLessons[h.no][8]||[];
+    list.forEach(([q,right,b,c])=>rows.push({n:h.no,q,right,wrong:[b,c],why:'Olvasd át a(z) '+h.no+'. tanóra magyarázatát!'}));
+   }else if(h.index>=0){
+    const l=data[h.index];
+    for(const [q,opts,k] of [...(l.questions||[]),...(l.quiz||[])]){
+     if(Array.isArray(opts)&&Number.isInteger(k)&&opts[k])rows.push({n:h.no,q,right:opts[k],wrong:opts.filter((_,i)=>i!==k),why:l.example||'Nézd át a tananyagot!'});
+    }
+   }
+  }
+  if(rows.length)groups.push(shuffle(rows));
+ }
+ const pool=[],seen=new Set();
+ while(groups.some(g=>g.length)){
+  for(const g of groups){if(!g.length)continue;const x=g.pop();const k=x.q.trim();const wrong=[...new Set(x.wrong.filter(v=>typeof v==='string'&&v.trim()&&v!==x.right&&v!=='Nem tudom'))];if(!x.right||!wrong.length||seen.has(k))continue;seen.add(k);pool.push({...x,wrong});}
+ }
+ return pool;
+}
+function buildingReviewPanel(p){
+ el(p,'h3','Az épületek ismétlő küldetései');
+ el(p,'p','A már megtanult anyagból kapsz kérdéseket. A küldetés nem ad új tanórai tudáspecsétet, de az épület külön ismétlőjelvényét megszerezheted.','reading');
+ const present=built(),store=buildingReviewStore();
+ if(!present.length){el(p,'p','Szerezz tudáspecsétet, és építsd fel az első épületedet!','small');return;}
+ el(p,'p',present.filter(id=>store[id]?.badge===true).length+' / '+buildings.length+' ismétlőjelvény','reward');
+ const d=el(p,'details');el(d,'summary','Ismétlő küldetések megnyitása');
+ for(const [id,icon,name] of buildings){
+  if(!present.includes(id))continue;
+  const row=el(d,'div','','reading'),pool=buildingReviewPool(id),record=store[id];
+  el(row,'strong',icon+' '+name+(record?.badge?' · 🏅':''));
+  el(row,'p',buildingReviewThemes[id][0],'small');
+  if(record)el(row,'p','Legjobb eredmény: '+record.bestPct+'% · Befejezett ismétlések: '+record.runs,'small');
+  if(!pool.length){el(row,'p','Ehhez a küldetéshez előbb teljesíts egy kapcsolódó tanórát.','small');btn(row,'Kapcsolódó tananyag',()=>chapter(buildingReviewThemes[id][1][0]));}
+  else btn(row,'Ismétlő küldetés →',()=>buildingReviewGame(id),'primary');
+ }
+}
+function buildingReviewGame(id){
+ if(!built().includes(id))return kingdom(home);
+ const pool=buildingReviewPool(id);if(!pool.length)return kingdom(home);
+ const max=level==='sni'?5:level==='btmn'?8:10,qs=pool.slice(0,max);
+ const p=screen('🏅 '+buildingReviewThemes[id][0],()=>kingdom(home));
+ el(p,'p','A már teljesített óráidból válogattunk. Az első válasz számít, minden kérdés után visszajelzést kapsz.','reading');
+ const bar=el(p,'progress');bar.max=qs.length;bar.setAttribute('aria-label','Az ismétlő küldetés haladása');const a=el(p,'div');let at=0,score=0,recorded=false;const misses=[];
+ function draw(){
+  a.replaceChildren();bar.value=at;
+  if(at===qs.length){
+   const pct=Math.round(score/qs.length*100),store=buildingReviewStore(),prior=store[id]||{runs:0,bestPct:0,badge:false};
+   if(!recorded){store[id]={runs:prior.runs+1,bestPct:Math.max(prior.bestPct,pct),badge:prior.badge===true||(qs.length>=3&&pct>=80),last:{score,total:qs.length,pct,date:new Date().toISOString()}};put();recorded=true;}
+   el(a,'h3',score+' / '+qs.length+' pont · '+pct+'%');
+   el(a,'p',qs.length<3?'A jelvényhez legalább három kérdés szükséges.':pct>=80?'🏅 Az ismétlőjelvény a tiéd!':'A jelvényhez legalább 80% szükséges. Próbáld meg újra!','reading');
+   if(misses.length){const d=el(a,'details');el(d,'summary','Amit érdemes átismételned');for(const x of misses){el(d,'p',x.n+'. óra – '+x.q,'small');el(d,'p','Helyes válasz: '+x.right);}}
+   btn(a,'Új ismétlő küldetés',()=>buildingReviewGame(id),'primary');btn(a,'Vissza a birodalomhoz',()=>kingdom(home));return;
+  }
+  const x=qs[at];el(a,'p',(at+1)+' / '+qs.length+' · '+x.n+'. tanóra','small');el(a,'h3',x.q);
+  if(level!=='normal'&&window.speechSynthesis)btn(a,'🔊 Kérdés meghallgatása',()=>sayVerse([x.q]),'back');
+  const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
+  function answer(v){if(answered)return;answered=true;const ok=v===x.right;if(ok)score++;else misses.push(x);tray.querySelectorAll('button').forEach(b=>b.disabled=true);fb.textContent=ok?'Helyes!':'Helyes válasz: '+x.right;fb.className='feedback '+(ok?'good':'bad');if(!ok)el(a,'p',x.why,'small');bar.value=at+1;btn(a,'Következő →',()=>{at++;draw();},'primary');}
+  shuffle([x.right,...shuffle(x.wrong).slice(0,level==='sni'?1:2)]).forEach(v=>btn(tray,v,()=>answer(v)));btn(tray,'Nem tudom',()=>answer(''),'back');
+ }
+ draw();
 }
 
 literatureStart();
