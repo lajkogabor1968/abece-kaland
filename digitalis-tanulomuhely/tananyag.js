@@ -315,7 +315,7 @@ function addIro5Dashboard(){
   function update(){const u=new URL('irodalomkaland-5.html',location.href);u.searchParams.set('kuldetes',type);u.searchParams.set('ora',String(n));u.searchParams.set('feladat',kind.value);field.value=u.href;open.href=u.href;msg.textContent='';}
   kind.onchange=update;copy.onclick=async()=>{try{await navigator.clipboard.writeText(field.value);msg.textContent='A link másolva.';}catch(e){field.focus();field.select();msg.textContent='A link kijelölve; másold a vágólapra.';}};
   close.onclick=()=>{missionBox.hidden=true;missionBox.replaceChildren();};
-  missionBox.append(kind,field,copy,open,close,msg,el('p','Ez megosztható tanulási ajánlás, nem személyre zárolt kiosztás. A teljesítés a beküldött tudáspróbából ellenőrizhető; gyakorlási link esetén külön beküldés nem történik.'));
+  missionBox.append(kind,field,copy,open,close,msg,el('p','Ez megosztható tanulási ajánlás. Nyilvántartott tudáspróbához használd az alábbi külön mentést.'));iro5MissionCreate(missionBox,type,n,title,cls.value.trim(),student.value.trim().toUpperCase());
   update();missionBox.scrollIntoView({block:'nearest'});
  }
  const manual=el('button','Küldetés kijelölése eredmény nélkül');manual.type='button';controls.append(manual);
@@ -362,11 +362,77 @@ function addIro5Dashboard(){
  };
 }
 
+
+/* Központi, tanári jogosultsággal elérhető küldetésnapló. */
+function iro5LoggedUrl(m){const u=new URL('irodalomkaland-5.html',location.href);u.searchParams.set('kuldetes',m.activity);u.searchParams.set('ora',String(m.lesson_no));u.searchParams.set('feladat','test');u.searchParams.set('kuldetesid',m.id);return u.href;}
+function iro5MissionCreate(host,activity,n,title,defaultClass='',defaultCode=''){
+ const box=el('details','');box.append(el('summary','Nyilvántartott küldetés létrehozása'));
+ box.append(el('p','A napló a kijelölt tanulói kódokhoz rendeli a tudáspróbát. Osztályküldetéshez add meg az összes érintett kódot. Ne írj be nevet.'));
+ const cls=el('input',''),codes=el('textarea',''),date=el('input',''),save=el('button','Küldetés mentése és link készítése'),msg=el('p','');
+ cls.placeholder='Osztály (pl. 5.a)';cls.value=defaultClass;cls.maxLength=20;cls.setAttribute('aria-label','Osztály');
+ codes.placeholder='Tanulói kódok szóközzel, vesszővel vagy soronként';codes.value=defaultCode;codes.rows=3;codes.setAttribute('aria-label','Kijelölt tanulói azonosítók');date.type='datetime-local';date.setAttribute('aria-label','Határidő (nem kötelező)');save.type='button';msg.setAttribute('role','status');
+ box.append(el('p','Osztály'),cls,el('p','Tanulói azonosítók'),codes,el('p','Határidő (választható)'),date,save,msg);host.append(box);
+ save.onclick=async()=>{
+  if(!teacher||!token||save.disabled)return;
+  const c=cls.value.trim(),roster=[...new Set(codes.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+  if(!c||c.length>20||!roster.length||roster.length>100||roster.some(v=>!/^[A-Z0-9-]{6,24}$/.test(v)||!/[A-Z0-9]/.test(v))){msg.textContent='Adj meg egy osztályt és 1–100 érvényes tanulói kódot.';return;}
+  const due=date.value?new Date(date.value):null;if(due&&(!Number.isFinite(+due)||+due<=Date.now())){msg.textContent='A határidő jövőbeli legyen.';return;}
+  save.disabled=true;msg.textContent='Mentés…';
+  try{
+   if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári belépés szükséges.');
+   const m={id:crypto.randomUUID(),activity,lesson_no:n,class_label:c,student_codes:roster,due_at:due?due.toISOString():null};
+   const rows=await call('/rest/v1/irodalom5_missions',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(m)});
+   if(!Array.isArray(rows)||rows.length!==1||rows[0].id!==m.id)throw Error('A mentés nem igazolható.');
+   msg.textContent='Mentve: '+title+' · '+roster.length+' kijelölt tanuló.';
+   const url=iro5LoggedUrl(m),field=el('input',''),copy=el('button','Nyilvántartott link másolása'),a=el('a','Tanulói nézet');field.readOnly=true;field.value=url;field.style.width='100%';copy.type='button';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);msg.textContent='A nyilvántartott link másolva.';}catch(e){field.focus();field.select();msg.textContent='Másold a kijelölt linket.';}};
+   box.append(field,copy,a);cls.disabled=codes.disabled=date.disabled=true;
+  }catch(e){msg.textContent='Nem igazolt mentés: '+e.message;save.disabled=false;}
+ };
+}
+function addIro5MissionLog(){
+ const host=document.querySelector('.teacher');if(!teacher||!token||!host||document.querySelector('#iro5-mission-log'))return;
+ const panel=el('details','');panel.id='iro5-mission-log';panel.append(el('summary','(B)irodalom – küldetésnapló'),el('p','Csak az azonos küldetésazonosítóval, megfelelő osztállyal és tanulói kóddal beérkezett tudáspróba számít. A kód és a kliensoldali eredmény nem hiteles személyazonosítás. A napló nem hivatalos érdemjegy.'));
+ const refresh=el('button','Küldetésnapló frissítése'),status=el('p',''),output=el('div','');refresh.type='button';status.setAttribute('role','status');panel.append(refresh,status,output);host.append(panel);
+ let busy=false;
+ async function load(){
+  if(busy||!teacher||!token)return;busy=true;refresh.disabled=true;status.textContent='Betöltés…';output.replaceChildren();
+  try{
+   if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári jogosultság szükséges.');
+   const missions=await call('/rest/v1/irodalom5_missions?select=id,activity,lesson_no,class_label,student_codes,created_at,due_at&order=created_at.desc,id.desc&limit=100');
+   if(!Array.isArray(missions))throw Error('Érvénytelen válasz.');
+   status.textContent=missions.length+' küldetés'+(missions.length===100?' (a legutóbbi 100)':'');
+   for(const m of missions){
+    const d=el('details','');d.append(el('summary',m.class_label+' · '+iro5ActivityName(m.activity,m.lesson_no)+' · '+new Date(m.created_at).toLocaleDateString('hu-HU')));
+    d.append(el('p','Határidő: '+(m.due_at?new Date(m.due_at).toLocaleString('hu-HU'):'nincs')+' · '+m.student_codes.length+' kijelölt tanuló'));
+    const link=el('a','Küldetéslink megnyitása');link.href=iro5LoggedUrl(m);link.target='_blank';link.rel='noopener noreferrer';d.append(link);
+    const copy=el('button','Link másolása');copy.type='button';d.append(copy);copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);copy.textContent='Másolva';}catch(e){copy.textContent='A linket a hivatkozásból másold.';}};
+    const b=el('button','Teljesítések lekérése'),area=el('div','');b.type='button';d.append(b,area);output.append(d);
+    b.onclick=async()=>{
+     if(!teacher||!token||b.disabled)return;b.disabled=true;area.replaceChildren(el('p','Betöltés…'));
+     try{
+      const q=new URLSearchParams({select:'id,student_code,class_label,activity,lesson_no,score,total,submitted_at',mission_id:'eq.'+m.id,order:'submitted_at.desc,id.desc',limit:'200',submitted_at:'lte.'+new Date().toISOString()});
+      const rows=[],seen=new Set();for(let offset=0;;offset+=200){q.set('offset',String(offset));const page=await call('/rest/v1/irodalom5_results?'+q);if(!Array.isArray(page)||page.some(x=>seen.has(x.id)))throw Error('Hiányos eredmények.');page.forEach(x=>{seen.add(x.id);rows.push(x);});if(page.length<200)break;if(rows.length>=5000)throw Error('Túl sok beküldés.');}
+      if(!teacher||!token)throw Error('Jelentkezz be újra.');
+      const valid=rows.filter(r=>r.activity===m.activity&&r.lesson_no===m.lesson_no&&r.class_label===m.class_label&&m.student_codes.includes(r.student_code)&&r.submitted_at>=m.created_at&&Number.isInteger(r.score)&&Number.isInteger(r.total)&&r.total>0&&r.score>=0&&r.score<=r.total);
+      const latest=new Map(),passed=new Set();for(const r of valid){if(!latest.has(r.student_code))latest.set(r.student_code,r);if(r.score/r.total>=.8)passed.add(r.student_code);}
+      area.replaceChildren(el('p',latest.size+' / '+m.student_codes.length+' beküldte · '+passed.size+' elérte a 80%-ot · '+(m.student_codes.length-latest.size)+' még nincs beküldés'));
+      const t=el('table','');t.style.cssText='width:100%;border-collapse:collapse';const head=el('tr','');for(const x of ['Azonosító','Legutóbbi eredmény','Állapot','Beküldés'])head.append(el('th',x));t.append(head);
+      for(const code of m.student_codes){const r=latest.get(code),tr=el('tr','');let state=r?(passed.has(code)?'80% elérve':'Ismétlés ajánlott'):(m.due_at&&Date.now()>Date.parse(m.due_at)?'Pótlás szükséges':'Még nincs beküldés');if(r&&m.due_at&&r.submitted_at>m.due_at)state+=' · késve';for(const v of [code,r?Math.round(100*r.score/r.total)+'%':'–',state,r?new Date(r.submitted_at).toLocaleString('hu-HU'):'–']){const td=el('td',v);td.style.cssText='padding:6px;border-bottom:1px solid #d5ded8';tr.append(td);}t.append(tr);}
+      area.append(t,el('p',(rows.length-valid.length)+' eltérő vagy hibás beküldés kihagyva. A 80%-os állapot bármely érvényes próbálkozás alapján értendő.'));
+     }catch(e){area.replaceChildren(el('p','Nem sikerült: '+e.message));}finally{b.disabled=false;}
+    };
+   }
+  }catch(e){output.replaceChildren();status.textContent='Nem sikerült betölteni: '+e.message;}finally{busy=false;refresh.disabled=false;}
+ }
+ refresh.onclick=load;
+}
+
 async function start() {
   try {await auth();} catch(e){status.textContent=e.message;}
   const resultLink=el('button','Központi tanári eredménytábla');resultLink.type='button';document.querySelector('.teacher').append(resultLink);
   resultLink.onclick=()=>{if(teacher){const panel=document.querySelector('#nk5-dashboard');if(panel){panel.open=true;panel.scrollIntoView({block:'start'});}}else{sessionStorage.setItem('nk5-open-results','1');signIn().catch(e=>status.textContent=e.message);}};
-  if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();}
+  if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();addIro5MissionLog();}
   if(!allowed)return;
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
