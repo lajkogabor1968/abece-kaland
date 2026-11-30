@@ -371,7 +371,9 @@ function iro5MissionCreate(host,activity,n,title,defaultClass='',defaultCode='')
  const cls=el('input',''),codes=el('textarea',''),date=el('input',''),save=el('button','Küldetés mentése és link készítése'),msg=el('p','');
  cls.placeholder='Osztály (pl. 5.a)';cls.value=defaultClass;cls.maxLength=20;cls.setAttribute('aria-label','Osztály');
  codes.placeholder='Tanulói kódok szóközzel, vesszővel vagy soronként';codes.value=defaultCode;codes.rows=3;codes.setAttribute('aria-label','Kijelölt tanulói azonosítók');date.type='datetime-local';date.setAttribute('aria-label','Határidő (nem kötelező)');save.type='button';msg.setAttribute('role','status');
- box.append(el('p','Osztály'),cls,el('p','Tanulói azonosítók'),codes,el('p','Határidő (választható)'),date,save,msg);host.append(box);iro5RosterPicker(box,cls,codes,save);
+ box.append(el('p','Osztály'),cls,el('p','Tanulói azonosítók'),codes,el('p','Határidő (választható)'),date);
+ const codeToggle=el('input',''),pin=el('input',''),minutes=el('select',''),codePanel=el('div',''),codeLabel=el('label',''),canCode=activity==='jv_chapter_test'||activity==='jv_final_test';codeToggle.type='checkbox';codeToggle.checked=false;codeLabel.append(codeToggle,document.createTextNode(' Dolgozat csak kóddal indítható'));pin.type='text';pin.inputMode='numeric';pin.maxLength=4;pin.setAttribute('aria-label','Négyjegyű dolgozatkód');pin.autocomplete='off';const newCode=el('button','Új kód');newCode.type='button';function randomPin(){const x=new Uint32Array(1);crypto.getRandomValues(x);return String(1000+x[0]%9000);}pin.value=randomPin();newCode.onclick=()=>{pin.value=randomPin();};for(const n of [15,30,45,60,90,120]){const o=el('option',n+' perc');o.value=String(n);minutes.append(o);}minutes.value='60';minutes.setAttribute('aria-label','Dolgozat indítási időablaka');codePanel.append(el('p','Dolgozatkód'),pin,newCode,el('p','Ennyi ideig indítható'),minutes,el('p','A link nem tartalmazza a kódot. A kódot külön mondd meg a gyerekeknek.'));codePanel.hidden=true;codeToggle.onchange=()=>{codePanel.hidden=!codeToggle.checked;};if(canCode)box.append(codeLabel,codePanel);
+ box.append(save,msg);host.append(box);iro5RosterPicker(box,cls,codes,save);
  save.onclick=async()=>{
   if(!teacher||!token||save.disabled)return;
   const c=cls.value.trim(),roster=[...new Set(codes.value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
@@ -380,13 +382,13 @@ function iro5MissionCreate(host,activity,n,title,defaultClass='',defaultCode='')
   save.disabled=true;msg.textContent='Mentés…';
   try{
    if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári belépés szükséges.');
-   const m={id:crypto.randomUUID(),activity,lesson_no:n,class_label:c,student_codes:roster,due_at:due?due.toISOString():null};
+   const m={id:crypto.randomUUID(),activity,lesson_no:n,class_label:c,student_codes:roster,due_at:due?due.toISOString():null};if(canCode&&codeToggle.checked){if(!/^\d{4}$/.test(pin.value)||![15,30,45,60,90,120].includes(Number(minutes.value)))throw Error('Érvényes négyjegyű kódot és időtartamot adj meg.');m.access_code=pin.value;m.access_until=new Date(Date.now()+Number(minutes.value)*60000).toISOString();}
    const rows=await call('/rest/v1/irodalom5_missions',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(m)});
    if(!Array.isArray(rows)||rows.length!==1||rows[0].id!==m.id)throw Error('A mentés nem igazolható.');
-   msg.textContent='Mentve: '+title+' · '+roster.length+' kijelölt tanuló.';
+   msg.textContent='Mentve: '+title+' · '+roster.length+' kijelölt tanuló.'+(m.access_code?' · Dolgozatkód: '+m.access_code+' · Indítható eddig: '+new Date(m.access_until).toLocaleString('hu-HU'):'');
    const url=iro5LoggedUrl(m),field=el('input',''),copy=el('button','Nyilvántartott link másolása'),a=el('a','Tanulói nézet');field.readOnly=true;field.value=url;field.style.width='100%';copy.type='button';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);msg.textContent='A nyilvántartott link másolva.';}catch(e){field.focus();field.select();msg.textContent='Másold a kijelölt linket.';}};
-   box.append(field,copy,a);cls.disabled=codes.disabled=date.disabled=true;
+   box.append(field,copy,a);cls.disabled=codes.disabled=date.disabled=codeToggle.disabled=pin.disabled=minutes.disabled=newCode.disabled=true;
   }catch(e){msg.textContent='Nem igazolt mentés: '+e.message;save.disabled=false;}
  };
 }
@@ -399,13 +401,13 @@ function addIro5MissionLog(){
   if(busy||!teacher||!token)return;busy=true;refresh.disabled=true;status.textContent='Betöltés…';output.replaceChildren();
   try{
    if(!await call('/rest/v1/rpc/is_workshop_teacher',{method:'POST',body:'{}'}))throw Error('Tanári jogosultság szükséges.');
-   const missions=await call('/rest/v1/irodalom5_missions?select=id,activity,lesson_no,class_label,student_codes,created_at,due_at&order=created_at.desc,id.desc&limit=100');
+   const missions=await call('/rest/v1/irodalom5_missions?select=id,activity,lesson_no,class_label,student_codes,created_at,due_at,access_code,access_until&order=created_at.desc,id.desc&limit=100');
    if(!Array.isArray(missions))throw Error('Érvénytelen válasz.');
    status.textContent=missions.length+' küldetés'+(missions.length===100?' (a legutóbbi 100)':'');
    for(const m of missions){
     const d=el('details','');d.append(el('summary',m.class_label+' · '+iro5ActivityName(m.activity,m.lesson_no)+' · '+new Date(m.created_at).toLocaleDateString('hu-HU')));
     d.append(el('p','Határidő: '+(m.due_at?new Date(m.due_at).toLocaleString('hu-HU'):'nincs')+' · '+m.student_codes.length+' kijelölt tanuló'));
-    const link=el('a','Küldetéslink megnyitása');link.href=iro5LoggedUrl(m);link.target='_blank';link.rel='noopener noreferrer';d.append(link);
+    if(m.access_code)d.append(el('p','Dolgozatkód: '+m.access_code+' · '+(Date.now()<Date.parse(m.access_until)?'Indítható eddig: '+new Date(m.access_until).toLocaleString('hu-HU'):'Az indítási idő lejárt')));const link=el('a','Küldetéslink megnyitása');link.href=iro5LoggedUrl(m);link.target='_blank';link.rel='noopener noreferrer';d.append(link);
     const copy=el('button','Link másolása');copy.type='button';d.append(copy);copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);copy.textContent='Másolva';}catch(e){copy.textContent='A linket a hivatkozásból másold.';}};
     const b=el('button','Teljesítések lekérése'),area=el('div','');b.type='button';d.append(b,area);output.append(d);
     b.onclick=async()=>{
