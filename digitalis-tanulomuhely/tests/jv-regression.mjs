@@ -29,7 +29,7 @@ async function runRegression(html,verses){
  let networkMode="offline",requests=[];
  const fetch=async(url,opt)=>{if(!opt)return {ok:true,json:async()=>verses};requests.push({url,body:JSON.parse(opt.body)});if(networkMode==="offline")throw Error("offline");if(networkMode==="sent")return {ok:true,status:201,json:async()=>({status:"sent"})};if(networkMode==="expired")return {ok:false,status:403,json:async()=>({status:"expired"})};if(networkMode==="conflict")return {ok:false,status:409,json:async()=>({status:"conflict"})};return {ok:false,status:503,json:async()=>({status:"unavailable"})};};
  const cryptoMock={randomUUID:()=> "01234567-89ab-4def-8123-456789abcdef"};
- const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe","crypto",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice,jvMem,jvMemPractice,jvMemStore,jvRhythmChoices,jvCueValid,jvAudioCuePack,jvAudioLengths,jvStanzaCounts,literatureResultId,literatureTrack,literatureQueuePut,literatureQueueList,literatureSend,literatureResultPanel};");
+ const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe","crypto",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice,jvMem,jvMemPractice,jvMemStore,jvRhythmChoices,jvCueValid,jvAudioCuePack,jvAudioLengths,jvStanzaCounts,literatureResultId,literatureTrack,literatureQueuePut,literatureQueueList,literatureSend,literatureResultPanel,jvLessonMinutes,jvLessonRoute,jvLessonExit};");
  const instance=id=>factory(document,window,location,localStorage,{getItem:()=>id},URLSearchParams,fetch,probe,cryptoMock);
  const assert=(ok,s)=>{if(!ok)throw Error(s)};
  const app=instance("@guest"),modes=["normal","btmn","sni"];
@@ -233,7 +233,20 @@ async function runRegression(html,verses){
  const host=new E("section");report.literatureResultPanel(host,"jv_chapter_test",1,8,10,2,[]);const form=host.querySelectorAll("form")[0],input=form.querySelectorAll("input")[0];input.value="TESZT";const event={preventDefault(){}};requests=[];networkMode="offline";await form.onsubmit(event);assert(requests.length===1&&report.literatureQueueList("TESTRESULT").length===1,"Űrlap offline mentése");resultRuns++;
  networkMode="sent";await form.onsubmit(event);assert(requests.length===2&&requests[0].body.id===requests[1].body.id&&report.literatureQueueList("TESTRESULT").length===0,"Újraküldés új azonosítóval");await form.onsubmit(event);assert(requests.length===2,"Ismételt sikeres beküldés");resultRuns++;
  const guestHost=new E("section");app.literatureResultPanel(guestHost,"jv_chapter_test",1,8,10,2,[]);assert(guestHost.querySelectorAll("form").length===0,"Vendég beküldhet");resultRuns++;
- return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns,memoriterRuns,audioCueRuns,resultRuns};
+ let lessonRuns=0;
+ for(const mode of modes)for(let n=1;n<=27;n++){
+  app.setSaved({});app.setMode(mode);
+  const m=app.jvLessonMinutes(n,mode);assert(Object.values(m).reduce((a,b)=>a+b,0)===45&&Object.values(m).every(v=>v>0),"Hibás időkeret");
+  app.jvLessonRoute(n);assert(root.textContent.includes(app.jvLessonExit[n-1][0]),"Hiányzó kilépőkártya");
+  assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Korai feladatfeloldás");
+  const p=n===1?app.jvFirstProgress():app.jvExpandedProgress(n);
+  if(n===1)p.readingV1=Object.fromEntries(app.jvFirstReadingBank.map((q,i)=>[i,q[0]]));else p.reading=Object.fromEntries(app.jvReadingStations[n].map((q,i)=>[i,{prompt:q[0],solved:true}]));
+  app.jvLessonRoute(n);assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Gyakorlás nem nyílt meg");
+  p.practiceComplete=true;app.jvLessonRoute(n);assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Tudáspróba nem nyílt meg");
+  p.gate=80;app.jvLessonRoute(n);assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Játék nem nyílt meg");
+  p.done=true;app.jvLessonRoute(n);assert(find("button","🔎 Gondolkodó küldetés →"),"Hiányzó további küldetés");lessonRuns++;
+ }
+ return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns,memoriterRuns,audioCueRuns,resultRuns,lessonRuns};
 }
 
 const html=readFileSync(new URL('../irodalomkaland-5.html',import.meta.url),'utf8');
