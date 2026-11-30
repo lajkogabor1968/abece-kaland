@@ -6,7 +6,7 @@ async function palLoad(){if(!palTexts){const a=await Promise.all(['pal-utcai-1-5
 function palProgress(){const t=state();return t.palMastery||(t.palMastery={});}
 function palReady(){return palMeta.every((_,i)=>Number(palProgress()[i])>=80);}
 function palLink(p){const a=el(p,'a','🎧 Eredeti hangoskönyv – MEK','audio-link');a.href=palAudioUrl;a.target='_blank';a.rel='noopener noreferrer';}
-function palMenu(){const p=screen('A Pál utcai fiúk – a grund hősei',()=>chapter(6));el(p,'div','🏘️','pal-banner');el(p,'p','Ismerd meg a fiúk történetét, és szerezd meg a tíz grundpecsétet!');const done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length;el(p,'p',done+' / 10 tudáspecsét','small');palLink(p);const b=btn(p,palReady()?'🛡️ Megvédem a saját grundomat!':'🔒 Grundvédelem – '+done+'/10 pecsét',()=>{if(palReady())grundStart();},'primary');b.disabled=!palReady();btn(p,'👥 Szereplőgaléria – 39 nyom',palGalleryMenu,'primary');palMeta.forEach((x,i)=>btn(p,(i+1)+'. fejezet · '+x[0]+(palProgress()[i]>=80?' ✓':''),()=>palChapter(i)));}
+function palMenu(){const p=screen('A Pál utcai fiúk – a grund hősei',()=>chapter(6));el(p,'div','🏘️','pal-banner');el(p,'p','Ismerd meg a fiúk történetét, és szerezd meg a tíz grundpecsétet!');const done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length;el(p,'p',done+' / 10 tudáspecsét','small');palLink(p);const b=btn(p,palReady()?'🛡️ Megvédem a saját grundomat!':'🔒 Grundvédelem – '+done+'/10 pecsét',()=>{if(palReady())grundStart();},'primary');b.disabled=!palReady();btn(p,'🏘️ Grundműhely – saját pálya és stratégiai játék',grundDesignMenu,'primary');btn(p,'👥 Szereplőgaléria – 39 nyom',palGalleryMenu,'primary');palMeta.forEach((x,i)=>btn(p,(i+1)+'. fejezet · '+x[0]+(palProgress()[i]>=80?' ✓':''),()=>palChapter(i)));}
 function palChapter(i){const m=palMeta[i],p=screen((i+1)+'. fejezet – '+m[0],palMenu);el(p,'p','Olvass vagy hallgass bele a fejezetbe, majd fedezd fel a történet értelmét!');palLink(p);btn(p,'📖 10–15 perces olvasási küldetések',()=>palBlockMenu(i),'primary');btn(p,'Teljes fejezet folyamatos olvasása',()=>palRead(i),'back');btn(p,'🔑 Szómagyarázatok',()=>palGloss(i,0));btn(p,'A fejezet röviden',()=>palSummary(i));}
 
 /* Olvasási egységek: mondathatárokhoz igazított, becsült 10–15 perces blokkok. */
@@ -107,5 +107,54 @@ function palGalleryRound(m,only=null){
  el(a,'h3',q);if(level!=='normal'&&window.speechSynthesis)btn(a,'🔊 Kérdés felolvasása',()=>sayVerse([q]),'back');const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
  function answer(v){if(answered)return;answered=true;tray.querySelectorAll('button').forEach(b=>b.disabled=true);const ok=v===right;if(ok){score++;z[palGalleryKey(i,m)]=true;put();}fb.textContent=(ok?'Helyes! ':'Helyes válasz: '+right+'. ')+c[3];fb.className='feedback '+(ok?'good':'bad');el(a,'p','Kapcsolódó fejezet: '+c[4]+'.','small');btn(a,'Következő →',()=>{at++;draw();},'primary');}
  shuffle([right,...shuffle(wrong).slice(0,level==='sni'?1:2)]).forEach(v=>btn(tray,v,()=>answer(v)));btn(tray,'Nem tudom',()=>answer(''),'back');}
+ draw();
+}
+
+
+/* Grundműhely – fiktív, erőforrás-elosztásra épülő táblajáték. */
+const grundDesignTiles={empty:['🌿','Üres mező'],wood:['🪵','Farakás'],flag:['🚩','Jelzőzászló']};
+const grundDesignRounds=[
+ [2,[3,2,3]],[4,[2,4,2]],[0,[4,2,3]],[5,[3,3,4]],
+ [1,[4,3,2]],[6,[2,4,4]],[7,[4,4,3]],[8,[3,4,4]]
+];
+function grundDesignLimit(){return level==='sni'?4:level==='btmn'?6:8;}
+function grundDesignNew(){return {version:1,mode:level,phase:'build',tiles:Array(12).fill('empty'),round:0,teams:[0,0,0],stars:0,hearts:3,quiz:null,log:[]};}
+function grundDesignStore(){const z=state(),g=z.grundDesign;if(!g||g.version!==1||g.mode!==level||!['build','quiz','play','end'].includes(g.phase)||!Array.isArray(g.tiles)||g.tiles.length!==12||g.tiles.some(t=>!Object.hasOwn(grundDesignTiles,t))||!Number.isInteger(g.round)||g.round<0||g.round>grundDesignLimit()||!Array.isArray(g.teams)||g.teams.length!==3||g.teams.some(t=>!Number.isInteger(t)||t<0)||!Array.isArray(g.log)){z.grundDesign=grundDesignNew();}return z.grundDesign;}
+function grundDesignCounts(g){return {wood:g.tiles.filter(t=>t==='wood').length,flag:g.tiles.filter(t=>t==='flag').length};}
+function grundDesignStrength(g,c){const tiles=g.tiles.filter((_,i)=>i%3===c),wood=tiles.filter(t=>t==='wood').length,flag=tiles.includes('flag')&&g.teams[c]>0?1:0;return wood+flag+g.teams[c];}
+function grundDesignMenu(){
+ const p=screen('🏘️ Grundműhely – építs és tervezz!',palMenu);
+ el(p,'p','Tervezz saját, képzeletbeli grundot, rendezd el a farakásokat és a jelzőzászlókat, majd oldj meg regényismereti és tervezési próbákat. Nem a regény helyszínének pontos rekonstrukciója.','reading');
+ const done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length;
+ if(!palReady()){el(p,'p','🔒 '+done+' / 10 grundpecsét. Mind a tíz fejezet legalább 80%-os eredménye kell a játékhoz.','reading');btn(p,'Vissza a fejezetekhez',palMenu,'primary');return;}
+ const g=grundDesignStore();el(p,'p',grundDesignLimit()+' forduló · 12 mező · 6 farakás · 2 jelzőzászló · nincs időkorlát','small');el(p,'p','A zászló csak akkor ad egy plusz pontot egy területen, ha oda legalább egy csapattagot is helyezel. A farakások mindegyike egy pontot ér.','reading');
+ btn(p,g.phase==='end'?'Eredmény megtekintése →':'Folytatom a saját grundomat →',grundDesignRender,'primary');
+ btn(p,'Új terv készítése',()=>{if(g.phase!=='build'||g.tiles.some(t=>t!=='empty')){if(!confirm('Új játékot indítasz? A mostani terv és forduló elveszik, a megszerzett kitüntetésed megmarad.'))return;}state().grundDesign=grundDesignNew();put();grundDesignRender();},'back');
+ btn(p,'Klasszikus grundjáték – 4 forduló',grundStart,'back');
+}
+function grundDesignRender(){
+ if(!palReady())return grundDesignMenu();const g=grundDesignStore(),limit=grundDesignLimit(),p=screen('🏘️ Saját grundom',grundDesignMenu),a=el(p,'div');let tool='wood';
+ function draw(){
+  a.replaceChildren();const count=grundDesignCounts(g);
+  if(g.phase==='end'){const won=g.hearts>0&&g.round===limit;el(a,'h2',won?'🏆 A grund tervezőmestere!':'Próbáld ki másik tervvel!');el(a,'p',g.stars+' / '+(limit*3)+' teljesített területi próba · '+g.hearts+' / 3 közösségi pont','reading');const list=el(a,'ol');g.log.forEach(t=>el(list,'li',t));if(won){state().grundDesignWon=true;put();el(a,'p','A tervezőmester-jelvény megszerzése sikerült.','reward');}btn(a,'Vissza a grundműhelyhez',grundDesignMenu,'primary');return;}
+  el(a,'p',g.phase==='build'?'1. Tervezz saját grundot!':'Forduló '+(g.round+1)+' / '+limit+' · Közösségi pontok: '+g.hearts+'/3 · Területi pontok: '+g.stars,'rank');
+  if(g.phase==='build'){el(a,'p','Válassz építőelemet, majd koppints a mezőre. A radír visszaadja a felhasznált elemet.','reading');const tools=el(a,'div');Object.entries(grundDesignTiles).forEach(([k,v])=>{const b=btn(tools,k==='empty'?'Radír':v[0]+' '+v[1],()=>{tool=k;draw();},tool===k?'primary':'back');b.setAttribute('aria-pressed',String(tool===k));});el(a,'p','Farakás: '+count.wood+'/6 · Jelzőzászló: '+count.flag+'/2','small');}
+  const names=['Bal terület','Középső terület','Jobb terület'],heads=el(a,'div');heads.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;font-size:.86rem';names.forEach(n=>el(heads,'strong',n));
+  const map=el(a,'div');map.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;background:#b7a07c;border:4px solid #745c40;border-radius:10px';
+  g.tiles.forEach((t,i)=>{const info=grundDesignTiles[t],b=btn(map,info[0],()=>{if(g.phase!=='build')return;const old=g.tiles[i];if(old===tool)return;const cap=tool==='wood'?6:tool==='flag'?2:12;if(tool!=='empty'&&g.tiles.filter(x=>x===tool).length>=cap){el(a,'p','Elfogyott ez az elem. Előbb törölj egyet!','feedback');return;}g.tiles[i]=tool;put();draw();});b.disabled=g.phase!=='build';b.setAttribute('aria-label',names[i%3]+', '+(Math.floor(i/3)+1)+'. mező: '+info[1]);b.style.cssText='font-size:1.7rem;min-height:52px;margin:0;padding:3px;background:'+(t==='wood'?'#d8bc8a':t==='flag'?'#fff0c8':'#c8dfae')+';color:#273629;opacity:1';});
+  if(g.phase==='build'){const b=btn(a,'Terv elkészült – indul a próba →',()=>{if(count.wood!==6||count.flag!==2)return;g.phase='quiz';g.quiz=null;put();draw();},'primary');b.disabled=count.wood!==6||count.flag!==2;return;}
+  const [chapter,targets]=grundDesignRounds[g.round];
+  if(g.phase==='quiz'){
+   const qs=palMeta[chapter][4],q=qs[g.round%qs.length],panel=el(a,'div','','reading');el(panel,'h3','Regényismereti próba');el(panel,'p',q[0]);const tray=el(panel,'div'),fb=el(panel,'p','','feedback');fb.setAttribute('role','status');
+   shuffle([q[1],...q.slice(2,level==='sni'?3:4)]).forEach(x=>btn(tray,x,()=>{if(g.phase!=='quiz')return;g.quiz=x===q[1];g.phase='play';put();draw();}));btn(tray,'Nem tudom',()=>{g.quiz=false;g.phase='play';put();draw();},'back');return;
+  }
+  const qs=palMeta[chapter][4],q=qs[g.round%qs.length];el(a,'p',g.quiz?'Helyes válasz! Egy extra csapattagot kaptál.':'A helyes válasz: '+q[1]+' Most a három alap csapattaggal folytatod.','reading');
+  const budget=g.quiz?4:3,used=g.teams.reduce((a,b)=>a+b,0);el(a,'p','Kiosztható csapattagok: '+(budget-used)+' / '+budget,'small');
+  const areas=el(a,'div');areas.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px';
+  names.forEach((n,c)=>{const box=el(areas,'div','','reading');box.style.cssText='padding:6px;min-width:0;text-align:center';el(box,'strong',n);el(box,'p','Cél: '+targets[c]);el(box,'p','Pont: '+grundDesignStrength(g,c)+(grundDesignStrength(g,c)>=targets[c]?' ✓':''));el(box,'p','👤 '.repeat(g.teams[c])||'–','small');const add=btn(box,'+ Tag',()=>{if(used<budget){g.teams[c]++;put();draw();}},'back');add.disabled=used>=budget;const sub=btn(box,'− Tag',()=>{if(g.teams[c]>0){g.teams[c]--;put();draw();}},'back');sub.disabled=g.teams[c]===0;});
+  const hint=el(a,'details');el(hint,'summary','Tervezési segítség');el(hint,'p','A célérték eléréséhez add össze a farakások és a csapattagok számát, valamint a működő jelzőzászló egy pontját. Legalább két területen érd el a célt.','reading');
+  if(g.log.length)el(a,'p',g.log.at(-1),'small');
+  const go=btn(a,'Forduló ellenőrzése →',()=>{if(used!==budget)return;const clear=targets.filter((v,c)=>grundDesignStrength(g,c)>=v).length;g.stars+=clear;if(clear<2)g.hearts--;g.log.push((g.round+1)+'. forduló: '+clear+'/3 területi próba.');g.round++;g.teams=[0,0,0];g.quiz=null;g.phase=g.round===limit||g.hearts<=0?'end':'quiz';put();draw();},'primary');go.disabled=used!==budget;
+ }
  draw();
 }
