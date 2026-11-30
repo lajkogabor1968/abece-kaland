@@ -7,7 +7,40 @@ function palProgress(){const t=state();return t.palMastery||(t.palMastery={});}
 function palReady(){return palMeta.every((_,i)=>Number(palProgress()[i])>=80);}
 function palLink(p){const a=el(p,'a','🎧 Eredeti hangoskönyv – MEK','audio-link');a.href=palAudioUrl;a.target='_blank';a.rel='noopener noreferrer';}
 function palMenu(){const p=screen('A Pál utcai fiúk – a grund hősei',()=>chapter(6));el(p,'div','🏘️','pal-banner');el(p,'p','Ismerd meg a fiúk történetét, és szerezd meg a tíz grundpecsétet!');const done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length;el(p,'p',done+' / 10 tudáspecsét','small');palLink(p);const b=btn(p,palReady()?'🛡️ Megvédem a saját grundomat!':'🔒 Grundvédelem – '+done+'/10 pecsét',()=>{if(palReady())grundStart();},'primary');b.disabled=!palReady();palMeta.forEach((x,i)=>btn(p,(i+1)+'. fejezet · '+x[0]+(palProgress()[i]>=80?' ✓':''),()=>palChapter(i)));}
-function palChapter(i){const m=palMeta[i],p=screen((i+1)+'. fejezet – '+m[0],palMenu);el(p,'p','Olvass vagy hallgass bele a fejezetbe, majd fedezd fel a történet értelmét!');palLink(p);btn(p,'📖 Olvasom és hallgatom',()=>palRead(i),'primary');btn(p,'🔑 Szómagyarázatok',()=>palGloss(i,0));btn(p,'A fejezet röviden',()=>palSummary(i));}
+function palChapter(i){const m=palMeta[i],p=screen((i+1)+'. fejezet – '+m[0],palMenu);el(p,'p','Olvass vagy hallgass bele a fejezetbe, majd fedezd fel a történet értelmét!');palLink(p);btn(p,'📖 10–15 perces olvasási küldetések',()=>palBlockMenu(i),'primary');btn(p,'Teljes fejezet folyamatos olvasása',()=>palRead(i),'back');btn(p,'🔑 Szómagyarázatok',()=>palGloss(i,0));btn(p,'A fejezet röviden',()=>palSummary(i));}
+
+/* Olvasási egységek: mondathatárokhoz igazított, becsült 10–15 perces blokkok. */
+function palBlockSplit(text){
+ const words=text.trim().split(/\s+/),parts=[],count=Math.max(1,Math.ceil(words.length/1500));let at=0;
+ for(let i=0;i<count;i++){if(i===count-1){parts.push(words.slice(at).join(' '));break;}const target=at+Math.round((words.length-at)/(count-i));let end=target;for(let delta=0;delta<=100;delta++){const candidates=delta?[target-delta,target+delta]:[target];const hit=candidates.find(j=>j>at+600&&j<words.length&&/[.!?…][”"’»)]*$/.test(words[j-1]));if(hit!==undefined){end=hit;break;}}parts.push(words.slice(at,end).join(' '));at=end;}
+ return parts;
+}
+function palBlockPages(text,max){const words=text.split(/\s+/),pages=[];let at=0;while(at<words.length){let end=at+1,size=words[at].length;while(end<words.length&&size+words[end].length+1<=max){size+=words[end].length+1;end++;}if(end<words.length){let candidate=end;while(candidate>at+1&&!/[.!?…][”"’»)]*$/.test(words[candidate-1])&&candidate>end-20)candidate--;if(candidate>at+1&&/[.!?…][”"’»)]*$/.test(words[candidate-1]))end=candidate;}pages.push(words.slice(at,end).join(' '));at=end;}return pages;}
+function palBlockStore(){const t=state();return t.palBlocksV1||(t.palBlocksV1={done:{},pages:{},last:{}});}
+function palBlockKey(i,k){return i+':'+k;}
+async function palBlockMenu(i){
+ const p=screen((i+1)+'. fejezet – olvasási küldetések',()=>palChapter(i)),z=palBlockStore();let blocks;
+ try{blocks=palBlockSplit((await palLoad())[i]);if(!p.isConnected)return;}catch(e){if(p.isConnected){el(p,'p','A regény nem tölthető be.','reading');btn(p,'Újrapróbálom',()=>palBlockMenu(i),'primary');}return;}
+ el(p,'p','Olvasd vagy hallgasd meg az eredeti szöveg egységeit. A percek becslések, körülbelül 100 szó/perc alapján; a saját tempódban haladhatsz.','reading');palLink(p);
+ const completed=blocks.filter((_,k)=>z.done[palBlockKey(i,k)]===true).length;const bar=el(p,'progress');bar.max=blocks.length;bar.value=completed;el(p,'p',completed+' / '+blocks.length+' olvasási egység bejárva','small');
+ const next=blocks.findIndex((_,k)=>!z.done[palBlockKey(i,k)]);if(next>=0)btn(p,'Folytatom a '+(next+1)+'. egységgel →',()=>palBlockOpen(i,next),'primary');
+ blocks.forEach((part,k)=>{const words=part.split(/\s+/).length,box=el(p,'div','','reading');el(box,'strong',(k+1)+'. egység '+(z.done[palBlockKey(i,k)]?'✓':''));el(box,'p',words+' szó · kb. '+Math.round(words/100)+' perc','small');el(box,'p',part.split(/\s+/).slice(0,12).join(' ')+'…','small');btn(box,'Megnyitás',()=>palBlockOpen(i,k),'back');});
+ if(completed===blocks.length)btn(p,'Szómagyarázatok és grundpecsét →',()=>palGloss(i,0),'primary');
+}
+async function palBlockOpen(i,k){
+ const p=screen((i+1)+'. fejezet · '+(k+1)+'. olvasási egység',()=>palBlockMenu(i)),z=palBlockStore();let blocks;
+ try{blocks=palBlockSplit((await palLoad())[i]);if(!p.isConnected)return;}catch(e){if(p.isConnected){el(p,'p','A szöveg nem tölthető be.','reading');btn(p,'Újrapróbálom',()=>palBlockOpen(i,k),'primary');}return;}
+ if(!blocks[k])return palBlockMenu(i);const key=palBlockKey(i,k),pages=palBlockPages(blocks[k],level==='sni'?500:level==='btmn'?750:1100),a=el(p,'div');let at=Math.max(0,Math.min(pages.length-1,Number(z.pages[key])||0));
+ function draw(){palStop();a.replaceChildren();z.pages[key]=at;z.last[i]=k;put();const bar=el(a,'progress');bar.max=pages.length;bar.value=at+1;el(a,'p',(at+1)+' / '+pages.length+' részlet · '+(k+1)+' / '+blocks.length+' egység','small');el(a,'p',pages[at],'reading');
+ const b=btn(a,'🔊 Részlet felolvasása',()=>{if(!window.speechSynthesis||typeof SpeechSynthesisUtterance!=='function')return;palStop();const u=new SpeechSynthesisUtterance(pages[at]);u.lang='hu-HU';u.rate=level==='sni'?.75:.9;window.speechSynthesis.speak(u);},'back');b.disabled=!window.speechSynthesis;btn(a,'■ Megállítás',palStop,'back');
+ if(at>0)btn(a,'← Előző részlet',()=>{at--;draw();},'back');btn(a,at+1<pages.length?'Következő részlet →':'Az egység végén – szövegnyomok →',()=>{if(at+1<pages.length){at++;draw();}else checkpoint();},'primary');}
+ function checkpoint(){palStop();a.replaceChildren();el(a,'h3','Állj meg egy pillanatra!');el(a,'p','Idézd fel a most olvasott részletet. A válaszokat szóban vagy egy társaddal beszéld meg.','reading');
+ const prompts=level==='sni'?['Ki szerepelt ebben a részben?','Mi történt vele?']:['Ki vagy kik szerepeltek a részben?','Mi volt a legfontosabb esemény?','Miért viselkedett így az egyik szereplő? Keress bizonyítékot a szövegben!'];
+ const boxes=prompts.map(q=>{const label=el(a,'label');label.style.cssText='display:flex;align-items:flex-start;gap:8px;margin:12px 0';const input=el(label,'input');input.type='checkbox';el(label,'span',q);return input;});
+ btn(a,'Vissza az utolsó szövegrészhez',draw,'back');const next=btn(a,'Átgondoltam – következő egység →',()=>{if(!boxes.every(b=>b.checked))return;z.done[key]=true;put();if(k+1<blocks.length)palBlockOpen(i,k+1);else palBlockMenu(i);},'primary');next.disabled=true;boxes.forEach(b=>b.onchange=()=>next.disabled=!boxes.every(x=>x.checked));el(a,'p','Ez önellenőrzés, nem pontozott tudáspróba. Pipáld ki, amit meg tudtál válaszolni.','small');}
+ draw();
+}
+
 function palStop(){palSpeechToken++;if(window.speechSynthesis)window.speechSynthesis.cancel();}
 async function palRead(i){const p=screen((i+1)+'. fejezet – olvasás',()=>palChapter(i));const area=el(p,'div');palLink(p);try{const texts=await palLoad();if(!p.isConnected)return;const text=texts[i],pieces=[];let buf='';for(const word of text.split(/\s+/)){if(buf.length+word.length> (level==='sni'?420:level==='btmn'?650:900)){pieces.push(buf);buf='';}buf+=(buf?' ':'')+word;}if(buf)pieces.push(buf);let at=Math.min(Math.max(0,Number(state().palPage?.[i])||0),pieces.length-1);
 const pState=()=>{state().palPage=state().palPage||{};state().palPage[i]=at;put();};
