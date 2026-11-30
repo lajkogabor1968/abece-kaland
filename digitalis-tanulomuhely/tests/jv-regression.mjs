@@ -25,7 +25,7 @@ async function runRegression(html,verses){
  const root=new E("root"),store=new Map(),localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  const document={getElementById:()=>root,createElement:t=>new E(t),hasFocus:()=>true,hidden:false,addEventListener(){},removeEventListener(){}},window={addEventListener(){},removeEventListener(){}},location={search:""},URLSearchParams=class{get(){return null}};
  const fetch=async()=>({ok:true,json:async()=>verses});
- const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents};");
+ const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice};");
  const instance=id=>factory(document,window,location,localStorage,{getItem:()=>id},URLSearchParams,fetch,probe);
  const assert=(ok,s)=>{if(!ok)throw Error(s)};
  const app=instance("@guest"),modes=["normal","btmn","sni"];
@@ -138,7 +138,58 @@ async function runRegression(html,verses){
   if(!p.done){assert(!p.done,"Korai alapjelvény");click("Jelvény átvétele →");}
   assert(p.done===true,"Hiányzó alapjelvény "+n+" "+mode);gameRuns++;
  }
- return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns};
+
+ let finalQuizRuns=0,finalStationRuns=0,finalReloadRuns=0;
+ const finalApp=instance("TESTFINAL");
+ // A központi eredményküldést nem teszteljük: a kvízhez vendégprofilt használunk.
+ function finalQuiz(test,correctCount,mode){
+  app.jvFinalQuiz(test);
+  const total=mode==="sni"?15:mode==="btmn"?24:30,bank=test?app.jvFinalBank:app.jvFinalPractice,counts=[0,0,0,0];
+  for(let i=0;i<total;i++){
+   const prompt=root.querySelectorAll("h3").at(-1)?.textContent,q=bank.find(x=>x[1]===prompt);
+   assert(q,"Hiányzó összefoglaló kérdés: "+prompt);counts[q[0]]++;
+   assert(buttons().filter(b=>q.slice(2,5).includes(b.textContent)).length===(mode==="sni"?2:3),"Összefoglaló opciószám");
+   click(i<correctCount?q[2]:"Nem tudom");click("Következő →");
+  }
+  assert(counts.slice(1).every(x=>x===total/3),"Nem egyenletes témaköri eloszlás");
+  return total;
+ }
+ for(const mode of modes){
+  app.setSaved({});app.setMode(mode);
+  const total=mode==="sni"?15:mode==="btmn"?24:30,pass=Math.ceil(total*.8);
+  app.jvFinalMap();assert(!find("button","🏰 Zárókaland indítása →"),"Korai zárókaland");
+  finalQuiz(false,total,mode);assert(app.jvFinalState().best===0,"Ismétlés feloldja a zárókalandot");finalQuizRuns++;
+  finalQuiz(true,pass-1,mode);assert(app.jvFinalState().best<80&&!find("button","🏰 Zárókaland indítása →"),"Küszöb alatti feloldás");finalQuizRuns++;
+  finalQuiz(true,pass,mode);assert(app.jvFinalState().best>=80&&app.jvFinalState().last.score===pass,"Hibás témazáró pontozás");assert(find("button","🏰 Zárókaland indítása →"),"Hiányzó belépés");finalQuizRuns++;
+  finalQuiz(true,0,mode);assert(app.jvFinalState().best>=80&&app.jvFinalState().last.score===0&&find("button","🏰 Zárókaland indítása →"),"Korábbi belépés elveszett");finalQuizRuns++;
+  finalApp.setMode(mode);finalApp.jvFinalState().best=80;
+  finalApp.jvFinalStation(8);assert(finalApp.jvFinalState().stops.length===0,"Átugorható állomás");
+  for(let i=0;i<9;i++){
+   const stop=finalApp.jvFinalStops[i];finalApp.jvFinalMap();
+   const cards=root.querySelectorAll("button").filter(b=>b.children.some(c=>c.tag==="strong"));
+   assert(cards.length===9&&cards[i].disabled===false,"Következő állomás nem nyitható");
+   assert(cards.slice(i+1).every(b=>b.disabled),"Későbbi állomás nyitva");
+   cards[i].onclick();
+   if(stop.kind==="order"){
+    const items=finalApp.jvModeEvents(stop.items,mode);
+    click(items[1]);assert(finalApp.jvFinalState().stops.length===i,"Jutalom hibás sorrendért");
+    for(const x of items)click(x);
+   }else{
+    const pairs=stop.pairs.filter(([x])=>find("button",x));
+    assert(pairs.length===(mode==="sni"?3:4),"Párosítás differenciálása");
+    click(pairs[0][0]);click(pairs[1][1]);assert(finalApp.jvFinalState().stops.length===i,"Jutalom hibás párért");
+    for(const [a,b] of pairs){click(a);click(b);}
+   }
+   assert(finalApp.jvFinalState().stops.length===i+1,"Állomás nem mentődött");
+   assert(!!finalApp.jvFinalState().done===(i===8),"Korai vagy hiányzó végső jutalom");
+   finalStationRuns++;
+  }
+  finalApp.jvFinalStation(0);
+  for(const x of finalApp.jvModeEvents(finalApp.jvFinalStops[0].items,mode))click(x);
+  assert(finalApp.jvFinalState().stops.length===9,"Dupla pecsét");
+  const reload=instance("TESTFINAL");reload.setMode(mode);assert(reload.jvFinalState().done&&reload.jvFinalState().stops.length===9,"Zárókaland nem töltődött vissza");finalReloadRuns++;
+ }
+ return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns};
 }
 
 const html=readFileSync(new URL('../irodalomkaland-5.html',import.meta.url),'utf8');
