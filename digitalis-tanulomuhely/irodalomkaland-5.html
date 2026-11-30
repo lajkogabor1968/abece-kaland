@@ -430,6 +430,16 @@ function jvAudioTempo(host,audio){
  function apply(){audio.playbackRate=rate;if('preservesPitch' in audio)audio.preservesPitch=true;}
  sel.value=String(rate);apply();audio.addEventListener('loadedmetadata',apply);sel.onchange=()=>{const v=Number(sel.value);if(!speeds.includes(v))return;rate=v;apply();try{localStorage.setItem('jv-audio-rate-v1',String(rate));}catch(e){}};
  const replay=btn(wrap,'↶ Vissza 10 mp',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Math.max(0,audio.currentTime-10);},'back');replay.disabled=!Number.isFinite(audio.duration);audio.addEventListener('loadedmetadata',()=>{replay.disabled=false;});audio.addEventListener('error',()=>{replay.disabled=true;});
+ const notice=el(host,'p','A hanganyag indításához használd a lejátszót.','small');notice.setAttribute('role','status');
+ const retry=btn(wrap,'Hanganyag újratöltése',()=>{retry.hidden=true;notice.textContent='A hanganyag újratöltése…';audio.pause();audio.load();},'back');retry.hidden=true;
+ audio.addEventListener('loadstart',()=>{notice.textContent='A hanganyag betöltése…';retry.hidden=true;});
+ audio.addEventListener('loadedmetadata',()=>{notice.textContent='A hanganyag elérhető. A lejátszást te indíthatod el.';retry.hidden=true;});
+ audio.addEventListener('waiting',()=>{if(!audio.paused)notice.textContent='A hanganyag betöltése folyamatban van…';});
+ audio.addEventListener('playing',()=>{notice.textContent='Felolvasás folyamatban.';retry.hidden=true;});
+ audio.addEventListener('pause',()=>{if(!audio.error&&!audio.ended&&audio.readyState>=1)notice.textContent='A felolvasás szünetel.';});
+ audio.addEventListener('ended',()=>{notice.textContent='A felolvasás véget ért.';});
+ audio.addEventListener('error',()=>{notice.textContent='A hanganyag nem érhető el. Újratöltheted az elejétől, vagy folytathatod az olvasást kézzel.';retry.hidden=false;});
+ if(audio.error){notice.textContent='A hanganyag nem érhető el. Újratöltheted az elejétől, vagy folytathatod az olvasást kézzel.';retry.hidden=false;}
  return wrap;
 }
 
