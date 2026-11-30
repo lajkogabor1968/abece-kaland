@@ -25,11 +25,11 @@ async function runRegression(html,verses){
  const root=new E("root"),store=new Map();let storageFail=false;
  const localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>{if(storageFail)throw Error("quota");store.set(k,v);},removeItem:k=>store.delete(k),get length(){return store.size;},key:i=>[...store.keys()][i]};
  function bus(){const m=new Map();return {addEventListener:(k,f)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(f);},removeEventListener:(k,f)=>m.get(k)?.delete(f),emit:k=>{for(const f of [...(m.get(k)||[])])f({type:k});}};}
- let focused=true;const document={...bus(),getElementById:()=>root,createElement:t=>new E(t),hasFocus:()=>focused,hidden:false},window=bus(),location={search:""},URLSearchParams=class{get(){return null}};
+ let focused=true;const document={...bus(),getElementById:()=>root,createElement:t=>new E(t),hasFocus:()=>focused,hidden:false},window=bus(),location={search:""},URLSearchParams=class{constructor(search){this.entries=String(search).replace(/^\?/,"").split("&").map(x=>x.split("="));}getAll(k){return this.entries.filter(x=>x[0]===k).map(x=>x[1]||"");}get(k){return this.getAll(k)[0]??null;}};
  let networkMode="offline",requests=[];
  const fetch=async(url,opt)=>{if(!opt)return {ok:true,json:async()=>verses};requests.push({url,body:JSON.parse(opt.body)});if(networkMode==="offline")throw Error("offline");if(networkMode==="sent")return {ok:true,status:201,json:async()=>({status:"sent"})};if(networkMode==="expired")return {ok:false,status:403,json:async()=>({status:"expired"})};if(networkMode==="conflict")return {ok:false,status:409,json:async()=>({status:"conflict"})};return {ok:false,status:503,json:async()=>({status:"unavailable"})};};
  const cryptoMock={randomUUID:()=> "01234567-89ab-4def-8123-456789abcdef"};
- const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe","crypto",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice,jvMem,jvMemPractice,jvMemStore,jvRhythmChoices,jvCueValid,jvAudioCuePack,jvAudioLengths,jvStanzaCounts,literatureResultId,literatureTrack,literatureQueuePut,literatureQueueList,literatureSend,literatureResultPanel,jvLessonMinutes,jvLessonRoute,jvLessonExit};");
+ const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe","crypto",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice,jvMem,jvMemPractice,jvMemStore,jvRhythmChoices,jvCueValid,jvAudioCuePack,jvAudioLengths,jvStanzaCounts,literatureResultId,literatureTrack,literatureQueuePut,literatureQueueList,literatureSend,literatureResultPanel,jvLessonMinutes,jvLessonRoute,jvLessonExit,jvLessonFromUrl,jvLessonUrl,jvLessonMenu,literatureStart};");
  const instance=id=>factory(document,window,location,localStorage,{getItem:()=>id},URLSearchParams,fetch,probe,cryptoMock);
  const assert=(ok,s)=>{if(!ok)throw Error(s)};
  const app=instance("@guest"),modes=["normal","btmn","sni"];
@@ -246,7 +246,20 @@ async function runRegression(html,verses){
   p.gate=80;app.jvLessonRoute(n);assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Játék nem nyílt meg");
   p.done=true;app.jvLessonRoute(n);assert(find("button","🔎 Gondolkodó küldetés →"),"Hiányzó további küldetés");lessonRuns++;
  }
- return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns,memoriterRuns,audioCueRuns,resultRuns,lessonRuns};
+ let linkRuns=0;
+ for(let n=1;n<=27;n++){
+  app.setSaved({});app.setMode("normal");location.search="?jvora="+n;
+  assert(app.jvLessonFromUrl()===n&&app.jvLessonUrl(n).endsWith("?jvora="+n),"Hibás tanórai link");
+  app.literatureStart();assert(root.textContent.includes(n+". ének – 45 perces tanórai útvonal"),"Hibás céloldal");
+  assert(root.querySelectorAll("button").filter(b=>b.textContent==="Megnyitom").length===1,"Link megkerüli a tanulási feltételeket");
+  const s=root.querySelectorAll("select").find(x=>x.attrs?.["aria-label"]==="Tanulási mód");assert(s,"Hiányzó módválasztó");s.value="sni";s.onchange();assert(root.textContent.includes("Gyakorlás · 7 perc"),"Hibás differenciált útvonal");
+  const f=root.querySelectorAll("input").find(x=>x.attrs?.["aria-label"]==="Másolható tanulói link");assert(f?.value===app.jvLessonUrl(n)&&f.readOnly,"Hibás megosztási mező");linkRuns++;
+ }
+ for(const q of ["?jvora=0","?jvora=28","?jvora=-1","?jvora=01","?jvora=1&jvora=2","?jvora=abc"]){location.search=q;assert(app.jvLessonFromUrl()===null,"Érvénytelen link elfogadva: "+q);linkRuns++;}
+ location.search="?jvora=4&kuldetes=jv_chapter_test&ora=5&feladat=test";app.literatureStart();assert(root.textContent.includes("Tanári küldetés"),"Tanári küldetés elsőbbsége elveszett");linkRuns++;
+ location.search="?jvora=7";instance(null).literatureStart();assert(root.textContent.includes("Tanulói azonosító"),"Profilválasztás megkerülve");linkRuns++;
+ location.search="";app.jvLessonMenu();const sel=root.querySelectorAll("select").find(x=>x.attrs?.["aria-label"]==="A mai ének");sel.value="23";sel.onchange();assert(root.querySelectorAll("input").find(x=>x.attrs?.["aria-label"]==="Másolható tanulói link").value===app.jvLessonUrl(23),"Megosztási link nem frissült");linkRuns++;
+ return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns,memoriterRuns,audioCueRuns,resultRuns,lessonRuns,linkRuns};
 }
 
 const html=readFileSync(new URL('../irodalomkaland-5.html',import.meta.url),'utf8');
