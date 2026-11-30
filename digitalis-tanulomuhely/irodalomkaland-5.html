@@ -103,7 +103,7 @@ function literatureAssignedMission(m){
  el(p,'p','A küldetéslink nem tartalmaz személyes adatot, és önmagában nem igazolja a teljesítést.','small');
 }
 function jvLessonFromUrl(){const p=new URLSearchParams(location.search),v=p.getAll('jvora');return v.length===1&&/^(?:[1-9]|1[0-9]|2[0-7])$/.test(v[0])?Number(v[0]):null;}
-function literatureStart(){if(!activeLiteratureProfile)return literatureProfileMenu();const mission=literatureMissionFromUrl();if(mission)return literatureAssignedMission(mission);const n=jvLessonFromUrl();if(n!==null)return jvLessonRoute(n);home();}
+function literatureStart(){if(!activeLiteratureProfile)return literatureProfileMenu();const mission=literatureMissionFromUrl();if(mission)return literatureAssignedMission(mission);const n=jvLessonFromUrl();if(n!==null)return jvLessonRoute(n);const p=new URLSearchParams(location.search),hour=p.get('ora'),requested=p.get('mode');if(/^(?:[1-9]|[1-6][0-9]|7[0-2])$/.test(hour||'')){if(['normal','btmn','sni'].includes(requested))level=requested;return trailResume(Number(hour));}home();}
 function state(){if(!saved.routes||typeof saved.routes!=='object')saved.routes={};if(!saved.routes[level]||typeof saved.routes[level]!=='object')saved.routes[level]={};return saved.routes[level];}
 function put(){if(!key)return;try{localStorage.setItem(key,JSON.stringify(saved));literatureSaveError=false;}catch(e){literatureSaveError=true;}}
 function el(p,t,text,cls){const x=document.createElement(t);if(text)x.textContent=text;if(cls)x.className=cls;p.append(x);return x}
