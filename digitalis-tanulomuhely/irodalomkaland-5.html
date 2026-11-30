@@ -249,7 +249,9 @@ function jvRead(n,page=0,group=jvGroups.findIndex(([a,b])=>n>=a&&n<=b)){
  if(at>0)btn(area,'← Előző versszakok',()=>{at--;show()},'back');btn(area,at+1<Math.ceil(st.length/size)?'Következő versszakok →':'Tovább a hős útján →',()=>{if(at+1<Math.ceil(st.length/size)){at++;show()}else{audio.pause();if(n<jvGroups[group][1])jvRead(n+1,0,group);else jvGroup(group)}},'primary');}show();
  }).catch(err=>el(area,'p',err.message));
 }
-function jvMemMenu(){const p=screen('János vitéz – memoriterek',jvMenu);jvMem.forEach(([n,v],i)=>btn(p,n+'. rész · '+v+'. versszak',()=>jvMemPractice(i,0)));}
+function jvMemStore(){const t=state();return t.jvMemProgress||(t.jvMemProgress={});}
+function jvMemRecord(i,stage){const [n,v]=jvMem[i],key=n+':'+v,store=jvMemStore(),old=store[key]||0;store[key]=Math.max(old,stage);put();}
+function jvMemMenu(){const p=screen('János vitéz – memoriterek',jvMenu),store=jvMemStore(),done=jvMem.filter(([n,v])=>store[n+':'+v]===4).length;el(p,'p','Négy lépésben tanuld meg a kiválasztott versszakokat! A negyedik lépés önellenőrzés, nem tanári értékelés.','reading');jvGameMeter(p,done,jvMem.length,'Önellenőrzéssel bejárt memoriterek');jvMem.forEach(([n,v],i)=>{const stage=Math.min(4,Math.max(0,Number(store[n+':'+v])||0));const row=el(p,'div','','verse-box');el(row,'strong',n+'. ének · '+v+'. versszak');el(row,'p',stage===4?'✓ Önellenőrzés megtörtént':stage+' / 4 lépés bejárva','small');btn(row,stage===4?'Újra gyakorlom':stage?'Folytatom →':'Kezdem →',()=>jvMemPractice(i,stage===4?0:stage),'primary');if(stage>0&&stage<4)btn(row,'Az elejétől gyakorlom',()=>jvMemPractice(i,0),'back');});el(p,'p','A haladás a saját tanulói profilhoz és tanulási módhoz tartozik ezen a böngészőn.','small');}
 /* János vitéz – memoriter: felező tizenkettes, aktív ritmusgyakorlás. */
 function jvRhythmChoices(line){
  const words=line.trim().split(/\s+/),total=syllables(line);
@@ -282,7 +284,22 @@ function jvRhythmPractice(p,lines,next){
  }
  draw();
 }
-async function jvMemPractice(i,stage){const [n,v]=jvMem[i],p=screen(n+'. rész · '+v+'. versszak',jvMemMenu);try{const ch=await jvLoad();if(!p.isConnected)return;const lines=ch[n-1][v-1];el(p,'h3',['Olvasd el hangosan!','Figyeld a páros rímeket és a ritmust!','Pótold a sorvégeket!','Mondd el emlékezetből!'][stage]);const box=el(p,'div','','verse-box');const ends=lines.map(l=>l.match(/\S+$/)[0]);const nodes=lines.map((l,j)=>{const x=el(box,'div','','verse-line');if(stage===3)x.textContent='• '.repeat(syllables(l)).trim();else if(stage===2)x.textContent=l.slice(0,-ends[j].length)+'________';else{el(x,'span',l.slice(0,-ends[j].length));el(x,'strong',ends[j]);if(stage===1)x.classList.add(j<2?'jv-rhyme-a':'jv-rhyme-b');}return x;});if(stage===0)btn(p,'🔊 Meghallgatom',()=>sayVerse(lines));if(stage===1)el(p,'p','Az első két sor és az utolsó két sor összecseng (aabb). Szótagszám: '+lines.map(syllables).join(' – ')+'. Olvasáskor keresd a lüktetést.','small');const next=btn(p,stage===3?'Vissza a memoriterekhez →':'Következő próba →',()=>stage===3?jvMemMenu():jvMemPractice(i,stage+1),'primary');if(stage===1)jvRhythmPractice(p,lines,next);if(stage===2){next.disabled=true;let j=0;const options=el(p,'div');function prompt(){options.replaceChildren();if(j===4){next.disabled=false;return;}el(options,'p',(j+1)+'. sor hiányzó vége');for(const k of shuffle([0,1,2,3].filter(k=>level!=='sni'||k===j||k===(j+1)%4)))btn(options,ends[k],()=>{if(ends[k]===ends[j]){nodes[j].textContent=lines[j];j++;prompt();}else el(options,'p','Olvasd fel a sort, és próbáld újra!','small');});}prompt();}if(stage===3){next.disabled=true;btn(p,'Ellenőrzöm magam',()=>{nodes.forEach((x,j)=>x.textContent=lines[j]);next.disabled=false;});}}catch(err){el(p,'p',err.message);}}
+async function jvMemPractice(i,stage){
+ if(!jvMem[i]||!Number.isInteger(stage)||stage<0||stage>3)return jvMemMenu();
+ const [n,v]=jvMem[i],p=screen(n+'. ének · '+v+'. versszak',jvMemMenu);
+ try{
+  const ch=await jvLoad();if(!p.isConnected)return;const lines=ch[n-1][v-1];
+  el(p,'p',(stage+1)+' / 4 lépés','small');el(p,'h3',['Olvasd el hangosan!','Figyeld a páros rímeket és a ritmust!','Pótold a sorvégeket!','Mondd el emlékezetből!'][stage]);
+  const box=el(p,'div','','verse-box'),ends=lines.map(l=>l.match(/\S+$/)[0]);
+  const nodes=lines.map((l,j)=>{const x=el(box,'div','','verse-line');if(stage===3)x.textContent='• '.repeat(syllables(l)).trim();else if(stage===2)x.textContent=l.slice(0,-ends[j].length)+'________';else{el(x,'span',l.slice(0,-ends[j].length));el(x,'strong',ends[j]);if(stage===1)x.classList.add(j<2?'jv-rhyme-a':'jv-rhyme-b');}return x;});
+  if(stage===0){if(window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function')btn(p,'🔊 Gépi felolvasás',()=>sayVerse(lines));else el(p,'p','Ezen az eszközön nem érhető el a gépi felolvasás. Olvasd el hangosan a versszakot.','small');const link=el(p,'a','🎧 A teljes ének eredeti hangfelvétele','audio-link');link.href=jvAudio+String(n+1).padStart(2,'0')+'-janosvitez-'+String(n).padStart(2,'0')+'-enek.mp3';link.target='_blank';link.rel='noopener noreferrer';}
+  if(stage===1)el(p,'p','Az első két és az utolsó két sor összecseng (aabb). Szótagszám: '+lines.map(syllables).join(' – ')+'. Olvasáskor keresd a lüktetést.','small');
+  const next=btn(p,stage===3?'Vissza a memoriterekhez →':'Következő próba →',()=>{if(next.disabled)return;jvMemRecord(i,stage+1);if(stage===3)jvMemMenu();else jvMemPractice(i,stage+1);},'primary');
+  if(stage===1)jvRhythmPractice(p,lines,next);
+  if(stage===2){next.disabled=true;let j=0;const options=el(p,'div');function prompt(){options.replaceChildren();if(j===lines.length){next.disabled=false;return;}const k=j;el(options,'p',(j+1)+'. sor hiányzó vége');const tray=el(options,'div'),fb=el(options,'p','','feedback');fb.setAttribute('role','status');const other=[...new Set(ends.filter(x=>x!==ends[k]))];let solved=false;for(const word of shuffle([ends[k],...shuffle(other).slice(0,level==='sni'?1:level==='btmn'?2:3)])){const choice=btn(tray,word,()=>{if(solved||j!==k)return;if(word===ends[k]){solved=true;nodes[k].textContent=lines[k];j++;prompt();}else{choice.disabled=true;fb.textContent='Olvasd fel a sort, és próbáld újra!';}});}}prompt();}
+  if(stage===3){next.disabled=true;el(p,'p','Mondd el hangosan a versszakot, majd hasonlítsd össze az eredetivel! Ez önellenőrzés, nem automatikus szóbeli értékelés.','reading');const check=btn(p,'Ellenőrzöm magam',()=>{nodes.forEach((x,j)=>x.textContent=lines[j]);next.disabled=false;check.disabled=true;},'back');btn(p,'Újra elmondom',()=>jvMemPractice(i,3),'back');}
+ }catch(err){if(!p.isConnected)return;el(p,'p','A versszak betöltése nem sikerült.','small');btn(p,'Újrapróbálom',()=>jvMemPractice(i,stage),'primary');}
+}
 
 
 /* 01. tanóra – A könyvek varázsa. Tk. 6–8.; Mf. 4. Saját digitális feladatok. */
