@@ -424,8 +424,24 @@ function literatureTrack(panel,test){if(!test)return {stop:()=>0};if(literatureT
 function literatureQueueKey(student,id){return 'irodalom-pending-v1:'+student+':'+id;}
 function literatureQueuePut(payload){try{const k=literatureQueueKey(payload.student_code,payload.id),v=JSON.stringify(payload);localStorage.setItem(k,v);return localStorage.getItem(k)===v;}catch(e){return false;}}
 function literatureQueueList(student){if(!literatureCode(student))return [];const prefix='irodalom-pending-v1:'+student+':',out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(prefix))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.student_code===student&&k===literatureQueueKey(student,v.id)&&/^[0-9a-f-]{36}$/i.test(v.id))out.push(v);}catch(e){}}}catch(e){}return out;}
-async function literatureSend(payload){try{const res=await fetch(literatureApi+'/rest/v1/irodalom5_results',{method:'POST',headers:{apikey:literaturePublishable,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});if(res.ok){try{localStorage.removeItem(literatureQueueKey(payload.student_code,payload.id));}catch(e){}return 'sent';}if(res.status===409)return 'conflict';return 'pending';}catch(e){return 'pending';}}
-function literaturePendingPanel(host){const student=activeLiteratureProfile;if(!literatureCode(student))return;const box=el(host,'div');function draw(){box.replaceChildren();const pending=literatureQueueList(student);if(!pending.length)return;el(box,'h3','Függőben lévő beküldések: '+pending.length);el(box,'p','A korábban jóváhagyott eredmények ezen a tableten megmaradtak. Internetkapcsolat esetén próbáld újra a küldést.','small');const status=el(box,'p','','feedback');status.setAttribute('role','status');const b=btn(box,'Függő eredmények újraküldése',async()=>{b.disabled=true;let sent=0,conflict=0,failed=0;for(const payload of pending){if(!box.isConnected||activeLiteratureProfile!==student)break;const result=await literatureSend(payload);if(result==='sent')sent++;else if(result==='conflict')conflict++;else failed++;}if(!box.isConnected)return;draw();el(box,'p','Elküldve: '+sent+' · Tanári ellenőrzést igényel: '+conflict+' · Sikertelen: '+failed,'small');},'primary');}draw();}
+async function literatureSend(payload){
+ try{
+  let result='pending';
+  if(payload.admission_token){
+   const res=await fetch(literatureApi+'/functions/v1/iro5-exam-submit',{method:'POST',headers:{apikey:literaturePublishable,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const v=await res.json();
+   if(res.ok&&v.status==='sent')result='sent';
+   else if(v.status==='expired')result='expired';
+   else if(['conflict','denied','invalid'].includes(v.status))result='conflict';
+  }else{
+   const res=await fetch(literatureApi+'/rest/v1/irodalom5_results',{method:'POST',headers:{apikey:literaturePublishable,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
+   if(res.ok)result='sent';else if(res.status===409)result='conflict';
+  }
+  if(result==='sent'){try{localStorage.removeItem(literatureQueueKey(payload.student_code,payload.id));}catch(e){}}
+  return result;
+ }catch(e){return 'pending';}
+}
+function literaturePendingPanel(host){const student=activeLiteratureProfile;if(!literatureCode(student))return;const box=el(host,'div');function draw(){box.replaceChildren();const pending=literatureQueueList(student);if(!pending.length)return;el(box,'h3','Függőben lévő beküldések: '+pending.length);el(box,'p','A korábban jóváhagyott eredmények ezen a tableten megmaradtak. Internetkapcsolat esetén próbáld újra a küldést.','small');const status=el(box,'p','','feedback');status.setAttribute('role','status');const b=btn(box,'Függő eredmények újraküldése',async()=>{b.disabled=true;let sent=0,conflict=0,expired=0,failed=0;for(const payload of pending){if(!box.isConnected||activeLiteratureProfile!==student)break;const result=await literatureSend(payload);if(result==='sent')sent++;else if(result==='conflict')conflict++;else if(result==='expired')expired++;else failed++;}if(!box.isConnected)return;draw();el(box,'p','Elküldve: '+sent+' · Tanári ellenőrzést igényel: '+conflict+' · Lejárt belépési engedély: '+expired+' · Sikertelen: '+failed,'small');},'primary');}draw();}
 function literatureReviewBank(activity,n){if(activity==='jv_chapter_test'){if(n===1)return jvFirst.test.map(([q,opts,k,why])=>[q,opts[k],opts.filter((_,i)=>i!==k),why]);return (jvExpanded[n]?.q||[]).map(([q,right,b,c,why])=>[q,right,[b,c],why]);}if(activity==='jv_final_test'&&n===0)return jvFinalBank.map(([k,q,right,b,c,why])=>[q,right,[b,c],why]);if(activity==='year_test'&&yearLessons[n]){const bank=n===72?annualBank.flatMap(([topic,items])=>items):yearLessons[n][8].slice(5,10);return bank.map(([q,right,b,c])=>[q,right,[b,c],'Ismételd át a tanóra magyarázatát, és keresd meg a választ a tananyagban.']);}return [];}
 function literatureReviewKey(activity,n,q,right){return JSON.stringify([activity,n,q,right]);}
 function literatureReviewStore(){const t=state();return t.personalReview||(t.personalReview={});}
