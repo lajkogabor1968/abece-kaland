@@ -222,7 +222,79 @@ function jvOpenNext(n,g){const t=n===1?jvFirstProgress():jvExpandedProgress(n),s
 function jvReadingTotals(){return {total:jvFirstReadingBank.length+Object.values(jvReadingStations).reduce((a,v)=>a+v.length,0),solved:jvFirstReadingCount()+Object.keys(jvReadingStations).reduce((a,n)=>a+jvReadingCount(Number(n)),0)};}
 function jvAfterChapterTest(host,n,g,pct){const x=jvChapterStatus(n);if(x.canGame){el(host,'p','A játék elérhető.','reward');btn(host,'Játék indítása →',()=>n===1?jvFirstGame(g):jvExpandedGame(n,g),'primary');}else if(pct>=80){el(host,'p','Sikeres tudáspróba! A játékhoz még fejezd be az olvasást és a gyakorlást. A most elért eredményed megmarad.','reading');btn(host,'Folytatom a tanulást →',()=>jvOpenNext(n,g),'primary');}else{el(host,'p','Gyakorolj még, majd próbáld újra.');btn(host,'Gyakorlás →',()=>n===1?jvFirstQuiz(g,false):jvExpandedQuiz(n,g,false),'primary');btn(host,'Új tudáspróba',()=>n===1?jvFirstQuiz(g,true):jvExpandedQuiz(n,g,true));}}
 
-function jvMenu(){const p=screen('János vitéz – a hős útja',home);el(p,'p','A teljes mű: 27 ének, 370 négysoros versszak, 1480 verssor.','reading');const complete=Array.from({length:27},(_,i)=>i+1).filter(n=>n===1?jvFirstProgress().done:jvExpandedProgress(n).done);const bar=el(p,'progress');bar.max=27;bar.value=complete.length;el(p,'p',complete.length+' / 27 ének játékát teljesítetted.','small');const next=Array.from({length:27},(_,i)=>i+1).find(n=>!complete.includes(n));if(next){el(p,'p','Ajánlott következő ének: '+next+'. ének – '+(next===1?'Jancsi és Iluska':jvExpanded[next].title),'reading');btn(p,'Folytatom az ajánlott énekkel →',()=>jvOpenNext(next,jvGroups.findIndex(([a,b])=>next>=a&&next<=b)),'primary');}else el(p,'p','🏆 Mind a 27 ének játékát teljesítetted!','reward');jvGameMeter(p,jvReasoningCount(),27,'Gondolkodó jelvények');btn(p,'🏅 Jelvénygyűjtemény – a gondolkodás útja',jvReasoningMap,'primary');const {total,solved}=jvReadingTotals();const readingBar=el(p,'progress');readingBar.max=total;readingBar.value=solved;el(p,'p',solved+' / '+total+' szövegértési miniállomás teljesítve.','small');const bookmark=state().jvBookmark;if(bookmark&&jvExpanded[bookmark.n]&&Number.isInteger(bookmark.at)&&jvExpanded[bookmark.n].notes[bookmark.at]){const group=jvGroups.findIndex(([x,y])=>bookmark.n>=x&&bookmark.n<=y);btn(p,'🔖 Olvasás folytatása – '+bookmark.n+'. ének, '+jvExpanded[bookmark.n].notes[bookmark.at][0]+'. versszaktól',()=>jvExpandedRead(bookmark.n,group,bookmark.at),'primary');}el(p,'p','A haladás a megadott tanulói azonosítóhoz és a kiválasztott tanulási módhoz tartozik ezen a böngészőn. Ez nem hitelesített fiók és nem központi eredménytábla.','small');literatureReviewButton(p);jvLink(p);btn(p,'🎧 Hanganyag és időzítés',jvAudioCalibrationMenu);const src=el(p,'a','📖 A teljes mű szövegforrása (MEK)','audio-link');src.href='https://mek.oszk.hu/01000/01010/01010.htm';src.target='_blank';src.rel='noopener noreferrer';el(p,'p','A 20. és 22. ének korábban hiányzó versszakai a Project Gutenberg 41504. számú kiadása alapján pótolva.','small');btn(p,'⏱️ 45 perces tanórai útvonal',jvLessonMenu,'primary');btn(p,'🎵 Memoriterek',jvMemMenu);btn(p,'🖼️ Képes történetfelidézés',jvPictureReview);btn(p,'🔎 Motívumnyomozó – 15 titkos kapcsolat',jvMotifMenu,'primary');btn(p,'🔐 Az elveszett korona – szabadulószoba',jvGrandEscapeMenu,'primary');btn(p,'🗺️ A hős útjának térképe – 18 állomás',jvAtlasMenu,'primary');btn(p,'🎵 Költői műhely – 6 fogalom, 24 feladat',jvPoetryMenu,'primary');btn(p,'🏆 Memoriterbajnokság – 11 versszak',jvChampMenu,'primary');btn(p,'📚 Képes kalandkönyv – 12 jelenet',jvStorybookMenu,'primary');btn(p,'👑 A szereplők birodalma – 36 nyom',jvCharacterRealm,'primary');btn(p,'📚 Szókincskaland – 24 régies szó',jvWordQuestMenu,'primary');btn(p,'🏆 Nagy zárókaland és témazáró',jvFinalMenu,'primary');jvGroups.forEach(([a,b],i)=>btn(p,'⚔️ '+(a===b?a:a+'–'+b)+'. rész',()=>jvGroup(i)));}
+
+/* Egységes János vitéz tanulási út – megőrzi az összes korábbi modult és helyi eredményt. */
+function jvRouteSummary(){
+ const rows=Array.from({length:27},(_,i)=>{const n=i+1,t=n===1?jvFirstProgress():jvExpandedProgress(n),x=jvChapterStatus(n);return {n,x,done:t.done===true,stage:jvNextStage(x,t.done===true)};});
+ return {rows,next:rows.find(r=>!r.done),done:rows.filter(r=>r.done).length,read:rows.filter(r=>r.x.read).length,practice:rows.filter(r=>r.x.practice).length,passed:rows.filter(r=>r.x.passed).length};
+}
+function jvRouteTitle(n){return n===1?'Jancsi és Iluska':jvExpanded[n].title;}
+function jvRouteGroup(n){return jvGroups.findIndex(([a,b])=>n>=a&&n<=b);}
+const jvRouteLabels={read:'Olvasás és szövegértés',practice:'Gyakorlás',test:'Tudáspróba',game:'Játék',review:'Újraolvasás'};
+function jvRouteFold(p,title){const d=el(p,'details');d.style.cssText='border:1px solid #b8c5b9;border-radius:12px;padding:12px;margin:10px 0';const h=el(d,'summary',title);h.style.cssText='font-weight:700;cursor:pointer;min-height:36px';return d;}
+function jvRouteOptional(n){
+ const x=jvChapterStatus(n);
+ const a=[
+ ['🗺️','Mesei atlasz',jvAtlasMenu,jvAtlasStops.filter((v,i)=>v[0]===n&&jvAtlasGate(i)&&!jvAtlasDone(i)).length],
+ ['📚','Képes kalandkönyv',jvStorybookMenu,jvStorybookPages.filter((v,i)=>v[0]===n&&jvStorybookGate(i)&&!jvStorybookStore().solved[i]).length],
+ ['👑','Szereplők birodalma',jvCharacterRealm,jvRealmCards.filter((v,i)=>v[3]===n&&jvRealmReady(i)&&[0,1,2].some(m=>!jvRealmState()[jvRealmKey(i,m)])).length],
+ ['🎵','Költői műhely',jvPoetryMenu,jvPoetryGroups.reduce((sum,g,k)=>sum+g[3].filter((v,i)=>v[0]===n&&jvPoetryReady(k,i)&&!jvPoetryState()[jvPoetryKey(k,i)]).length,0)],
+ ['📚','Szókincskaland',jvWordQuestMenu,jvWordQuestBank.filter((v,i)=>v[3]===n&&jvWordQuestReady(i)&&!jvWordQuestState().passed[i]).length],
+ ['🔎','Gondolkodó küldetés',()=>jvOpenReasoning(n),x.canGame&&!jvReasoningEarned(n)?1:0]
+ ];return a.filter(v=>v[3]>0);
+}
+function jvRouteChapterPicker(p,selected){
+ const d=jvRouteFold(p,'📖 Ének kiválasztása – mind a 27 ének');const label=el(d,'label','A mai ének');const sel=el(label,'select');sel.style.cssText='display:block;width:100%;min-height:48px;font:inherit';sel.setAttribute('aria-label','A mai ének');
+ for(let n=1;n<=27;n++){const o=el(sel,'option',n+'. ének – '+jvRouteTitle(n));o.value=String(n);}sel.value=String(selected||1);
+ const out=el(d,'div');
+ function draw(){out.replaceChildren();const n=Number(sel.value),x=jvChapterStatus(n),t=n===1?jvFirstProgress():jvExpandedProgress(n),stage=jvNextStage(x,t.done===true);el(out,'p',jvLearningLabel(n),'small');btn(out,jvRouteLabels[stage]+' →',()=>jvOpenNext(n,jvRouteGroup(n)),'primary');btn(out,'45 perces tanórai útvonal',()=>jvLessonRoute(n),'back');if(x.canGame){const opts=jvRouteOptional(n);if(opts.length){el(out,'h3','Ajánlott kiegészítő játékok');opts.forEach(([icon,name,open,count])=>btn(out,icon+' '+name+' ('+count+' nyitott)',open,'back'));}}}
+ sel.onchange=draw;draw();
+ const groups=jvRouteFold(d,'Énekek csoportonként');jvGroups.forEach(([a,b],i)=>btn(groups,'⚔️ '+(a===b?a:a+'–'+b)+'. rész',()=>jvGroup(i)));
+}
+function jvMenu(){
+ const p=screen('János vitéz – a hős útja',home),route=jvRouteSummary(),f=jvFinalState(),next=route.next;
+ el(p,'p','27 ének · 370 versszak · 1480 verssor','small');
+ const hero=el(p,'div','','verse-box');el(hero,'h3',next?'Következő lépés':'A mű végére értél!');
+ jvGameMeter(hero,route.done,27,'Teljesített énekjátékok');
+ if(next){el(hero,'p',next.n+'. ének – '+jvRouteTitle(next.n),'reading');el(hero,'p',jvRouteLabels[next.stage],'rank');btn(hero,jvRouteLabels[next.stage]+' folytatása →',()=>jvOpenNext(next.n,jvRouteGroup(next.n)),'primary');btn(hero,'Mai 45 perces órai útvonal',()=>jvLessonRoute(next.n),'back');}
+ else if(!(f.best>=80)){el(hero,'p','Mind a 27 ének játékát teljesítetted. Következik az összefoglalás.','reward');btn(hero,'Összefoglalás és tudáspróba →',jvFinalMenu,'primary');}
+ else if(!f.done){btn(hero,'Folytatom a nagy zárókalandot →',jvFinalMap,'primary');}
+ else if(!state().jvGrandEscape?.done){btn(hero,'Az elveszett korona →',jvGrandEscapeMenu,'primary');}
+ else{el(hero,'p','🏆 A fő tanulási út és a két zárókaland teljesítve!','reward');btn(hero,'Ismétlő küldetések →',jvRouteExtras,'primary');}
+ jvRouteChapterPicker(p,next?.n||27);
+ btn(p,'🎮 Játékok és különleges küldetések',jvRouteExtras,'primary');
+ btn(p,'🏆 Összefoglaló tudáspróba és zárókaland',jvFinalMenu,'back');
+ const progress=jvRouteFold(p,'📊 Saját haladásom');
+ jvGameMeter(progress,route.read,27,'Olvasás és szövegértés');jvGameMeter(progress,route.practice,27,'Gyakorlás');jvGameMeter(progress,route.passed,27,'Legalább 80%-os tudáspróba');jvGameMeter(progress,jvReasoningCount(),27,'Gondolkodó jelvények');
+ const {total,solved}=jvReadingTotals();jvGameMeter(progress,solved,total,'Szövegértési miniállomások');btn(progress,'Jelvénygyűjtemény',jvReasoningMap,'back');literatureReviewButton(progress);
+ el(progress,'p','A haladás a megadott tanulói azonosítóhoz és a kiválasztott tanulási módhoz tartozik ezen a böngészőn. Nem hitelesített fiók és nem központi eredménytábla.','small');
+ const resources=jvRouteFold(p,'🎧 Hangoskönyv, olvasás és további források');jvLink(resources);btn(resources,'Hanganyag és időzítés',jvAudioCalibrationMenu,'back');btn(resources,'45 perces tanórai útvonal kiválasztása',jvLessonMenu,'back');
+ const bookmark=state().jvBookmark;if(bookmark&&jvExpanded[bookmark.n]&&Number.isInteger(bookmark.at)&&jvExpanded[bookmark.n].notes[bookmark.at])btn(resources,'🔖 Olvasás folytatása – '+bookmark.n+'. ének, '+jvExpanded[bookmark.n].notes[bookmark.at][0]+'. versszaktól',()=>jvExpandedRead(bookmark.n,jvRouteGroup(bookmark.n),bookmark.at),'back');
+ const src=el(resources,'a','📖 A teljes mű szövegforrása (MEK)','audio-link');src.href='https://mek.oszk.hu/01000/01010/01010.htm';src.target='_blank';src.rel='noopener noreferrer';el(resources,'p','A 20. és 22. ének korábban hiányzó versszakai a Project Gutenberg 41504. számú kiadása alapján pótolva.','small');
+}
+function jvRouteExtras(){
+ const p=screen('🎮 János vitéz – játékok és különleges küldetések',jvMenu),z=state(),f=jvFinalState();
+ el(p,'p','Válassz a négy témakörből! Ezek kiegészítő gyakorlások, nem kötelezők a következő ének megnyitásához. A korábbi tudáspróba-feltételek megmaradtak.','reading');
+ const sections=[
+ ['📖 A történet és szereplői',[
+ ['A hős útjának térképe',jvAtlasMenu,jvAtlasStops.filter((_,i)=>jvAtlasDone(i)).length+'/18'],
+ ['Képes kalandkönyv',jvStorybookMenu,jvStorybookPages.filter((_,i)=>z.jvStorybook?.solved?.[i]===true).length+'/12 jelenet'],
+ ['Képes történetfelidézés',jvPictureReview,'ismétlés'],
+ ['A szereplők birodalma',jvCharacterRealm,jvRealmCards.reduce((a,_,i)=>a+[0,1,2].filter(m=>z.jvRealm?.[jvRealmKey(i,m)]===true).length,0)+'/36']]],
+ ['🎵 A költő nyelve',[
+ ['Költői műhely',jvPoetryMenu,jvPoetryGroups.reduce((a,g,k)=>a+g[3].filter((_,i)=>z.jvPoetry?.[jvPoetryKey(k,i)]===true).length,0)+'/24'],
+ ['Szókincskaland',jvWordQuestMenu,jvWordQuestBank.filter((_,i)=>z.jvWordQuest?.passed?.[i]===true).length+'/24'],
+ ['Memoriterek',jvMemMenu,jvMem.filter(([n,v])=>z.jvMemProgress?.[n+':'+v]===4).length+'/11'],
+ ['Memoriterbajnokság',jvChampMenu,jvMem.filter(([n,v])=>z.jvChamp?.[n+':'+v]?.stage===4).length+'/11']]],
+ ['🔎 Nyomozás és gondolkodás',[
+ ['Motívumnyomozó',jvMotifMenu,jvMotifBank.filter(x=>z.jvMotifReview?.[x[2]]===true).length+'/15'],
+ ['Gondolkodó jelvények',jvReasoningMap,jvReasoningCount()+'/27']]],
+ ['🏆 A nagy finálé',[
+ ['Összefoglaló tudáspróba és zárókaland',jvFinalMenu,(f.best||0)+'% · '+(f.stops||[]).length+'/9'],
+ ['Az elveszett korona – szabadulószoba',jvGrandEscapeMenu,z.jvGrandEscape?.done?'✓ teljesítve':f.best>=80?'🔓 nyitva':'🔒 80%-tól']]]
+ ];
+ sections.forEach(([title,items])=>{const d=jvRouteFold(p,title);items.forEach(([name,fn,status])=>{const b=btn(d,name+' · '+status,fn,'back');b.style.cssText='display:block;width:100%;text-align:left;white-space:normal;min-height:48px;margin:6px 0';});});
+}
 /* Tanórai útvonal: ajánlott időkeret, nem időkorlát. */
 const jvLessonExit=[["Miből derül ki, hogy Jancsi szerelmes?","Nevezz meg egy érzést és keresd meg az azt kifejező verssort."],["Miért szól közbe Jancsi a mostoha szavai hallatán?","Mondd el, mit érezhet Iluska, és indokold egy részlettel."],["Miért nem száll szembe Jancsi a gazdájával?","Nevezd meg a döntést, és magyarázd meg a következményét."],["Mit jelképez a száraz kóró és a tört virág?","Válassz egy képet, és mondd el, melyik szereplőhöz kötődik."],["Hogyan különbözik a puszta világossága Jancsi lelkiállapotától?","Keress egy ellentétet, és magyarázd meg."],["Miért utasítja el Jancsi a rabolt kincset?","Fogalmazz meg egy tanulságot a döntéséről."],["Milyen változást hoz Jancsi életébe a huszárokkal való találkozás?","Hasonlítsd össze korábbi helyzetét az új feladatával."],["Miért segít a jószívű király a magyarokon?","Mondd el, hogyan kapcsolódik össze a múltbeli és a mostani segítség."],["Melyik esemény mutatja, hogy az út mesei és humoros?","Nevezd meg a túlzást, és magyarázd meg, miért mulatságos."],["Melyik kép mutatja a hegyek rendkívüli magasságát?","Keress egy lehetetlen, mesei eseményt a szövegben."],["Miért szomorú a francia király, és mit ígér neki a huszárvezér?","Mutasd be a problémát és a felajánlott segítséget."],["Milyen érzések között vívódik Jancsi a királylány megmentése után?","Indokold a döntését Iluska emlékével."],["Miért fontos Jancsi számára a régi neve?","Magyarázd meg, mit jelent az új név, és hogyan viszonyul a régihez."],["Hogyan változik Jancsi helyzete a nevelőanya halála után?","Nevezz meg egy reményt és egy veszteséget."],["Miért fogadja el János a király aranyát, a zsiványokét pedig nem?","Hasonlítsd össze a két vagyon eredetét."],["Mit mutatnak János tervei a korábbi gazdájával kapcsolatban?","Keress egy példát a megbocsátásra."],["Miért fontosabb Jánosnak a hazatérés, mint az elveszett arany?","Hasonlítsd össze az anyagi és az érzelmi értéket."],["Miért viszi magával János a síron nőtt rózsát?","Mondd el, milyen emlék kapcsolódik a virághoz."],["Milyen tulajdonságot mutat János, amikor segít a fazekasnak?","Indokold, miért önzetlen a segítsége."],["Miért fontos a síp, amelyet János az óriásoktól kap?","Nevezd meg, milyen későbbi segítséget tesz lehetővé."],["Hogyan kapcsolódik a világosság visszatérése a boszorkányok sorsához?","Magyarázd meg a sötétség és a fény ellentétét."],["Miben különbözik ez a veszély a korábbi próbatételektől?","Mondd el, mi menti meg az alvó Jánost."],["Miért nem tud segíteni a halász, és hogyan talál János mégis megoldást?","Kösd össze a nehézséget a korábban kapott síppal."],["Mit jelez előre az óriás figyelmeztetése?","Mutasd meg, hogyan készíti elő a következő ének eseményeit."],["Miért nem elég az erő a harmadik kapunál?","Mutasd be, miért szükséges a találékonyság is."],["Milyen különbséget látsz Tündérország és a hétköznapi világ között?","Nevezz meg két mesei tulajdonságot."],["Hogyan teljesedik be János hűsége a történet végén?","Kapcsold össze Iluska rózsáját a mese befejezésével."]];
 function jvLessonMinutes(n,mode){
