@@ -14,7 +14,7 @@ async function runRegression(html,verses){
  ];
  for(const [from,to] of hooks){if(source.split(from).length!==2)throw Error("A játék tesztillesztése megváltozott: "+from);source=source.replace(from,to);}
  class E{
-  constructor(tag){this.tag=tag;this.children=[];this.style={};this._text="";this.disabled=false;this.isConnected=true;}
+  constructor(tag){this.tag=tag;this.children=[];this.style={};this._text="";this.disabled=false;this.isConnected=true;this.classList={add(){},toggle(){}};}
   append(...x){this.children.push(...x);}
   replaceChildren(...x){this.children=x;this._text="";}
   set textContent(s){this._text=String(s);this.children=[];}
@@ -25,7 +25,7 @@ async function runRegression(html,verses){
  const root=new E("root"),store=new Map(),localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  const document={getElementById:()=>root,createElement:t=>new E(t),hasFocus:()=>true,hidden:false,addEventListener(){},removeEventListener(){}},window={addEventListener(){},removeEventListener(){}},location={search:""},URLSearchParams=class{get(){return null}};
  const fetch=async()=>({ok:true,json:async()=>verses});
- const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice};");
+ const factory=new Function("document","window","location","localStorage","sessionStorage","URLSearchParams","fetch","probe",source+"\nreturn {setMode:m=>{level=m;saved.level=m},setSaved:x=>{saved=x},state,jvChapterStatus,jvFirstProgress,jvExpandedProgress,jvFirstReadingBank,jvReadingStations,jvFirst,jvExpanded,jvFirstQuiz,jvExpandedQuiz,jvReasoningBank,jvReasoningChallenge,jvReasoningEarned,jvReasoningCount,jvReasoningAward,jvGroups,jvLearningGate,jvFirstGame,jvExpandedGame,jvModeEvents,jvFinalState,jvFinalQuiz,jvFinalMap,jvFinalStation,jvFinalStops,jvFinalBank,jvFinalPractice,jvMem,jvMemPractice,jvMemStore,jvRhythmChoices,jvCueValid,jvAudioCuePack,jvAudioLengths,jvStanzaCounts};");
  const instance=id=>factory(document,window,location,localStorage,{getItem:()=>id},URLSearchParams,fetch,probe);
  const assert=(ok,s)=>{if(!ok)throw Error(s)};
  const app=instance("@guest"),modes=["normal","btmn","sni"];
@@ -189,7 +189,25 @@ async function runRegression(html,verses){
   assert(finalApp.jvFinalState().stops.length===9,"Dupla pecsét");
   const reload=instance("TESTFINAL");reload.setMode(mode);assert(reload.jvFinalState().done&&reload.jvFinalState().stops.length===9,"Zárókaland nem töltődött vissza");finalReloadRuns++;
  }
- return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns};
+
+ let memoriterRuns=0,audioCueRuns=0;
+ const mem=instance("TESTMEM");
+ async function settle(){for(let k=0;k<10;k++)await Promise.resolve();}
+ for(const mode of modes){mem.setMode(mode);for(let i=0;i<mem.jvMem.length;i++){
+  const [n,v]=mem.jvMem[i],lines=verses[n-1][v-1],key=n+":"+v;
+  assert(lines.length===4,"Hiányzó memoriter");
+  await mem.jvMemPractice(i,0);click("Következő próba →");await settle();
+  assert(mem.jvMemStore()[key]===1,"Olvasás nincs mentve");
+  assert(!find("button","Következő próba →"),"Korai ritmus-továbblépés");
+  for(const line of lines){const x=mem.jvRhythmChoices(line),right=x.correct?x.correct.left+" | "+x.correct.right:x.total+" szótag";click(right);click("Következő sor →");}
+  click("Következő próba →");await settle();assert(mem.jvMemStore()[key]===2,"Ritmus nincs mentve");
+  for(const line of lines){const end=line.match(/\S+$/)[0];click(end);}
+  click("Következő próba →");await settle();assert(mem.jvMemStore()[key]===3,"Sorvégek nincsenek mentve");
+  assert(!find("button","Vissza a memoriterekhez →"),"Korai önellenőrzés");click("Ellenőrzöm magam");click("Vissza a memoriterekhez →");assert(mem.jvMemStore()[key]===4,"Önellenőrzés nincs mentve");memoriterRuns++;
+ }}
+ const reloaded=instance("TESTMEM");for(const mode of modes){reloaded.setMode(mode);assert(Object.values(reloaded.jvMemStore()).filter(x=>x===4).length===mem.jvMem.length,"Memoriter nem töltődik vissza");}
+ for(let n=1;n<=27;n++){const count=verses[n-1].length,duration=mem.jvAudioLengths[n-1],times=Array.from({length:count},(_,i)=>duration*i/count);assert(mem.jvStanzaCounts[n-1]===count&&mem.jvCueValid(n,times),"Hibás időzítés-validálás");assert(!mem.jvCueValid(n,times.slice(1)),"Hiányos időzítés elfogadva");const invalid=times.slice();invalid[1]=invalid[0];assert(!mem.jvCueValid(n,invalid),"Ismételt időpont elfogadva");assert(mem.jvAudioCuePack({version:1,source:"MEK-08789",chapters:{[n]:times}}).length===1,"Érvényes csomag elutasítva");audioCueRuns++;}
+ return {quizRuns,reasonRuns,restored,otherProfile:0,gameRuns,wrongRuns,finalQuizRuns,finalStationRuns,finalReloadRuns,memoriterRuns,audioCueRuns};
 }
 
 const html=readFileSync(new URL('../irodalomkaland-5.html',import.meta.url),'utf8');
