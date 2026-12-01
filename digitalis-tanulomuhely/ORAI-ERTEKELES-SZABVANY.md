@@ -1,0 +1,32 @@
+# Digitális Tanulóműhely – kötelező órai értékelési szabvány
+
+Hatály: minden jelenlegi és új, órai munkaként kijelölhető feladat, játék, teszt, tanulási útvonal, 5–8. évfolyam magyar nyelvtan és irodalom, angol, egyéb kapcsolt tanműhelyek.
+
+## Kötelező
+- Indításkor rögzítsd az órai kötelező feladatsort és maximális pontját. Az adott korosztály és a normál/BTMN/SNI útvonal szerint legyen reálisan teljesíthető 45 (vagy ténylegesen kijelölt) perc alatt. A kötelező feladatok és az extrák ne keveredjenek.
+- A tanuló bármikor lássa az elért pontot, a teljes kijelölt maximumot, a teljesített feladatok számát, a pontszázalékot és a teljesítési arányt. A ki nem töltött feladat 0 pont, a nevező soha nem zsugorodhat.
+- Elsőre jó válasz, javított válasz, hibák, el nem kezdett feladatok, ismétlések külön rögzítendők. Feladatspecifikus részpontszabály csak előre közölve. A javítás ne hamisítsa meg az első próbát. A játékbeli XP nem osztályzat.
+- A jegyjavaslat mutassa az indoklást, az aktuális ponthatárt és a következő jegy küszöbét. Alapértelmezés a már meglévő Biblia-kaland skálája (40/60/75/90); a tanár helyi tanterv szerinti ponthatára elsőbbséget élvez. SNI/BTMN útvonalon egyéni pedagógiai értékelés és tanári felülbírálat, nem automatikusan megváltoztatott ponthatár. Nem hitelesített jegy, végső döntés a tanáré.
+- Hibás válasznál azonnali, érthető visszajelzés és újrapróbálás; helyes megoldás nélkül nincs továbblépés. Egymásra épülő mastery-állomásnál teljes előírt hibátlan kör kell; új körben friss, nem csupán átrendezett példák. Önálló számonkérés és vizsga esetén ne jelenjen meg a helyes válasz a beküldés előtt; a nem megválaszolt kérdés 0 pont.
+- Az órai munka részállapotát minden válasz után mentsd, újratöltés után folytatható legyen. Óra végén részállapot is lezárható és értékelhető. A korábbi eredmény és az extra ne íródjon felül. A tanári eredménytábla és export mutassa az elért/max pontot, százalékot, feladatmennyiséget, jegyjavaslatot, indoklást, oldalelhagyást és külön az extrákat. Használd a meglévő hitelesített tanári beküldési útvonalat; helyi mentést ne nevezd központi beküldésnek. Érzékeny SNI/BTMN státusz ne kerüljön nyilvános eredménytáblába.
+- Az oldal elrejtését és lapelhagyást lehetőség szerint duplázás nélkül számold, ne állítsd csalás bizonyítékának. Újratöltés ne törölje a számlálót.
+- Gyorsan végző, az alapot jól teljesítő tanulónak mindig legyen nehezebb, valódi gondolkodást igénylő Extra feladat: alkalmazás új helyzetben, önálló mondat/elemzés/alkotás, indoklás stb. Csak az alapküldetés végén nyíljon meg; külön pontozás és kijelzés, a kötelező maximumot és az órai jegyet nem rontja. A szükséges tanári kézi értékelést jelezni kell.
+
+## Műszaki szerződés
+A közös orai-ertekeles.js DTMClasswork.evaluate és panel függvényeihez a tényleges feladatsor számait kell átadni. A modul puszta betöltése nem integráció. A kézi, szabad szöveges feladatokhoz tényleges értékelő rubrika kell; nem pontozható automatikusan pusztán kulcsszóra.
+
+## Átvételi tesztek
+1. 0/100 = 0%, 2 × 20 feladat / 5 × 20 = 40%, további 7 pont = 47%; nem 100%.
+2. 19/20 hibátlan követelményű kör nem nyitja a következő állomást. 20/20 nyitja.
+3. Ismétlésben eltérő feladatok; újratöltés után nincs pontduplázás vagy hibalenullázás.
+4. Extra pontja külön jelenik meg, nem változik a kötelező pont és maximum.
+5. A tanári kimutatás részben befejezett órai munkát is megmutatja; csak igazoltan működő központi mentés nevezhető beküldöttnek.
+6. Teszteld mindhárom útvonalon; meglévő tanári szerkesztés, tartalom, hanganyag, linkek és adatvédelem nem sérülhetnek.
+
+## Első migráció
+- Mondatmentő: élő pont és jegyjavaslat, extra elkülönítés, oldalelhagyás.
+- Biblia-kaland: élő pont, jegyindoklás, külön alkotó extrák (kézi értékelés).
+- Angolapp 7/3: közös értékelés, részpont, külön írásos extra.
+- További oldalak, feladatbankok és központi beküldések: feladatonként ellenőrizendők, nem tekinthetők automatikusan késznek.
+
+Minden későbbi fejlesztésnél ezt a fájlt kell követni. A változtatásokat valódi commitokkal és ellenőrzési eredményekkel dokumentáld.
