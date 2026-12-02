@@ -68,3 +68,13 @@ A Mondatmentő és Biblia-kaland korábbi migrációját külön újra kell tesz
 | B2 | Mondatgyakorlás (sentences) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
 
 [Alapmigráció](https://github.com/lajkogabor1968/magyar-orosz/commit/fd4972f38ddb95c75ecde30cb9280af7d24b99e3); [kiegészítés](https://github.com/lajkogabor1968/magyar-orosz/commit/8605a35f984be8553afa93812052612c403c9b71). 14/14 tiszta függvényteszt: hét alap ponthatár, egyedi ponthatár, hibás ponthatár, hibás válasz zár és extra tiltás, JSON visszaolvasás, helyes válasz és extra nyitás, extra függetlenség, lezárt kör tiltása. Szintaxis sikeres. Nem DOM vagy böngészős teszt. A napi A1 szó- és mondatútvonal külön ellenőrizendő, valamint minden egyéb lecke és kulturális tudáspróba. A védett vizsga érintetlen. Nem teljes átvétel.
+
+## Bibliai kalandtúra – 5. évfolyam (2026-12-02)
+
+| Útvonal | Kötelező maximum | Állapot |
+|---|---:|---|
+| Normál | 20 | Forrásban ellenőrzött helyi értékelés, böngészős átvétel nyitott |
+| BTMN | 15 | Ugyanaz, egyedi átvétel nyitott |
+| SNI | 10 | Ugyanaz, egyedi átvétel nyitott |
+
+[biblia-kaland-5.html javítás](https://github.com/lajkogabor1968/abece-kaland/commit/d6f96c20a1d0ef7deafaa888afa52e1144b1b8e3): javított válasz és próbálkozásszám mentése, extra rubrika legfeljebb 6 pont. 4/4 extra függvényteszt (többlet rubrikatétel, tiltott fázis, üres válasz, JSON visszaolvasás), inline JS szintaxis sikeres. A javítási UI és tényleges újratöltés, egyedi ponthatár, időigény, friss bank és három mód böngészős tesztje nyitott. Korábbi eredmények sessionStorage-ban; nem központi mentés. A régi munkamenetek hiányzó próbálkozásszáma nem rekonstruálható.
