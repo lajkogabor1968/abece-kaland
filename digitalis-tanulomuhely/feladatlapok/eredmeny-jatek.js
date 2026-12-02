@@ -21,21 +21,13 @@ function nkBeginLeave(panel,initial=0,onChange=()=>{}){
   document.addEventListener('visibilitychange',update);window.addEventListener('blur',update);window.addEventListener('focus',update);
   return tracker;
 }
+// Próbaüzem: kizárólag helyi, személyes tanári ellenőrzés.
 function nkSendPanel(parent,lessonNo,activity,score,total,pageLeaves=null){
   const box=document.createElement('section');box.className='study-note';
-  const title=document.createElement('h3');title.textContent='Eredmény elküldése a tanárnak';box.append(title);const leaves=document.createElement('p');leaves.textContent='Oldalelhagyások: '+(Number.isInteger(pageLeaves)?pageLeaves:'nem mért');box.append(leaves);
-  const info=document.createElement('p');info.textContent='Csak akkor küldd el, ha a tanárod kéri. Add meg a neved vagy a tanártól kapott azonosítót és az osztályodat. Az eredmény önálló gyakorlási adat, nem hitelesített dolgozatjegy.';box.append(info);
-  const form=document.createElement('form');const fields={};
-  for(const [id,label,max] of [['student_label','Név vagy tanulói azonosító',80],['class_label','Osztály',20]]){
-    const l=document.createElement('label');l.textContent=label;const x=document.createElement('input');x.required=true;x.maxLength=max;x.autocomplete='off';x.style.cssText='display:block;width:100%;font:inherit;padding:8px;margin:4px 0 10px';l.append(x);form.append(l);fields[id]=x;
-  }
-  const send=document.createElement('button');send.type='submit';send.textContent='Eredmény beküldése';const status=document.createElement('p');status.setAttribute('role','status');form.append(send,status);box.append(form);parent.append(box);
-  const id=crypto.randomUUID();let busy=false,sent=false;
-  form.onsubmit=async ev=>{ev.preventDefault();if(busy||sent)return;const student_label=fields.student_label.value.trim(),class_label=fields.class_label.value.trim();if(!student_label||!class_label){status.textContent='Mindkét mezőt töltsd ki!';return;}busy=true;send.disabled=true;Object.values(fields).forEach(x=>x.disabled=true);status.textContent='Beküldés…';
-    try{const res=await fetch(nkCloudApi+'/rest/v1/nyelvtan5_results',{method:'POST',headers:{apikey:nkCloudKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,student_label,class_label,lesson_no:lessonNo,activity,score,total,page_leaves:Number.isInteger(pageLeaves)?pageLeaves:null})});if(!res.ok){if(res.status===409){status.textContent='Ez a beküldési azonosító már szerepel az adatbázisban. Kérd a tanárt, hogy ellenőrizze.';sent=true;return;}throw Error('HTTP '+res.status);}sent=true;status.textContent='Az eredmény megérkezett a központi eredménytáblába.';send.textContent='Elküldve';}
-    catch(err){status.textContent='Nem sikerült igazolni a beküldést. A pontszámod továbbra is látható. Próbáld újra!';}
-    finally{busy=false;if(!sent){send.disabled=false;Object.values(fields).forEach(x=>x.disabled=false);}}
-  };
+  const title=document.createElement('h3');title.textContent='Órai munka eredménye';box.append(title);
+  const info=document.createElement('p');info.textContent='Pontszám: '+score+' / '+total+' · '+(total>0?Math.round(score/total*100):0)+'%';box.append(info);
+  const leaves=document.createElement('p');leaves.textContent='Oldalelhagyások: '+(Number.isInteger(pageLeaves)?pageLeaves:'nem mért');box.append(leaves);
+  const note=document.createElement('p');note.textContent='Mutasd meg az eredményedet a tanárodnak a tableten! Nem kell adatot megadnod vagy beküldened.';box.append(note);parent.append(box);
 }
 // Real manipulative games: sorting, sequencing and construction. No timers; first attempt scored.
 const nkGames={
