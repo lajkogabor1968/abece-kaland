@@ -33,3 +33,6 @@ Tantárgy és évfolyam → lecke → cél és tananyag → gyakorlás → órai
 - A forrás és a commit dokumentált? A nem tesztelt funkció nem nevezhető késznek.
 
 A szabvány elfogadása nem jelenti automatikusan a meglévő alkalmazások megfelelőségét; azt feladatonként kell igazolni.
+
+## Kötelező tananyag minden tanulófeladathoz
+Minden lecke, gyakorlófeladat és tanulójáték tartalmazzon jól látható Elsajátítandó tananyag blokkot: rövid szaktárgyi vázlatot, részletes korosztályi magyarázatot, konkrét példákat és lépésenként kidolgozott mintafeladatokat. A tananyag gyakorlás közben is megnyitható legyen a részállapot elvesztése nélkül. SNI módban apró lépések, egyszerű utasítások, sok példa és ismétlés; BTMN módban kérhető segítség és fokozatos nehezítés; normál módban önálló alkalmazás. A munkafüzetben elegendő a kapcsolódó tananyag könnyen elérhető, célzott összefoglalója; ne kelljen másik alkalmazásban keresni. A védett önálló számonkérések segítségnyújtási szabályai változatlanok. Átvételkor ellenőrizendő, hogy minden számon kért fogalom előzetesen tanulható, és a súgó megnyitása nem törli a pontokat vagy a haladást.
