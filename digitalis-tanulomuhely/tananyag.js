@@ -315,7 +315,7 @@ function addIro5Dashboard(){
   function update(){const u=new URL('irodalomkaland-5.html',location.href);u.searchParams.set('kuldetes',type);u.searchParams.set('ora',String(n));u.searchParams.set('feladat',kind.value);field.value=u.href;open.href=u.href;msg.textContent='';}
   kind.onchange=update;copy.onclick=async()=>{try{await navigator.clipboard.writeText(field.value);msg.textContent='A link másolva.';}catch(e){field.focus();field.select();msg.textContent='A link kijelölve; másold a vágólapra.';}};
   close.onclick=()=>{missionBox.hidden=true;missionBox.replaceChildren();};
-  missionBox.append(kind,field,copy,open,close,msg,el('p','Ez megosztható tanulási ajánlás. Nyilvántartott tudáspróbához használd az alábbi külön mentést.'));iro5MissionCreate(missionBox,type,n,title,cls.value.trim(),student.value.trim().toUpperCase());
+  missionBox.append(kind,field,copy,open,close,msg,el('p','Próbaüzem: a link kód és adatmegadás nélkül nyílik meg, az eredményt a tanuló személyesen mutatja meg.'));
   update();missionBox.scrollIntoView({block:'nearest'});
  }
  const manual=el('button','Küldetés kijelölése eredmény nélkül');manual.type='button';controls.append(manual);
