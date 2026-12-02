@@ -166,6 +166,14 @@ function nkRunGame(i,practiceOnly=false,loaded=false,previewOnly=false){
  else if(reviewCount)e(panel,'p','Szócska néhány korábbi nehéz példát is visszahozott.');
  const meter=e(panel,'div','');meter.className='nk-game-meter';const tally=e(meter,'strong','');const bar=e(meter,'progress','');bar.max=rounds.length;bar.value=0;bar.setAttribute('aria-label','Teljesített küldetések');
  const assessment=e(panel,'div','');assessment.setAttribute('aria-live','polite');const area=e(panel,'div','');let pos=restored?.outcomes.length||0;const outcomes=restored?.outcomes||[],wrong=restored?.wrong||[];let saved=!!restored?.recorded,pending=restored?.pending||null;pageLeaves=restored?.leaves||0;function persist(){if(persistent)try{sessionStorage.setItem(storageKey,JSON.stringify({signature:JSON.stringify(cfg.rounds),rounds,outcomes,wrong,pending,leaves:pageLeaves,recorded:saved}));}catch(e){}}tracker=practiceOnly||previewOnly||outcomes.length===rounds.length?null:nkBeginLeave(panel,pageLeaves,n=>{pageLeaves=n;persist();});persist();function assess(){const points=nkGameFirstScore(outcomes);if(rounds.length&&globalThis.DTMClasswork)DTMClasswork.panel(assessment,DTMClasswork.evaluate({earned:points,max:rounds.length,done:outcomes.length,total:rounds.length,leaves:pageLeaves}));}assess();
+ if(!practiceOnly&&!previewOnly){
+  b(panel,'Órai részállapot mentése (helyi fájl)',()=>{
+   const m=DTMClasswork.evaluate({earned:nkGameFirstScore(outcomes),max:rounds.length,done:outcomes.length,total:rounds.length,leaves:pageLeaves});
+   const report={lesson:i+1,activity:'jatek',status:outcomes.length===rounds.length?'befejezett':'részleges',earned:m.earned,max:m.max,done:m.done,total:m.total,percent:m.percent,grade:m.grade,reason:m.reason,leaves:m.leaves,createdAt:new Date().toISOString()};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='nyelvtan5-ora-'+(i+1)+'-eredmeny.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  e(panel,'small','A részállapot fájlja helyi mentés, nem központi beküldés. Az oldalelhagyás nem bizonyít csalást.');
+ }
  const bins=cfg.kind==='sort'?e(panel,'div',''):null;const binRows=[],targetButtons=[];
  let activeChoice=null;
  if(bins){bins.className='nk-game-bins';e(bins,'h3',scene==='rescue'?'Hangrendi menedékhelyek':'A megtöltött csoportok');const grid=e(bins,'div','');grid.className='nk-game-targets';cfg.groups.forEach((g,j)=>{const tray=e(grid,'div','');tray.className='nk-game-bin';const button=b(tray,(scene==='rescue'?['🏡 ','🛖 ','🏕️ '][j]:'')+g,()=>{if(activeChoice)activeChoice(j)});button.className='nk-bin-button';targetButtons.push(button);binRows.push(e(tray,'div',''));});}
