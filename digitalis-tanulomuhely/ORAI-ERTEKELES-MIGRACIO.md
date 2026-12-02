@@ -44,3 +44,12 @@ A Mondatmentő és Biblia-kaland korábbi migrációját külön újra kell tesz
 - app.js: [korábbi értékelési bővítés](https://github.com/lajkogabor1968/angolapp-8/commit/6238d1c431a4d0d8ba0563abb8d16ef3afbd1e30), [továbbjutási zár](https://github.com/lajkogabor1968/angolapp-8/commit/93dcfc2f63f13978bfc371ddabb4383b7e8335f5). A megoldatlan és lezárt állapotból a közös továbbgomb nem léptethet; teljesen megoldott lezárt körben is elérhető az extra, ha legalább 75% az alap.
 - 14/14 tiszta függvényteszt: 7 alap ponthatár, JSON állapot-visszaolvasás hibás próbával, részpont, egyszeri továbbjutás, ismételt továbbjutás tiltása, extra elkülönítés, lezárt kör tiltása, egyedi ponthatár. Szintaxis sikeres. Nem böngészős teszt.
 - Egyedi átvétel nyitott: 1A, 1B, 1C, 1D munkafüzet; szókincs, olvasás, hallásértés, nyelvtan és egyéb közös motoros gyakorlók. Mindhárom útvonal tényleges UI-tesztje, tananyag teljessége, archivált eredmény megnyitása és feladatonkénti leltár szükséges. Nem teljes átvétel.
+
+## Angolapp 7 – irányított 3C és 3D (2026-12-02)
+
+| Útvonal | Módosítás | Nyitott átvétel |
+|---|---|---|
+| 3C Thomas Edison | Rögzített maximum, mentett próbák, egyedi ponthatár első válasz előtt, külön 4 pontos alkotó extra | Böngésző, három mód, archiválás, ismétlés friss példákkal |
+| 3D Looking back | Ugyanaz a közös motor, külön hétvégi kommunikációs extra | Böngésző, három mód, archiválás, ismétlés friss példákkal |
+
+[Commit](https://github.com/lajkogabor1968/angolapp-7/commit/3e177e2a88ea8038a990ef50f956828a500584e9). Szintaxis sikeres; 10/10 függvényteszt: 7 alap ponthatár, hibás válasz zár, JSON visszaolvasás és egyszeri továbbjutás, egyedi ponthatár részponttal. Extra pont nem része az értékelő képletnek. A tananyag és védett vizsga érintetlen. Nem teljes átvétel.
