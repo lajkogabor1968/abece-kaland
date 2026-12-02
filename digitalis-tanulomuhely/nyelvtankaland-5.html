@@ -235,7 +235,7 @@ function nkContextGuide(){
  panel.dataset.context=key;panel.hidden=false;panel.replaceChildren();
  const details=e(panel,'details','');e(details,'summary','🦊 Szócska ajánlata – '+(i===null?'válassz indulási pontot':(i+1)+'. '+topics[i]));
  const body=e(details,'div','');body.className='nk-context-body';
- const intro=e(body,'div','');intro.className='nk-intro';nkMascot(intro);e(intro,'p',i===null?'Válaszd ki, hol tartotok az iskolában!':'Ehhez a témához innen kapcsolódhatsz be a vadászösvénybe. Ha már elkezdtél egy feladatot, előbb fejezd be!');
+ const intro=e(body,'div','');intro.className='nk-intro';nkMascot(intro);e(intro,'p',i===null?'Válaszd ki, hol tartotok az iskolában!':'Ehhez a témához innen kapcsolódhatsz be a vadászösvénybe. Ha már elkezdtél egy feladatot, előbb fejezd be!');e(body,'p','Haladj tovább Szócskával a vadászösvényen!');
  if(i!==null)b(body,'Megnyitom a kapcsolódó leckét',()=>lesson(i));
  nkStartChooser(body,group!==undefined?Number(group):null,i);
 }
