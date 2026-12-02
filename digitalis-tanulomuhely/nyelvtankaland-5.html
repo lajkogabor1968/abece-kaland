@@ -424,7 +424,7 @@ function selfTest(i,kind='full',retry=null){
    const newBadges=full?nkBadges(nkProgress(nkRoute())).filter(a=>a.earned&&!initialBadges.has(a.id)):[];
    nkShowResult(area,i,score,qs.length,quick||practice,repeat,newBadges,previous);
    if(practice||full)e(area,'p',nkGameGateOpen(i)?'🔓 A lecke játékát megnyitottad!':'🔒 A játékhoz még gyakorolj: legalább 80% szükséges.').className='nk-tip';
-   if(full){const send=e(area,'details','');send.className='nk-guided-options';e(send,'summary','Eredmény elküldése a tanárnak');nkSendPanel(send,i+1,'tudasproba',score,qs.length,pageLeaves);}
+   if(full){const send=e(area,'section','');send.className='nk-guided-options';nkSendPanel(send,i+1,'tudasproba',score,qs.length,pageLeaves);}
    if(errors.length){
     const review=e(area,'details','');review.className='nk-guided-options';e(review,'summary','Hibáim megtekintése');e(review,'h3','Gyakorolj tovább! · '+errors.length+' ismétlendő kérdés');
     e(review,'p','Szócska tippje: először nézd meg a helyes megoldásokat, majd próbáld meg újra csak ezeket a feladatokat.');
