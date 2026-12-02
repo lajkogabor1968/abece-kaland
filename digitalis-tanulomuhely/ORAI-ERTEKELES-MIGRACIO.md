@@ -53,3 +53,18 @@ A Mondatmentő és Biblia-kaland korábbi migrációját külön újra kell tesz
 | 3D Looking back | Ugyanaz a közös motor, külön hétvégi kommunikációs extra | Böngésző, három mód, archiválás, ismétlés friss példákkal |
 
 [Commit](https://github.com/lajkogabor1968/angolapp-7/commit/3e177e2a88ea8038a990ef50f956828a500584e9). Szintaxis sikeres; 10/10 függvényteszt: 7 alap ponthatár, hibás válasz zár, JSON visszaolvasás és egyszeri továbbjutás, egyedi ponthatár részponttal. Extra pont nem része az értékelő képletnek. A tananyag és védett vizsga érintetlen. Nem teljes átvétel.
+
+## Magyar–orosz Tanműhely – közös gyakorlók (2026-12-02)
+
+| Szint | Feladatmotor | Állapot | Nyitott átvétel |
+|---|---|---|---|
+| A1 | Szógyakorlás (quiz) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| A1 | Mondatgyakorlás (sentences) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| A2 | Szógyakorlás (quiz) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| A2 | Mondatgyakorlás (sentences) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| B1 | Szógyakorlás (quiz) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| B1 | Mondatgyakorlás (sentences) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| B2 | Szógyakorlás (quiz) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+| B2 | Mondatgyakorlás (sentences) | Rögzített kör, helyi mentés, javítási zár, egyedi ponthatár, kétnyelvű tananyag, külön 4 pontos kézi extra | Egyedi böngészős teszt, differenciálás, archiválás, friss bank |
+
+[Alapmigráció](https://github.com/lajkogabor1968/magyar-orosz/commit/fd4972f38ddb95c75ecde30cb9280af7d24b99e3); [kiegészítés](https://github.com/lajkogabor1968/magyar-orosz/commit/8605a35f984be8553afa93812052612c403c9b71). 14/14 tiszta függvényteszt: hét alap ponthatár, egyedi ponthatár, hibás ponthatár, hibás válasz zár és extra tiltás, JSON visszaolvasás, helyes válasz és extra nyitás, extra függetlenség, lezárt kör tiltása. Szintaxis sikeres. Nem DOM vagy böngészős teszt. A napi A1 szó- és mondatútvonal külön ellenőrizendő, valamint minden egyéb lecke és kulturális tudáspróba. A védett vizsga érintetlen. Nem teljes átvétel.
