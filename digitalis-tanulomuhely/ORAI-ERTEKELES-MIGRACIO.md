@@ -33,3 +33,9 @@ Közös motor: [helyi részállapot-export](https://github.com/lajkogabor1968/ab
 | idiom-adventure | Leltár hátravan |
 
 A Mondatmentő és Biblia-kaland korábbi migrációját külön újra kell tesztelni. Egyetlen sor sem tekinthető teljesen átvettnek.
+
+## Hetedikes nyelvtan – Állítmány-akció (2026-12-02)
+
+- `allitmany-akcio.html`: 24/16/16 kötelező próba, 80-as bank, anonim helyi útvonal, rögzített nevező, mentett próbálkozás és megoldási zár; [alapmigráció](https://github.com/lajkogabor1968/abece-kaland/commit/98140fb6f8f7c6041609b2076e923f6cfe35f31b).
+- [Kiegészítés](https://github.com/lajkogabor1968/abece-kaland/commit/dc04c76722cc62df924bc8df5bbd69bca14b4518): közös teljes értékelőpanel, induláskor megadható ponthatárok, három mentett önálló extra, 6 külön kézi pont. Extra csak teljesített alap és legalább 75% esetén. Nem hitelesített helyi értékelés.
+- Teszt: JavaScript szintaxis sikeres, közös értékelő 8/8 (7 alapérték extra mellett, 1 egyedi ponthatár). Böngészős újratöltés, hibás válasz utáni zár, extra UI és tanórai időigény még nem tesztelt; ismétlés friss bankból és lezárt eredmények archiválása még ellenőrizendő. Nem teljes átvétel.
