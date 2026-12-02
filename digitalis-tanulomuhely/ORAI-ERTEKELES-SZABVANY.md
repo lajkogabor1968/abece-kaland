@@ -2,6 +2,10 @@
 
 Hatály: minden jelenlegi és új, órai munkaként kijelölhető feladat, játék, teszt, tanulási útvonal, 5–8. évfolyam magyar nyelvtan és irodalom, angol, egyéb kapcsolt tanműhelyek.
 
+## Kötelező próbaüzem (visszavonásig)
+- A nyilvános tanulói útvonal kód, név, osztály és bejelentkezés nélkül indítható. A normál mód alapértelmezett, a differenciált mód választható. A tanuló a tablet helyi eredményképernyőjét mutatja meg a tanárnak; személyes adatot ne kérj és ne küldj. A helyi export opcionális, nem központi beküldés.
+- Ez a szabály elsőbbséget élvez a lentebb szereplő beküldési előírásokkal szemben a próbaüzemben. A védett vizsga és tanári adminisztráció jogosultságait, a szerveroldali ellenőrzést és a korábbi adatokat változatlanul kell megőrizni. A védett vizsga helyett külön nyilvános helyi tudáspróba használható.
+
 ## Kötelező
 - Indításkor rögzítsd az órai kötelező feladatsort és maximális pontját. Az adott korosztály és a normál/BTMN/SNI útvonal szerint legyen reálisan teljesíthető 45 (vagy ténylegesen kijelölt) perc alatt. A kötelező feladatok és az extrák ne keveredjenek.
 - A tanuló bármikor lássa az elért pontot, a teljes kijelölt maximumot, a teljesített feladatok számát, a pontszázalékot és a teljesítési arányt. A ki nem töltött feladat 0 pont, a nevező soha nem zsugorodhat.
