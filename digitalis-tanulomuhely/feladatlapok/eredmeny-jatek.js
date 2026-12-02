@@ -163,7 +163,7 @@ function nkRunGame(i,practiceOnly=false,loaded=false,previewOnly=false){
  if(practiceOnly)e(panel,'p','Célzott ismétlés: a korábbi hibákból és új példákból. Nem írja át a tanárnak küldhető játékpontszámot.');
  else if(reviewCount)e(panel,'p','Szócska néhány korábbi nehéz példát is visszahozott.');
  const meter=e(panel,'div','');meter.className='nk-game-meter';const tally=e(meter,'strong','');const bar=e(meter,'progress','');bar.max=rounds.length;bar.value=0;bar.setAttribute('aria-label','Teljesített küldetések');
- const area=e(panel,'div','');let pos=0;const outcomes=[],wrong=[];let saved=false;
+ const assessment=e(panel,'div','');assessment.setAttribute('aria-live','polite');const area=e(panel,'div','');let pos=0;const outcomes=[],wrong=[];let saved=false;function assess(){const points=nkGameFirstScore(outcomes);if(rounds.length&&globalThis.DTMClasswork)DTMClasswork.panel(assessment,DTMClasswork.evaluate({earned:points,max:rounds.length,done:outcomes.length,total:rounds.length}));}assess();
  const bins=cfg.kind==='sort'?e(panel,'div',''):null;const binRows=[],targetButtons=[];
  let activeChoice=null;
  if(bins){bins.className='nk-game-bins';e(bins,'h3',scene==='rescue'?'Hangrendi menedékhelyek':'A megtöltött csoportok');const grid=e(bins,'div','');grid.className='nk-game-targets';cfg.groups.forEach((g,j)=>{const tray=e(grid,'div','');tray.className='nk-game-bin';const button=b(tray,(scene==='rescue'?['🏡 ','🛖 ','🏕️ '][j]:'')+g,()=>{if(activeChoice)activeChoice(j)});button.className='nk-bin-button';targetButtons.push(button);binRows.push(e(tray,'div',''));});}
@@ -178,7 +178,7 @@ function nkRunGame(i,practiceOnly=false,loaded=false,previewOnly=false){
    if(finished)return false;
    if(!attempted){attempted=true;firstCorrect=ok;if(!ok)wrong.push([q[0],correct]);}
    if(!ok){if(typeof nkFoxReact==='function')nkFoxReact(panel,'thinking','Gondold át újra a megoldást!');mistakes++;status.textContent=scene==='rescue'?'🦊 Figyeld meg a szó magánhangzóit, majd válassz újra!':scene==='train'?'🦊 Nézd át a betűrendet! A vagonokat újra rendezheted.':'🦊 Ellenőrizd a megoldást, és próbáld újra!';if(mistakes>=2)status.textContent+=' Segítség: '+correct;status.className='nk-game-status retry';return false;}
-   finished=true;if(typeof nkFoxReact==='function')nkFoxReact(panel,'happy','Sikerült!');outcomes.push(firstCorrect);activeChoice=null;targetButtons.forEach(x=>x.disabled=true);
+   finished=true;if(typeof nkFoxReact==='function')nkFoxReact(panel,'happy','Sikerült!');outcomes.push(firstCorrect);assess();activeChoice=null;targetButtons.forEach(x=>x.disabled=true);
    status.textContent='✓ '+(firstCorrect?'Elsőre sikerült! ':'Kijavítottad, ügyes vagy! ')+correct;status.className='nk-game-status success';
    bar.value=pos+1;tally.textContent=(pos+1)+' / '+rounds.length+' teljesített küldetés';
    if(pos===rounds.length-1&&tracker)pageLeaves=tracker.stop();
