@@ -424,7 +424,7 @@ function selfTest(i,kind='full',retry=null){
    const newBadges=full?nkBadges(nkProgress(nkRoute())).filter(a=>a.earned&&!initialBadges.has(a.id)):[];
    nkShowResult(area,i,score,qs.length,quick||practice,repeat,newBadges,previous);
    if(practice||full)e(area,'p',nkGameGateOpen(i)?'🔓 A lecke játékát megnyitottad!':'🔒 A játékhoz még gyakorolj: legalább 80% szükséges.').className='nk-tip';
-   if(full){const send=e(area,'section','');send.className='nk-guided-options';nkSendPanel(send,i+1,'tudasproba',score,qs.length,pageLeaves);}
+   if(full){const send=e(area,'section','');send.className='nk-guided-options';e(send,'p','Oldalelhagyások: '+(pageLeaves??0));e(send,'p','Mutasd meg ezt az eredményt a tanárodnak!');}
    if(errors.length){
     const review=e(area,'details','');review.className='nk-guided-options';e(review,'summary','Hibáim megtekintése');e(review,'h3','Gyakorolj tovább! · '+errors.length+' ismétlendő kérdés');
     e(review,'p','Szócska tippje: először nézd meg a helyes megoldásokat, majd próbáld meg újra csak ezeket a feladatokat.');
@@ -436,7 +436,7 @@ function selfTest(i,kind='full',retry=null){
    return;
   }
   const q=qs[n];const progress=e(area,'div','');progress.className='nk-quiz-progress';e(progress,'span',(n+1)+' / '+qs.length+'. kérdés');const completed=e(progress,'span','');completed.className='nk-visual-only-hidden';
-  const pr=e(area,'progress','');pr.max=qs.length;pr.value=n;pr.setAttribute('aria-label','Megválaszolt kérdések');
+  const partial=e(area,'p','Eddigi eredmény: '+score+' / '+qs.length+' pont · '+Math.round(100*score/qs.length)+'% · '+n+' megválaszolt kérdés');partial.setAttribute('role','status');const pr=e(area,'progress','');pr.max=qs.length;pr.value=n;pr.setAttribute('aria-label','Megválaszolt kérdések');
   const dots=e(area,'div','');dots.className='nk-question-dots';dots.hidden=true;dots.setAttribute('aria-hidden','true');
   for(let j=0;j<qs.length;j++){const state=outcomes[j],dot=e(dots,'span',state===true?'✓':state===false?'↻':String(j+1));dot.className='nk-question-dot'+(state===true?' correct':state===false?' incorrect':j===n?' active':'');}
   const card=e(area,'div','');card.className='nk-question-card';const heading=e(card,'h3',q[0]);heading.tabIndex=-1;if(moveFocus)heading.focus();
@@ -447,7 +447,7 @@ function selfTest(i,kind='full',retry=null){
    if(answered)return;answered=true;
    const ok=!unknown&&option===q[1];if(ok)score++;else errors.push({q,answer:unknown?'Nem tudom':option});
    outcomes.push(ok);buttons.forEach(({node,value,isUnknown,mark})=>{node.disabled=true;if(!isUnknown&&value===q[1]){node.classList.add('nk-correct');mark.textContent='✓';}else if(node===button){node.classList.add('nk-incorrect');mark.textContent='↻';}});
-   n++;pr.value=n;completed.textContent=n+' megválaszolva';const dot=dots.children[n-1];if(dot){dot.className='nk-question-dot '+(ok?'correct':'incorrect');dot.textContent=ok?'✓':'↻';}
+   n++;pr.value=n;completed.textContent=n+' megválaszolva';partial.textContent='Eddigi eredmény: '+score+' / '+qs.length+' pont · '+Math.round(100*score/qs.length)+'% · '+n+' megválaszolt kérdés';const dot=dots.children[n-1];if(dot){dot.className='nk-question-dot '+(ok?'correct':'incorrect');dot.textContent=ok?'✓':'↻';}
    if(n===qs.length&&tracker)pageLeaves=tracker.stop();
    feedback.hidden=false;if(!ok)feedback.classList.add('incorrect');nkFoxReact(p,ok?'happy':'thinking',ok?'Helyes, szép munka!':'Gondold át a helyes megoldást!');
    const announce=e(feedback,'div','');announce.setAttribute('role','status');e(announce,'strong',ok?'✓ Helyes! Szép munka!':unknown?'Semmi gond, ebből is tanulhatsz!':'Most ezt jegyezd meg!');if(!ok)e(announce,'p','Helyes válasz: '+q[1]);
@@ -556,7 +556,7 @@ if(nkIncoming.get('kuldetes')==='mondatmento'){nkMondatMentor();return;}
 if(nkMission){
  current=nkMission.i;const routeData=nkRoute();routeData.startLesson=current;routeData.lastLesson=current;delete routeData.guided;nkSave();const p=e(root,'section','');nkColors(p,nkTheme(current));const welcome=e(p,'div','');welcome.className='nk-intro';nkMascot(welcome);const copy=e(welcome,'div','');e(copy,'strong','Nyelvtani küldetés');e(copy,'p','A megosztott küldetésed készen áll!');
  e(p,'h2',nkMission.activity==='jatek'?nkGames[current+1].title:topics[current]);e(p,'p',nkMission.activity==='jatek'?'Nyelvtani játék – a hibákat javítsd ki!':nkMission.activity==='tudasproba'?'Önálló tudáspróba – az első válasz számít.':nkMission.activity==='gyakorlas'?'Gyakorlófeladatok – készülj fel a játékra!':'Tanuld meg a leckét, majd gyakorolj!');
- e(p,'p','A tanulási út fent módosítható. A teljes játék vagy tudáspróba végén küldd el az eredményt, ha a tanárod kéri.');
+ e(p,'p','A tanulási út fent módosítható. A játék vagy tudáspróba eredményét mutasd meg a tanárodnak a tableten.');
  const start=b(p,'Küldetés indítása →',()=>{if(nkMission.activity==='jatek')nkOpenGatedGame(nkMission.i);else if(nkMission.activity==='tudasproba')selfTest(nkMission.i);else if(nkMission.activity==='gyakorlas')selfTest(nkMission.i,'practice');else lesson(nkMission.i);});start.className='nk-continue';b(p,'Először átismétlem a leckét',()=>lesson(nkMission.i));b(p,'Kalandtérkép',map);
  mode.onchange=()=>{document.body.className=mode.value;if(p.isConnected)return;current<0?map():lesson(current);};
 }else{map();}
