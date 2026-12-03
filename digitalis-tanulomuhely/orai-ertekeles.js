@@ -6,6 +6,8 @@
  function evaluate({earned,max,done,total,extraEarned=0,extraMax=0,leaves=null,thresholds=defaults}){
   if(!Number.isFinite(max)||max<=0||!Number.isFinite(earned)||earned<0||earned>max)throw new Error('Érvénytelen pontszám');
   if(!Number.isInteger(total)||total<1||!Number.isInteger(done)||done<0||done>total)throw new Error('Érvénytelen feladatmennyiség');
+  if(!Number.isFinite(extraMax)||extraMax<0||!Number.isFinite(extraEarned)||extraEarned<0||extraEarned>extraMax)throw new Error('Érvénytelen extra pontszám');
+  if(leaves!==null&&(!Number.isInteger(leaves)||leaves<0))throw new Error('Érvénytelen oldalelhagyás');
   const limits=rubric(thresholds),pct=100*earned/max,grade=limits.reduce((n,x,i)=>pct>=x?i+1:n,1),min=limits[grade-1],next=grade<5?limits[grade]:null;
   const names=['elégtelen','elégséges','közepes','jó','jeles'];
   const percentText=Number.isInteger(pct)?String(pct):String(Math.floor(pct*100)/100).replace('.',',');
