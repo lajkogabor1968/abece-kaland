@@ -6,8 +6,18 @@ async function palLoad(){if(!palTexts){const a=await Promise.all(['pal-utcai-1-5
 function palProgress(){const t=state();return t.palMastery||(t.palMastery={});}
 function palReady(){return palMeta.every((_,i)=>Number(palProgress()[i])>=80);}
 function palLink(p){const a=el(p,'a','🎧 Eredeti hangoskönyv – MEK','audio-link');a.href=palAudioUrl;a.target='_blank';a.rel='noopener noreferrer';}
-function palMenu(){const p=screen('A Pál utcai fiúk – a grund hősei',()=>chapter(6));el(p,'div','🏘️','pal-banner');el(p,'p','Ismerd meg a fiúk történetét, és szerezd meg a tíz grundpecsétet!');const done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length;el(p,'p',done+' / 10 tudáspecsét','small');palLink(p);const b=btn(p,palReady()?'🛡️ Megvédem a saját grundomat!':'🔒 Grundvédelem – '+done+'/10 pecsét',()=>{if(palReady())grundStart();},'primary');b.disabled=!palReady();btn(p,'🏘️ Grundműhely – saját pálya és stratégiai játék',grundDesignMenu,'primary');btn(p,'🔐 A grund titkai – szabadulószoba',palEscapeMenu,'primary');btn(p,'🏙️ Budapest 1889 – helyszínek és életmód',palHistoryMenu,'primary');btn(p,'🏆 Nagy összefoglaló tudáspróba – 60 feladat',palFinalMenu,'primary');btn(p,'📖 Képes történetkönyv – 10 jelenet',palPictureBookMenu,'primary');btn(p,'👥 Szereplőgaléria – 39 nyom',palGalleryMenu,'primary');palMeta.forEach((x,i)=>btn(p,(i+1)+'. fejezet · '+x[0]+(palProgress()[i]>=80?' ✓':''),()=>palChapter(i)));}
-function palChapter(i){const m=palMeta[i],p=screen((i+1)+'. fejezet – '+m[0],palMenu);el(p,'p','Olvass vagy hallgass bele a fejezetbe, majd fedezd fel a történet értelmét!');palLink(p);btn(p,'📖 10–15 perces olvasási küldetések',()=>palBlockMenu(i),'primary');btn(p,'Teljes fejezet folyamatos olvasása',()=>palRead(i),'back');btn(p,'🔑 Szómagyarázatok',()=>palGloss(i,0));btn(p,'A fejezet röviden',()=>palSummary(i));}
+function palMenu(){
+ const p=screen('A Pál utcai fiúk',home),done=palMeta.filter((_,i)=>Number(palProgress()[i])>=80).length,next=palMeta.findIndex((_,i)=>!(Number(palProgress()[i])>=80));
+ const hero=el(p,'div','','trail-resume');el(hero,'h3','📘 Tanulás');el(hero,'p',done+' / 10 fejezet kész','small');
+ if(next>=0){el(hero,'p',(next+1)+'. fejezet – '+palMeta[next][0]);btn(hero,'Folytatom →',()=>palChapter(next),'primary');}else el(hero,'p','Mind a tíz tudáspecsétet megszerezted!','reward');
+ const audio=el(p,'details','','dtm-clear-details');el(audio,'summary','🎧 Hangoskönyv és olvasás');palLink(audio);
+ const chapters=el(p,'details','','dtm-clear-details');el(chapters,'summary','📚 Fejezetet választok');palMeta.forEach((x,i)=>btn(chapters,(i+1)+'. fejezet · '+x[0]+(palProgress()[i]>=80?' ✓':''),()=>palChapter(i)));
+ const games=el(p,'details','','dtm-clear-details');el(games,'summary','🎮 Játékok');const b=btn(games,palReady()?'🛡️ Grundvédelem':'🔒 Grundvédelem – '+done+'/10 pecsét',()=>{if(palReady())grundStart();});b.disabled=!palReady();
+ btn(games,'🏘️ Grundműhely',grundDesignMenu);btn(games,'🔐 Szabadulószoba',palEscapeMenu);btn(games,'🏙️ Budapest 1889',palHistoryMenu);btn(games,'📖 Képes történetkönyv',palPictureBookMenu);btn(games,'👥 Szereplőgaléria',palGalleryMenu);
+ btn(p,'🏆 Összefoglaló tudáspróba',palFinalMenu);
+ const stats=el(p,'details','','dtm-clear-details');el(stats,'summary','📊 Eredményeim');const bar=el(stats,'progress');bar.max=10;bar.value=done;bar.setAttribute('aria-label','Megszerzett tudáspecsétek');el(stats,'p',done+' / 10 tudáspecsét');
+}
+function palChapter(i){const m=palMeta[i],p=screen((i+1)+'. fejezet – '+m[0],palMenu);el(p,'p','Olvasd el, vagy hallgasd meg a fejezetet!');palLink(p);btn(p,'📖 Olvasás kis részekben',()=>palBlockMenu(i),'primary');btn(p,'Teljes fejezet',()=>palRead(i),'back');btn(p,'💡 Szómagyarázatok',()=>palGloss(i,0));btn(p,'A fejezet röviden',()=>palSummary(i));}
 
 /* Olvasási egységek: mondathatárokhoz igazított, becsült 10–15 perces blokkok. */
 function palBlockSplit(text){
