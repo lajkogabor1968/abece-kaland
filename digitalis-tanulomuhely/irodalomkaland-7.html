@@ -146,9 +146,9 @@ if(!window.MuhelyAudio){status.textContent='A hangmodul nem töltődött be. Fri
 const missing=textParts.filter(t=>!MuhelyAudio.clipFor({text:t}));if(missing.length){status.textContent='Ehhez a tananyagrészhez a női hangfelvétel még nem készült el.';return}
 const session={running:true,status};medAudioSession=session;current=0;
 function speak(){if(!session.running||medAudioSession!==session)return;if(current>=textParts.length){session.running=false;medAudioSession=null;status.textContent='A felolvasás befejeződött.';return}
-try{const u={text:textParts[current],lang:'hu-HU',rate:0.8,onend:()=>{if(medAudioSession!==session||!session.running)return;current++;speak()},onerror:()=>{if(medAudioSession!==session)return;session.running=false;medAudioSession=null;status.textContent='A hangfájl nem játszható le. Frissítsd az oldalt, és próbáld újra.'}};status.textContent='Felolvasás: '+(current+1)+' / '+textParts.length+' rész';MuhelyAudio.speak(u)}catch(e){session.running=false;medAudioSession=null;status.textContent='A felolvasás nem indítható.'}}
+try{const u={text:textParts[current],lang:'hu-HU',rate:1,onend:()=>{if(medAudioSession!==session||!session.running)return;current++;speak()},onerror:()=>{if(medAudioSession!==session)return;session.running=false;medAudioSession=null;status.textContent='A hangfájl nem játszható le. Frissítsd az oldalt, és próbáld újra.'}};status.textContent='Felolvasás: '+(current+1)+' / '+textParts.length+' rész';MuhelyAudio.speak(u)}catch(e){session.running=false;medAudioSession=null;status.textContent='A felolvasás nem indítható.'}}
 speak()}
-play.onclick=start;stop.onclick=()=>{if(medAudioSession?.status===status)medAudioStop()};status.textContent=window.MuhelyAudio&&textParts.every(t=>MuhelyAudio.clipFor({text:t}))?'Női hang · 80% beszédtempó':'A női hangfelvétel előkészítés alatt áll.';
+play.onclick=start;stop.onclick=()=>{if(medAudioSession?.status===status)medAudioStop()};status.textContent=window.MuhelyAudio&&textParts.every(t=>MuhelyAudio.clipFor({text:t}))?'Női hang · 100% beszédtempó':'A női hangfelvétel előkészítés alatt áll.';
 }
 
 function medMemory(n,root){
