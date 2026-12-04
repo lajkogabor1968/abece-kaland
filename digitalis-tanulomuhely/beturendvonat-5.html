@@ -58,5 +58,5 @@ function choose(option,button){if(locked||picked.includes(option))return;if(opti
 }
 draw();}
 function finish(){const extra=round===16,b=resetScreen(extra?"Megérkezett a ráadásjárat!":"A vonat befutott!");add(b,"p","🏅 12 küldeményt a helyére tettél.","word");add(b,"p","Elsőre helyes: "+score+" / 12.");if(extra)add(b,"p","Ráadásban elsőre helyes: "+extraScore+" / 4.");add(b,"p","Ha órán játszol, ezt a képernyőt megmutathatod a tanárodnak.");const r=add(b,"div","","pick");if(!extra)btn(r,"🚂 Ráadás: 4 küldemény",step,"primary");if(hour===15)link(r,"Következő útvonal: Szavak rendezése",url(16));link(r,"Vissza a NyelvtanKalandba","./nyelvtankaland-5.html");const d=add(b,"details");add(d,"summary","Újrajátszás");btn(d,"Elölről kezdem",()=>start(true));}
-window.addEventListener("pagehide",stop);start();
+window.addEventListener("pagehide",stop);if(p.get("diak")==="1")step();else start();
 </script></body></html>
