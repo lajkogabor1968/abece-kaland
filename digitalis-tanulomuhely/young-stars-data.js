@@ -1,0 +1,1855 @@
+// Original Young Stars companion activities, not publisher content.
+window.YoungStarsData = [
+  {
+    "volume": 1,
+    "age": 6,
+    "officialUrl": "https://mmpublications-hu.s3.eu-central-1.amazonaws.com/SCD/YS1/MainMenu.html",
+    "units": [
+      {
+        "title": "Hello, Sky!",
+        "titleHu": "Szia, Csillag!",
+        "topic": "Köszönés és formák",
+        "words": [
+          [
+            "hello",
+            "szia",
+            "👋"
+          ],
+          [
+            "star",
+            "csillag",
+            "⭐"
+          ],
+          [
+            "circle",
+            "kör",
+            "🔵"
+          ],
+          [
+            "square",
+            "négyzet",
+            "🟨"
+          ],
+          [
+            "triangle",
+            "háromszög",
+            "🔺"
+          ]
+        ],
+        "story": [
+          "Hello! I am Pip.",
+          "Look! A star!"
+        ],
+        "storyQuestion": {
+          "q": "Mit lát Pip?",
+          "answers": [
+            "Egy csillagot.",
+            "Egy labdát.",
+            "Egy cipőt."
+          ],
+          "why": "A „star” azt jelenti: csillag.",
+          "icons": [
+            "⭐",
+            "⚽",
+            "👟"
+          ]
+        },
+        "line": "I see a star.",
+        "lineHu": "Látok egy csillagot.",
+        "tiles": [
+          "I",
+          "see",
+          "a",
+          "star"
+        ],
+        "storyHu": [
+          "Szia! Pip vagyok.",
+          "Nézd! Egy csillag!"
+        ]
+      },
+      {
+        "title": "The Missing Pencil",
+        "titleHu": "A ceruzakeresés",
+        "topic": "Iskola és színek",
+        "words": [
+          [
+            "pencil",
+            "ceruza",
+            "✏️"
+          ],
+          [
+            "book",
+            "könyv",
+            "📘"
+          ],
+          [
+            "school bag",
+            "iskolatáska",
+            "🎒"
+          ],
+          [
+            "red",
+            "piros",
+            "🟥"
+          ],
+          [
+            "blue",
+            "kék",
+            "🟦"
+          ]
+        ],
+        "story": [
+          "Here is my pencil.",
+          "It is red."
+        ],
+        "storyQuestion": {
+          "q": "Milyen színű a ceruza?",
+          "answers": [
+            "Piros.",
+            "Kék.",
+            "Zöld."
+          ],
+          "why": "Az „It is red” azt mondja, hogy piros.",
+          "icons": [
+            "🟥",
+            "🟦",
+            "🟩"
+          ]
+        },
+        "line": "It is red.",
+        "lineHu": "Ez piros.",
+        "tiles": [
+          "It",
+          "is",
+          "red"
+        ],
+        "storyHu": [
+          "Itt a ceruzám.",
+          "Piros."
+        ]
+      },
+      {
+        "title": "Count the Rockets",
+        "titleHu": "Rakétaszámláló",
+        "topic": "Számok hat és tíz között",
+        "words": [
+          [
+            "six",
+            "hat",
+            "6️⃣"
+          ],
+          [
+            "seven",
+            "hét",
+            "7️⃣"
+          ],
+          [
+            "eight",
+            "nyolc",
+            "8️⃣"
+          ],
+          [
+            "nine",
+            "kilenc",
+            "9️⃣"
+          ],
+          [
+            "ten",
+            "tíz",
+            "🔟"
+          ]
+        ],
+        "story": [
+          "I can see six rockets.",
+          "One is blue."
+        ],
+        "storyQuestion": {
+          "q": "Hány rakéta látszik?",
+          "answers": [
+            "Hat.",
+            "Nyolc.",
+            "Tíz."
+          ],
+          "why": "A „six” hatot jelent.",
+          "icons": [
+            "6️⃣",
+            "8️⃣",
+            "🔟"
+          ]
+        },
+        "line": "I can see six rockets.",
+        "lineHu": "Hat rakétát látok.",
+        "tiles": [
+          "I",
+          "can",
+          "see",
+          "six",
+          "rockets"
+        ],
+        "storyHu": [
+          "Hat rakétát látok.",
+          "Az egyik kék."
+        ]
+      },
+      {
+        "title": "Home for a Cat",
+        "titleHu": "A cica otthona",
+        "topic": "Otthon, család és háziállatok",
+        "words": [
+          [
+            "cat",
+            "cica",
+            "🐱"
+          ],
+          [
+            "dog",
+            "kutya",
+            "🐶"
+          ],
+          [
+            "mum",
+            "anya",
+            "👩"
+          ],
+          [
+            "dad",
+            "apa",
+            "👨"
+          ],
+          [
+            "bed",
+            "ágy",
+            "🛏️"
+          ]
+        ],
+        "story": [
+          "This is my cat.",
+          "My cat is on the bed."
+        ],
+        "storyQuestion": {
+          "q": "Hol van a cica?",
+          "answers": [
+            "Az ágyon.",
+            "A konyhában.",
+            "Az ajtó előtt."
+          ],
+          "why": "Az „on the bed” azt jelenti: az ágyon.",
+          "icons": [
+            "🛏️",
+            "🍳",
+            "🚪"
+          ]
+        },
+        "line": "My cat is on the bed.",
+        "lineHu": "A cicám az ágyon van.",
+        "tiles": [
+          "My",
+          "cat",
+          "is",
+          "on",
+          "the",
+          "bed"
+        ],
+        "storyHu": [
+          "Ő a cicám.",
+          "A cicám az ágyon van."
+        ]
+      },
+      {
+        "title": "Toy Rocket",
+        "titleHu": "Játékok a rakétában",
+        "topic": "Játékok",
+        "words": [
+          [
+            "ball",
+            "labda",
+            "⚽"
+          ],
+          [
+            "doll",
+            "baba",
+            "🪆"
+          ],
+          [
+            "train",
+            "vonat",
+            "🚂"
+          ],
+          [
+            "teddy",
+            "játékmackó",
+            "🧸"
+          ],
+          [
+            "kite",
+            "papírsárkány",
+            "🪁"
+          ]
+        ],
+        "story": [
+          "I have a teddy.",
+          "My teddy has a kite."
+        ],
+        "storyQuestion": {
+          "q": "Mije van a mackónak?",
+          "answers": [
+            "Papírsárkánya.",
+            "Labdája.",
+            "Vonata."
+          ],
+          "why": "A „kite” papírsárkányt jelent.",
+          "icons": [
+            "🪁",
+            "⚽",
+            "🚂"
+          ]
+        },
+        "line": "I have a teddy.",
+        "lineHu": "Van egy játékmackóm.",
+        "tiles": [
+          "I",
+          "have",
+          "a",
+          "teddy"
+        ],
+        "storyHu": [
+          "Van egy mackóm.",
+          "A mackómnak van egy papírsárkánya."
+        ]
+      },
+      {
+        "title": "A Picnic for Pip",
+        "titleHu": "Pip piknikje",
+        "topic": "Ételek és italok",
+        "words": [
+          [
+            "apple",
+            "alma",
+            "🍎"
+          ],
+          [
+            "banana",
+            "banán",
+            "🍌"
+          ],
+          [
+            "milk",
+            "tej",
+            "🥛"
+          ],
+          [
+            "water",
+            "víz",
+            "💧"
+          ],
+          [
+            "bread",
+            "kenyér",
+            "🍞"
+          ]
+        ],
+        "story": [
+          "I like apples.",
+          "Water, please!"
+        ],
+        "storyQuestion": {
+          "q": "Mit kér inni Pip?",
+          "answers": [
+            "Vizet.",
+            "Tejet.",
+            "Levet."
+          ],
+          "why": "A „Water, please!” jelentése: vizet kérek!",
+          "icons": [
+            "💧",
+            "🥛",
+            "🧃"
+          ]
+        },
+        "line": "I like apples.",
+        "lineHu": "Szeretem az almát.",
+        "tiles": [
+          "I",
+          "like",
+          "apples"
+        ],
+        "storyHu": [
+          "Szeretem az almát.",
+          "Vizet kérek!"
+        ]
+      },
+      {
+        "title": "Robot Moves",
+        "titleHu": "A robot megmozdul",
+        "topic": "Testrészek és mozdulatok",
+        "words": [
+          [
+            "head",
+            "fej",
+            "🙂"
+          ],
+          [
+            "hand",
+            "kéz",
+            "✋"
+          ],
+          [
+            "foot",
+            "lábfej",
+            "🦶"
+          ],
+          [
+            "eye",
+            "szem",
+            "👁️"
+          ],
+          [
+            "ear",
+            "fül",
+            "👂"
+          ]
+        ],
+        "story": [
+          "Pip has two hands.",
+          "Clap your hands, Pip!"
+        ],
+        "storyQuestion": {
+          "q": "Mit csináljon Pip a kezével?",
+          "answers": [
+            "Tapsoljon.",
+            "Intsen.",
+            "Érintse meg a fejét."
+          ],
+          "why": "A „Clap your hands” jelentése: tapsolj!",
+          "icons": [
+            "👏",
+            "👋",
+            "👤✋"
+          ]
+        },
+        "line": "Pip has two hands.",
+        "lineHu": "Pipnek két keze van.",
+        "tiles": [
+          "Pip",
+          "has",
+          "two",
+          "hands"
+        ],
+        "storyHu": [
+          "Pipnek két keze van.",
+          "Tapsolj, Pip!"
+        ]
+      },
+      {
+        "title": "In the Park",
+        "titleHu": "A parkban",
+        "topic": "A szabadban",
+        "words": [
+          [
+            "tree",
+            "fa",
+            "🌳"
+          ],
+          [
+            "flower",
+            "virág",
+            "🌼"
+          ],
+          [
+            "bird",
+            "madár",
+            "🐦"
+          ],
+          [
+            "duck",
+            "kacsa",
+            "🦆"
+          ],
+          [
+            "sun",
+            "nap",
+            "☀️"
+          ]
+        ],
+        "story": [
+          "It is sunny.",
+          "I see a duck and two birds."
+        ],
+        "storyQuestion": {
+          "q": "Melyikből lát Pip egyet?",
+          "answers": [
+            "Kacsából.",
+            "Madarakból.",
+            "Virágokból."
+          ],
+          "why": "Az „a duck” egy kacsát jelent; a madarakból kettő van.",
+          "icons": [
+            "🦆",
+            "🐦",
+            "🌼"
+          ]
+        },
+        "line": "I see a duck.",
+        "lineHu": "Látok egy kacsát.",
+        "tiles": [
+          "I",
+          "see",
+          "a",
+          "duck"
+        ],
+        "storyHu": [
+          "Süt a nap.",
+          "Látok egy kacsát és két madarat."
+        ]
+      }
+    ]
+  },
+  {
+    "volume": 2,
+    "age": 7,
+    "officialUrl": "https://mmpublications-hu.s3.eu-central-1.amazonaws.com/SCD/YS2/MainMenu.html",
+    "units": [
+      {
+        "title": "Colour Parade",
+        "titleHu": "Színparádé",
+        "topic": "Köszönés, bemutatkozás, színek és számok",
+        "words": [
+          [
+            "hello",
+            "szia",
+            "👋"
+          ],
+          [
+            "blue",
+            "kék",
+            "🔵"
+          ],
+          [
+            "red",
+            "piros",
+            "🔴"
+          ],
+          [
+            "green",
+            "zöld",
+            "🟢"
+          ],
+          [
+            "seven",
+            "hét",
+            "7️⃣"
+          ]
+        ],
+        "story": [
+          "Hello! My name is Max.",
+          "I am seven. My hat is green."
+        ],
+        "storyQuestion": {
+          "q": "Milyen színű Max sapkája?",
+          "answers": [
+            "Zöld.",
+            "Piros.",
+            "Kék."
+          ],
+          "why": "Max azt mondja: „My hat is green.” A green jelentése: zöld."
+        },
+        "line": "My name is Max.",
+        "lineHu": "Maxnak hívnak.",
+        "tiles": [
+          "My",
+          "name",
+          "is",
+          "Max"
+        ]
+      },
+      {
+        "title": "The Sofa Search",
+        "titleHu": "A kanapé nyomában",
+        "topic": "Családtagok és a lakás helyiségei",
+        "words": [
+          [
+            "sister",
+            "lánytestvér",
+            "👧"
+          ],
+          [
+            "brother",
+            "fiútestvér",
+            "👦"
+          ],
+          [
+            "kitchen",
+            "konyha",
+            "🍳"
+          ],
+          [
+            "bedroom",
+            "hálószoba",
+            "🛏️"
+          ],
+          [
+            "sofa",
+            "kanapé",
+            "🛋️"
+          ]
+        ],
+        "story": [
+          "This is my brother, Ben.",
+          "Ben is in the kitchen. The bag is on the sofa."
+        ],
+        "storyQuestion": {
+          "q": "Hol van a táska?",
+          "answers": [
+            "A kanapén.",
+            "A konyhában.",
+            "Az ágyon."
+          ],
+          "why": "„The bag is on the sofa.” Az on the sofa azt jelenti: a kanapén."
+        },
+        "line": "Ben is in the kitchen.",
+        "lineHu": "Ben a konyhában van.",
+        "tiles": [
+          "Ben",
+          "is",
+          "in",
+          "the",
+          "kitchen"
+        ]
+      },
+      {
+        "title": "Toy Box Surprise",
+        "titleHu": "A játékdoboz titka",
+        "topic": "Külső, játékok és birtoklás",
+        "words": [
+          [
+            "eyes",
+            "szemek",
+            "👀"
+          ],
+          [
+            "nose",
+            "orr",
+            "👃"
+          ],
+          [
+            "robot",
+            "robot",
+            "🤖"
+          ],
+          [
+            "ball",
+            "labda",
+            "⚽"
+          ],
+          [
+            "rabbit",
+            "nyúl",
+            "🐇"
+          ]
+        ],
+        "story": [
+          "I have got a robot.",
+          "My robot has got big eyes and a red nose."
+        ],
+        "storyQuestion": {
+          "q": "Milyen a robot orra?",
+          "answers": [
+            "Piros.",
+            "Kék.",
+            "Zöld."
+          ],
+          "why": "Az „a red nose” azt jelenti: egy piros orr."
+        },
+        "line": "I have got a robot.",
+        "lineHu": "Van egy robotom.",
+        "tiles": [
+          "I",
+          "have",
+          "got",
+          "a",
+          "robot"
+        ]
+      },
+      {
+        "title": "Farm Olympics",
+        "titleHu": "Farmi olimpia",
+        "topic": "Tanya, állatok és képességek",
+        "words": [
+          [
+            "duck",
+            "kacsa",
+            "🦆"
+          ],
+          [
+            "horse",
+            "ló",
+            "🐎"
+          ],
+          [
+            "goat",
+            "kecske",
+            "🐐"
+          ],
+          [
+            "swim",
+            "úszni",
+            "🏊"
+          ],
+          [
+            "jump",
+            "ugrani",
+            "🤸"
+          ]
+        ],
+        "story": [
+          "The duck can swim.",
+          "The horse can jump."
+        ],
+        "storyQuestion": {
+          "q": "Melyik állat tud úszni a történetben?",
+          "answers": [
+            "A kacsa.",
+            "A ló.",
+            "A kecske."
+          ],
+          "why": "„The duck can swim.” A duck a kacsa, a swim jelentése úszni."
+        },
+        "line": "The horse can jump.",
+        "lineHu": "A ló tud ugrani.",
+        "tiles": [
+          "The",
+          "horse",
+          "can",
+          "jump"
+        ]
+      },
+      {
+        "title": "Clock Tower",
+        "titleHu": "Óratorony",
+        "topic": "Egész órák, számok és közérzet",
+        "words": [
+          [
+            "clock",
+            "óra",
+            "🕰️"
+          ],
+          [
+            "one o'clock",
+            "egy óra",
+            "🕐"
+          ],
+          [
+            "three o'clock",
+            "három óra",
+            "🕒"
+          ],
+          [
+            "five o'clock",
+            "öt óra",
+            "🕔"
+          ],
+          [
+            "hungry",
+            "éhes",
+            "🍽️"
+          ]
+        ],
+        "story": [
+          "It is three o'clock.",
+          "I am hungry. Let's eat!"
+        ],
+        "storyQuestion": {
+          "q": "Hány óra van a történetben?",
+          "answers": [
+            "Három óra.",
+            "Egy óra.",
+            "Öt óra."
+          ],
+          "why": "„It is three o'clock.” A three o'clock jelentése: három óra."
+        },
+        "line": "It is three o'clock.",
+        "lineHu": "Három óra van.",
+        "tiles": [
+          "It",
+          "is",
+          "three",
+          "o'clock"
+        ]
+      },
+      {
+        "title": "Picnic Club",
+        "titleHu": "Piknikklub",
+        "topic": "Kedvencek, étel, ital és iskolai tantárgyak",
+        "words": [
+          [
+            "cheese",
+            "sajt",
+            "🧀"
+          ],
+          [
+            "water",
+            "víz",
+            "💧"
+          ],
+          [
+            "banana",
+            "banán",
+            "🍌"
+          ],
+          [
+            "music",
+            "zene",
+            "🎵"
+          ],
+          [
+            "maths",
+            "matematika",
+            "➗"
+          ]
+        ],
+        "story": [
+          "I like music and bananas.",
+          "Mia likes maths. “Water, please,” she says."
+        ],
+        "storyQuestion": {
+          "q": "Mit kér Mia inni?",
+          "answers": [
+            "Vizet.",
+            "Tejet.",
+            "Almalevet."
+          ],
+          "why": "A water azt jelenti: víz. Mia vizet kér."
+        },
+        "line": "I like music and bananas.",
+        "lineHu": "Szeretem a zenét és a banánt.",
+        "tiles": [
+          "I",
+          "like",
+          "music",
+          "and",
+          "bananas"
+        ]
+      },
+      {
+        "title": "Classroom Detectives",
+        "titleHu": "Tantermi nyomozók",
+        "topic": "Iskolai tárgyak, bútorok és there is / there are",
+        "words": [
+          [
+            "board",
+            "tábla",
+            "⬜"
+          ],
+          [
+            "desk",
+            "pad",
+            "🗄️"
+          ],
+          [
+            "chair",
+            "szék",
+            "🪑"
+          ],
+          [
+            "notebook",
+            "füzet",
+            "📓"
+          ],
+          [
+            "pencil",
+            "ceruza",
+            "✏️"
+          ]
+        ],
+        "story": [
+          "There are two pencils on the desk.",
+          "There is a notebook on the chair."
+        ],
+        "storyQuestion": {
+          "q": "Mi van a széken?",
+          "answers": [
+            "Egy füzet.",
+            "Egy ceruza.",
+            "Egy tábla."
+          ],
+          "why": "„There is a notebook on the chair.” A notebook jelentése: füzet."
+        },
+        "line": "There are two pencils on the desk.",
+        "lineHu": "Két ceruza van a padon.",
+        "tiles": [
+          "There",
+          "are",
+          "two",
+          "pencils",
+          "on",
+          "the",
+          "desk"
+        ]
+      },
+      {
+        "title": "Rainy Day Dress-up",
+        "titleHu": "Öltözz esőre!",
+        "topic": "Ruhadarabok, időjárás és I am wearing",
+        "words": [
+          [
+            "coat",
+            "kabát",
+            "🧥"
+          ],
+          [
+            "boots",
+            "csizma",
+            "🥾"
+          ],
+          [
+            "cap",
+            "baseballsapka",
+            "🧢"
+          ],
+          [
+            "scarf",
+            "sál",
+            "🧣"
+          ],
+          [
+            "rain",
+            "eső",
+            "🌧️"
+          ]
+        ],
+        "story": [
+          "It is raining. I am wearing boots.",
+          "Dan is wearing a coat and a scarf."
+        ],
+        "storyQuestion": {
+          "q": "Mit visel Dan a kabátja mellett?",
+          "answers": [
+            "Sálat.",
+            "Baseballsapkát.",
+            "Csizmát."
+          ],
+          "why": "A „a coat and a scarf” azt jelenti: kabátot és sálat."
+        },
+        "line": "Dan is wearing a scarf.",
+        "lineHu": "Dan sálat visel.",
+        "tiles": [
+          "Dan",
+          "is",
+          "wearing",
+          "a",
+          "scarf"
+        ]
+      }
+    ]
+  },
+  {
+    "volume": 3,
+    "age": 8,
+    "officialUrl": "https://mmpublications-hu.s3.eu-central-1.amazonaws.com/SCD/YS3/MainMenu.html",
+    "units": [
+      {
+        "title": "The Desk Detectives",
+        "titleHu": "Padnyomozók",
+        "topic": "Iskolai tárgyak és utasítások",
+        "words": [
+          [
+            "ruler",
+            "vonalzó",
+            "📏"
+          ],
+          [
+            "pencil",
+            "ceruza",
+            "✏️"
+          ],
+          [
+            "book",
+            "könyv",
+            "📘"
+          ],
+          [
+            "schoolbag",
+            "iskolatáska",
+            "🎒"
+          ],
+          [
+            "tablet",
+            "táblagép",
+            "📱"
+          ]
+        ],
+        "story": [
+          "Kit opens her schoolbag.",
+          "A green ruler is in the bag.",
+          "Kit puts the ruler next to her tablet."
+        ],
+        "storyQuestion": {
+          "q": "Mit talál Kit a táskájában?",
+          "answers": [
+            "Egy zöld vonalzót.",
+            "Egy piros könyvet.",
+            "Egy kék ceruzát."
+          ],
+          "why": "A „green ruler” zöld vonalzót jelent."
+        },
+        "line": "Open your schoolbag.",
+        "lineHu": "Nyisd ki az iskolatáskádat!",
+        "tiles": [
+          "Open",
+          "your",
+          "schoolbag"
+        ]
+      },
+      {
+        "title": "The Missing Lamp",
+        "titleHu": "Az eltűnt lámpa",
+        "topic": "Otthon, család és helyviszonyok",
+        "words": [
+          [
+            "sister",
+            "lánytestvér",
+            "👧"
+          ],
+          [
+            "kitchen",
+            "konyha",
+            "🍳"
+          ],
+          [
+            "bedroom",
+            "hálószoba",
+            "🛏️"
+          ],
+          [
+            "lamp",
+            "lámpa",
+            "💡"
+          ],
+          [
+            "sofa",
+            "kanapé",
+            "🛋️"
+          ]
+        ],
+        "story": [
+          "Ben and his sister look for a lamp.",
+          "It isn't in the kitchen.",
+          "It's under the sofa in the bedroom."
+        ],
+        "storyQuestion": {
+          "q": "Hol van a lámpa?",
+          "answers": [
+            "A kanapé alatt a hálószobában.",
+            "Az asztalon a konyhában.",
+            "Az ágyon a hálószobában."
+          ],
+          "why": "Az „under the sofa” azt jelenti: a kanapé alatt. A „bedroom” a hálószoba."
+        },
+        "line": "The lamp is under the sofa.",
+        "lineHu": "A lámpa a kanapé alatt van.",
+        "tiles": [
+          "The",
+          "lamp",
+          "is",
+          "under",
+          "the",
+          "sofa"
+        ]
+      },
+      {
+        "title": "Talent Day",
+        "titleHu": "Tehetségnap",
+        "topic": "Emberek, érzések és képességek",
+        "words": [
+          [
+            "artist",
+            "művész",
+            "🎨"
+          ],
+          [
+            "pilot",
+            "pilóta",
+            "🧑‍✈️"
+          ],
+          [
+            "draw",
+            "rajzolni",
+            "🖍️"
+          ],
+          [
+            "swim",
+            "úszni",
+            "🏊"
+          ],
+          [
+            "happy",
+            "vidám",
+            "🙂"
+          ]
+        ],
+        "story": [
+          "Ada is an artist.",
+          "She can draw a plane, but she can't fly it.",
+          "Finn is a pilot. He can fly the plane."
+        ],
+        "storyQuestion": {
+          "q": "Ki tudja vezetni a repülőt?",
+          "answers": [
+            "Finn.",
+            "Ada.",
+            "Egyikük sem."
+          ],
+          "why": "„He can fly the plane” = Tudja vezetni a repülőt. A „he” itt Finnre utal."
+        },
+        "line": "Ada can draw a plane.",
+        "lineHu": "Ada tud repülőgépet rajzolni.",
+        "tiles": [
+          "Ada",
+          "can",
+          "draw",
+          "a",
+          "plane"
+        ]
+      },
+      {
+        "title": "Robot Friends",
+        "titleHu": "Robotbarátok",
+        "topic": "Külső, testrészek és birtoklás",
+        "words": [
+          [
+            "eyes",
+            "szemek",
+            "👀"
+          ],
+          [
+            "ears",
+            "fülek",
+            "👂"
+          ],
+          [
+            "feet",
+            "lábfejek",
+            "🦶"
+          ],
+          [
+            "teeth",
+            "fogak",
+            "🦷"
+          ],
+          [
+            "tail",
+            "farok",
+            "🦎"
+          ]
+        ],
+        "story": [
+          "Nina makes a robot dog.",
+          "It has got two green eyes and four feet.",
+          "It hasn't got a tail."
+        ],
+        "storyQuestion": {
+          "q": "Mi nincs a robotkutyának?",
+          "answers": [
+            "Farka.",
+            "Szeme.",
+            "Lábfeje."
+          ],
+          "why": "A „hasn't got” azt jelenti: nincs neki. A „tail” farok."
+        },
+        "line": "It has got four feet.",
+        "lineHu": "Négy lábfeje van.",
+        "tiles": [
+          "It",
+          "has",
+          "got",
+          "four",
+          "feet"
+        ]
+      },
+      {
+        "title": "Picnic Partners",
+        "titleHu": "Piknikpáros",
+        "topic": "Étel, ital és tetszés",
+        "words": [
+          [
+            "sandwich",
+            "szendvics",
+            "🥪"
+          ],
+          [
+            "rice",
+            "rizs",
+            "🍚"
+          ],
+          [
+            "beans",
+            "bab",
+            "🫘"
+          ],
+          [
+            "milk",
+            "tej",
+            "🥛"
+          ],
+          [
+            "juice",
+            "gyümölcslé",
+            "🧃"
+          ]
+        ],
+        "story": [
+          "At the picnic, Leo likes rice and beans.",
+          "Mia likes sandwiches, but she doesn't like milk.",
+          "Mia has some juice."
+        ],
+        "storyQuestion": {
+          "q": "Melyik italt nem szereti Mia?",
+          "answers": [
+            "A tejet.",
+            "A gyümölcslevet.",
+            "A vizet."
+          ],
+          "why": "„She doesn't like milk” = Nem szereti a tejet. A „juice” gyümölcslé."
+        },
+        "line": "Leo likes rice and beans.",
+        "lineHu": "Leo szereti a rizst és a babot.",
+        "tiles": [
+          "Leo",
+          "likes",
+          "rice",
+          "and",
+          "beans"
+        ]
+      },
+      {
+        "title": "Town Map Mission",
+        "titleHu": "Várostérkép-küldetés",
+        "topic": "Városi helyek, közlekedés és helymeghatározás",
+        "words": [
+          [
+            "library",
+            "könyvtár",
+            "📚"
+          ],
+          [
+            "park",
+            "park",
+            "🌳"
+          ],
+          [
+            "bus",
+            "busz",
+            "🚌"
+          ],
+          [
+            "station",
+            "vasútállomás",
+            "🚉"
+          ],
+          [
+            "shop",
+            "bolt",
+            "🏪"
+          ]
+        ],
+        "story": [
+          "There is a shop next to the park.",
+          "The library is between the park and the station.",
+          "There's a red bus in front of the station."
+        ],
+        "storyQuestion": {
+          "q": "Mi van a park és a vasútállomás között?",
+          "answers": [
+            "A könyvtár.",
+            "A bolt.",
+            "A piros busz."
+          ],
+          "why": "A „between” azt jelenti: között. A mondat a könyvtár helyét adja meg."
+        },
+        "line": "There is a bus near the station.",
+        "lineHu": "Van egy busz a vasútállomás közelében.",
+        "tiles": [
+          "There",
+          "is",
+          "a",
+          "bus",
+          "near",
+          "the",
+          "station"
+        ]
+      },
+      {
+        "title": "A Rainy Saturday",
+        "titleHu": "Egy esős szombat",
+        "topic": "Időjárás, időpontok és napirend",
+        "words": [
+          [
+            "Saturday",
+            "szombat",
+            "📅"
+          ],
+          [
+            "rainy",
+            "esős",
+            "🌧️"
+          ],
+          [
+            "sunny",
+            "napos",
+            "☀️"
+          ],
+          [
+            "breakfast",
+            "reggeli",
+            "🍳"
+          ],
+          [
+            "clock",
+            "óra",
+            "🕒"
+          ]
+        ],
+        "story": [
+          "It's Saturday and it's rainy.",
+          "Sam has breakfast at eight o'clock.",
+          "After breakfast, he reads a book."
+        ],
+        "storyQuestion": {
+          "q": "Mikor reggelizik Sam?",
+          "answers": [
+            "Nyolc órakor.",
+            "Hét órakor.",
+            "Kilenc órakor."
+          ],
+          "why": "Az „at eight o'clock” azt jelenti: nyolc órakor."
+        },
+        "line": "Sam has breakfast at eight.",
+        "lineHu": "Sam nyolckor reggelizik.",
+        "tiles": [
+          "Sam",
+          "has",
+          "breakfast",
+          "at",
+          "eight"
+        ]
+      },
+      {
+        "title": "The Costume Parade",
+        "titleHu": "Jelmezes felvonulás",
+        "topic": "Ruhadarabok és folyamatban lévő cselekvés",
+        "words": [
+          [
+            "cap",
+            "sildes sapka",
+            "🧢"
+          ],
+          [
+            "jacket",
+            "dzseki",
+            "🧥"
+          ],
+          [
+            "scarf",
+            "sál",
+            "🧣"
+          ],
+          [
+            "boots",
+            "csizma",
+            "🥾"
+          ],
+          [
+            "reading",
+            "éppen olvas",
+            "📖"
+          ]
+        ],
+        "story": [
+          "Ella is wearing a yellow cap.",
+          "She is reading the parade map.",
+          "Tom is wearing red boots."
+        ],
+        "storyQuestion": {
+          "q": "Mit csinál éppen Ella?",
+          "answers": [
+            "A felvonulás térképét olvassa.",
+            "A csizmáját keresi.",
+            "A barátaival beszélget."
+          ],
+          "why": "A „She is reading” itt azt jelenti: éppen olvas."
+        },
+        "line": "Tom is wearing red boots.",
+        "lineHu": "Tom piros csizmát visel.",
+        "tiles": [
+          "Tom",
+          "is",
+          "wearing",
+          "red",
+          "boots"
+        ]
+      }
+    ]
+  },
+  {
+    "volume": 4,
+    "age": 9,
+    "officialUrl": "https://mmpublications-hu.s3.eu-central-1.amazonaws.com/SCD/YS4/MainMenu.html",
+    "contentsUrl": "https://hu.elt-eu.com/sites/default/files/media/unprotected-files/Young_Stars_4_SB_unit_4.pdf#page=1",
+    "units": [
+      {
+        "title": "The Team Badge",
+        "titleHu": "Csapatjelvény",
+        "topic": "Bemutatkozás, érzelmek és képességek",
+        "words": [
+          [
+            "tall",
+            "magas",
+            "📏"
+          ],
+          [
+            "short",
+            "alacsony",
+            "↕️"
+          ],
+          [
+            "happy",
+            "vidám",
+            "🙂"
+          ],
+          [
+            "nervous",
+            "ideges",
+            "😬"
+          ],
+          [
+            "skate",
+            "korcsolyázik",
+            "⛸️"
+          ]
+        ],
+        "story": [
+          "Ben is nervous before the show.",
+          "Mia is happy because she can skate.",
+          "She helps Ben on the ice."
+        ],
+        "storyQuestion": {
+          "q": "Mit tud Mia?",
+          "answers": [
+            "Korcsolyázni.",
+            "Úszni.",
+            "Zongorázni."
+          ],
+          "why": "A she can skate azt jelenti: tud korcsolyázni."
+        },
+        "line": "Mia can skate on the ice.",
+        "lineHu": "Mia tud korcsolyázni a jégen.",
+        "tiles": [
+          "Mia",
+          "can",
+          "skate",
+          "on",
+          "the",
+          "ice"
+        ]
+      },
+      {
+        "title": "The Mixed-up Bags",
+        "titleHu": "Az összekevert táskák",
+        "topic": "Család, ruhák és birtoklás",
+        "words": [
+          [
+            "cousin",
+            "unokatestvér",
+            "🧑‍🤝‍🧑"
+          ],
+          [
+            "sister",
+            "lánytestvér",
+            "👧"
+          ],
+          [
+            "scarf",
+            "sál",
+            "🧣"
+          ],
+          [
+            "gloves",
+            "kesztyű",
+            "🧤"
+          ],
+          [
+            "jacket",
+            "dzseki",
+            "🧥"
+          ]
+        ],
+        "story": [
+          "Amir's cousin has got a green scarf.",
+          "Amir's sister has got red gloves.",
+          "The gloves are in Amir's bag."
+        ],
+        "storyQuestion": {
+          "q": "Kié a piros kesztyű?",
+          "answers": [
+            "Amir lánytestvéréé.",
+            "Amir unokatestvéréé.",
+            "Amiré."
+          ],
+          "why": "Az Amir’s sister has got red gloves mondatból tudjuk, hogy a kesztyű Amir lánytestvéréé."
+        },
+        "line": "My cousin has got a green scarf.",
+        "lineHu": "Az unokatestvéremnek zöld sálja van.",
+        "tiles": [
+          "My",
+          "cousin",
+          "has",
+          "got",
+          "a",
+          "green",
+          "scarf"
+        ]
+      },
+      {
+        "title": "A Race Against the Clock",
+        "titleHu": "Verseny az órával",
+        "topic": "Most zajló cselekvések, sport és időpontok",
+        "words": [
+          [
+            "reading",
+            "olvasás",
+            "📖"
+          ],
+          [
+            "painting",
+            "festés",
+            "🎨"
+          ],
+          [
+            "running",
+            "futás",
+            "🏃"
+          ],
+          [
+            "swimming",
+            "úszás",
+            "🏊"
+          ],
+          [
+            "half past three",
+            "fél négy",
+            "🕞"
+          ]
+        ],
+        "story": [
+          "It's half past three.",
+          "Ava is painting a flag.",
+          "Leo is running to the pool."
+        ],
+        "storyQuestion": {
+          "q": "Mit csinál Ava?",
+          "answers": [
+            "Zászlót fest.",
+            "Könyvet olvas.",
+            "Az uszodához fut."
+          ],
+          "why": "Az Ava is painting a flag jelentése: Ava éppen egy zászlót fest."
+        },
+        "line": "Leo is running to the pool.",
+        "lineHu": "Leo éppen az uszodához fut.",
+        "tiles": [
+          "Leo",
+          "is",
+          "running",
+          "to",
+          "the",
+          "pool"
+        ]
+      },
+      {
+        "title": "The Town Map",
+        "titleHu": "A várostérkép",
+        "topic": "Városi helyek, helyviszonyok és szabályok",
+        "words": [
+          [
+            "museum",
+            "múzeum",
+            "🏛️"
+          ],
+          [
+            "cinema",
+            "mozi",
+            "🎬"
+          ],
+          [
+            "park",
+            "park",
+            "🌳"
+          ],
+          [
+            "behind",
+            "mögött",
+            "↩️"
+          ],
+          [
+            "between",
+            "között",
+            "↔️"
+          ]
+        ],
+        "story": [
+          "The cinema is between the park and the museum.",
+          "Ella is waiting behind the museum.",
+          "You must not ride your bike inside."
+        ],
+        "storyQuestion": {
+          "q": "Hol vár Ella?",
+          "answers": [
+            "A múzeum mögött.",
+            "A moziban.",
+            "A park közepén."
+          ],
+          "why": "A behind the museum azt jelenti: a múzeum mögött."
+        },
+        "line": "The cinema is next to the park.",
+        "lineHu": "A mozi a park mellett van.",
+        "tiles": [
+          "The",
+          "cinema",
+          "is",
+          "next",
+          "to",
+          "the",
+          "park"
+        ]
+      },
+      {
+        "title": "The Secret Calendar",
+        "titleHu": "A titkos naptár",
+        "topic": "Szokások, gyakoriság, hónap és születésnap",
+        "words": [
+          [
+            "always",
+            "mindig",
+            "🔁"
+          ],
+          [
+            "sometimes",
+            "néha",
+            "🔂"
+          ],
+          [
+            "never",
+            "soha",
+            "🚫"
+          ],
+          [
+            "February",
+            "február",
+            "🗓️"
+          ],
+          [
+            "birthday",
+            "születésnap",
+            "🎂"
+          ]
+        ],
+        "story": [
+          "Lily always reads after dinner.",
+          "She sometimes draws in her notebook.",
+          "Her birthday is in February."
+        ],
+        "storyQuestion": {
+          "q": "Mit csinál Lily mindig vacsora után?",
+          "answers": [
+            "Olvas.",
+            "Rajzol.",
+            "Megünnepli a születésnapját."
+          ],
+          "why": "Az always reads after dinner jelentése: vacsora után mindig olvas."
+        },
+        "line": "Lily sometimes draws in her notebook.",
+        "lineHu": "Lily néha a füzetébe rajzol.",
+        "tiles": [
+          "Lily",
+          "sometimes",
+          "draws",
+          "in",
+          "her",
+          "notebook"
+        ]
+      },
+      {
+        "title": "The Picnic Basket",
+        "titleHu": "A piknikkosár",
+        "topic": "Ételek, italok és udvarias kérés",
+        "words": [
+          [
+            "grapes",
+            "szőlő",
+            "🍇"
+          ],
+          [
+            "pear",
+            "körte",
+            "🍐"
+          ],
+          [
+            "cheese",
+            "sajt",
+            "🧀"
+          ],
+          [
+            "lemonade",
+            "limonádé",
+            "🍋"
+          ],
+          [
+            "cup",
+            "pohár",
+            "🥤"
+          ]
+        ],
+        "story": [
+          "There are some grapes in the basket.",
+          "There isn't any lemonade.",
+          "At the picnic, Ruby asks for a cup of water."
+        ],
+        "storyQuestion": {
+          "q": "Mit kér Ruby a pikniken?",
+          "answers": [
+            "Egy pohár vizet.",
+            "Egy pohár limonádét.",
+            "Egy körtét."
+          ],
+          "why": "Az a cup of water egy pohár vizet jelent."
+        },
+        "line": "Can I have some grapes, please?",
+        "lineHu": "Kaphatok egy kis szőlőt, kérem?",
+        "tiles": [
+          "Can",
+          "I",
+          "have",
+          "some",
+          "grapes",
+          "please"
+        ]
+      },
+      {
+        "title": "Yesterday's Ticket",
+        "titleHu": "A tegnapi jegy",
+        "topic": "Múltbeli események, helyek és közlekedés",
+        "words": [
+          [
+            "yesterday",
+            "tegnap",
+            "📆"
+          ],
+          [
+            "train",
+            "vonat",
+            "🚆"
+          ],
+          [
+            "castle",
+            "vár",
+            "🏰"
+          ],
+          [
+            "went",
+            "ment",
+            "➡️"
+          ],
+          [
+            "saw",
+            "látott",
+            "👀"
+          ]
+        ],
+        "story": [
+          "Yesterday we went to a castle by train.",
+          "We saw a big clock near the gate.",
+          "We didn't see the king."
+        ],
+        "storyQuestion": {
+          "q": "Mit láttak a kapu közelében?",
+          "answers": [
+            "Egy nagy órát.",
+            "Egy vonatot.",
+            "A királyt."
+          ],
+          "why": "A saw a big clock near the gate azt jelenti: láttak egy nagy órát a kapu közelében."
+        },
+        "line": "We went to the castle by train.",
+        "lineHu": "Vonattal mentünk a várhoz.",
+        "tiles": [
+          "We",
+          "went",
+          "to",
+          "the",
+          "castle",
+          "by",
+          "train"
+        ]
+      },
+      {
+        "title": "The River Challenge",
+        "titleHu": "Küldetés a folyónál",
+        "topic": "Tájak, összehasonlítás és tervek",
+        "words": [
+          [
+            "river",
+            "folyó",
+            "🏞️"
+          ],
+          [
+            "lake",
+            "tó",
+            "🌊"
+          ],
+          [
+            "mountain",
+            "hegy",
+            "⛰️"
+          ],
+          [
+            "longer",
+            "hosszabb",
+            "📏"
+          ],
+          [
+            "fastest",
+            "leggyorsabb",
+            "⚡"
+          ]
+        ],
+        "story": [
+          "The blue boat is faster than the red boat.",
+          "The yellow boat is the fastest.",
+          "Tomorrow we are going to take the yellow boat on the river."
+        ],
+        "storyQuestion": {
+          "q": "Melyik csónak a leggyorsabb?",
+          "answers": [
+            "A sárga.",
+            "A kék.",
+            "A piros."
+          ],
+          "why": "A the fastest jelentése: a leggyorsabb. A történetben ez a sárga csónak."
+        },
+        "line": "The blue boat is faster than the red boat.",
+        "lineHu": "A kék csónak gyorsabb a pirosnál.",
+        "tiles": [
+          "The",
+          "blue",
+          "boat",
+          "is",
+          "faster",
+          "than",
+          "the",
+          "red",
+          "boat"
+        ]
+      }
+    ]
+  }
+];
