@@ -566,7 +566,7 @@ function nkLibraryLesson(i,view='study'){current=i;nkRoute().lastLesson=i;nkSave
  function step(){
  root.replaceChildren();const p=e(root,'section','');p.dataset.nkGuided='1';b(p,'⌂ Kezdőlap',map).className='nk-small-back';e(p,'h2','🔑 Tudáskapuk');
  const pr=e(p,'progress','');pr.max=selected.length||1;pr.value=done;pr.setAttribute('aria-label','Megnyitott kapuk');e(p,'p',done+' / '+selected.length+' kapu megnyitva');
- if(done===selected.length){e(p,'h2','🏆 Minden kaput megnyitottál!');const pct=selected.length?Math.round(100*firstCorrect/selected.length):0;e(p,'p','Elsőre helyes: '+firstCorrect+' / '+selected.length+' pont · '+pct+'%');nkTrail(p,i,'game');b(p,'Kezdőlap',map);return;}
+ if(done===selected.length){e(p,'h2','🏆 Minden kaput megnyitottál!');const pct=selected.length?Math.round(100*firstCorrect/selected.length):0;e(p,'p','Elsőre helyes: '+firstCorrect+' / '+selected.length+' pont · '+pct+'%');e(p,'p','Jegyjavaslat: '+(pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1));e(p,'p','Mutasd meg az eredményt a tanárodnak!');nkTrail(p,i,'game');b(p,'Kezdőlap',map);return;}
  const q=selected[done];e(p,'p','Válaszd ki a helyes választ!');e(p,'h3',q[0]);audio(p,q[0]);
  const help=e(p,'details','');help.className='nk-guided-options';e(help,'summary','💡 Segítséget kérek');const explanation=l[0][mode.value==='sni'?2:mode.value==='btmn'?1:0].replace(/\*\*/g,'');e(help,'p',explanation);e(help,'p','Példa: '+l[1]);audio(help,explanation+' '+l[1]);
  const opts=shuffleKnowledgeItems(q.slice(1,mode.value==='sni'?3:4)),tray=e(p,'div',''),buttons=[],feedback=e(p,'p','');feedback.className='feedback';feedback.setAttribute('aria-live','polite');let solved=false,attempted=false;
