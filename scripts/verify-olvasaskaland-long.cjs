@@ -62,7 +62,7 @@ for(const grade of [5,6,7,8])for(const mode of ['normal','btmn','sni']){
   page.click('Másik hosszabb szöveget választok');
   routes++;
  }
- page.click('Vissza a 45 perces olvasókalandhoz');
+ page.click('Vissza az olvasókalandhoz');
  page.expect('5 állomás');page.click('📚 Hosszabb szövegek');page.expect('Hosszabb szövegek');
 }
 const main=make('?osztaly=7');

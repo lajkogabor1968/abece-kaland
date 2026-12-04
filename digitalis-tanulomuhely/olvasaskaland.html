@@ -1353,7 +1353,7 @@ function rcLongMenu(){
  }
  rcSupportMenu(p);
  const links=el('div','',p);links.className='extra-links';
- btn('Vissza a 45 perces olvasókalandhoz',rcMenu,links);
+ btn('Vissza az olvasókalandhoz',rcMenu,links);
  btn('Másik osztály',home,links);
  soloFocus(h);
 }
@@ -1449,7 +1449,7 @@ function rcLessonEnd(s){
  const writtenTotal=tasks.filter(t=>t.model).length;
  if(writtenTotal)el('p','Saját válasz: '+written.length+' / '+writtenTotal+'. Ezek külön, automatikus pontozás nélkül jelennek meg.',s);
  if(rcLessonStage==='core')btn('⭐ Pluszküldetés: 12 további feladat',()=>{rcCoreSummary={score,total,written};rcBeginLesson('bonus');},s,true);
- else if(rcLessonStage==='bonus')btn('Vissza a 45 perces órához',rcMenu,s,true);
+ else if(rcLessonStage==='bonus')btn('Vissza az olvasókalandhoz',rcMenu,s,true);
  if(rcLessonStage==='long'){btn('Másik hosszabb szöveget választok',rcLongMenu,s,true);btn('Újraolvasom',()=>rcLongPreview(rcExtendedIndex),s);}
  else btn('Vissza a szövegekhez',rcMenu,s);
  const d=el('details','',s);el('summary','Eredmény megmutatása a tanárnak',d);
@@ -1487,13 +1487,11 @@ function rcMenu(){
  el('p',grade+'. osztály',p).className='quest-step';
  const h=el('h2','Szövegértés a mindennapokban',p);
  el('p','5 állomás · 24 interaktív feladat (köztük 4 nyomozójáték) · 4 saját válasz',p);
- btn('▶ Indul a 45 perces olvasókaland',()=>rcBeginLesson(),p,true);
- el('p','Olvass, keresd meg a nyomot, aztán válaszolj! Nincs visszaszámlálás.',p);
+ btn('▶ Indul az olvasókaland',()=>rcBeginLesson(),p,true);
+ el('p','Olvass, keresd meg a nyomot, aztán válaszolj!',p);
  btn('📚 Hosszabb szövegek',rcLongMenu,p);
  rcSupportMenu(p);
- const guide=el('details','',p);el('summary','45 perces óraterv a tanárnak',guide);
- el('p','Becsült beosztás: 4 perc ráhangolódás és az első szöveg áttekintése; 13 perc az 1–3. állomás; 21 perc a 4–5. állomás, benne saját válaszokkal; 7 perc közös megbeszélés vagy egyéni önellenőrzés. Lassabb munkatempónál a maradék nyitva hagyott lapon folytatható; az idő nem pontozási feltétel.',guide);
- el('p','A gyorsabban haladók az órai kör végén még 3 külön szöveget és 12 kérdést kapnak.',guide);
+ el('p','A végén pluszküldetés vár: 3 szöveg, 12 kérdés.',p);
  const arr=rcBank[grade];
  const d=el('details','',p);el('summary','Rövid gyakorlás: egy szöveg, négy kérdés',d);
  const choices=el('div','',d);choices.className='options rc-sets';

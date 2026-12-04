@@ -32,8 +32,8 @@ function make(url,voice=true){
 }
 for(const g of [5,6,7,8])for(const mode of ['normal','btmn','sni']){
  let x=make('?osztaly='+g+'&ut=tanora&tamogatas='+mode);
- x.expect(g+'. osztály');x.expect('45 perces olvasókaland');x.expect('4 nyomozójáték');
- x.click('▶ Indul a 45 perces olvasókaland');
+ x.expect(g+'. osztály');x.expect('Indul az olvasókaland');assert.doesNotMatch(x.app.textContent,/45 perces|Óraterv|Becsült beosztás/i);x.expect('4 nyomozójáték');
+ x.click('▶ Indul az olvasókaland');
  assert.equal(x.expr('rcLessonMode'),mode);
  assert.equal(x.expr('tasks.length'),28);assert.equal(x.expr('new Set(tasks.map(t=>t.title)).size'),5);
  assert.equal(x.expr('tasks.filter(t=>t.game).length'),4);
@@ -71,6 +71,7 @@ for(const g of [5,6,7,8])for(const mode of ['normal','btmn','sni']){
  x.click('⭐ Pluszküldetés: 12 további feladat');
  assert.equal(x.expr('tasks.length'),12);
  for(let j=0;j<12;j++){const t=x.expr('tasks[i]');x.click('Megfogalmaztam – mutasd a válaszokat!');x.click(t.answer);x.click(/^(Következő kérdés →|Eredmény)$/);}
+ assert.doesNotMatch(x.app.textContent,/45 perces|Óraterv|Becsült beosztás/i);
  x.expect('12 / 12 pont');x.expect('Az órai út külön eredménye: 23 / 24 pont');x.expect('A saját válaszom 18');
 }
 let old=make('?osztaly=7&ut=szovegertes',false);
@@ -78,9 +79,9 @@ old.click('Két üzenet ugyanarról · Források');assert.equal(old.expr('tasks.
 for(let j=0;j<4;j++){const t=old.expr('tasks[i]');old.click('Megfogalmaztam – mutasd a válaszokat!');old.click(t.answer);old.click(/^(Következő kérdés →|Eredmény)$/);}
 old.expect('Szövegértés: kész!');old.expect('4 / 4');
 const fallback=make('?osztaly=99&ut=tanora&tamogatas=constructor');
-fallback.expect('5. osztály'); fallback.click('SNI'); fallback.click('▶ Indul a 45 perces olvasókaland');assert.equal(fallback.expr('rcLessonMode'),'sni');
+fallback.expect('5. osztály'); fallback.click('SNI'); fallback.click('▶ Indul az olvasókaland');assert.equal(fallback.expr('rcLessonMode'),'sni');
 const skipped=make('?osztaly=8&ut=tanora');
-skipped.click('▶ Indul a 45 perces olvasókaland');
+skipped.click('▶ Indul az olvasókaland');
 for(let j=0;j<28;j++)skipped.click('Most kihagyom');
 skipped.expect('0 / 24 pont');skipped.expect('Kihagyott: 24');skipped.expect('Saját válasz: 0 / 4');
 console.log('PASS:',assertions,'visible assertions; all 4 grades in 3 modes + all bonuses + old short route and skip path');
