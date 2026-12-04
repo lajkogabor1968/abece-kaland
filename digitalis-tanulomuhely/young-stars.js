@@ -1,14 +1,16 @@
 
 (()=>{
 'use strict';
-const books=window.YoungStarsData||[], root=document.getElementById('young');
+const books=window.YoungStarsData||[], root=document.getElementById('young'), extras=window.YoungStarsExtras||{};
 const KEY='dtm.young-stars.v1', arts=['🚀','🛸','🌙','🌌'];
 const path=new URLSearchParams(location.search);
 const toNumber=x=>Number(x)||0;
 let saved={}, book=null, unit=null, unitIndex=-1, step=0;
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))saved=d;}catch{}
 const done=saved.done&&typeof saved.done==='object'&&!Array.isArray(saved.done)?saved.done:{};
-function store(){try{localStorage.setItem(KEY,JSON.stringify({...saved,done}));return true;}catch{return false;}}
+function record(name){const x=saved[name];return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}
+const bonus=record('bonus'), tricky=record('tricky');
+function store(){try{localStorage.setItem(KEY,JSON.stringify({...saved,done,bonus,tricky}));return true;}catch{return false;}}
 const el=(tag,txt,c)=>{const a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(c)a.className=c;return a;};
 const put=(p,tag,t,c)=>{const a=el(tag,t,c);p.append(a);return a;};
 const btn=(p,txt,fn,c)=>{const x=put(p,'button',txt,c);x.type='button';x.onclick=fn;return x;};
@@ -16,6 +18,7 @@ const link=(p,txt,url,c)=>{const a=put(p,'a',txt,c||'link-btn');a.href=url;retur
 const focus=a=>{a.tabIndex=-1;a.focus({preventScroll:true});a.scrollIntoView({block:'nearest'});};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 const key=()=>book.volume+':'+unitIndex;
+const vocabKey=(b,index,word)=>b.volume+':'+index+':'+word[0];
 const title=t=>put(root,'h2',t,'focus');
 const clear=()=>{stopVoice();root.replaceChildren();};
 let speechToken=0;
@@ -56,6 +59,13 @@ function home(){
  books.forEach((b,i)=>tile(r,'Young Stars '+b.volume,'Kb. '+b.age+' éveseknek',arts[i],()=>world(b),b.volume));
  const last=saved.last&&books.find(b=>b.volume===saved.last.volume);
  if(last&&last.units[saved.last.index])btn(root,'▶ Folytatom: '+last.units[saved.last.index].titleHu,()=>launch(last,saved.last.index),'primary');
+ const actions=put(root,'div',undefined,'row');
+ btn(actions,'👥 Tanórai játékvezető',()=>classroom());
+ const guide=put(root,'details');put(guide,'summary','Melyik kötetnél kezdjük?');
+ put(guide,'p','A kor csak támpont, nem belépési feltétel. Mind a négy kötet szabadon megnyitható.');
+ const g=put(guide,'ul');
+ for(const tip of ['1. kötet: hallás és képek. Olvasás nélkül is végig lehet játszani.','2. kötet: rövid párbeszéd és természetes válaszok.','3. kötet: angol nyomok megértése, mondatkirakó és visszakeresés.','4. kötet: hétköznapi döntések, időrend és összetettebb angol mondatok.'])put(g,'li',tip);
+ put(guide,'p','Órán próbáljátok ki közösen az első hangos feladatot. Otthon a gyerek a térképről választhat. Ha nincs angol készülékhang, a hangos feladatok írott változata is elérhető.');
  const refs=put(root,'details');put(refs,'summary','Kiadói anyagok szülőknek és tanároknak');
  books.forEach(b=>{const p=put(refs,'p');link(p,'Young Stars '+b.volume+' · Hivatalos diákmenü',b.officialUrl);});
  put(refs,'p','A játékszigetek új példákat használnak. A kiadói játékok és hangok a kiadó oldalán nyithatók meg.','muted');
@@ -68,6 +78,10 @@ function world(b){
  put(root,'p','⭐ '+n+' / '+b.units.length+' csillag','chip');
  const r=put(root,'div',undefined,'grid');
  b.units.forEach((x,i)=>tile(r,(i+1)+'. '+x.titleHu,x.title,done[b.volume+':'+i]===true?'⭐':arts[b.volume-1],()=>launch(b,i),b.volume));
+ const extra=bonusGroup(b);
+ if(extra.length)tile(r,'Titkos küldetések','Külön kihívások · '+extra.filter((_,i)=>bonus[b.volume+':'+i]===true).length+' / '+extra.length+' jelvény','🧭',()=>bonusMenu(b),b.volume);
+ const pending=reviewList(b);
+ if(pending.length)tile(r,'Szavak újra','A nehezebben ment szavak · '+pending.length,'🛰️',()=>reviewWords(b),b.volume);
  if(b.volume===1)tile(r,'ABC-rakéta','Hallgasd meg a betűket!','🔤',alphabet,1);
  btn(root,'← Másik kötet',home);focus(h);
 }
@@ -136,7 +150,7 @@ function listenPictures(){
   for(const [en,hu,icon] of opts){
    const b=btn(grid,'',()=>{
     if(locked)return;
-    if(en!==target[0]){const wrong=feedback(fb,false,hu+' nem az. Hallgasd meg még egyszer!');btn(wrong,'🔊 Újrahallgatom',()=>voice(target[0],ready));return;}
+    if(en!==target[0]){tricky[vocabKey(book,unitIndex,target)]=true;store();const wrong=feedback(fb,false,hu+' nem az. Hallgasd meg még egyszer!');btn(wrong,'🔊 Újrahallgatom',()=>voice(target[0],ready));return;}
     locked=true;buttons.forEach(x=>x.disabled=true);
     const good=feedback(fb,true,target[0]+' = '+target[1]);
     const go=btn(good,at+1===jobs.length?'Jöhet a mese →':'Következő kép →',()=>{at++;if(at===jobs.length)story();else draw();},'primary');go.focus();
@@ -257,14 +271,153 @@ function reward(){
  put(root,'p',fresh?'Megszerezted a csillagot.':'Ezt a csillagot már egyszer megszerezted. Jó volt újra gyakorolni!','prompt');
  if(!ok)put(root,'p','Ez a böngésző nem mentette el a csillagot. Ettől még tovább játszhatsz.','muted');
  const r=put(root,'div',undefined,'row');
- if(unitIndex+1<book.units.length)btn(r,'Következő küldetés →',()=>launch(book,unitIndex+1),'primary');
+ if(bonusGroup(book)[unitIndex])btn(r,'🧭 Titkos küldetés',()=>bonusRound(book,unitIndex),'primary');
+ if(unitIndex+1<book.units.length)btn(r,'Következő küldetés →',()=>launch(book,unitIndex+1),bonusGroup(book)[unitIndex]?'':'primary');
  btn(r,'← A térképhez',()=>world(book));btn(r,'Újrajátszom',()=>launch(book,unitIndex));
+}
+function bonusGroup(b){return [extras.picture,extras.dialogue,extras.clues,extras.dispatch][b.volume-1]||[];}
+const sideTitles=['Hangcsomagok','Párbeszédkapu','Angol nyomozó','Döntésküldetés'];
+function bonusMenu(b){
+ clear();book=b;unit=null;const h=title(sideTitles[b.volume-1]);
+ put(root,'p','Egy helyszín, három új próba. Bármelyik mellékküldetést választhatod.');
+ const grid=put(root,'div',undefined,'grid');
+ bonusGroup(b).forEach((_,i)=>tile(grid,b.units[i].titleHu,'3 próba',bonus[b.volume+':'+i]===true?'🏅':'🧭',()=>bonusRound(b,i),b.volume));
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+}
+function bonusRound(b,i){
+ book=b;unit=b.units[i];unitIndex=i;
+ const bank=bonusGroup(b)[i];let j=0;
+ function draw(){
+  clear();
+  if(j===bank.length){
+   const h=title('A titkos küldetés sikerült!');const mark=put(root,'div','🏅','badge-pop');mark.setAttribute('aria-hidden','true');
+   bonus[b.volume+':'+i]=true;
+   const ok=store();
+   put(root,'p',ok?'Megszerezted a mellékküldetés jelvényét.':'A küldetés kész, de a böngésző nem tudta elmenteni a jelvényt.','prompt');
+   const r=put(root,'div',undefined,'row');
+   if(bonusGroup(b)[i+1])btn(r,'Következő titkos küldetés →',()=>bonusRound(b,i+1),'primary');
+   btn(r,'A titkos küldetésekhez',()=>bonusMenu(b));
+   btn(r,'← A térképhez',()=>world(b));focus(h);return;
+  }
+  const task=bank[j], photo=b.volume===1;let over=false;
+  put(root,'p',sideTitles[b.volume-1]+' · '+(j+1)+' / '+bank.length,'marker');
+  const h=title(photo?'Melyik csomagra gondol a hang?':task.question);
+  const a=sound(root,photo?'🔊 Hallgasd meg a nyomot!':'🔊 Angol nyom',()=>task.audio);
+  if(photo){
+   const d=put(root,'details');put(d,'summary','Mutasd a nyomot írásban!');put(d,'p',task.audio,'prompt').lang='en-GB';
+   kidAudio('Hallgasd meg az angol nyomot! A két kép közül küldd a rakétába azt, amelyikről a hang beszél.');
+  }else if(b.volume===2){
+   const read=put(root,'details');put(read,'summary','Az angol nyom írásban');put(read,'p',task.audio,'prompt').lang='en-GB';
+  }else put(root,'p',task.audio,'prompt').lang='en-GB';
+  const choices=put(root,'div',undefined,photo?'picture-grid':'choices');
+  const status=put(root,'div');status.setAttribute('role','status');
+  const n=task.answers.map((v,id)=>[v,id]);const buttons=[];
+  for(const [option,k] of shuffle(n)){
+   const x=btn(choices,photo?'':option,()=>{
+    if(over)return;
+    const good=k===0, box=feedback(status,good,task.why);
+    if(photo)sound(box,'🔊 Magyarázat',()=>task.why,'hu-HU');
+    if(!good){btn(box,'🔊 Újrahallgatom az angol nyomot',()=>voice(task.audio,a));return;}
+    over=true;buttons.forEach(y=>y.disabled=true);
+    const go=btn(box,j+1===bank.length?'🏅 Jelvényem':'Következő nyom →',()=>{j++;draw();},'primary');go.focus();
+   },photo?'picture':undefined);
+   if(photo){put(x,'span',option[0],'icon').setAttribute('aria-hidden','true');x.setAttribute('aria-label',option[1]);}
+   buttons.push(x);
+  }
+  btn(root,'← Titkos térkép',()=>bonusMenu(b));focus(h);
+ }
+ draw();
+}
+function reviewList(b){
+ return b.units.flatMap((u,i)=>u.words.filter(w=>tricky[vocabKey(b,i,w)]===true).map(w=>({w,u,i})));
+}
+function reviewWords(b){
+ book=b;unit=null;
+ const list=reviewList(b).slice(0,6);let j=0, fixed=0;
+ function draw(){
+  clear();
+  if(j===list.length){const h=title('A szópróba kész!');put(root,'p',fixed+' szót sikerült eltalálnod.');btn(root,'← A térképhez',()=>world(b),'primary');focus(h);return;}
+  const {w,u,i}=list[j], choice=[w,...shuffle(u.words.filter(x=>x[0]!==w[0])).slice(0,2)];
+  const h=title('Szópróba · '+(j+1)+' / '+list.length);
+  const status=sound(root,'🔊 Szó meghallgatása',()=>w[0]);
+  const d=put(root,'details');put(d,'summary','Mutasd leírva');put(d,'p',w[0],'prompt').lang='en-GB';
+  const grid=put(root,'div',undefined,'picture-grid'), fb=put(root,'div');fb.setAttribute('role','status');let locked=false;
+  const buttons=[];
+  for(const item of shuffle(choice)){
+   const x=btn(grid,'',()=>{
+    if(locked)return;
+    if(item!==w){const box=feedback(fb,false,'Hallgasd meg még egyszer!');btn(box,'🔊 Meghallgatom',()=>voice(w[0],status));return;}
+    locked=true;buttons.forEach(x=>x.disabled=true);fixed++;delete tricky[vocabKey(b,i,w)];store();
+    const box=feedback(fb,true,w[0]+' = '+w[1]);btn(box,'Tovább →',()=>{j++;draw();},'primary').focus();
+   },'picture');
+   put(x,'span',item[2],'icon').setAttribute('aria-hidden','true');if(b.volume>1)put(x,'small',item[1]);
+   x.setAttribute('aria-label',item[1]);buttons.push(x);
+  }
+  btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ if(list.length)draw();else world(b);
+}
+function classroom(){
+ clear();book=null;unit=null;
+ const h=title('Tanórai játékvezető');
+ put(root,'p','A játék adja a sorrendet. Te kérdezel és meghallgatod a válaszokat; azután a gyerekek átveszik a szerepeket.');
+ const picker=put(root,'div',undefined,'row');
+ const level=put(picker,'select');level.setAttribute('aria-label','Kötet');
+ const set=put(picker,'select');set.setAttribute('aria-label','Küldetés');
+ const stage=put(root,'div',undefined,'teacher-stage story');
+ const hints=put(root,'p','','muted');
+ const choices=put(root,'div',undefined,'row');
+ let b=books[0], k=0, stepIndex=0;
+ for(const v of books){const o=put(level,'option','Young Stars '+v.volume);o.value=String(v.volume);}
+ function list(){
+  set.replaceChildren();
+  for(const [i,u] of b.units.entries()){const o=put(set,'option',(i+1)+'. '+u.titleHu);o.value=String(i);}
+  set.value='0';k=0;stepIndex=0;render();
+ }
+ level.value=String(b.volume);
+ level.onchange=()=>{b=books.find(v=>v.volume===Number(level.value))||books[0];list();};
+ set.onchange=()=>{k=Number(set.value)||0;stepIndex=0;render();};
+ function render(move=false){
+  stopVoice();
+  stage.replaceChildren();choices.replaceChildren();
+  const u=b.units[k], [en,hu,icon]=u.words[0];
+  const pair=[
+   ['Keresd a képet!','Az egyik gyerek mutat vagy mond angolul egy szót, a párja megkeresi a hozzá tartozó képet. Utána cserélnek.','Point to the picture. Your turn!'],
+   ['Kérdezz, válaszolj!','Az egyik játékos kérdez, a másik egy rövid angol választ mond. A szókártyákból választhatnak. Utána szerepcsere.','What do you see? I can see…'],
+   ['Mutasd a nyomot!','Az egyik játékos elmond egy angol részletet a meséből, a másik rámutat arra, ami alapján megtalálta. Utána szerepcsere.','Which clue helped you?'],
+   ['Indokold a választ!','Mindketten választanak, majd megkeresnek egy angol szót vagy mondatrészt, ami alátámasztja a döntésüket. Az egyik beszél, a másik visszakérdez.','I think… because… What do you think?']
+  ][b.volume-1];
+  const phases=[
+   ['Közös rajt','Mutass egy szót a témából. Kérd meg a gyerekeket, hogy keressék meg a játék képei között. Ha elakadnak, játsszátok le még egyszer a hangot.',en],
+   pair,
+   ['Melyik nyom segített?','Kérj egy példát valamelyik pártól. A többiek mondjanak rá egy másik jó példát, vagy kérdezzenek vissza.',u.line]
+  ];
+  const [name,instruction,audio]=phases[stepIndex];
+  put(stage,'p',(stepIndex+1)+'. lépés / 3 · '+u.titleHu,'marker');
+  const phaseTitle=put(stage,'h3',name);phaseTitle.tabIndex=-1;
+  put(stage,'p',instruction);
+  if(stepIndex===0)put(stage,'p',icon+' '+en+' = '+hu,'prompt');
+  else {const sample=put(stage,'p',audio,'prompt');sample.lang='en-GB';}
+  sound(stage,'🔊 Angol minta',()=>audio);
+  if(stepIndex>0)btn(choices,'← Előző lépés',()=>{stepIndex--;render(true);});
+  if(stepIndex<2)btn(choices,'Következő lépés →',()=>{stepIndex++;render(true);},'primary');
+  else btn(choices,'Újrakezdem a menetet',()=>{stepIndex=0;render(true);});
+  const base='young-stars.html?kotet='+b.volume+'&kuldetes='+(k+1);
+  link(choices,'Alapküldetés megnyitása',base);
+  if(bonusGroup(b)[k])link(choices,'Titkos küldetés megnyitása',base+'&mod=titkos');
+  hints.textContent='A játéklinket kivetítheted vagy megoszthatod. A nézet nem tárol tanulói adatot.';
+  if(move)focus(phaseTitle);
+ }
+ list();btn(root,'← A bolygókhoz',home);focus(h);
 }
 window.speechSynthesis?.getVoices();
 window.addEventListener('pagehide',stopVoice);
 const b=books.find(x=>x.volume===toNumber(path.get('kotet')));
 const j=toNumber(path.get('kuldetes'))-1;
 if(books.length!==4){title('A játéklista nem töltődött be.');put(root,'p','Frissítsd az oldalt, vagy később próbáld újra.');}
+else if(path.get('mod')==='ora')classroom();
+else if(b&&path.get('mod')==='titkos'&&Number.isInteger(j)&&bonusGroup(b)[j])bonusRound(b,j);
+else if(b&&path.get('mod')==='titkos')bonusMenu(b);
 else if(b&&Number.isInteger(j)&&b.units[j])launch(b,j);
 else if(b)world(b);
 else home();

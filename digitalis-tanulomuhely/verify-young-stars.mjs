@@ -17,6 +17,7 @@ const sys={getVoices:()=>[{lang:'en-GB'},{lang:'hu-HU'}],cancel(){},speak(u){hea
 const win={speechSynthesis:sys,SpeechSynthesisUtterance:Speech,addEventListener(){}};
 const context={window:win,document:{getElementById:()=>root,createElement:t=>new E(t)},location:{search:''},URLSearchParams,SpeechSynthesisUtterance:Speech,localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)}};
 runInNewContext(read('young-stars-data.js'),context);
+runInNewContext(read('young-stars-plus.js'),context);
 const engine=read('young-stars.js');
 const boot=(search='')=>{root.replaceChildren();context.location.search=search;runInNewContext(engine,context);};
 const walk=e=>[e,...e.children.flatMap(walk)];
@@ -75,3 +76,41 @@ boot('?kotet=1');see('⭐ 8 / 8 csillag');press('🔤ABC-rakétaHallgasd meg a b
 boot('?kotet=999');see('Válassz bolygót!');
 assert.match(read('index.html'),/Young Stars','Angol játékút · 1–4\. kötet','\.\/young-stars\.html'/);
 console.log('32 complete missions; audio requests, wrong-answer recovery, real game modes, local stars and portal entry verified.');
+
+const plus=win.YoungStarsExtras, groups=[plus.picture,plus.dialogue,plus.clues,plus.dispatch];
+let tried=0;
+for(const [v,group] of groups.entries()){
+ assert.equal(group.length,8);
+ for(const [i,tasks] of group.entries()){
+  boot('?kotet='+(v+1)+'&kuldetes='+(i+1)+'&mod=titkos');
+  assert.equal(tasks.length,3);
+  for(const [j,t] of tasks.entries()){
+   assert.equal(new Set(t.answers.map(x=>typeof x==='string'?x:x[1])).size,t.answers.length);
+   press(v===0?'🔊 Hallgasd meg a nyomot!':'🔊 Angol nyom');assert.equal(heard.at(-1)[1],t.audio);
+   if(v===0){picture(t.answers[1][1]);see(t.why);press('🔊 Magyarázat');assert.equal(heard.at(-1)[0],'hu-HU');picture(t.answers[0][1]);}
+   else{press(t.answers[1]);see(t.why);press(t.answers[0]);}
+   press(j===2?'🏅 Jelvényem':'Következő nyom →');tried++;
+  }
+  see('A titkos küldetés sikerült!');
+ }
+}
+assert.equal(tried,96);
+const state=JSON.parse(saved.get('dtm.young-stars.v1'));
+assert.equal(Object.keys(state.done).length,32);assert.equal(Object.keys(state.bonus).length,32);
+boot('?kotet=2&kuldetes=1');press('▶ Képjáték');
+const target=walk(root).find(x=>x.className==='prompt').textContent;
+const wrong=walk(root).find(e=>e.tag==='button'&&e.className==='picture'&&e.attrs['aria-label']!==books[1].units[0].words.find(w=>w[0]===target)[1]);
+wrong.onclick();
+boot('?kotet=2');
+press('🛰️Szavak újraA nehezebben ment szavak · 1');
+picture(books[1].units[0].words.find(w=>w[0]===target)[1]);press('Tovább →');see('A szópróba kész!');
+assert.equal(Object.keys(JSON.parse(saved.get('dtm.young-stars.v1')).tricky).length,0);
+boot('?mod=ora');see('Tanórai játékvezető');see('Közös rajt');
+const sels=walk(root).filter(x=>x.tag==='select');assert.equal(sels.length,2);
+sels[0].value='4';sels[0].onchange();
+sels[1].value='7';sels[1].onchange();
+assert.ok(walk(root).some(x=>x.href==='young-stars.html?kotet=4&kuldetes=8&mod=titkos'));
+press('Következő lépés →');see('Indokold a választ!');
+press('🔊 Angol minta');assert.match(heard.at(-1)[1],/What do you think/);
+press('Következő lépés →');see('Melyik nyom segített?');
+console.log('32 bonus rounds (96 probes), local word review and teacher-led role exchange verified.');
