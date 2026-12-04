@@ -1,0 +1,194 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nyelvtankaland 7. · Interaktív munkafüzet</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--ink:#172e43;--indigo:#414085;--mist:#edf1ff}body{margin:0;background:#f2f5fc;color:var(--ink);font:1.04rem/1.53 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:clamp(12px,4vw,25px)}header{color:white;background:linear-gradient(130deg,#243567,#514591);border-radius:1rem;padding:1rem}header a{color:white}header h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:.3rem 0}section{margin-top:12px;background:white;border:1px solid #d5dced;border-radius:1rem;padding:clamp(.85rem,3vw,1.3rem)}h2{font-size:clamp(1.25rem,4vw,1.65rem);line-height:1.25;margin:.35rem 0}h3{margin:.5rem 0}p{margin:.55rem 0}button,select{min-height:44px;font:inherit;color:var(--ink);border:2px solid #8896b8;border-radius:.65rem;background:white;padding:.5rem .72rem;cursor:pointer;text-align:left}button:disabled{opacity:.64;cursor:default}.primary{background:var(--indigo);color:white;border-color:var(--indigo);font-weight:700}.mode{font-weight:700}.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}.grid,.choices{display:grid;gap:.5rem;margin:.75rem 0}.grid button{font-weight:700;min-height:3.3rem;background:var(--mist)}.grid small{display:block;color:#434f69}.choices button{min-height:49px}.card{padding:.75rem;border-radius:.7rem;background:var(--mist);font-weight:620}.feedback{padding:.75rem;border-radius:.7rem;border-left:5px solid #bc7028;background:#fff0df;margin:.75rem 0}.feedback.good{border-color:#478866;background:#e4f6e8}.tokens button[aria-pressed=true],.tokens button.chosen{color:white;background:var(--indigo);border-color:var(--indigo);opacity:1}.subtle,.muted{color:#485674}.subtle{font-size:.92em}.prominent{font-size:1.25em;line-height:1.6}.marker{font-size:.88em;font-weight:800;color:#414085}.status:empty{display:none}.screen-heading:focus{outline:none}progress{width:100%;accent-color:var(--indigo)}:focus-visible{outline:3px solid #9a5010;outline-offset:3px}fieldset{min-width:0;border:1px solid #d3dbef;border-radius:.8rem;margin:.75rem 0}legend{font-weight:700}.modes{display:flex;flex-wrap:wrap;gap:.4rem}.modes label{display:flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid #bec9e1;border-radius:.6rem;padding:.3rem .6rem}.modes input{width:1.1em;height:1.1em}details{margin:.75rem 0}summary{cursor:pointer;font-weight:670;padding:.45rem 0}@media(max-width:440px){.row>.primary{width:100%}}
+</style></head><body><main><header><a id="course" href="nyelvtankaland-7.html">← NyelvtanKaland 7.</a><h1>Interaktív munkafüzet</h1><p>Nyelvtani küldetések · 7. osztály</p></header><section id="app" aria-label="Munkafüzet"></section><noscript>Az interaktív feladatokhoz JavaScript szükséges.</noscript></main><script src="muhely-audio.js?v=20261202-female-only"></script><script>
+
+const pick=(ask,scene,answers,why,tip)=>({type:'pick',ask,scene,answers,why,tip});
+const mark=(ask,parts,key,why,tip,miss)=>({type:'mark',ask,parts,key,why,tip,miss});
+const build=(ask,scene,parts,key,why,tip,miss)=>({type:'build',ask,scene,parts,key,why,tip,miss});
+const BOOK=[
+ {title:'Médiastúdió',book:'5–13. oldal',intro:'Készül az iskolarádió adása. Állítsd helyre az üzeneteket, mielőtt adásba kerülnek!',tip:'A feladó küldi az üzenetet, a címzett fogadja. A csatorna az, amin az üzenet eljut hozzá. A tény ellenőrizhető; a vélemény azt mutatja, hogyan látja valaki a dolgot.',items:[
+  pick('Ki a feladó?', 'Áron a sulirádióban bejelenti: „A döntő pénteken lesz.” Az osztályok a termekben hallgatják.', [['Áron',''],['Az osztályok','Az osztályok az üzenet fogadói, nem ők mondták be a hírt.'],['A sulirádió','A sulirádió továbbítja az üzenetet, de ezúttal nem az eszköz a feladó.']], 'Áron küldi az üzenetet. Az osztályok fogadják, a rádió közvetíti.', 'Ki mondja ki a hírt?'),
+  pick('Mi zavarja az üzenet megértését?', 'A hangszóró recseg, ezért a „pénteken” szó nem hallható.', [['A recsegés',''],['A magyar nyelv','Itt a nyelv a közös kód. A megértést nem a nyelv, hanem egy hanghiba akadályozza.'],['A pénteki időpont','Az időpont az üzenet része. A probléma az, hogy nem hallani.']], 'A recsegés kommunikációs zaj: megnehezíti az üzenet vételét.', 'Mi történik a hanggal?'),
+  pick('Melyik mondat ír ellenőrizhető tényt?', 'Válassz mondatot az adás híreihez!', [['A döntő pénteken 14 órakor kezdődik.',''],['Ez lesz az év legjobb döntője.','A „legjobb” ebben a mondatban értékelés, nem megfigyelt adat.'],['Szerintem most jön a legizgalmasabb rész.','A „szerintem” jelzi, hogy a megszólaló a véleményét mondja el.']], 'A kezdési időpont a programban ellenőrizhető.', 'Melyiket ellenőrizheted a programban?'),
+  pick('Mi a plakát elsődleges célja?', '„Próbáld ki az új klubot! Az első alkalom ingyenes.”', [['Rávenni arra, hogy kipróbáld a klubot.',''],['Elmondani, milyen volt a tegnapi foglalkozás.','A szöveg nem számol be megtörtént foglalkozásról, hanem kipróbálásra kér.'],['Megkérdezni, melyik a kedvenc klubod.','Ebben a plakátszövegben nincs kérdés, hanem cselekvésre hívás.']], 'A „próbáld ki” felszólítás. Az ingyenességet meggyőző érvként használja a plakát.', 'Figyeld a „próbáld ki” szavakat!'),
+  pick('Hol volt a szűrés?', 'A szerkesztő a rövid adásból kihagyta az egyik megszólaló mondatát.', [['Amikor a szerkesztő eldöntötte, mi marad ki.',''],['Amikor az adást hangosabbra vették.','A hangerő módosítása itt nem azt dönti el, milyen tartalom kerül az adásba.'],['Amikor a hallgató befejezte a jegyzetelést.','A szövegben a közreadás előtt történt a tartalom kiválogatása.']], 'A szerkesztő a közölt információk között válogatott. Ez a szűrés.', 'Keresd azt a lépést, amelyik a tartalmat változtatja meg!'),
+  pick('Melyik mondat érvel, nem csak véleményt mond?', 'Döntsetek, legyen-e felirat a suli videóin!', [['Legyen felirat, mert így hang nélkül is érthető a videó.',''],['Legyen felirat, mert igen.','A „mert” önmagában még nem indok. A „mert igen” nem magyarázza meg, miért lenne hasznos.'],['Szerintem mindenképpen legyen felirat.','Ez álláspont, de nincs benne ok vagy bizonyíték.']], 'Az első mondat indokot ad: a felirat hang nélkül is hozzáférhetővé teszi a szöveget.', 'Keresd meg, melyik mondat indokolja a javaslatot!')
+ ]},
+ {title:'Szóépítő műhely',book:'14–22. oldal',intro:'Új tárgyakat nevezel el a játékban. Képezd vagy rakd össze a megfelelő szót!',tip:'A képző új szót hoz létre egy szótőből. Az összetételben szavak kapcsolódnak össze. Balról jobbra nevezd meg a valódi szóelemeket, ne csak a hangzásra figyelj.',items:[
+  build('Építsd meg a „festő” szót a fest igéből!', 'A karakter foglalkozásának neve kell.', ['fest','-ő','-t','-ben'],[0,1], 'A fest igéhez az -ő képző kapcsolódik. Az így képzett főnév személyt jelölhet.', 'Előbb az ige, utána a személyt jelölő képző.', 'A -t és a -ben nem hozza létre a „festő” foglalkozásnevet. A képző a szótő után kerül.'),
+  pick('Melyik új szó nevezi meg a tevékenységet?', 'A fest igével dolgozol.', [['festés',''],['festet','A „festet” azt is jelölheti, hogy valakivel mást festetünk, de nem a tevékenység neve.'],['festünk','A -ünk az ige személyét és számát jelöli, nem új szót hoz létre.']], 'A festés a tevékenység neve, a fest igéből -és képzővel alakult.', 'A tevékenység nevét keresd!'),
+  build('Rakd össze a kerékpárút szót két közvetlen alkotórészből!', 'A térképre külön kerékpáros útvonal kerül.', ['kerékpár','út','párút','kerék'],[0,1], 'A szó a kerékpár és az út összetétele. A kerékpár maga is összetett szó, itt azonban egy tagként lép be.', 'Milyen közlekedési eszközhöz tartozik az út?', 'A kerékpár már kész szó. A közvetlen bontásban ehhez társul az út.'),
+  pick('Melyik alak a helyes, ha olyan pályáról van szó, ahol futni lehet?', 'Feliratot készítesz a sporttelepre.', [['futópálya',''],['futó pálya','A futópálya állandósult elnevezés: itt nem a pálya fut, hanem futásra használják.'],['futó-pálya','Ez az összetett szó egybeírandó; ebben az egyszerű összetételben nincs szükség kötőjelre.']], 'A futásra kijelölt pálya neve egy szó: futópálya.', 'Itt nem a pálya fut: mire használják?'),
+  pick('Melyik valódi mellérendelő összetétel?', 'Két nagyjából egyenrangú tagból álló szót keress!', [['jön-megy',''],['esőkabát','Az esőkabát egyfajta kabát; a két tag nem egyenrangú.'],['szélmalom','A szélmalom egyfajta malom, amelyet a szél hajt: a tagok nem egyenrangúak.']], 'A jön és a megy egyenrangú igék, együtt a föl-alá járást fejezik ki.', 'A két tag egyaránt cselekvést nevezzen meg!'),
+  pick('Mi a virágbolt közvetlen utótagja?', 'A helyet nevezd meg, amelynek az összetett szó egy fajtáját jelöli!', [['bolt',''],['virág','A virág az előtag: azt jelöli, mivel foglalkozik a bolt.'],['ág','Az ág a szóalak belsejére hasonlít, de nem önálló tagja ennek az összetételnek.']], 'A virágbolt egyfajta bolt; a bolt a második tag.', 'Milyen hely a virágbolt?')
+ ]},
+ {title:'Szerkezetnyomozó',book:'23–31. oldal',intro:'A mondatban elrejtett párokat keresed. Döntsd el, mely szavak tartoznak össze, és hogyan!',tip:'A mellérendelésben a tagok egyenrangúak. Az alárendelésben az alaptagról kérdezünk a bővítményre: például milyen táska? Kék táska.',items:[
+  pick('Mi az alaptag a „csendes utca” szószerkezetben?', 'Nyelvi térképet készítesz egy városnegyedről.', [['utca',''],['csendes','A csendes válaszol a „milyen?” kérdésre, ezért bővítmény.'],['mindkettő egyforma szerepű','A két szó nem egyenrangú: az egyik az utca fajtáját, tulajdonságát pontosítja.']], 'Az utca az alaptag. Innen kérdezel: milyen utca? Csendes.', 'Melyik szó nevezi meg azt, amiről beszélünk?'),
+  mark('Jelöld a „milyen ernyőt?” kérdésre válaszoló szópárt!', ['Bori','piros','ernyőt','vett'],[1,2], 'A piros ernyőt szerkezetben az ernyőt az alaptag, a piros a minőségjelző.', 'Az ernyőről és annak színéről van szó.', 'Két összetartozó szót jelölj: a „milyen?” kérdés válaszát és az ernyőt. A vett az állítmány.'),
+  pick('Milyen mellérendelés a „csendes, de kitartó”?', 'Egy hős jellemzését írja a csapat.', [['Ellentétes.',''],['Kapcsolatos.','A „de” nem pusztán összekapcsol: valamilyen szembeállítást jelez a két tulajdonság között.'],['Választó.','Nem azt kell választani, hogy csendes vagy kitartó: mindkettő igaz rá.']], 'A „de” ellentétet jelöl. A két tulajdonság egyszerre igaz.', 'Milyen viszonyt jelez itt a „de”?'),
+  pick('Melyik szópár egyenrangú?', 'Keress mellérendelő szószerkezetet!', [['füzet és ceruza',''],['vastag füzet','A vastag a füzet tulajdonsága: a füzet az alaptag.'],['füzetet nyitott','A nyitott az alaptag; a füzetet a „mit nyitott?” kérdésre válaszol.']], 'A füzet és a ceruza ugyanazt a szerepet kaphatja a mondatban, egyik sem pontosítja a másikat.', 'Hol tudnád a két tagot felcserélni úgy, hogy a kapcsolatuk ne változzon?'),
+  pick('Melyik kérdés vezet a bővítményhez?', 'Alárendelő szószerkezet: gyorsan fut.', [['Hogyan fut?',''],['Ki fut?','A „ki fut?” az alanyt keresné, a gyorsan nem személy.'],['Mikor fut?','A gyorsan nem időpontot vagy időtartamot mond, hanem a futás módját.']], 'A gyorsan a futás módját fejezi ki. Kérdése: hogyan fut?', 'A „gyorsan” milyen körülményt pontosít?'),
+  pick('Melyik magyarázat helyes a „a kertben” kapcsolatról?', 'Döntsd el, miért nem valódi szószerkezet az „a kertben” önmagában!', [['Az „a” névelő, nem önálló mondatrész.',''],['A kertben helyet jelöl, ezért egyik szónak sincs szerepe.','A kertben betölthet mondatrészi szerepet. A névelő nem önálló mondatrész, ez a döntő különbség.'],['Csak igék alkothatnak szószerkezetet.','Főnevek és melléknevek is alkothatnak szószerkezetet, például „tágas kert”.']], 'A névelő és a hozzá tartozó főnév együtt egy mondatrészt alkot. Két külön mondatrészi tag helyett csak egy van.', 'Az „a” milyen szófajú itt?')
+ ]},
+ {title:'Mondatmentő központ',book:'32–46. oldal',intro:'Megakadt a történetmotor. Keresd meg a teljes állítmányt, az alanyt és a tárgyat!',tip:'Először kérdezd meg: mit állítunk? Ezután az állítmánnyal kérdezz rá az alanyra és a tárgyra: ki vagy mi? Kit vagy mit?',items:[
+  mark('Jelöld a teljes állítmányt!', ['A','drámapróba','nem','maradt','el'],[2,3,4], 'A „nem maradt el” a teljes állítmány: a tagadószó és az elváló igekötő is hozzá tartozik.', 'Mi történt, illetve mi nem történt?', 'A „maradt” az ige, de az „el” és a „nem” is része az állítmánynak. A drámapróba az alany.'),
+  pick('Milyen típusú az állítmány?', 'Itt két hasonló mondatot nem érdemes összekeverni. Elemezd ezt: „A koncert a téren van.”', [['Igei: a mondatban a „van” önálló létige.',''],['Névszói-igei: „a téren van” együtt a teljes állítmány.','„A téren” helyet jelöl és a „hol?” kérdésre válaszol, nem névszói állítmányrész.'],['Ebben nincs állítmány.','A „van” kifejezi, hogy a koncert hol található. Itt önállóan állítmány.']], 'A mondat állítmánya a „van”. A „téren” helyhatározó, nem az állítmány része.', 'Mit állítunk a koncertről, és mi válaszol a „hol?” kérdésre?'),
+  mark('Jelöld a teljes állítmányt!', ['A','színpad','üres','volt'],[2,3], 'Az „üres volt” névszói-igei állítmány. Az „üres” jelöli a tulajdonságot, a „volt” az időt.', 'Milyen volt a színpad? Két szó tartozik össze.', 'Az „üres” és a „volt” együtt adja meg a múlt idejű állítást. A színpad az alany.'),
+  pick('Van-e kimondott alanya a mondatnak?', '„Holnap visszahozom a könyvet.”', [['Nincs. A visszahozom alakból következtetünk az „én” alanyra.',''],['Igen, a könyvet az alany.','A könyvet a „mit hozok vissza?” kérdésre felel, ezért tárgy.'],['Igen, a holnap az alany.','A holnap időt jelöl. Kérdése: mikor hozom vissza?']], 'Az „én” nincs kimondva, de az első személyű igealak mutatja, ki végzi a cselekvést.', 'Ki hozza vissza? Figyeld az ige végét!'),
+  mark('Jelöld a tárgyat!', ['Luca','tegnap','kijavította','a','feliratot'],[4], 'A „feliratot” a tárgy szerepét betöltő szó; az előtte álló névelő nem önálló mondatrész.', 'Mit javított ki Luca?', 'A „tegnap” a mikor kérdésre válaszol. A „kijavította” az állítmány. Itt a tárgyragos szót kell megjelölni.'),
+  pick('Melyik egész elemzés helyes?', '„Valaki bekapcsolta a lámpát.”', [['Alany: valaki. Állítmány: bekapcsolta. Tárgy: lámpát.',''],['Alany: lámpát. Állítmány: bekapcsolta. Tárgy: valaki.','A „ki kapcsolta be?” kérdésre valaki felel. A lámpát a „mit?” kérdésre válaszol.'],['Alany: valaki. Állítmány: lámpát. Tárgy: bekapcsolta.','A bekapcsolta mondja meg, mit csinált az alany. A lámpát az, amit bekapcsolt.']], 'A „bekapcsolta” állítmányból kérdezve: ki? valaki; mit? lámpát.', 'Indulj a cselekvést jelölő szótól!')
+ ]},
+ {title:'Részletvadász',book:'47–65. oldal',intro:'A nyomozásban számít, hol, mikor, hogyan és mivel történt valami. A jelzőkből tudod, melyik nyomot keresd.',tip:'A határozó a cselekvés körülményét adja meg. A jelző egy névszót pontosít: milyen, hány, kinek a valamije?',items:[
+  pick('Milyen határozó a „reggel”?', '„A csapat reggel a pályán találkozott.”', [['Időhatározó.',''],['Helyhatározó.','A helyet a „pályán” jelöli. A „reggel” az időpontra utal.'],['Módhatározó.','A „reggel” nem azt árulja el, hogyan történt a találkozó, hanem hogy mikor.']], 'Mikor találkozott a csapat? Reggel. Ez időhatározó.', 'A kérdés: mikor vagy hol?'),
+  pick('Mi a „kulccsal” szerepe?', '„Anna kulccsal nyitotta ki a szertárat.”', [['Eszközhatározó.',''],['Társhatározó.','A kulcs itt nem Anna kísérője: vele végzi a műveletet, vagyis eszközként használja.'],['Tárgy.','A „mit nyitott ki?” kérdésre a szertárat válaszol. A „kulccsal” a mivel kérdésre felel.']], 'Mivel nyitotta ki? Kulccsal. A kulcs az eszköz.', 'Valakivel együtt vagy valamivel végezte a műveletet?'),
+  pick('Melyik mondatban van célhatározó?', 'Az ok már meglevő körülmény; a cél az, amit el akarnak érni.', [['Javítás végett vittük a kerékpárt a műhelybe.',''],['A zápor miatt nem indultunk el.','A zápor megmagyarázza, miért maradtak. Ez ok, nem cél.'],['Fáradtan értek a pályára.','A fáradtan a csapat állapotát jelzi az érkezéskor, nem azt, amit el akartak érni.']], 'A „javítás végett” arra válaszol, mi célból mentek a műhelybe.', 'Mi még nem történt meg induláskor, de ezt akarták elérni?'),
+  pick('Milyen határozói irányt jelöl a „műhelyből”?', '„A futár a műhelyből indult, a pályához ért.”', [['A kiindulás helyét: honnan?',''],['A végpontot: hová?','A végpontot a „pályához” fejezi ki. A „műhelyből” a kiindulás helyét adja meg.'],['A helyben tartózkodást: hol?','A „műhelyben” felelne a hol kérdésre. A „műhelyből” elindulást, kiindulást jelöl.']], 'Honnan indult? A műhelyből. Hová ért? A pályához.', 'Figyeld meg a „-ből” ragot!'),
+  mark('Jelöld meg az „izzó” szó minőségjelzőjét!', ['Nóri','két','kék','izzót','hozott'],[2], 'A „kék” a milyen kérdésre felel. A „két” a hány kérdésre válaszol, ez mennyiségjelző.', 'Az izzó tulajdonságát, ne a darabszámát keresd!', 'A „két” mennyiséget ad meg. Egyetlen szót jelölj: az izzó színét.'),
+  pick('Mi a „Bori” szerepe?', '„Bori füzetét az asztalon hagytam.”', [['Birtokos jelző: kinek a füzete?',''],['Alany: ki hagyta az asztalon?','Az igéből az következik, hogy „én” hagytam ott. Bori a füzet tulajdonosa.'],['Tárgy: mit hagytam az asztalon?','A tárgy szerepét a „füzetét” szó tölti be. Bori azt mondja meg, kié a füzet.']], 'A füzet Borié, ezért a „Bori” birtokos jelző.', 'Bori cselekszik, vagy az övé valami?')
+ ]}
+];
+
+let mode='normal',last=0,run=null;
+const MODE={normal:['Normál','Önálló próbák, tipp kérésre.'],btmn:['BTMN','Lépésenkénti kapaszkodó és tipp.'],sni:['SNI','Nagyobb szöveg és kevesebb zavaró választás.']};
+const STORE='dtm-nyelvtan7-mf-tamogatas-v1';
+const query=new URLSearchParams(location.search);
+const hasMode=id=>Object.prototype.hasOwnProperty.call(MODE,id);
+try{const remembered=localStorage.getItem(STORE);if(hasMode(remembered))mode=remembered;}catch{}
+if(hasMode(query.get('mode')))mode=query.get('mode');
+const root=document.getElementById('app'),course=document.getElementById('course');
+const el=(tag,txt,c)=>{const a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(c)a.className=c;return a;};
+const put=(p,tag,t,c)=>{const a=el(tag,t,c);p.append(a);return a;};
+const button=(p,txt,fn,c)=>{const b=put(p,'button',txt,c);b.type='button';b.onclick=fn;return b;};
+const focus=a=>{a.tabIndex=-1;a.focus({preventScroll:true});a.scrollIntoView({block:'nearest'});};
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;};
+const keep=()=>{try{localStorage.setItem(STORE,mode);}catch{}course.href='nyelvtankaland-7.html?mode='+mode;};
+function stop(){if(window.MuhelyAudio?.cancel)window.MuhelyAudio.cancel();else window.speechSynthesis?.cancel();}
+function speak(t,status,rate=1){
+ stop();const engine=window.speechSynthesis;
+ if(!engine||!window.SpeechSynthesisUtterance){status.textContent='Ezen az eszközön nincs felolvasás. A szöveg itt olvasható.';return;}
+ const voice=engine.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
+ if(!voice){status.textContent='Nem találok magyar készülékhangot. A beállításoknál bekapcsolhatod; a szöveg itt olvasható.';return;}
+ const u=new SpeechSynthesisUtterance(t);u.lang='hu-HU';u.voice=voice;u.rate=rate;u.onstart=()=>{status.textContent='Felolvasás folyamatban.';};u.onend=()=>{status.textContent='A felolvasás véget ért.';};u.onerror=()=>{status.textContent='A hang nem szólalt meg. A szöveg itt olvasható.';};
+ try{if(window.MuhelyAudio?.speak)window.MuhelyAudio.speak(u);else engine.speak(u);}catch{status.textContent='Nem sikerült elindítani a felolvasást.';}
+}
+function voice(p,label,text,rate=1){
+ const box=put(p,'div',undefined,'row');const status=put(box,'span','','subtle status');status.setAttribute('role','status');
+ button(box,label,()=>speak(text(),status,rate));button(box,'Hang leállítása',()=>{stop();status.textContent='Leállítva.';});
+}
+function clear(){stop();root.replaceChildren();}
+function heading(t){return put(root,'h2',t,'screen-heading');}
+function menu(){
+ clear();run=null;keep();
+ const h=heading('Melyik küldetés érdekel?');
+ put(root,'p','Egy küldetésben hat próba vár. Hibánál kérhetsz magyarázatot, majd javíthatsz. Nincs időkorlát.');
+ const f=put(root,'fieldset');put(f,'legend','Milyen segítséget kérsz?');const choices=put(f,'div',undefined,'modes');
+ for(const [id,[label]] of Object.entries(MODE)){
+  const l=put(choices,'label');const r=put(l,'input');r.type='radio';r.name='support';r.checked=id===mode;r.value=id;put(l,'span',label);
+  r.onchange=()=>{if(!r.checked)return;mode=id;keep();d.textContent=MODE[mode][1];};
+ }
+ const d=put(f,'p',MODE[mode][1],'subtle');
+ const list=put(root,'div',undefined,'grid');
+ BOOK.forEach((g,i)=>{const b=button(list,(i+1)+'. '+g.title,()=>intro(i));put(b,'small','Munkafüzet: '+g.book);});
+ const refs=put(root,'details');put(refs,'summary','Forrás és értékelés');
+ put(refs,'p','Eredeti, interaktív feladatok az Oktatási Hivatal Magyar nyelv 7. munkafüzetének témarendje alapján (OH-MNY07MA, 2023). Az oldalszámok a nyomtatott füzethez tartoznak. Az eredmény gyakorló visszajelzés, nem jegy.');
+ focus(h);
+}
+function intro(i){
+ clear();last=i;const g=BOOK[i];put(root,'p','Munkafüzet: '+g.book+' · '+MODE[mode][0],'marker');
+ const h=heading(g.title);put(root,'p',g.intro);
+ put(root,'h3','Erre figyelj a küldetésben!');put(root,'p',g.tip,'card'+(mode==='sni'?' prominent':''));
+ voice(root,'🔊 Felolvasás',()=>g.intro+' '+g.tip,mode==='sni'?.85:1);
+ const row=put(root,'div',undefined,'row');button(row,'Indul a küldetés',()=>start(i), 'primary');button(row,'Vissza a küldetésekhez',menu);focus(h);
+}
+function start(i,review=null){
+ last=i;run={items:review||BOOK[i].items.map((_,k)=>k),at:0,correct:0,missed:[],review:review!==null,usedTip:false};question();
+}
+function question(){
+ clear();const g=BOOK[last],index=run.items[run.at],task=g.items[index];
+ const meta=put(root,'p',g.title+' · '+(run.at+1)+' / '+run.items.length,'marker');
+ const progress=put(root,'progress');progress.max=run.items.length;progress.value=run.at;progress.setAttribute('aria-label','A küldetés feladatai');
+ const h=heading(task.ask);
+ if(task.scene)put(root,'p',task.scene,'card'+(mode==='sni'?' prominent':''));
+ if(task.type==='mark')put(root,'p',task.parts.join(' ')+'.','card'+(mode==='sni'?' prominent':''));
+ voice(root,'🔊 Feladat felolvasása',()=>[task.scene,task.type==='mark'?task.parts.join(' ')+'.':'',task.ask].filter(Boolean).join(' '),mode==='sni'?.85:1);
+ let tipShown=false;
+ if(mode!=='normal'){
+  put(root,'p',task.tip,'muted');
+ }else{
+  const reveal=button(root,'Tippet kérek',()=>{if(tipShown||locked)return;tipShown=true;put(tip,'p',task.tip,'card');reveal.disabled=true;});
+ }
+ const tip=put(root,'div'), pane=put(root,'div'), response=put(root,'div');response.setAttribute('role','status');
+ const leave=put(root,'details');put(leave,'summary','Kilépés');
+ button(leave,'Vissza a küldetésekhez',()=>{if(confirm('Befejezed ezt a próbát?'))menu()});
+ let failed=false,locked=false,choices=[],selected=[];
+ function feedback(isCorrect,explanation){
+  stop();response.replaceChildren();const box=put(response,'div',undefined,isCorrect?'feedback good':'feedback');const message=put(box,'p',isCorrect?'✓ Sikerült!':'Még nem pontos.');
+  put(box,'p',explanation);
+  voice(box,'🔊 Magyarázat meghallgatása',()=>explanation,mode==='sni'?.85:1);
+  if(isCorrect){
+   locked=true;if(!failed&&!tipShown)run.correct++;
+   if(failed||tipShown)run.missed.push(index);
+   for(const b of choices)b.disabled=true;
+   const next=button(box,run.at+1===run.items.length?'Eredmény':'Következő próba →',()=>{stop();run.at++;if(run.at===run.items.length)result();else question();},'primary');
+   next.focus();return;
+  }
+  failed=true;locked=true;for(const b of choices)b.disabled=true;
+  const again=button(box,'Újra megpróbálom',()=>{stop();locked=false;response.replaceChildren();paint();choices[0]?.focus();},'primary');again.focus();
+ }
+ function paint(){
+  pane.replaceChildren();choices=[];selected=[];
+  if(task.type==='pick'){
+   const set=mode==='sni'?task.answers.slice(0,2):task.answers;
+   const x=put(pane,'div',undefined,'choices');
+   for(const [choice,wrong] of shuffle(set)){
+    const b=button(x,choice,()=>{if(!locked)feedback(!wrong,wrong||task.why);});choices.push(b);
+   }
+   return;
+  }
+  const row=put(pane,'div',undefined,'row tokens');let output, check, reset;
+  const parts=task.parts.map((_,i)=>i);
+  const omit=task.type==='build'&&mode==='sni'?parts.filter(i=>!task.key.includes(i)).slice(-1):[];
+  const items=task.type==='build'?shuffle(parts.filter(i=>!omit.includes(i))):parts;
+  const refresh=()=>{
+   if(output)output.textContent=selected.length?selected.map(i=>task.parts[i]).join(' + '):'Építmény: még üres';
+   check.disabled=!selected.length;
+  };
+  for(const i of items){
+   const b=button(row,task.parts[i],()=>{
+    if(locked)return;
+    const at=selected.indexOf(i);
+    if(at>=0)selected.splice(at,1);else selected.push(i);
+    b.setAttribute('aria-pressed',String(at<0));refresh();
+   });
+   b.setAttribute('aria-pressed','false');choices.push(b);
+  }
+  if(task.type==='build'){
+   output=put(pane,'p','Építmény: még üres','card');output.setAttribute('aria-live','polite');
+   reset=button(pane,'Törlöm a választásom',()=>{if(!locked)paint();});choices.push(reset);
+  }
+  check=button(pane,'Ellenőrzés',()=>{
+   if(locked||!selected.length)return;
+   const keys=task.type==='mark'?selected.slice().sort((a,b)=>a-b):selected;
+   const good=keys.length===task.key.length&&keys.every((n,k)=>n===task.key[k]);
+   const extra=keys.filter(i=>!task.key.includes(i)),missing=task.key.length-keys.filter(i=>task.key.includes(i)).length;
+   const clue=extra.length?'A kiválasztott „'+extra.map(i=>task.parts[i]).join('”, „')+'” nem ide tartozik. ':missing>0?'Még hiányzik '+missing+' elem. ':task.type==='build'&&!good?'Az elemek megvannak, de a sorrendjük nem jó. ':'';
+   feedback(good,good?task.why:clue+task.miss);
+  },'primary');choices.push(check);refresh();
+ }
+ paint();focus(h);
+}
+function result(){
+ clear();const h=heading(run.review?'Javítókör kész!':'Küldetés kész!');
+ put(root,'p','Elsőre, külön tipp nélkül: '+run.correct+' / '+run.items.length,'card');
+ if(run.missed.length)put(root,'p',run.missed.length+' feladatot újra kipróbálhatsz. A javítás nem írja át az előző próbálkozást.');
+ const row=put(root,'div',undefined,'row');
+ if(run.missed.length){const missed=run.missed.slice();button(row,'Újra a nehéz feladatok',()=>start(last,missed),'primary');}
+ else put(root,'p','Minden próbán átjutottál!');
+ if(last<BOOK.length-1)button(row,'Következő küldetés',()=>intro(last+1),run.missed.length?'':'primary');
+ button(row,'Összes küldetés',menu);focus(h);
+}
+window.speechSynthesis?.getVoices();
+window.addEventListener('pagehide',stop);
+menu();
+</script></body></html>
