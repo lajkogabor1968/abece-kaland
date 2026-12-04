@@ -429,7 +429,7 @@ function selfTest(i,kind='full',retry=null){
  const opening=kind==='orakezdes',practice=kind==='practice',quick=kind==='quick'||opening,repeat=kind==='retry',full=!quick&&!repeat&&!practice;p.dataset.nkGuided='1';if(!repeat)nkRememberStep(i,practice?'practice':quick?'quick':'full');e(p,'h2',opening?'🗝️ Nyitópróba':practice?'3. Gyakorlás':quick?'2. Ellenőrzöm, mit értettem meg':repeat?'Hibák javítása':'5. Tudáspróba');
  const head=e(p,'div','');head.className='nk-quiz-head';nkMascot(head);e(head,'span',topics[i]);
  if(full)e(p,'p','Az első válasz számít.').className='nk-quiet-note';
- const all=shuffleKnowledgeItems(retry||bank(i));const qs=quick?all.slice(0,opening?3:selectedMode==='sni'?2:3):practice?all.slice(0,selectedMode==='sni'?3:selectedMode==='btmn'?4:5):all;
+ const all=shuffleKnowledgeItems(retry||bank(i));const qs=quick?all.slice(0,3):practice?all.slice(0,5):all;
  if(!qs.length){e(p,'p','Nincs megjeleníthető kérdés.');return;}
  let n=0,score=0,saved=false;const errors=[],outcomes=[];
  const prior=nkRoute()[i],previous=prior&&Number.isFinite(prior.last)?prior.last:null;
@@ -461,7 +461,7 @@ function selfTest(i,kind='full',retry=null){
   for(let j=0;j<qs.length;j++){const state=outcomes[j],dot=e(dots,'span',state===true?'✓':state===false?'↻':String(j+1));dot.className='nk-question-dot'+(state===true?' correct':state===false?' incorrect':j===n?' active':'');}
   const card=e(area,'div','');card.className='nk-question-card';const heading=e(card,'h3',q[0]);heading.tabIndex=-1;if(moveFocus)heading.focus();
   audio(card,q[0]);
-  if(!full){const help=e(card,'details','');help.className='nk-guided-options';e(help,'summary',opening?'💡 Szócska súgója és példa':'💡 Segítséget kérek');if(opening&&selectedMode!=='normal')help.open=true;const explanation=lessons[i][0][level].split('**').join('');e(help,'p',explanation);e(help,'p','Példa: '+lessons[i][1]);audio(help,explanation+' '+lessons[i][1]);}
+  if(!full){const help=e(card,'details','');help.className='nk-guided-options';e(help,'summary',opening?'💡 Szócska súgója és példa':'💡 Segítséget kérek');if(selectedMode!=='normal')help.open=true;const explanation=lessons[i][0][level].split('**').join('');e(help,'p',explanation);e(help,'p','Példa: '+lessons[i][1]);audio(help,explanation+' '+lessons[i][1]);}
   e(card,'p','Válassz egy választ!').className='nk-quiet-note';
   const buttons=[],feedback=e(card,'div','');feedback.hidden=true;feedback.className='nk-feedback-card';
   let answered=false;
