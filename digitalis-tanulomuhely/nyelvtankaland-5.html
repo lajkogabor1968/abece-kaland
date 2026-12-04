@@ -238,7 +238,7 @@ function nkContextGuide(){
  const details=e(panel,'details','');e(details,'summary','🦊 Szócska ajánlata – '+(i===null?'válassz indulási pontot':(i+1)+'. '+topics[i]));
  const body=e(details,'div','');body.className='nk-context-body';
  const intro=e(body,'div','');intro.className='nk-intro';nkMascot(intro);e(intro,'p',i===null?'Válaszd ki, hol tartotok az iskolában!':'Ehhez a témához innen kapcsolódhatsz be a vadászösvénybe. Ha már elkezdtél egy feladatot, előbb fejezd be!');e(body,'p','Haladj tovább Szócskával a vadászösvényen!');
- if(i!==null)b(body,'Megnyitom a kapcsolódó leckét',()=>lesson(i));
+ if(i!==null){b(body,'Megnyitom a kapcsolódó leckét',()=>lesson(i));const next=nkRecommend(nkRoute(),nkProgress(nkRoute()));if(next&&nkValidLesson(next.i)&&next.i!==i){e(body,'p','Következő ajánlott lépés: '+(next.i+1)+'. '+topics[next.i]);b(body,'Folytatom a vadászösvényt',()=>lesson(next.i));}}
  nkStartChooser(body,group!==undefined?Number(group):null,i);
 }
 function nkGameHistory(data,i){const h=data.games?.[i];if(!h||typeof h!=='object')return null;return {last:Number.isFinite(h.last)?h.last:null,best:Number.isFinite(h.best)?h.best:0,attempts:Number.isFinite(h.attempts)?h.attempts:0,weak:Array.isArray(h.weak)?h.weak.filter(x=>typeof x==='string'):[]};}
