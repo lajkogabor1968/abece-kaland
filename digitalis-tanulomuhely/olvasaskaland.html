@@ -992,6 +992,399 @@ function rcMakePlan(g,stage){
  ];
  return groups.flatMap((group,k)=>group.map((t,j)=>({...t,station:k+1,count:groups.length,inStation:j+1,stationSize:group.length})));
 }
+const rcExtended={
+ "5": [
+  {
+   "title": "A macska a lépcső alatt",
+   "genre": "Történet",
+   "body": "Reggel a portás egy szürke macskát talált az iskola lépcsője alatt. Az állat nem mozdult a biciklicsengő hangjára, de amikor Nóri letette mellé a vizestálat, óvatosan előbújt. Nóri nyakörvet keresett rajta. Csak egy világos csík látszott a szőrén, mintha korábban nyakörvet hordott volna.\n\nAz első szünetben valaki azt mondta, hogy ez biztosan a pékség macskája. Nóri mégsem vitte oda. A pékség ablakában függő képen a keresett macskának fehér volt a jobb első mancsa. A lépcső alatt bújó állatnak mind a négy mancsa szürke volt.\n\nDélben egy szomszéd megállt a kapunál. Elmesélte, hogy az ő macskájának a bal fülén apró bevágás van, és reggel a kerti ajtón kicsúszott. Nóri elővette a délelőtti fotóját. A nagyított képen jól látszott a bal fül apró jele. Ezután a portással együtt megmutatta a macskát a szomszédnak.",
+   "q": [
+    [
+     "Mi után bújt elő óvatosan a macska?",
+     "Miután Nóri letette a vizestálat.",
+     "Miután megszólalt a biciklicsengő.",
+     "Miután a szomszéd a kapuhoz ért.",
+     "Az első bekezdésben a csengő még nem mozdítja meg a macskát."
+    ],
+    [
+     "Miért nem vitte Nóri a pékséghez a macskát?",
+     "Nem egyezett a mancs színe a fényképen láthatóéval.",
+     "A pékség már megtalálta a macskát.",
+     "A macskán látszott a pékség nyakörve.",
+     "A keresett állat egyik mancsa fehér, a talált macskának mind a négy szürke."
+    ],
+    [
+     "Mire jó a nagyított fotó?",
+     "Segít ellenőrizni a szomszéd által megnevezett jelet.",
+     "Megmutatja, honnan jött reggel a macska.",
+     "Igazolja, hogy a macska hordott nyakörvet.",
+     "A fotón a bal fül bevágása látszik, az állat útja nem."
+    ]
+   ],
+   "e": [
+    "Melyik két nyom kapcsolja össze a szomszéd elmondását a megtalált állattal?",
+    "A szomszéd a bal fül apró bevágását nevezte meg.",
+    "A fotón a talált macska bal fülén látszott a bevágás.",
+    "Az állat ivóvizet kapott.",
+    "A pékség fotóján az egyik mancs fehér volt.",
+    "Nóri nem talált nyakörvet.",
+    "Ugyanazt a jelet előbb megnevezte a szomszéd, majd Nóri a képen is megtalálta."
+   ],
+   "w": [
+    "Miért nem volt elég, amit valaki az első szünetben mondott? Adj példát arra, mit ellenőrzött Nóri!",
+    "Az első szünetben valaki csak találgatott. A szürke mancsok nem egyeztek a pékség fotójával, a bal fül jele viszont egyezett a szomszéd leírásával.",
+    "Az első szünetben csak … . Nóri ellenőrizte, hogy … ."
+   ]
+  },
+  {
+   "title": "A háromszínű cserepolc",
+   "genre": "Tájékoztató és üzenet",
+   "body": "Az ötödikesek cserepolcot nyitnak a folyosó végén. Hétfőn és szerdán a nagyszünetben lehet tárgyakat hozni vagy elvinni. A zöld rekeszbe mesekönyv, a kékbe kirakó, a sárgába használható füzet kerül. A játékokat otthon ellenőrizni kell, mert hiányos kirakót nem fogadnak el. A füzetben lehet néhány beírt oldal, de legalább tíz üres lapnak maradnia kell. A polcról akár az is választhat egy tárgyat, aki nem hozott semmit.\n\nSzerdára Ági két mesekönyvet, egy kirakót és egy füzetet készített össze. A füzetben tizenkét üres lap maradt. Este átszámolta a kirakó darabjait, és az egyik sarokdarabot nem találta. Reggel Ági azt üzente a barátjának, hogy a hiányos játékot otthon hagyja. A könyvtárban kinézett egy másik mesekönyvet is, de azt nem teheti a cserepolcra, mert csak kölcsönkapta. Szerdán a nagyszünetben a saját könyveivel és a füzettel indult a folyosó végére.",
+   "q": [
+    [
+     "Melyik napon nem nyit ki a cserepolc a tájékoztató szerint?",
+     "Kedden.",
+     "Hétfőn.",
+     "Szerdán.",
+     "A nyitvatartás hétfő és szerda nagyszünete."
+    ],
+    [
+     "Melyik rekeszbe kerülhet Ági füzete?",
+     "A sárgába.",
+     "A kékbe.",
+     "A zöldbe.",
+     "A sárga rekesz a füzeteké, és a tizenkét üres lap elég."
+    ],
+    [
+     "Mit vihet el Ági barátja, ha ő semmit nem hoz?",
+     "Választhat egy tárgyat.",
+     "Csak füzetet vihet.",
+     "Nem vihet semmit.",
+     "Nem feltétel, hogy a választásért cserébe hozni kelljen valamit."
+    ]
+   ],
+   "e": [
+    "Melyik két nyom magyarázza meg együtt, miért hagyja Ági otthon a kirakót?",
+    "Hiányos kirakót nem fogadnak el.",
+    "Ági nem találta az egyik sarokdarabot.",
+    "A cserepolc szerda nagyszünetben nyitva van.",
+    "A kirakók rekesze kék.",
+    "A füzetben tizenkét üres lap van.",
+    "A szabály és az otthoni ellenőrzés eredménye együtt magyarázza Ági döntését."
+   ],
+   "w": [
+    "Írj rövid üzenetet annak, aki a cserepolcra vinne egy félig használt füzetet! Írd bele a lapokra vonatkozó szabályt és egy nyitvatartási időt!",
+    "Szerdán a nagyszünetben hozd a füzetet, ha legalább tíz üres lap van benne. A sárga rekeszbe tedd!",
+    "Gyere … a nagyszünetben, ha a füzetben … ."
+   ]
+  }
+ ],
+ "6": [
+  {
+   "title": "Eső előtt a vásárban",
+   "genre": "Program és változás",
+   "body": "A téren szombati növényvásárt rendeznek. Az eredeti hirdetmény szerint az árusítás kilenctől délig tart, a palántacsere tízkor kezdődik a szökőkútnál. Aki cserélni szeretne, legfeljebb három feliratozott palántát hozhat. Az ültetősarok külön program: oda nem kell palánta, de a kézműves asztalhoz az iskola kapujában lehet sorszámot kérni.\n\nSzombaton fél kilenckor megérkezett a szervezők új üzenete. Az eső miatt csak a palántacserét viszik be a művelődési ház előterébe. Hogy az indulók odaérjenek az új helyre, a csere fél órával később kezdődik. Az árusítás ideje és helye marad, az ültetősarok pedig fedett, így oda továbbra is az iskola kapujában osztják a sorszámot.\n\nBori a cserére készül, a testvére csak az ültetősarkot próbálná ki. A nagymamájuk előbb vásárolna a téren, majd a csere elejére átmenne Borihoz. A tér és a művelődési ház között tíz perc a gyalogút.",
+   "q": [
+    [
+     "Mikor kezdődik az új helyen a palántacsere?",
+     "10:30-kor.",
+     "10:00-kor.",
+     "9:30-kor.",
+     "Az eredeti 10 órához hozzáadjuk a fél órát."
+    ],
+    [
+     "Legkésőbb mikor induljon a nagymama a térről, ha pontosan a csere kezdetére akar odaérni?",
+     "10:20-kor.",
+     "10:30-kor.",
+     "10:10-kor.",
+     "A fél tizenegyes kezdésből le kell vonni tíz perc gyaloglást."
+    ],
+    [
+     "Mit tegyen Bori testvére az új üzenet alapján?",
+     "Az iskola kapujában kérjen sorszámot, palánta nélkül is mehet.",
+     "A művelődési házban adjon le három palántát.",
+     "A téren kérjen sorszámot a palántacseréhez.",
+     "Az ültetősarok szabályai nem változtak."
+    ]
+   ],
+   "e": [
+    "Melyik két információ miatt kell Borinak módosítania az eredeti tervét?",
+    "A csere a művelődési ház előterébe költözik.",
+    "A csere az eredetinél fél órával később kezdődik.",
+    "Az árusítás helye változatlan.",
+    "Az ültetősarok fedett.",
+    "Az üzenetet fél kilenckor küldték.",
+    "Borinak a célállomást és az érkezési időt is módosítania kell."
+   ],
+   "w": [
+    "Írj Borinak egymondatos üzenetet a változásról, és emlékeztesd egy olyan cserefeltételre, amely nem változott!",
+    "10:30-ra a művelődési ház előterébe gyere; továbbra is legfeljebb három feliratozott palántát hozz!",
+    "Az új hely …, a kezdés …, és továbbra is … ."
+   ]
+  },
+  {
+   "title": "Melyik híd bír többet?",
+   "genre": "Történet és kísérleti jegyzet",
+   "body": "A hatodikosok papírhidat építettek két tankönyv közé. Az volt a cél, hogy kiderüljön, melyik papírforma tart meg több egyforma radírt. Az első kísérletben egy sima lapra három radírt tettek, a legyezőre hajtogatottra hatot. Egy további radírtól mindkét híd lesüllyedt. A fényképeken azonban látszott, hogy az első hídnál a könyvek között húsz centiméter maradt, a másodiknál csak tizenöt.\n\n„Megvan a nyertes” – mondta Huba, és a füzetbe írta a hajtogatott híd nevét. Lea azt kérte, hagyjanak ott egy kérdőjelet, mert az egyik híd rövidebb távolságot hidalt át. A második próbánál mindkét híd azonos papírból készült, a könyvek távolsága ugyanakkora lett, és ugyanoda helyezték a radírokat. Ezúttal a sima híd kettőt, a hajtogatott ötöt tartott meg. A végén a csoport mindkét mérést leírta. Az első mellé odaírták: nem csak a papír formáját változtattuk meg.",
+   "q": [
+    [
+     "Mennyivel tartott meg több radírt a hajtogatott híd a második próbán?",
+     "Hárommal.",
+     "Kettővel.",
+     "Öttel.",
+     "Az öt és a kettő közti különbség három."
+    ],
+    [
+     "Melyik adat árulja el a fényképeken észrevett hibát?",
+     "A könyvek távolsága az első próbán 20 és 15 cm volt.",
+     "Az első két híd összesen kilenc radírt tartott meg.",
+     "A gyerekek tankönyveket használtak tartónak.",
+     "Az eltérő távolság megváltoztathatta a hidak terhelhetőségét."
+    ],
+    [
+     "Mit állíthatunk a második próba alapján?",
+     "Azonos feltételek mellett ebben a próbában a hajtogatott híd többet bírt.",
+     "Minden hajtogatott híd bármilyen méretben erősebb.",
+     "A sima papír semmilyen tárgyat nem képes megtartani.",
+     "A mérés a kipróbált formákról és körülményekről szól."
+    ]
+   ],
+   "e": [
+    "Melyik két nyom indokolja, hogy a két papírforma összehasonlítására a második próba a jobb támpont?",
+    "A második próbán a két híd ugyanakkora távolságot hidalt át.",
+    "A két második híd anyaga azonos volt, és a radírokat ugyanoda tették.",
+    "Az első próbán hat radírt bírt az egyik híd.",
+    "Huba már az első kísérlet után kihirdette a nyertest.",
+    "A csoport fényképeket is készített.",
+    "A második próbában jobban elkülöníthető a papírforma hatása, mert más feltételek azonosak maradtak."
+   ],
+   "w": [
+    "Írj egy rövid mondatot Lea kérdőjele mellé: milyen két dolog különbözött egyszerre az első próbában?",
+    "A papír formája és a két könyv közötti távolság is különbözött.",
+    "Nemcsak a … különbözött, hanem a … is."
+   ]
+  }
+ ],
+ "7": [
+  {
+   "title": "A fotó, amely majdnem hír lett",
+   "genre": "Hír és helyszíni jegyzet",
+   "body": "A helyi diákújság szerkesztőségéhez pénteken befutott egy kép a városi pályáról. A fotón három ember kerítést szerelt a kapu mellett. A kép mellé ezt írták: „A pályát egész nyárra bezárják.” A bejegyzésben nem szerepelt sem a fotó készítője, sem a felvétel ideje.\n\nDorka elkérte a képet az osztálytársától eredeti méretben. A háttérben látszott az áprilisi futóverseny molinója. Ez önmagában még nem árulta el a felvétel napját. Dorka elolvasta a sportközpont pénteki tájékoztatóját is: aznap a keleti kaput javítják, közben a nyugati bejárat nyitva marad. A közlemény nem tartalmazott egész nyárra szóló tervet.\n\nA szerkesztőség délben ellenőrizte a nyugati bejáratot: be lehetett menni. Dorka végül csak a pénteki bejutásról írt hírt. A képet nem használta bizonyítékként, mert nem tudta igazolni, hogy mikor készült.",
+   "q": [
+    [
+     "Mit állít a fotó melletti bejegyzés?",
+     "A pályát egész nyárra bezárják.",
+     "Csak a keleti kaput javítják pénteken.",
+     "A futóverseny áprilisban lesz.",
+     "Az egész nyaras bezárás a bejegyzés állítása, nem ellenőrzött tény."
+    ],
+    [
+     "Mit bizonyít a futóversenyes molinó a képen?",
+     "A képen látszik az áprilisi versenyt hirdető molinó, de a készítés napja nem ismert.",
+     "A felvétel biztosan a verseny napján készült.",
+     "A fotó biztosan ezen a pénteken készült.",
+     "A molinó jelenléte nem dátumbélyegző."
+    ],
+    [
+     "Melyik cím fér bele abba, amit a szerkesztőség ellenőrzött?",
+     "Pénteken a nyugati bejáraton át használható a pálya.",
+     "A pálya egész nyáron biztosan nyitva lesz.",
+     "A kerítésfotó igazolja a nyári bezárást.",
+     "A helyszíni ellenőrzés és a közlemény is a pénteki helyzetre vonatkozott."
+    ]
+   ],
+   "e": [
+    "Melyik két külön forrás támasztja alá a nyugati kapuról közzétett pénteki hírt?",
+    "A sportközpont pénteki tájékoztatója nyitva jelzi a nyugati kaput.",
+    "A szerkesztőség délben a helyszínen ellenőrizte, hogy be lehet menni.",
+    "Az eredeti kép három szerelőt mutat.",
+    "A bejegyzés mellől hiányzik a szerző neve.",
+    "A fotó hátterében molinó van.",
+    "A közleményt egy helyszíni ellenőrzés is megerősítette."
+   ],
+   "w": [
+    "Miért nem írhatta Dorka azt sem, hogy a pálya egész nyáron biztosan nyitva lesz?",
+    "A közlemény és az ellenőrzés csak a pénteki bejutásról szólt. A nyári nyitvatartásról egyik forrás sem közölt biztos információt.",
+    "A források csak … igazolták. Azt nem tudjuk, hogy … ."
+   ]
+  },
+  {
+   "title": "A hangosabbik javaslat",
+   "genre": "Vita és szavazási jegyzet",
+   "body": "A diákönkormányzat a könyvtár előtti folyosóról tanácskozott. Az egyik javaslat szerint beszélgetős sarok készülne kanapéval. A másik szerint csendes váróhely lenne, mert a folyosó három tanterem mellett fut. A nyolcadikosok egyik képviselője azt mondta, hogy a csendes sarkot senki sem használná. Dénes szerint erről még nem kérdezték meg a többieket.\n\nA tanácskozás után a könyvtárban tartottak egy rögtönzött szavazást. Tizenegy diák a csendes várót, hét a beszélgetős sarkot választotta. Ketten nem szavaztak. A könyvtáros feljegyezte, hogy az iskola többi tanulója nem kapott meghívót, és a jelenlévők többsége éppen csendben olvasott, amikor megszólították.\n\nA csoport az eredmény alapján csak annyit állapított meg, hogy a megkérdezettek közül többen szavaztak a csendes helyre. A végleges döntés előtt mindkét változatot kipróbálnák, és a következő szavazást az összes osztálynak meghirdetnék.",
+   "q": [
+    [
+     "Hányan adtak le szavazatot valamelyik javaslatra?",
+     "Tizennyolcan.",
+     "Húszan.",
+     "Tizenegyen.",
+     "Tizenegy és hét diák választott; két jelenlévő nem szavazott."
+    ],
+    [
+     "Melyik állítást gyengíti közvetlenül a 11 csendes váróra adott szavazat?",
+     "A csendes sarkot senki sem használná.",
+     "A folyosó három tanterem mellett fut.",
+     "A folyosóról tanácskozott a diákönkormányzat.",
+     "A szavazat érdeklődést jelez, még ha a használatot nem is bizonyítja."
+    ],
+    [
+     "Melyik mondat írja le helyesen az eredményt?",
+     "A megkérdezettek körében a csendes változat kapott több szavazatot.",
+     "Az egész iskola a csendes változatot választotta.",
+     "A húsz jelenlévő közül mindenki szavazott.",
+     "A minta kicsi volt, és ketten nem választottak."
+    ]
+   ],
+   "e": [
+    "Melyik két körülmény szűkíti leginkább, mire következtethetünk a könyvtári szavazásból?",
+    "Az iskola többi tanulója nem kapott meghívót.",
+    "A jelenlévők többségét csendes olvasás közben kérdezték meg.",
+    "Két külön javaslatot tárgyaltak.",
+    "A folyosó három tanterem mellett volt.",
+    "A nyertes változat négy szavazattal vezetett.",
+    "A megkérdezettek köre és az ő kiválasztásuk helyzete egyaránt korlátozza az általánosítást."
+   ],
+   "w": [
+    "Írj a szavazásról egy olyan egymondatos hírt, amely megad két számot, de nem állítja, hogy az egész iskola szavazott!",
+    "A könyvtári szavazáson tizenegyen a csendes várót, heten a beszélgetős sarkot választották.",
+    "A könyvtári szavazáson …, míg … ."
+   ]
+  }
+ ],
+ "8": [
+  {
+   "title": "A csökkenés, amely kétféleképp látszik",
+   "genre": "Adatok és értelmezés",
+   "body": "Az iskola büféje két héten át mérte a visszamaradt péksüteményeket. Az első héten ötszáz darabot tett ki, és ötven maradt meg. A következő héten négyszáz darabból negyven maradt meg. A büfések közben új táblát tettek az asztalra, amely arra kérte a vásárlókat, hogy a megmaradt süteményekből is válasszanak.\n\nAz iskola közösségi oldalán ez a cím jelent meg: „Az új tábla felére csökkentette a maradék arányát.” Az adatlapot ellenőrző diák észrevette, hogy az összes megmaradt darab száma ugyan csökkent, de kevesebbet is kínáltak. A második héten ráadásul két osztály kirándult, ezért kisebb volt a forgalom.\n\nA bejegyzés szerzője javítást tervezett. Úgy döntött, külön ír a darabszámról és az arányról. A tábla hatását pedig csak később értékelik, amikor több, hasonló forgalmú hét eredménye áll rendelkezésre.",
+   "q": [
+    [
+     "Mennyivel csökkent a megmaradt péksütemények darabszáma?",
+     "Tízzel.",
+     "Ötvennel.",
+     "Százzal.",
+     "Ötven helyett negyven maradt, vagyis tízzel kevesebb."
+    ],
+    [
+     "Hogyan változott a megmaradt darabok aránya?",
+     "Nem változott: mindkét héten 10% volt.",
+     "Felére csökkent: 10%-ról 5%-ra.",
+     "Nőtt: 10%-ról 20%-ra.",
+     "50 az 500 tizede, és 40 is a 400 tizede."
+    ],
+    [
+     "Miért nem állítható biztosan, hogy a tábla okozta a darabszám csökkenését?",
+     "A kínálat és a forgalom is változott a két hét között.",
+     "A tábla nem kérte a takarékosságot.",
+     "Egyáltalán nem számolták meg a maradékot.",
+     "Az eltérésnek több lehetséges oka van, ezeket a két hét nem választja szét."
+    ]
+   ],
+   "e": [
+    "Melyik két adatcsoportból cáfolható közvetlenül, hogy a maradék ARÁNYA a felére csökkent?",
+    "Az első héten ötszáz darabból ötven maradt.",
+    "A második héten négyszáz darabból negyven maradt.",
+    "Két osztály a második héten kirándult.",
+    "A büfések új táblát tettek ki.",
+    "A kisebb maradék negyven darab volt.",
+    "Mindkét hétnél együtt kell ismerni a kínált és a megmaradt darabszámot."
+   ],
+   "w": [
+    "Írj pontos javítást a bejegyzéshez: térj ki a darabszámra, az arányra és arra, amit a tábla hatásáról nem tudunk!",
+    "Tízzel kevesebb sütemény maradt, de az arány mindkét héten 10% volt. Nem tudjuk, hogy a tábla csökkentette-e a darabszámot.",
+    "A darabszám …, az arány … . A tábláról ebből … ."
+   ]
+  },
+  {
+   "title": "Két jegy, egy apró feltétel",
+   "genre": "Tájékoztató és döntési helyzet",
+   "body": "A helytörténeti múzeum két ajánlatot hirdetett szombatra. A diákjegy ezerkétszáz forint, és egy belépésre szól. A családi jegy háromezer forint, de csak akkor érvényes, ha legalább egy felnőtt és egy gyerek együtt lép be. Legfeljebb két felnőtt és három gyerek használhatja. Az ajánlat a kiállításra vonatkozik. A műhelyfoglalkozásra mindenkinek külön, hatszáz forintos helyjegy kell, amelyet előző nap estig lehet lefoglalni.\n\nDávid és két osztálytársa felnőtt nélkül menne. Ketten a műhelyt is kipróbálnák, a harmadik csak a kiállítást. Dávid elsőre a családi jegyet választaná, mert olcsóbbnak tűnik három diákjegynél. A szervező azonban arra kéri őket, hogy a költségeknél a tájékoztatóban szereplő feltételekkel is számoljanak.\n\nEgy másik alkalommal Dávid a nagynénjével érkezne. A nagynénje felnőttjegye külön kétezer forint lenne. Akkor csak a kiállítást néznék meg, és végig együtt maradnának.",
+   "q": [
+    [
+     "Miért nem választhatja a három osztálytárs a családi jegyet?",
+     "Legalább egy felnőttnek is velük kellene belépnie.",
+     "Három gyerek túl sok a családi jegyhez.",
+     "A családi jegyet csak vasárnap lehet használni.",
+     "A három gyerek beleférne a létszámba, de felnőtt nem kíséri őket."
+    ],
+    [
+     "Mennyibe kerül a három diák kiállítása és a két műhelyhely a szombati tervben?",
+     "4800 Ft-ba.",
+     "4200 Ft-ba.",
+     "3600 Ft-ba.",
+     "3 × 1200 és 2 × 600 együtt 4800 Ft."
+    ],
+    [
+     "Melyik olcsóbb Dávidnak és a nagynénjének, ha csak a kiállításra mennek?",
+     "A 3000 Ft-os családi jegy, 200 Ft-tal.",
+     "A két külön jegy, 200 Ft-tal.",
+     "Ugyanannyi a két lehetőség.",
+     "A külön jegyek 1200 + 2000 = 3200 Ft-ba kerülnek; az együtt belépés teljesül."
+    ]
+   ],
+   "e": [
+    "Melyik két nyom miatt kell a műhelyre készülő két diáknak a belépőn felül előre intézkednie?",
+    "A műhelyhez fejenként külön helyjegy kell.",
+    "A helyjegy foglalási határideje az előző nap estéje.",
+    "A kiállításra szombati ajánlat vonatkozik.",
+    "A diákjegy egyszeri belépésre szól.",
+    "A családi jegyet legfeljebb három gyerek használhatja.",
+    "Nem elég belépőt venni: mindkét jelentkezőnek külön, határidőig foglalt hely kell."
+   ],
+   "w": [
+    "Írj Dávidnak emlékeztetőt a szombati tervről: milyen jegyeket vegyenek, és mit ne hagyjanak szombatra?",
+    "Vegyetek három diákjegyet. A két műhelyhelyet külön foglaljátok le péntek estig.",
+    "Vegyetek … . A … intézzétek el … estig!"
+   ]
+  }
+ ]
+};
+
+let rcExtendedIndex=0;
+function rcWordCount(text){return (text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)||[]).length;}
+function rcLongMenu(){
+ stopReadingAudio();active=false;soloSession=false;app.replaceChildren();
+ const p=el('section','');p.className='solo-card student-start';
+ el('p',grade+'. osztály',p).className='quest-step';
+ const h=el('h2','Hosszabb szövegek',p);
+ el('p','Válassz olvasmányt! Utána öt feladat vár, köztük egy bizonyítékkereső játék.',p);
+ const choices=el('div','',p);choices.className='options rc-sets';
+ for(const [index,entry] of rcExtended[grade].entries()){
+  btn(entry.title+' · '+rcWordCount(entry.body)+' szó',()=>rcLongPreview(index),choices,index===0);
+ }
+ rcSupportMenu(p);
+ const links=el('div','',p);links.className='extra-links';
+ btn('Vissza a 45 perces olvasókalandhoz',rcMenu,links);
+ btn('Másik osztály',home,links);
+ soloFocus(h);
+}
+function rcLongPreview(index){
+ const entry=rcExtended[grade]?.[index];if(!entry)return;
+ stopReadingAudio();active=false;soloSession=false;app.replaceChildren();
+ const p=el('section','');p.className='solo-card student-start';
+ el('p',entry.genre+' · '+rcWordCount(entry.body)+' szó',p).className='quest-step';
+ const h=el('h2',entry.title,p);
+ promptVoice(p,entry.body,'🔊 Szöveg felolvasása');
+ const body=el('p',entry.body,p);body.className='reading';
+ if(rcLessonMode==='sni')body.style.fontSize='1.7em';
+ btn('A feladatokhoz →',()=>rcLongStart(index),p,true);
+ btn('Vissza a hosszabb szövegekhez',rcLongMenu,p);
+ soloFocus(h);
+}
+function rcLongStart(index){
+ const entry=rcExtended[grade]?.[index];if(!entry)return;
+ rcExtendedIndex=index;rcLessonStage='long';rcCoreSummary=null;rcSelected=0;
+ foundation=false;errorSession=false;perceptionSession=false;transferSession=false;plannedSession=null;
+ soloSession=true;soloChoice='szovegertes-hosszabb';soloSupport=rcModes[rcLessonMode];mode=rcLessonMode==='normal'?'NORMÁL':soloSupport;large=rcLessonMode==='sni';
+ const base={type:'Szövegértés',title:entry.title,genre:entry.genre,prompt:'Válaszolj a szöveg alapján!',text:entry.body};
+ const [question,a,b,c,d,e,evidence]=entry.e;
+ const [writing,model,stem]=entry.w;
+ tasks=[
+  ...entry.q.map(([question,answer,w1,w2,evidence],n)=>({...base,question,answer,evidence,options:shuffle([answer,w1,w2]),help:rcHints[grade][n]})),
+  {...base,game:true,prompt:'Bizonyítékpár. Jelöld meg a két összetartozó nyomot!',question,answers:[a,b],options:shuffle([a,b,c,d,e]),evidence,help:'Nézd meg, pontosan mit kell bizonyítani! Csak olyan nyomot válassz, amely közvetlenül segít.'},
+  {...base,type:'Saját válasz',prompt:'Írd le a válaszodat a szöveg alapján!',question:writing,model,stem}
+ ];
+ i=score=away=0;resetRun();active=true;show();
+}
 function rcBeginLesson(stage='core'){
  if(stage==='core')rcCoreSummary=null;
  rcLessonStage=stage;rcSelected=0;
@@ -1051,15 +1444,16 @@ function rcLessonEnd(s){
  const count=kind=>runLog.filter(x=>x.kind===kind).length;
  const solved=count('first')+count('retry')+count('help');
  const written=tasks.filter(t=>t.writtenAnswer);
- el('p','Elsőre, külön segítség nélkül: '+score+' / '+total+' pont.',s);
+ el('p',(rcLessonStage==='long'?'Elsőre, a feladat közben kért külön segítség nélkül: ':'Elsőre, külön segítség nélkül: ')+score+' / '+total+' pont.',s);
  el('p','Megoldva összesen: '+solved+' / '+total+' · Újrapróbálással: '+count('retry')+' · Segítséggel: '+count('help')+' · Kihagyott: '+(total-solved)+'.',s);
  const writtenTotal=tasks.filter(t=>t.model).length;
  if(writtenTotal)el('p','Saját válasz: '+written.length+' / '+writtenTotal+'. Ezek külön, automatikus pontozás nélkül jelennek meg.',s);
  if(rcLessonStage==='core')btn('⭐ Pluszküldetés: 12 további feladat',()=>{rcCoreSummary={score,total,written};rcBeginLesson('bonus');},s,true);
- else btn('Vissza a 45 perces órához',rcMenu,s,true);
- btn('Vissza a szövegekhez',rcMenu,s);
+ else if(rcLessonStage==='bonus')btn('Vissza a 45 perces órához',rcMenu,s,true);
+ if(rcLessonStage==='long'){btn('Másik hosszabb szöveget választok',rcLongMenu,s,true);btn('Újraolvasom',()=>rcLongPreview(rcExtendedIndex),s);}
+ else btn('Vissza a szövegekhez',rcMenu,s);
  const d=el('details','',s);el('summary','Eredmény megmutatása a tanárnak',d);
- el('p',grade+'. osztály · '+rcModes[rcLessonMode]+' támogatás · '+(rcLessonStage==='bonus'?'Pluszküldetés':'Órai út')+' · Elsőre: '+score+' / '+total+' pont',d);
+ el('p',grade+'. osztály · '+rcModes[rcLessonMode]+' támogatás · '+(rcLessonStage==='bonus'?'Pluszküldetés':rcLessonStage==='long'?rcExtended[grade][rcExtendedIndex].title:'Órai út')+' · Elsőre: '+score+' / '+total+' pont',d);
  if(rcLessonStage==='bonus'&&rcCoreSummary)el('p','Az órai út külön eredménye: '+rcCoreSummary.score+' / '+rcCoreSummary.total+' pont.',d);
  for(const t of rcLessonStage==='bonus'?(rcCoreSummary?.written||[]):written){el('h3',t.question,d);el('p',t.writtenAnswer,d);}
  el('p','A saját válaszok csak az aktuális oldalon látszanak.',d);
@@ -1078,6 +1472,15 @@ function rcTasks(g,which){
   options:shuffle([answer,w1,w2]),answer,evidence,help:rcHints[g][n]
  }));
 }
+function rcSupportMenu(p){
+ const adapt=el('details','',p);el('summary','Támogatás: '+rcModes[rcLessonMode],adapt);
+ const buttons=el('div','',adapt);buttons.className='rc-modes';
+ for(const [key,value] of Object.entries(rcModes)){
+  const b=btn(value,()=>{rcLessonMode=key;adapt.firstElementChild.textContent='Támogatás: '+value;for(const choice of buttons.children)choice.setAttribute('aria-pressed',String(choice===b));},buttons);
+  b.setAttribute('aria-pressed',String(rcLessonMode===key));
+ }
+ el('p','Mindhárom módban ugyanennyi feladat van. BTMN módban könnyebb újraolvasni és felolvastatni a szöveget. SNI módban nagyobbak a betűk, és látható a mondatkezdő segítség.',adapt);
+}
 function rcMenu(){
  stopReadingAudio();active=false;soloSession=false;app.replaceChildren();
  const p=el('section','');p.className='solo-card student-start';
@@ -1086,13 +1489,8 @@ function rcMenu(){
  el('p','5 állomás · 24 interaktív feladat (köztük 4 nyomozójáték) · 4 saját válasz',p);
  btn('▶ Indul a 45 perces olvasókaland',()=>rcBeginLesson(),p,true);
  el('p','Olvass, keresd meg a nyomot, aztán válaszolj! Nincs visszaszámlálás.',p);
- const adapt=el('details','',p);el('summary','Támogatás: '+rcModes[rcLessonMode],adapt);
- const buttons=el('div','',adapt);buttons.className='rc-modes';
- for(const [key,value] of Object.entries(rcModes)){
-  const b=btn(value,()=>{rcLessonMode=key;adapt.firstElementChild.textContent='Támogatás: '+value;for(const choice of buttons.children)choice.setAttribute('aria-pressed',String(choice===b));},buttons);
-  b.setAttribute('aria-pressed',String(rcLessonMode===key));
- }
- el('p','Mindhárom módban ugyanennyi feladat van. BTMN módban könnyebb újraolvasni és felolvastatni a szöveget. SNI módban nagyobbak a betűk, és látható a mondatkezdő segítség.',adapt);
+ btn('📚 Hosszabb szövegek',rcLongMenu,p);
+ rcSupportMenu(p);
  const guide=el('details','',p);el('summary','45 perces óraterv a tanárnak',guide);
  el('p','Becsült beosztás: 4 perc ráhangolódás és az első szöveg áttekintése; 13 perc az 1–3. állomás; 21 perc a 4–5. állomás, benne saját válaszokkal; 7 perc közös megbeszélés vagy egyéni önellenőrzés. Lassabb munkatempónál a maradék nyitva hagyott lapon folytatható; az idő nem pontozási feltétel.',guide);
  el('p','A gyorsabban haladók az órai kör végén még 3 külön szöveget és 12 kérdést kapnak.',guide);
@@ -1125,6 +1523,7 @@ function soloMenu(){
  const start=btn('Egyedül gyakorlok · Indulás',()=>{soloChoice='osveny';soloSupport='konnyu';soloStart()},p,true);
  start.setAttribute('aria-label','Egyedül gyakorlok: indítom a küldetést');
  const reading=el('div','',p);reading.className='reading-entry';btn('📖 Szövegértés a mindennapokban',rcMenu,reading);
+ const longReading=el('div','',p);longReading.className='reading-entry';btn('📚 Hosszabb szövegek',rcLongMenu,longReading);
  const intro=el('details','',p);el('summary','🔊 Hallgasd meg, mit kell csinálni!',intro);
  promptVoice(intro,'Találd meg a négy nyomot! Koppints az Egyedül gyakorlok gombra. Nem kell sietned.','🔊 Útmutató meghallgatása');
  const more=el('details','',p);el('summary','Másik feladatot választok',more);
@@ -1186,12 +1585,12 @@ function setup(detailed=false,showUnit=false){
  btn('Vissza a küldetéshez',routeMenu,s);if(showUnit)pick.focus();else soloFocus(h);
 }
 function start(){soloSession=false;transferSession=false;perceptionSession=false;errorSession=false;foundation=false;plannedSession=null;if('speechSynthesis' in window)speechSynthesis.cancel();tasks=[];if(grade===5){tasks=unit5==='vizual'?buildVisual5():unit5==='fonologia'?buildPhon5():unit5==='celzott'?buildTarget5():unit5==='kifejezo'?buildExpressive5():unit5==='memoria'?buildMemory5():unit5==='szokincs'?buildVocab5():unit5==='nyomozo'?buildDetective5():unit5==='folyam'?buildFluency5():unit5==='hang'?buildSound5():unit5==='pontos'?buildPrecision5():build5();for(const a of (unit5==='alap'?shuffle(stories[0]):[]).slice(0,mode==='SNI'?1:2))tasks.push({type:'Szövegértés',prompt:'Olvasd el a szöveget!',text:a[1],question:a[2],options:shuffle(a.slice(3)),answer:a[3],help:'Keresd meg a kérdéshez kapcsolódó mondatot!'});i=score=away=0;resetRun();active=true;show();return;}if(grade===6){tasks=build6();i=score=away=0;resetRun();active=true;show();return;}if(grade===7){tasks=build7();i=score=away=0;resetRun();active=true;show();return;}if(grade===8){tasks=build8();i=score=away=0;resetRun();active=true;show();return;}let ws=shuffle(words[grade-5]),ss=shuffle(stories[grade-5]);for(let j=0;j<(mode==='SNI'?3:5);j++){let [w,sy]=ws[j];tasks.push({type:'Szóolvasás',prompt:'Olvasd el hangosan a szót!',text:w,help:sy,options:shuffle([w,...ws.filter(x=>x[0]!==w).slice(0,2).map(x=>x[0])]),answer:w,question:'Melyik szót olvastad?'});}for(let a of ss.slice(0,mode==='SNI'?2:3)){tasks.push({type:'Szövegértés',prompt:'Olvasd el a szöveget!',text:a[1],question:a[2],options:shuffle(a.slice(3)),answer:a[3],help:'Olvasd újra a szöveget, és keresd meg a kérdéshez kapcsolódó mondatot!'});}i=score=away=0;resetRun();active=true;show()}
-let readingAudio=null,readingRate=1;function stopReadingAudio(){if(readingAudio){readingAudio.onended=null;readingAudio.onerror=null;readingAudio.pause();readingAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}function show(memoryReady=false,assisted=false){stopReadingAudio();app.replaceChildren();attempt=0;const trail=soloSession&&soloChoice==='osveny',rc=rcRouteActive();if(i===tasks.length){active=false;let s=el('section','');const ending=el('h2',trail?'Véget ért a küldetés!':rcLessonActive()?(rcLessonStage==='bonus'?'Pluszküldetés: kész!':'Olvasókaland: kész!'):rc?'Szövegértés: kész!':'Befejezted a gyakorlást!',s);if(soloSession){s.className='solo-card student-start';if(trail)trailPath(s);soloFocus(ending);}if(rcLessonActive()){rcLessonEnd(s);return;}if(soloSession){const solved=runLog.filter(x=>['first','retry','help'].includes(x.kind)).length;if(trail&&solved===tasks.length)el('p','🏆 Mind a négy nyom megvan. A kincsesláda kinyílt!',s);el('p',trail?'🔎 Megtalált nyomok: '+solved+' / '+tasks.length:'Megoldott feladatok: '+solved+' / '+tasks.length,s);el('p','Elsőre, segítség nélkül: '+score+' / '+tasks.length,s);if(solved<tasks.length)el('p','A kihagyott nyomokat legközelebb újra megpróbálhatod.',s);if(rc){
+let readingAudio=null,readingRate=1;function stopReadingAudio(){if(readingAudio){readingAudio.onended=null;readingAudio.onerror=null;readingAudio.pause();readingAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}function show(memoryReady=false,assisted=false){stopReadingAudio();app.replaceChildren();attempt=0;const trail=soloSession&&soloChoice==='osveny',rc=rcRouteActive();if(i===tasks.length){active=false;let s=el('section','');const ending=el('h2',trail?'Véget ért a küldetés!':rcLessonActive()?(rcLessonStage==='bonus'?'Pluszküldetés: kész!':rcLessonStage==='long'?'Olvasmány: kész!':'Olvasókaland: kész!'):rc?'Szövegértés: kész!':'Befejezted a gyakorlást!',s);if(soloSession){s.className='solo-card student-start';if(trail)trailPath(s);soloFocus(ending);}if(rcLessonActive()){rcLessonEnd(s);return;}if(soloSession){const solved=runLog.filter(x=>['first','retry','help'].includes(x.kind)).length;if(trail&&solved===tasks.length)el('p','🏆 Mind a négy nyom megvan. A kincsesláda kinyílt!',s);el('p',trail?'🔎 Megtalált nyomok: '+solved+' / '+tasks.length:'Megoldott feladatok: '+solved+' / '+tasks.length,s);el('p','Elsőre, segítség nélkül: '+score+' / '+tasks.length,s);if(solved<tasks.length)el('p','A kihagyott nyomokat legközelebb újra megpróbálhatod.',s);if(rc){
  const next=rcBank[grade][rcSelected+1];if(next){const index=rcSelected+1;btn('Következő szöveg: '+next[0],()=>rcStart(index),s,true);}
  btn('Vissza a szövegekhez',rcMenu,s,!next);
  btn('Újra ugyanazt gyakorlom',()=>rcStart(rcSelected),s);
  }else{btn(trail?'Újra bejárom':'Újabb gyakorlás',soloStart,s,true);btn('Másik feladatot választok',soloMenu,s);}
- btn('Vissza a főmenübe',routeMenu,s);let d=el('details','',s);el('summary','Részletes eredmény a pedagógusnak',d);el('p','Oldalelhagyás: '+away,d);el('p','Támogatási mód: '+soloSupport,d);teacherNote(d);journal(d,true);return;}const total=tasks.filter(t=>!t.self).length;const skipped=runLog.filter(x=>x.kind==='skip').length;const retry=runLog.filter(x=>x.kind==='retry').length, supported=runLog.filter(x=>x.kind==='help').length, oral=runLog.filter(x=>x.kind.startsWith('oral')).length;el('p','Újrapróbálással: '+retry+' · Segítséggel: '+supported+' · Szóbeli megfigyelésre: '+oral,s);if(skipped)el('p','További gyakorlásra váró feladat: '+skipped,s);el('p','Elsőre helyes, külön segítség nélkül: '+score+' / '+total,s);el('p','Önálló első megoldások aránya: '+(total?Math.round(score/total*100)+'%':'nincs automatikusan pontozható feladat'),s);el('p','A hangos olvasást a tanár értékelheti.',s);el('p','Mód: '+mode+' · Oldalelhagyás: '+away,s);if(plannedSession){el('p','Tervezett foglalkozás: '+plannedSession.minutes+' perc · '+plannedSession.labels.join(', '),s);btn('Új foglalkozás tervezése',planner,s,true);}else if(transferSession)btn('Másik ellenőrző változat',transferMenu,s,true);else if(perceptionSession)btn('Másik észlelési gyakorlat',perceptionMenu,s,true);else if(errorSession)btn('Másik hibatípus',errorMenu,s,true);else if(foundation)btn('Másik képességszint',foundationMenu,s,true);else btn('Új gyakorlás',start,s,true);teacherNote(s);journal(s,true);btn('Gyakorlóegység választása',()=>setup(true),s);btn('Másik osztály',home,s);return}let t=tasks[i],s=el('section','');if(t.done){btn('Tovább',()=>{i++;show()},s,true);return;}if(soloSession)s.className='solo-card student-task'+(rc?' rc-task':'')+(rcLessonActive()?' rc-lesson':'');if(rcLessonActive())el('p',(rcLessonStage==='bonus'?'Pluszküldetés · ':'')+t.station+'. állomás / '+t.count+' · '+t.inStation+'. feladat / '+t.stationSize,s).className='quest-step';if(trail){el('p',(i+1)+'. állomás / '+tasks.length,s).className='quest-step';trailPath(s);}else{el('p',soloSession?(rc&&!rcLessonActive()?'Kérdés ':'Feladat ')+(i+1)+' / '+tasks.length:grade+'. osztály · '+mode+' · '+(i+1)+' / '+tasks.length,s);let p=el('progress','',s);p.max=tasks.length;p.value=i;p.setAttribute('aria-label','Elvégzett feladatok');}const stepHeading=el('h2',rc?t.title:trail?t.scene:t.type,s);if(rc){stepHeading.className='question-source-title';el('p',t.genre,s).className='rc-source';}
+ btn('Vissza a főmenübe',routeMenu,s);let d=el('details','',s);el('summary','Részletes eredmény a pedagógusnak',d);el('p','Oldalelhagyás: '+away,d);el('p','Támogatási mód: '+soloSupport,d);teacherNote(d);journal(d,true);return;}const total=tasks.filter(t=>!t.self).length;const skipped=runLog.filter(x=>x.kind==='skip').length;const retry=runLog.filter(x=>x.kind==='retry').length, supported=runLog.filter(x=>x.kind==='help').length, oral=runLog.filter(x=>x.kind.startsWith('oral')).length;el('p','Újrapróbálással: '+retry+' · Segítséggel: '+supported+' · Szóbeli megfigyelésre: '+oral,s);if(skipped)el('p','További gyakorlásra váró feladat: '+skipped,s);el('p','Elsőre helyes, külön segítség nélkül: '+score+' / '+total,s);el('p','Önálló első megoldások aránya: '+(total?Math.round(score/total*100)+'%':'nincs automatikusan pontozható feladat'),s);el('p','A hangos olvasást a tanár értékelheti.',s);el('p','Mód: '+mode+' · Oldalelhagyás: '+away,s);if(plannedSession){el('p','Tervezett foglalkozás: '+plannedSession.minutes+' perc · '+plannedSession.labels.join(', '),s);btn('Új foglalkozás tervezése',planner,s,true);}else if(transferSession)btn('Másik ellenőrző változat',transferMenu,s,true);else if(perceptionSession)btn('Másik észlelési gyakorlat',perceptionMenu,s,true);else if(errorSession)btn('Másik hibatípus',errorMenu,s,true);else if(foundation)btn('Másik képességszint',foundationMenu,s,true);else btn('Új gyakorlás',start,s,true);teacherNote(s);journal(s,true);btn('Gyakorlóegység választása',()=>setup(true),s);btn('Másik osztály',home,s);return}let t=tasks[i],s=el('section','');if(t.done){btn('Tovább',()=>{i++;show()},s,true);return;}if(soloSession)s.className='solo-card student-task'+(rc?' rc-task':'')+(rcLessonActive()?' rc-lesson':'');if(rcLessonActive()&&rcLessonStage!=='long')el('p',(rcLessonStage==='bonus'?'Pluszküldetés · ':'')+t.station+'. állomás / '+t.count+' · '+t.inStation+'. feladat / '+t.stationSize,s).className='quest-step';if(trail){el('p',(i+1)+'. állomás / '+tasks.length,s).className='quest-step';trailPath(s);}else{el('p',soloSession?(rc&&!rcLessonActive()?'Kérdés ':'Feladat ')+(i+1)+' / '+tasks.length:grade+'. osztály · '+mode+' · '+(i+1)+' / '+tasks.length,s);let p=el('progress','',s);p.max=tasks.length;p.value=i;p.setAttribute('aria-label','Elvégzett feladatok');}const stepHeading=el('h2',rc?t.title:trail?t.scene:t.type,s);if(rc){stepHeading.className='question-source-title';el('p',t.genre,s).className='rc-source';}
 const instruction=t.memory&&memoryReady?(t.question||'Rakd vissza a jeleket a helyükre!'):t.prompt;
 el('p',instruction,s).className='task-instruction';
 if(foundation&&t.observed){s.className='solo-card';promptVoice(s,instruction);if(t.teacherModel){const guide=el('details','',s);el('summary','Minta a pedagógusnak',guide);el('p',t.teacherModel,guide);}soloFocus(stepHeading);}
@@ -1200,7 +1599,9 @@ if(soloSession){
  promptVoice(s,directions,'🔊 Hallgasd meg a feladatot!');
  soloFocus(stepHeading);
 }
-let rd=el('p',t.text,s);rd.className='reading';if(t.auditory){rd.hidden=true;if(audioMode==='tanar'){let teacher=el('details','',s);el('summary','Pedagógusi felolvasó szöveg',teacher);el('p',t.text,teacher);el('p','A pedagógus olvassa fel természetes tempóban. A tanuló ne lássa a mintát!',s);}else{let status=el('p','Hallgasd meg a hanganyagot!',s);status.setAttribute('role','status');let gate=el('div','',s),serial=0;function lock(value){for(let e=gate.nextElementSibling;e;e=e.nextElementSibling){if(!e.classList.contains('step-footer'))e.hidden=value;}}
+const longSource=rcLessonActive()&&rcLessonStage==='long'?el('details','',s):null;
+if(longSource){longSource.className='task-helpers';el('summary','Visszanézek a szövegbe',longSource);}
+let rd=el('p',t.text,longSource||s);rd.className='reading';if(t.auditory){rd.hidden=true;if(audioMode==='tanar'){let teacher=el('details','',s);el('summary','Pedagógusi felolvasó szöveg',teacher);el('p',t.text,teacher);el('p','A pedagógus olvassa fel természetes tempóban. A tanuló ne lássa a mintát!',s);}else{let status=el('p','Hallgasd meg a hanganyagot!',s);status.setAttribute('role','status');let gate=el('div','',s),serial=0;function lock(value){for(let e=gate.nextElementSibling;e;e=e.nextElementSibling){if(!e.classList.contains('step-footer'))e.hidden=value;}}
 const parts=t.audioParts||[t.text],clean=x=>x.normalize('NFC').replace(/\s+/gu,' ').trim(),base='https://lajkogabor1968.github.io/magyar-orosz/';
 const paths=parts.map(x=>window.TanuloElevenLabsPilot?.clips?.[JSON.stringify(['female',clean(x)])]);const ready=paths.every(p=>typeof p==='string'&&/^audio\/elevenlabs\/[a-f0-9]{32}\.mp3$/.test(p));
 let speed=readingRate;let speeds=el('div','',s);el('span','Beszédtempó: ',speeds);let sel=el('select','',speeds);for(const rate of [1,.9,.8,.7]){let o=el('option',Math.round(rate*100)+'%',sel);o.value=String(rate);}sel.value=String(speed);sel.onchange=()=>{speed=Number(sel.value);readingRate=speed;};
@@ -1208,10 +1609,10 @@ let play=btn('🔊 Meghallgatom',()=>{if(t.done)return;let token=++serial;if(t.l
 const taskTools=soloSession?el('details','',s):s;
 if(soloSession){taskTools.className='task-helpers';el('summary','Betűméret és olvasási segítség',taskTools);if(rcLessonActive()&&rcLessonMode!=='normal')taskTools.open=true;}
 if(!rd.hidden)btn(rd.style.fontSize==='1.7em'?'Kisebb betűk':'Nagyobb betűk',function(){large=rd.style.fontSize!=='1.7em';rd.style.fontSize=large?'1.7em':'1.35em';this.textContent=large?'Kisebb betűk':'Nagyobb betűk';},taskTools);
-function studentExit(){if(!soloSession)return;const footer=el('div','',s);footer.className='step-footer';const exit=el('details','',footer);el('summary','Kilépés',exit);btn('Vissza a választóhoz',()=>{if(confirm('Befejezed ezt a gyakorlást?'))(rc?rcMenu:soloMenu)()},exit);}
+function studentExit(){if(!soloSession)return;const footer=el('div','',s);footer.className='step-footer';const exit=el('details','',footer);el('summary','Kilépés',exit);btn('Vissza a választóhoz',()=>{if(confirm('Befejezed ezt a gyakorlást?'))(rcLessonActive()&&rcLessonStage==='long'?rcLongMenu:rc?rcMenu:soloMenu)()},exit);}
 if(t.type==='Szóolvasás'&&t.help&&!(t.memory&&memoryReady))btn('Szótagolás',()=>{t.usedHelp=true;rd.textContent=rd.textContent===t.text?t.help:t.text},taskTools);if(soloSession&&(!t.pieces||rcLessonActive())&&!t.noAudio&&!(t.memory&&memoryReady))promptVoice(taskTools,t.text,'🔊 Szöveg felolvasása',()=>{if(!t.done)t.usedHelp=true;});if(!soloSession&&!t.pieces&&!t.noAudio&&!t.teacherAudio&&!(t.memory&&memoryReady)&&'speechSynthesis' in window)btn('Felolvasás',()=>{if(!t.phon)t.usedHelp=true;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.audio||t.text);u.lang='hu-HU';u.rate=readingRate;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('hu'));if(v)u.voice=v;u.onerror=()=>{if(t.phon){t.usedHelp=true;rd.hidden=false;}};speechSynthesis.speak(u)},s);if(t.phon){rd.hidden=true;if(t.teacherAudio){el('p','Ezt a hangműveletet a pedagógus olvassa fel, a betű neve helyett a beszédhangot ejtve.',s);let teacher=el('details','',s);el('summary','Pedagógusi felolvasó szöveg',teacher);el('p',t.text,teacher);}let reveal=btn('Írott segítség megjelenítése',()=>{t.usedHelp=true;rd.hidden=!rd.hidden;reveal.textContent=rd.hidden?'Írott segítség megjelenítése':'Írott segítség elrejtése'},s);if(!('speechSynthesis' in window))el('p','A felolvasás nem érhető el ezen az eszközön. Kérd a pedagógus segítségét!',s);}
 if(t.plain&&!(t.memory&&memoryReady))btn(t.tagLabel||'Tagolás be/ki',()=>{t.usedHelp=true;rd.textContent=rd.textContent===t.text?t.plain:t.text},taskTools);if(t.memory&&!memoryReady){btn('Most nem megy – később gyakorolom',()=>{if(t.done)return;finishTask(t,'skip');i++;show()},s);btn('Megjegyeztem · Tovább',()=>show(true,assisted),s,true);studentExit();return;}if(t.memory){rd.hidden=true;if(assisted)attempt=1;btn('Újraolvasom (segítséggel)',()=>{if(t.done)return;t.usedHelp=true;show(false,true)},s); }if(t.self&&t.observed){const d=el('details','',s);el('summary','Pedagógusi megfigyelés',d);let err=el('select','',d);err.setAttribute('aria-label','Megfigyelt hibatípus');el('option','Nem jelölök hibatípust',err);for(const v of errorTypes)el('option',v,err);err.onchange=()=>{t.observedError=err.selectedIndex?err.value:null};for(const [kind,label] of [['oralFirst','Önállóan sikerült'],['oralHelp','Segítséggel sikerült'],['oralPractice','További gyakorlást igényel']])btn(label,()=>{if(t.done)return;finishTask(t,kind);i++;show()},d);}if(t.self){btn('Most nem megy – később gyakorolom',()=>{if(t.done)return;finishTask(t,'skip');i++;show()},s);btn(foundation&&t.observed?'Kész, tovább':t.auditory?'Meghallgattam, tovább':'Elolvastam, tovább',()=>{if(t.done)return;finishTask(t,'oral');i++;show()},s,true);return;}if(t.question&&t.question!==instruction&&!t.pieces)el('h3',t.question,s);if(rcLessonActive()&&t.model){rcWritten(s,t);studentExit();return;}if(rcLessonActive()&&t.answers){if(rcLessonMode!=='normal')promptVoice(s,t.options.map((o,k)=>(k+1)+'. '+o).join(' '),'🔊 Nyomok felolvasása',()=>{if(!t.done)t.usedHelp=true;});rcEvidence(s,t);studentExit();return;}const helpBox=el('details','',s);el('summary','Segítséget kérek',helpBox);let hint=el('p','',helpBox);helpBox.addEventListener('toggle',()=>{if(helpBox.open&&!t.done){t.usedHelp=true;hint.textContent=t.help||(soloSession?'Olvasd újra lassan! Ha most nem sikerül, válassz másik feladatot.':'Kérj segítséget a pedagógustól!');}});let skip=btn(soloSession?'Most kihagyom':'Most nem megy – később gyakorolom',()=>{if(t.done)return;finishTask(t,'skip');i++;show()},helpBox);const oralFirst=!trail&&!t.pieces&&!t.memory&&!t.phon&&!t.repeat&&/Szövegértés|Lényegkiemelés|Kritikai olvasás|Jelentésfelismerés|Nyomozás|Irodalmi szövegértés|Új mondat megértése/i.test(t.type);if(oralFirst)el('p','Először fogalmazd meg a válaszodat szóban, utána nézd meg a lehetőségeket!',s);if(t.pieces){let selected=[],used=new Set(),tiles=[];let result=el('p','',s);result.className='reading';result.setAttribute('aria-live','polite');let tray=el('div','',s);tray.className='grid';const choices=shuffle(t.pieces.concat(t.extras||[]).map((p,j)=>({p,j})));if(t.game&&rcLessonMode!=='normal')promptVoice(s,choices.map(({p},k)=>(k+1)+'. '+p).join(' '),'🔊 Kártyák felolvasása',()=>{if(!t.done)t.usedHelp=true;});const status=el('p','',s);status.setAttribute('role','status');let reset=btn('Újrakezdem',()=>{selected=[];used.clear();result.textContent='';tiles.forEach(b=>b.disabled=false);status.textContent=''},s);let check=btn('Ellenőrzés',()=>{if(selected.length!==t.pieces.length){status.textContent=t.game?'Válaszd ki mindhárom kártyát!':'Még nem használtad fel az összes elemet.';return;}attempt++;if(t.done)return;if(JSON.stringify(selected)===JSON.stringify(t.pieces)){if(attempt===1&&!t.usedHelp&&!t.errors)score++;finishTask(t,t.usedHelp?'help':t.errors||attempt>1?'retry':'first');status.textContent=rcLessonActive()?'Helyes sorrend: '+t.pieces.join(t.separator)+' '+t.evidence:(t.memory||t.auditory?'Helyes sorrend: ':'Helyes! Olvasd el egyben: ')+t.pieces.join(t.separator||'');tiles.forEach(b=>b.disabled=true);reset.disabled=check.disabled=true;const next=btn(trail?'Következő nyom →':'Tovább',()=>{i++;show()},s,true);if(soloSession)next.focus();}else{t.errors++;status.textContent=(t.help||'Nézd meg még egyszer!')+' Próbáld újra!';}},s,true);choices.forEach(({p,j})=>{const b=btn(p,()=>{if(used.has(j))return;if(t.game&&selected.length>=t.pieces.length){status.textContent='A sorrend három kártyából áll. Javításhoz koppints az Újrakezdem gombra!';return;}used.add(j);selected.push(p);b.disabled=true;result.textContent=selected.join(t.separator||' · ')},tray);tiles.push(b)});if(soloSession){s.append(helpBox);studentExit();}return;}let opts=el('div','',s);opts.className='options';let feedback=el('p','',s);feedback.id='feedback';feedback.setAttribute('role','status');let completedReads=0;let readButton;if(t.repeat){readButton=btn('Elolvastam (0 / '+t.repeat+')',()=>{completedReads++;readButton.textContent='Elolvastam ('+completedReads+' / '+t.repeat+')';if(completedReads>=t.repeat){readButton.disabled=true;opts.querySelectorAll('button').forEach(b=>b.disabled=false);feedback.textContent='Most válaszolj a kérdésre!';}},s);feedback.textContent='A válaszok három olvasás után nyílnak meg.';}t.options.forEach(o=>{const option=btn(o,()=>{if(t.done)return;attempt++;if(o===t.answer){if(attempt===1&&!t.usedHelp&&!t.errors)score++;finishTask(t,t.usedHelp?'help':t.errors||attempt>1?'retry':'first');feedback.textContent=(trail?'✓ Megvan a nyom!':'Helyes!')+(t.evidence?' '+t.evidence:'');option.classList.add('chosen-answer');opts.querySelectorAll('button').forEach(b=>b.disabled=true);const next=btn(trail?(i===tasks.length-1?'Megnézem a kincset →':'Következő nyom →'):rc?(i===tasks.length-1?'Eredmény':'Következő kérdés →'):'Tovább',()=>{i++;show()},s,true);if(soloSession)next.focus()}else{t.errors++;option.disabled=true;feedback.textContent='Próbáld újra! '+(t.type==='Szóolvasás'?'Olvasd el még egyszer a szót.':(t.help||''));if(soloSession)Array.from(opts.querySelectorAll('button')).find(b=>!b.disabled)?.focus();}},opts);});if(t.repeat)opts.querySelectorAll('button').forEach(b=>b.disabled=true);if(oralFirst){opts.hidden=true;opts.style.display='none';let reveal=btn('Megfogalmaztam – mutasd a válaszokat!',()=>{opts.hidden=false;opts.style.display='grid';reveal.remove()},s,true);}if(soloSession){s.append(helpBox);studentExit();}}
 const entryQuery=new URLSearchParams(location.search);
 const rcAskedMode=entryQuery.get('tamogatas');if(Object.hasOwn(rcModes,rcAskedMode))rcLessonMode=rcAskedMode;
-if(entryQuery.has('osztaly')){if(['szovegertes','tanora'].includes(entryQuery.get('ut')))rcMenu();else setup();}else home();
+if(entryQuery.has('osztaly')){if(entryQuery.get('ut')==='hosszabb')rcLongMenu();else if(['szovegertes','tanora'].includes(entryQuery.get('ut')))rcMenu();else setup();}else home();
 </script></html>
