@@ -4,3 +4,7 @@ window.TodayLessonCatalog={"grammar5":[{"n":1,"title":"Tanulni tanulunk","ref":"
 window.TodayLessonCatalog.grammar8=[{"n":"indito","title":"Mondatmentő állomás – Az összetett mondat és a tagmondathatár","ref":"Magyar nyelv 8. (NKP) · összetett mondatok","game":"Mondatmentő állomás","state":"lesson","timing":"Becsült önálló játékidő: 12–20 perc, a ráadás külön."}];
 
 window.TodayLessonCatalog.lit8=[{"n":"indito","title":"Költői képek nyomában","ref":"Irodalom munkafüzet 8. (NKP) · A költői nyelv","game":"Költői képek nyomában","state":"lesson","timing":"Becsült önálló játékidő: 15–25 perc, az írásos ráadás külön."}];
+
+window.TodayLessonCatalog.grammar6=[{"n":"indito","title":"Névmentő expedíció – A főnév: köznév és tulajdonnév","ref":"Magyar nyelv 6. (NKP, NAT 2020) · köznév és tulajdonnév","game":"Névmentő expedíció","state":"lesson","timing":"Becsült önálló játékidő: 12–20 perc, a ráadás külön."}];
+
+window.TodayLessonCatalog.lit6=[{"n":"indito","title":"A nádas nyomában – Toldi, Negyedik ének","ref":"Irodalom munkafüzet 6. (NKP) · Toldi, 4. ének (39. o.)","game":"A nádas nyomában","state":"lesson","timing":"Becsült önálló játékidő: 12–20 perc, a ráadás külön."}];

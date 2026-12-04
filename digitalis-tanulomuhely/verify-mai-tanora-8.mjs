@@ -17,10 +17,10 @@ function start(q){
  const ctx={window:{},document:{getElementById:get,createElement:t=>new E(t)},URL,URLSearchParams,location:{href:base+q,search:q}};
  runInNewContext(data,ctx);runInNewContext(inline,ctx);return get;
 }
-for(const [subject,page] of [['grammar','nyelvtankaland-8.html'],['lit','irodalomkaland-8.html']]){
+for(const [grade,subject,page] of [['6','grammar','nyelvtankaland-6.html'],['6','lit','irodalomkaland-6.html'],['8','grammar','nyelvtankaland-8.html'],['8','lit','irodalomkaland-8.html']]){
  for(const mode of ['normal','btmn','sni']){
-  const get=start('?subject='+subject+'&grade=8&ora=indito&mode='+mode);
-  assert.equal(get('grade').value,'8');assert.equal(get('lesson').value,'indito');
+  const get=start('?subject='+subject+'&grade='+grade+'&ora=indito&mode='+mode);
+  assert.equal(get('grade').value,grade);assert.equal(get('lesson').value,'indito');
   const actual=new URL(get('url').value);assert.equal(actual.pathname.split('/').at(-1),page);assert.equal(actual.searchParams.get('mode'),mode);
   assert.equal(get('chosen').hidden,false);assert.equal(get('actions').children.length,1);
   assert.match(get('timing').textContent,/perc/);assert.doesNotMatch(get('timing').textContent,/45 perces/);
@@ -32,4 +32,4 @@ for(const [subject,grade,ora] of [['grammar','5','15'],['grammar','7','39'],['li
  assert.equal(get('chosen').hidden,false,subject+grade);
  assert.ok(get('url').value.startsWith('https://'),subject+grade);
 }
-console.log('6 grade-8 direct mode routes plus five existing lesson links verified.');
+console.log('12 grade-6/8 direct mode routes plus five existing lesson links verified.');
