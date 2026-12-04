@@ -18,8 +18,8 @@ function run(hash,q){
  if(q){const f=walk(root).find(x=>x.tag==='input');f.value=q;f.oninput();}
  return walk(root).filter(x=>x.href?.startsWith('https://')).map(x=>x.href);
 }
-for(const [hash,q,p] of [['#grammar/5',null,'szocska-hat-jelveny-5.html'],['#grammar/7',null,'nyelvtan-munkafuzet-7.html'],['#hu/A1',null,'a1-mission.html'],['#hu/A1',null,'a1-lesson-practice.html'],['#en/young',null,'young-stars.html?mod=szavak'],['#young/all',null,'young-stars.html?mod=szavak'],['#search','szinezo','young-stars.html?mod=szavak'],['#search','Young Stars','young-stars.html?mod=szavak']]){
+for(const [hash,q,p] of [['#grammar/5',null,'szocska-hat-jelveny-5.html'],['#grammar/7',null,'nyelvtan-munkafuzet-7.html'],['#hu/A1',null,'a1-mission.html'],['#hu/A1',null,'a1-lesson-practice.html'],['#en/young',null,'young-stars.html?mod=szavak'],['#young/all',null,'young-stars.html?mod=szavak'],['#search','szinezo','young-stars.html?mod=szavak'],['#search','Young Stars','young-stars.html?mod=szavak'],['#grammar/8',null,'nyelvtankaland-8.html'],['#lit/8',null,'irodalomkaland-8.html'],['#search','tagmondathatar','nyelvtankaland-8.html'],['#search','koltoi kepek','irodalomkaland-8.html']]){
  assert.equal(run(hash,q).filter(x=>x.endsWith(p)).length,1,hash+' '+p);
 }
 for(const group of ['#','#grammar','#lit','#en','#hu','#reading','#betu','#lit/5','#lit/8','#grammar/6','#grammar/8','#en/7'])run(group);
-console.log('8 route/search checks plus existing group smoke checks passed.');
+console.log('12 route/search checks plus existing group smoke checks passed.');

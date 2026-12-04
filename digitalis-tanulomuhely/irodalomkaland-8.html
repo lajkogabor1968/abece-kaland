@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Költői képek nyomában | Irodalom 8.</title><style>
+:root{color-scheme:light;--text:#172539;--sub:#43526b;--line:#c3d0e0;--blue:#174e83;--bg:#edf3fa;--card:#fff;--focus:#ad4e00}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1.08rem/1.55 system-ui,sans-serif}.wrap{max-width:48rem;margin:auto;padding:1rem clamp(.8rem,4vw,2rem)}nav a,a{color:var(--blue)}h1,h2,h3{line-height:1.18;margin:.4em 0}h1{font-size:clamp(1.7rem,5vw,2.4rem)}h2{font-size:1.45rem}.info,.counter,summary{color:var(--sub)}.info,.counter{font-size:.92em}.panel{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.5rem);margin:.7rem 0}.sample{margin:.8rem 0;padding:.6rem 1rem;border-inline-start:.35rem solid var(--blue);background:#eff6fc;white-space:pre-line;font-weight:650}.controls,.choices{display:flex;gap:.55rem;flex-wrap:wrap;margin:.6rem 0}.choices{display:grid}.controls button{flex:0 1 auto}button{font:inherit;text-align:start;padding:.55rem .85rem;min-height:44px;background:white;border:1px solid var(--blue);border-radius:.5rem;color:var(--blue);cursor:pointer}button:disabled{opacity:.74;cursor:default}.primary,.choices .right{font-weight:700;background:var(--blue);color:#fff}.choices button{width:100%}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.hint{margin:.7rem 0}.hint[open]{background:#f6f7ed;padding:.6rem;border-radius:.5rem}summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem 0}.status:empty{margin:0}.status:not(:empty){border-radius:.45rem;background:#edf3fa;padding:.5rem .7rem}.status.ok{background:#e2f5e8}.status.try{background:#ffeeca}.stamps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}.stamps li{border:1px solid var(--line);border-radius:.5rem;padding:.3rem;text-align:center}.stamps .found{background:#e2f5e8;border-color:#427650;font-weight:bold}.sni{font-size:1.2rem}.sni button{min-height:50px}@media(max-width:31rem){.primary{width:100%}}[hidden]{display:none!important}
+</style></head>
+<body><main class="wrap"><nav aria-label="Vissza a Tanulóműhelybe"><a href="./#lit/8">← Digitális Tanulóműhely</a></nav><header><p class="info">Irodalom · 8. osztály</p><h1>Költői képek nyomában</h1></header>
+<noscript><p>A játék futtatásához engedélyezd a JavaScriptet. Itt a rövid emlékeztető: a hasonlat két dolgot hasonlít össze; a metafora azonosítja őket; a megszemélyesítés emberi viselkedést vagy tulajdonságot ad valaminek, ami nem ember.</p></noscript>
+<section id="app" class="panel" aria-label="Az irodalmi küldetés"></section>
+<footer><details><summary>Tanári nézet · cél és forrás</summary><p>Cél: a hasonlat, a metafora és a megszemélyesítés felismerése; a tanuló példán mutatja meg, milyen hatást kelt a költői kép. Év eleji alapozás. Az alapkör becsült ideje 15–25 perc, a ráadás külön áll.</p><p>Kapcsolódás: az Oktatási Hivatal Nemzeti Köznevelési Portálján elérhető <a href="https://www.nkp.hu/api/media/file/d2d050e1ab3e6d1ae7349c2bd298c77d9477020c#page=1">Irodalom munkafüzet 8. – tartalomjegyzék</a> „A költői nyelv” témája (8. oldal). A példák és a feladatok a műhely saját szövegei.</p><p>Mindhárom útvonal ugyanazt a nyolc kérdést adja. Az eredmény az első válaszokból számol, a használt súgók számát külön mutatja. Ez gyakorlóeredmény, nem önálló dolgozat. Nincs belépés, időlimit vagy központi adatküldés.</p></details></footer></main>
+<script>
+'use strict';
+const app=document.getElementById('app');
+const modes={normal:'Normál',btmn:'BTMN – Több támpont',sni:'SNI – Több támpont és nagyobb betűk'};
+const requested=new URLSearchParams(location.search).get('mode');
+let mode=Object.hasOwn(modes,requested)?requested:'normal';
+let stage='start',pos=0,score=0,helped=0,seals=0,rate=1,reading=0;
+const cards=[
+ ['Hasonlat','A tó tükre sima volt, mint az üveg.','Két dolgot kapcsol össze egy hasonló tulajdonság alapján. Itt a tó felszínét és az üveget a simaság köti össze. A „mint” gyakori jel, de nézd meg azt is, valóban összehasonlít-e a mondat.'],
+ ['Metafora','A folyosó reggel hangos méhkas.','A két dolgot itt nem csak egymás mellé állítjuk: az egyiket a másikkal azonosítjuk. A folyosó nem valódi méhkas; a nyüzsgés miatt kapja ezt a nevet.'],
+ ['Megszemélyesítés','Az alkony vállon veregette a házakat.','Valami, ami nem ember, emberre jellemző mozdulatot, érzést vagy tulajdonságot kap. Az alkony nem tud vállon veregetni. A megszemélyesítés a metaforikus képek közé tartozik, itt a pontosabb megnevezést keressük.']
+];
+const basic=[
+ {sample:'A lépcsőház csendes volt, mint egy üres mozi.',q:'Melyik költői képet ismered fel?',opts:['Hasonlat','Metafora','Megszemélyesítés'],good:0,hint:'Mi a közös a lépcsőházban és az üres moziban?',why:'A szöveg a csend alapján hasonlít össze két helyet.'},
+ {sample:'A buszmegálló egy sziget a reggeli áradatban.',q:'Melyik költői kép emeli ki a megállót?',opts:['Hasonlat','Megszemélyesítés','Metafora'],good:2,hint:'A mondat szigetnek nevezi a megállót. Nem azt mondja, hogy olyan, mint egy sziget.',why:'A megállót szigetként láttatja a hömpölygő tömegben: ez azonosítás.'},
+ {sample:'Az öreg óra makacsul visszautasította a javítást.',q:'Melyik a legpontosabb megnevezés?',opts:['Hasonlat','Megszemélyesítés','Nem költői kép'],good:1,hint:'Ki képes szándékosan visszautasítani valamit?',why:'Az órához emberi szándékot társít: mintha saját döntése lenne.'},
+ {sample:'A híd olyan vékony a távolból, akár egy cérnaszál.',q:'Mi a két dolog közös tulajdonsága?',opts:['A vékonyság','A távolság','Az anyaguk'],good:0,hint:'Melyik szót mondhatod a híd látványára és a cérnára is?',why:'A távolból látszó híd és a cérnaszál közös vonása a vékonyság.'}
+];
+const game=[
+ {sample:'A bezárt mozi ásított a sötét utcán.\nA lámpák fénye vékony fonálként húzódott a járdán.',q:'Válaszd ki azt a nyomot, amelyik életre kelti a mozit!',opts:['A mozi ásított.','A fény fonálként húzódott.','Az utca sötét volt.'],good:0,hint:'Melyik cselekvés idéz fel egy álmos embert?',why:'Az ásítás emberi mozdulatként jelenik meg. A megszemélyesítéstől a mozi álmosnak, elhagyottnak hat.'},
+ {sample:'A lámpák fénye vékony fonálként húzódott a járdán.',q:'Melyik rajzi terv illik a nyomhoz?',opts:['A járda teljesen és egyenletesen világos.','Keskeny fénycsík húzódik végig a járdán.','Nagy fénykörök villannak az égen.'],good:1,hint:'Milyen alakot képzelsz el, ha egy fonalat látsz?',why:'A fonál képe keskeny, hosszú vonalat idéz fel; a második terv ezt mutatja.'},
+ {sample:'A sarok mögött a hajnal egy nyitott ablak.',q:'Melyik értelmezést támasztja alá a nyitott ablak képe?',opts:['A beszélő bizonyosan ablakot javít.','A hajnal elzárja az utat a világ elől.','A hajnal a nyitás és az új lehetőség érzetét keltheti.'],good:2,hint:'Mit enged be vagy mit tesz lehetővé egy nyitott ablak?',why:'A „nyitott ablak” a világra nyitás érzetét keltheti. Ez lehetséges olvasat, nem szó szerinti történés.'},
+ {sample:'A tér üres volt, mint a kialudt színpad.',q:'Melyik új sor tartja meg leginkább a kiürült színpad hangulatát?',opts:['A tér úgy ragyogott, mint a déli nap.','A tér néma nézőtér volt az előadás után.','A tér megtelt, mint a vásár szombaton.'],good:1,hint:'A csend és az üresség maradjon meg, még ha a kép változik is!',why:'Az előadás utáni néma nézőtér a csendet és a kiürültséget őrzi meg. A másik két kép ragyogást vagy tömeget idéz.'}
+];
+function el(tag,txt='',cls=''){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(label,fn,cls=''){const b=el('button',label,cls);b.type='button';b.onclick=fn;return b}
+function stop(){reading++;window.speechSynthesis?.cancel()}
+window.addEventListener('pagehide',stop);
+function sound(target,text){const row=el('div','','controls'),status=el('p','','info');status.setAttribute('role','status');
+ const button=btn('🔊 Meghallgatom',()=>play(1)),slow=btn('Lassabban',()=>play(.8)),cancel=btn('Leállítás',()=>{stop();status.textContent='A felolvasást leállítottad.'});
+ function play(speed){
+  stop();const voice=window.speechSynthesis?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
+  if(!voice||!window.SpeechSynthesisUtterance){status.textContent='Ezen az eszközön most nem érhető el magyar felolvasóhang. A szöveget itt elolvashatod.';return}
+  rate=speed;const token=reading;const u=new window.SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=rate;
+  u.onend=()=>{if(token===reading)status.textContent='A felolvasás véget ért.'};u.onerror=()=>{if(token===reading)status.textContent='A felolvasás nem indult el. Próbáld újra később.'};
+  try{window.speechSynthesis.speak(u);status.textContent='Felolvasás az eszköz magyar hangján.'}catch{status.textContent='A felolvasás nem indult el.'}
+ }
+ row.append(button,slow,cancel);target.append(row,status)
+}
+function screen(title,focus=true){stop();app.replaceChildren();document.body.classList.toggle('sni',mode==='sni');const h=el('h2',title);app.append(h);if(focus){h.tabIndex=-1;h.focus();}return h}
+function home(focus=true){stage='start';screen('Képfejtő műhely',focus);app.append(el('p','Egy versrészletből eltűntek a képek. Három nyomkártyával felkészülsz, aztán helyreállítod a jelenetet.'),btn('Elindítom a küldetést',()=>{pos=0;score=0;seals=0;helped=0;lesson()},'primary'));
+ const setup=el('details');setup.append(el('summary','Segítség beállítása'));const label=el('label','Mennyi segítséget kérsz? '), select=el('select');select.setAttribute('aria-label','Mennyi segítséget kérsz?');for(const [v,t] of Object.entries(modes)){const o=el('option',t);o.value=v;select.append(o)}select.value=mode;select.onchange=()=>{mode=select.value;document.body.classList.toggle('sni',mode==='sni')};label.append(select);setup.append(label,el('p','A feladatszám minden útvonalon azonos.'));app.append(setup);}
+function lesson(){stage='lesson';const [term,example,body]=cards[pos];screen(term);app.append(el('p','1. Ismerd meg! · '+(pos+1)+'/'+cards.length,'counter'),el('blockquote',example,'sample'),el('p',body));sound(app,term+'. '+example+' '+body);app.append(btn(pos+1<cards.length?'Következő nyomkártya':'Kipróbálom',()=>{if(++pos<cards.length)lesson();else{pos=0;exercise(false)}},'primary'));if(pos>0)app.append(btn('Előző nyomkártya',()=>{pos--;lesson()}))}
+function progress(){const list=el('ol','','stamps');list.setAttribute('aria-label','Helyreállított képek');for(let i=0;i<game.length;i++){const li=el('li',i<seals?'✓ '+(i+1):String(i+1),i<seals?'found':'');li.setAttribute('aria-label',(i+1)+'. kép: '+(i<seals?'helyreállítva':'várakozik'));list.append(li)}return list}
+function exercise(isGame){stage=isGame?'game':'practice';const bank=isGame?game:basic;const x=bank[pos];screen(isGame?'Képmentés':'Próbáld ki!');const bar=isGame?progress():null;if(bar)app.append(bar);app.append(el('p',(isGame?'3. A jelenet helyreállítása':'2. Gyakorlás')+' · '+(pos+1)+'/'+bank.length,'counter'),el('blockquote',x.sample,'sample'),el('h3',x.q));
+ const options=x.opts.map((v,i)=>({v,i})).filter(o=>mode!=='sni'||o.i===x.good||o.i===(x.good+1)%x.opts.length);
+ sound(app,[x.sample,x.q,...options.map(o=>o.v)].join(' '));
+ let attempted=false,solved=false,counted=false;
+ const hint=el('details','','hint');hint.append(el('summary','Súgó'),el('p',x.hint));if(mode!=='normal')sound(hint,x.hint);if(mode==='sni'){hint.open=true;helped++;counted=true}hint.ontoggle=()=>{if(hint.open&&!counted&&!attempted){helped++;counted=true}};
+ const row=el('div','','choices'),status=el('p','','status');status.setAttribute('role','status');const next=btn(pos+1<bank.length?'Következő':isGame?'Megnézem az eredményt':'Indul a képmentés',()=>{if(!solved)return;if(++pos<bank.length){exercise(isGame);return}pos=0;if(!isGame)exercise(true);else finish()},'primary');next.hidden=true;
+ const answer=(i,b)=>{if(solved||b.disabled)return;if(!attempted){if(i===x.good)score++;attempted=true}if(i!==x.good){b.disabled=true;status.className='status try';status.textContent=i<0?'A súgó segít. Próbáld ki valamelyik választ!':'Még nem ez a nyom. '+x.hint;return}
+ solved=true;if(isGame){seals++;bar.replaceWith(progress())}b.classList.add('right');for(const c of row.children)c.disabled=true;status.className='status ok';status.textContent=(isGame?'Kép helyreállítva! ':'Jó megoldás! ')+x.why;next.hidden=false;next.focus()};
+ for(const {v,i} of [...options,{i:-1,v:'Még nem tudom'}]){const b=btn(v,()=>answer(i,b));row.append(b)}
+ if(mode!=='normal')app.append(hint);app.append(row,status);if(mode==='normal')app.append(hint);app.append(next)
+}
+function finish(){stage='finish';screen('A jelenet összeállt!');app.append(progress(),el('p','Helyreállított képek: '+seals+'/4.'),el('p','Első válaszra helyes: '+score+'/8 ('+Math.round(score*100/8)+'%).'),el('p','Első válasz előtt megnyitott vagy automatikus súgók: '+helped+'/8.','info'),el('p','Mutasd meg az eredményt a tableten, ha a tanárod kéri. A lap újratöltése új gyakorlást indít.','info'));
+ const extra=el('details');extra.append(el('summary','Ráadás: írj két sort!'),el('p','Képzeld el ugyanezt az utcát másnap reggel. Írj a füzetedbe két sort: az egyikben legyen hasonlat, a másikban megszemélyesítés. Olvasd vissza: mitől más a hangulat, mint este?'));app.append(extra,btn('Vissza a kezdéshez',()=>home()))}
+window.speechSynthesis?.getVoices();home(false);
+</script></body></html>
