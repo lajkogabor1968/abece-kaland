@@ -164,6 +164,10 @@ assert.equal(wordRounds,520);
 const translated={sun:'nap',kite:'sárkány',tree:'fa',ball:'labda',flower:'virág',clock:'óra',door:'ajtó',lamp:'lámpa',chair:'szék',table:'asztal',bird:'madár',sign:'tábla',bench:'pad',lake:'tó',mountain:'hegy',house:'ház',train:'vonat',river:'folyó',bridge:'híd'};
 for(const b of books){
  boot('?mod=szavak&kotet='+b.volume+'&jatek=szin');
+ assert.ok(attrs('class','storybook-back'));
+ assert.ok(attrs('class','storybook-friend'));
+ assert.equal(walk(root).filter(e=>e.attrs.class==='paint-area').length,5);
+ const scene=walk(root).find(e=>e.className==='storybook-intro');assert.ok(scene?.textContent.length>25);
  for(let n=0;n<5;n++){
   press('🔊 Hallgasd az utasítást!');
   const [,object,color]=/^Colour the (.+) (red|blue|green|yellow|purple)\.$/.exec(heard.at(-1)[1]);

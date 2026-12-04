@@ -377,7 +377,7 @@ function wordHub(){
 function wordTopics(b){
  clear();book=b;unit=null;const h=title('Szójátékok · Young Stars '+b.volume);
  const g=put(root,'div',undefined,'grid');
- tile(g,'Színküldetés','Színezz ki egy rajzot angol utasítás alapján.','🎨',()=>colorGame(b),b.volume);
+ tile(g,'Színküldetés',storybook[b.volume-1].name+' és a kiszínezhető mesekép','🎨',()=>colorGame(b),b.volume);
  b.units.forEach((u,i)=>tile(g,u.titleHu,u.title,'✨',()=>wordPicker(b,i),b.volume));
  btn(root,'← Másik kötet',wordHub);btn(root,'← A kalandtérképhez',()=>world(b));focus(h);
 }
@@ -556,11 +556,109 @@ const scenes=[
   ['bridge','híd','M299 125h101v14h-101Z','M310 140v18m73-18v14m-72-9q38-20 73 0']
  ]]
 ];
+
+// Original storybook illustrations. Scenery and ink never receive paint clicks.
+const storybook=[
+ {
+  name:'Pille napocska', line:'Pille a kert fölött mosolyog. A szél már felkapta a sárkányt!',
+  sky:'#eaf7ff',ground:'#dbf1d8',hill:'#c6e7c7',cloud:'#fffdf8',
+  hillShape:'M0 204Q82 155 150 201T292 190T430 190V245H0Z',
+  groundShape:'M0 220Q92 200 162 215T304 211Q372 213 430 197V245H0Z',
+  clouds:[[79,40,.75],[287,67,.63]],
+  friend:'sprout',
+  faces:{sun:[366,55,.82],kite:[217,99,.82],flower:[373,170,.56]},
+  details:{tree:'M47 120q3-5 8-4m23 6q4-6 10-6m-36 17q5-4 9-2',ball:'M271 203l4 4m15-19 3 2'}
+ },
+ {
+  name:'Morzsi nyuszi',line:'Morzsi kidugta a fülét. Vajon milyen színű lesz a szoba?',
+  sky:'#fff1df',ground:'#f7dfb2',hill:'#eacba4',cloud:'#ffffff',
+  hillShape:'M0 0H430V25H0Z M0 190H430V245H0Z',
+  groundShape:'M0 205H430V245H0Z',
+  room:true,
+  friend:'bunny',
+  faces:{clock:[77,72,.52],lamp:[252,95,.65]},
+  details:{door:'M329 70h69m-69 4v38m0 32v57m0 0h69',chair:'M47 128h27m-26 8h24m-22 8h22',table:'M145 159h131'}
+ },
+ {
+  name:'Csipp madárka',line:'Csipp átrepül a tó fölött, és megkeresi a kedvenc padját.',
+  sky:'#eaf8ff',ground:'#daefd9',hill:'#c8e8d2',cloud:'#ffffff',
+  hillShape:'M0 181Q62 142 122 163T236 169Q282 118 347 157T430 151V245H0Z',
+  groundShape:'M0 197Q119 156 185 190T316 188Q364 172 430 185V245H0Z',
+  clouds:[[93,29,.65],[268,40,.54]],
+  friend:'snail',
+  faces:{},
+  details:{bird:'M176 90q16 4 22-11m-2-2q3-3 6 0',tree:'M38 118q6-7 12-4m24 13q5-6 11-5',bench:'M266 134h101m-97 12h92',lake:'M175 202q9-4 17 0'}
+ },
+ {
+  name:'Zümi kisvonat',line:'Zümi bekanyarodik a hegyek közé. Már látni a házat és a hidat!',
+  sky:'#f3edff',ground:'#e3ebcd',hill:'#dcd5f5',cloud:'#fffdfb',
+  hillShape:'M0 134L44 88 71 116 104 70 159 131 224 80 255 119 289 78 352 132 388 79 430 114V245H0Z',
+  groundShape:'M0 164Q59 152 98 171T222 169Q343 132 430 173V245H0Z',
+  clouds:[[231,32,.65],[279,77,.53]],
+  friend:'trail',
+  faces:{train:[204,189,.66],house:[351,61,.64]},
+  details:{mountain:'M58 103l5 4 5-6m82-18 5 5 5-4',river:'M374 211l11-6m-35 22 14-7',bridge:'M309 132h80'}
+ }
+];
+function mountStoryArt(svg,frame,sceneIndex){
+ const art=storybook[sceneIndex];
+ const back=svg(frame,'g',{class:'storybook-back','aria-hidden':'true'});
+ svg(back,'path',{d:'M0 0H430V245H0Z',fill:art.sky});
+ svg(back,'path',{d:art.hillShape,fill:art.hill});
+ svg(back,'path',{d:art.groundShape,fill:art.ground});
+ for(const [x,y,s] of art.clouds||[]){
+  const g=svg(back,'g',{transform:'translate('+x+' '+y+') scale('+s+')'});
+  svg(g,'path',{d:'M-40 8q-8-10 5-16 7-5 16-2 4-17 20-13 12 1 16 13 13-7 22 2 7 11-4 16Z',fill:art.cloud,stroke:'#bfcce0','stroke-width':'1.4'});
+ }
+ if(art.room){
+  svg(back,'path',{d:'M119 51h76v69h-76Z',fill:'#fff8eb',stroke:'#d3ab8b','stroke-width':'4'});
+  svg(back,'path',{d:'M127 59h60v52h-60Z',fill:'#d9effc'});
+  svg(back,'path',{d:'M156 59v52m-29-24h60m5 129h104m-145 10h172m-323-32h430',stroke:'#d0ab90','stroke-width':'2',fill:'none'});
+  svg(back,'ellipse',{cx:200,cy:210,rx:70,ry:14,fill:'#f5c2cf'});
+ }else{
+  svg(back,'path',{d:'M11 231Q103 225 169 232 T323 231Q386 222 419 231',stroke:'#aec4a6','stroke-width':'2','stroke-dasharray':'3 7',fill:'none'});
+ }
+ const g=svg(back,'g',{class:'storybook-friend','stroke-linecap':'round','stroke-linejoin':'round'});
+ const path=(d,fill)=>svg(g,'path',{d,fill,stroke:'#36426b','stroke-width':'2.4'});
+ if(art.friend==='sprout'){
+  path('M139 211q-12-9-11-18 12 0 16 10 5-12 16-12 1 15-13 20v16h-5v-16Z','#9edaa9');
+  path('M274 72q-8-6-3-11 5-3 9 2 5-5 9-2 6 6-7 14Z','#ffb8cb');
+ }
+ if(art.friend==='bunny'){
+  path('M273 61q-9-4-10-25-3-28 6-26 9 3 13 30 4-28 13-27 8 2 0 31-4 13-7 18Z','#fff8e9');
+  svg(g,'path',{d:'M271 22q4 8 6 20m14-18q-1 9-5 18',stroke:'#f39dbc','stroke-width':'4',fill:'none'});
+  path('M251 68q0-24 27-25 23-1 25 21 4 22-22 25-32 1-30-21Z','#fff7eb');
+  drawStoryFace(svg,g,277,66,.82);
+ }
+ if(art.friend==='snail'){
+  path('M282 225q-2-12 14-16 14-14 27-3l11 8q10-2 16-16 11 3 7 15-3 12-21 13Z','#ffe1a0');
+  path('M295 216q-8-13 4-23 13-10 24 2 9 13-4 21-10 7-17-1-5-7 1-11 5-4 8 2','#f5b2c4');
+  svg(g,'circle',{cx:'351',cy:'207',r:'1.7',fill:'#253052'});
+ }
+ if(art.friend==='trail'){
+  path('M260 110q-4-18 9-23 10-5 18 2 13-5 18 5 4 14-12 17Z','#ffdf9a');
+  drawStoryFace(svg,g,283,99,.54);
+  svg(g,'path',{d:'M265 119h27m-37 8h22',fill:'none',stroke:'#a994c5','stroke-width':'2'});
+ }
+}
+function drawStoryFace(svg,parent,x,y,s){
+ const face=svg(parent,'g',{transform:'translate('+x+' '+y+') scale('+s+')',class:'storybook-face','aria-hidden':'true'});
+ for(const dx of [-8,8]){
+  svg(face,'ellipse',{cx:dx,cy:-4,rx:'4.2',ry:'5.6',fill:'#293657'});
+  svg(face,'circle',{cx:dx+1.1,cy:-6,r:'1.3',fill:'#fff'});
+  svg(face,'ellipse',{cx:dx*1.72,cy:4,rx:'4',ry:'2.25',fill:'#ef96af'});
+ }
+ svg(face,'path',{d:'M-7 5q7 8 14 0',stroke:'#293657','stroke-width':'2','stroke-linecap':'round',fill:'none'});
+ return face;
+}
+
 function colorGame(b){
  book=b;unit=null;const [scene,objects]=scenes[b.volume-1], order=shuffle(objects), palette=shuffle(paints);
  const mk=b.volume+':szin';let at=0,paint=null, first=0, wrong=false;
  clear();put(root,'p','Young Stars '+b.volume+' · 🎨 Színküldetés','marker');
  const h=title(scene);
+ const art=storybook[b.volume-1];
+ put(root,'p',art.line,'storybook-intro');
  const how='Válassz egy színt, majd koppints a rajzon arra, amit ki szeretnél festeni.';
  put(root,'p',how);kidAudio(how);
  const task=put(root,'h3','','prompt');task.lang='en-GB';task.setAttribute('aria-live','polite');
@@ -584,7 +682,7 @@ function colorGame(b){
   for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;
  };
  const frame=svg(root,'svg',{viewBox:'0 0 430 245',class:'color-scene',role:'group','aria-label':scene});
- svg(frame,'path',{d:'M11 231H419M17 25h20m-10-10v20m100 15h18m-9-9v18m262 50h14m-7-7v14',class:'scenery'});
+ mountStoryArt(svg,frame,b.volume-1);
  const fb=put(root,'div');fb.setAttribute('role','status');
  const groups=[];
  const alternate=put(root,'details');put(alternate,'summary','Nagy gombok a rajz részeihez');
@@ -594,6 +692,8 @@ function colorGame(b){
   const group=svg(frame,'g',{class:'paint-area',tabindex:'0',role:'button','aria-label':o[1]});
   const region=svg(group,'path',{d:o[2],class:'paint-region',fill:'#ffffff'});
   svg(group,'path',{d:o[3],class:'paint-lines','aria-hidden':'true'});
+  if(art.details[o[0]])svg(group,'path',{d:art.details[o[0]],class:'paint-lines detail-ink','aria-hidden':'true'});
+  if(art.faces[o[0]])drawStoryFace(svg,group,...art.faces[o[0]]);
   function apply(){
    if(at===order.length||group.getAttribute('aria-disabled')==='true')return;
    if(!paint){feedback(fb,false,'Először válassz színt!');return;}
