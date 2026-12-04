@@ -123,11 +123,11 @@ function openPredicateSprint(){
   panel.append(el('p',(step+1)+'. jel / 6','muted'),progress,h,el('p',item.line,'signal'));
   matrixSprintAudio(panel,item.line+' '+item.ask);
   const choices=el('div',undefined,'choices'),feedback=el('p',''),hint=el('details');hint.append(el('summary','Tippet kérek'),el('p',item.hint));matrixSprintAudio(hint,item.hint);
-  hint.open=route==='sni'||route==='btmn';hint.ontoggle=()=>{if(hint.open&&route==='normal'&&!solved)usedHint=true;};
-  feedback.setAttribute('role','status');let missed=false,usedHint=false,solved=false;
+  hint.open=route==='sni'||route==='btmn';
+  feedback.setAttribute('role','status');let missed=false,solved=false;
   for(const label of shuffle(route==='sni'?item.opts.slice(0,2):item.opts)){
    const choice=btn(label,()=>{if(solved)return;if(label!==item.opts[0]){missed=true;choice.classList.add('bad');feedback.textContent='Próbáld újra! '+item.hint;return;}
-     solved=true;if(!missed&&!usedHint&&!(hint.open&&route==='normal'))firsts++;progress.value=step+1;choice.classList.add('good');feedback.textContent='Jel visszaszerezve! '+item.why;
+     solved=true;if(!missed)firsts++;progress.value=step+1;choice.classList.add('good');feedback.textContent='Jel visszaszerezve! '+item.why;
      [...choices.children].forEach(b=>b.disabled=true);
      const next=btn(step+1===predicateSprintCases.length?'Jelentés megnyitása':'Következő jel',()=>{step++;draw();},'primary sprint-next');panel.append(next);next.focus();
    });choices.append(choice);
