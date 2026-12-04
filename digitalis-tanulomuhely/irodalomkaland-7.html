@@ -272,7 +272,23 @@ function startScreen(){
 }
 function drawUnit(){
  medAudioStop();heading();const u=BAROKK_UNITS[unit];const bar=node('progress');bar.max=allQuestions.length;bar.value=completedCount;bar.setAttribute('aria-label','Elvégzett kérdések');const progressText=node('p',(unit+1)+' / 6. nyom','muted');const title=node('h2',u.title);flow.append(stamps(unit),progressText,bar,title);
- const area=node('section',undefined,'barokk-question'),facts=node('div',undefined,'barokk-facts');for(const [a,b] of u.facts){const box=node('div',undefined,'barokk-fact');box.append(node('strong',a),node('p',b));facts.append(box)}flow.append(facts);bkAudio(facts,speechParts(u),'Meghallgatom a nyomot');flow.append(area);area.append(makeBtn('🔎 Megvizsgálom a nyomot',()=>{medAudioStop();const help=node('details',undefined,'bk-help');help.append(node('summary','Visszanézem a nyomot'),facts);flow.insertBefore(help,area);drawQuestion(area,bar)},'barokk-next'));focusTitle(title)
+ const area=node('section',undefined,'barokk-question'),facts=node('section',undefined,'barokk-facts');let cardIndex=0;
+ const buildFact=([a,b])=>{const box=node('div',undefined,'barokk-fact');box.append(node('h3',a),node('p',b));return box};
+ const openQuestions=()=>{
+  medAudioStop();
+  const help=node('details',undefined,'bk-help');help.append(node('summary','Visszanézem a nyomot'));
+  const all=node('div',undefined,'barokk-facts');for(const pair of u.facts)all.append(buildFact(pair));help.append(all);bkAudio(help,speechParts(u),'Meghallgatom az összes nyomkártyát');
+  facts.replaceWith(help);drawQuestion(area,bar)
+ };
+ function paintCard(focus=false){
+  medAudioStop();const pair=u.facts[cardIndex],status=node('p','Kártya: '+(cardIndex+1)+' / '+u.facts.length,'muted');
+  const box=buildFact(pair);facts.replaceChildren(status,box);bkAudio(facts,[pair[0]+': '+pair[1]],'Meghallgatom ezt a kártyát');
+  const last=cardIndex===u.facts.length-1;
+  facts.append(makeBtn(last?'🔎 Megvizsgálom a nyomot':'Következő kártya →',()=>{if(last)openQuestions();else{cardIndex++;paintCard(true)}},'barokk-next'));
+  if(cardIndex>0)facts.append(makeBtn('← Előző kártya',()=>{cardIndex--;paintCard(true)}));
+  if(focus)focusTitle(box.querySelector('h3'))
+ }
+ flow.append(facts,area);paintCard();focusTitle(title)
 }
 function drawQuestion(area,bar){
  medAudioStop();area.replaceChildren();const qs=selected(BAROKK_UNITS[unit]),q=qs[qi];attempted=false;const questionTitle=node('h3',q[0]);area.append(node('p',(qi+1)+' / '+qs.length+'. kérdés','muted'),questionTitle);const options=q[1].map((v,k)=>({v,k}));const available=shuffle(mode==='support'?options.filter(o=>o.k===q[2]||o.k===(q[2]+1)%options.length):options);

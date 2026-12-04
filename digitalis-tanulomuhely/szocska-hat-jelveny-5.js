@@ -58,8 +58,9 @@ function readWords(text,rate,status){
 }
 function voiceControls(p,text,first){
  const row=add(p,'div',undefined,'actions'),status=add(p,'p','','muted sound-status');status.setAttribute('role','status');
- btn(row,'🔊 '+first,()=>readWords(text,.94,status),'sound');
- btn(row,'Lassabban',()=>readWords(text,.74,status),'sound');
+ const words=()=>typeof text==='function'?text():text;
+ btn(row,'🔊 '+first,()=>readWords(words(),.94,status),'sound');
+ btn(row,'Lassabban',()=>readWords(words(),.74,status),'sound');
  btn(row,'Leállítás',()=>{cancelSound();status.textContent='Felolvasás leállítva.';},'sound');
 }
 function clear(){
@@ -145,10 +146,19 @@ function question(){
  if(mode==='normal'){
   const d=add(view,'details');add(d,'summary','💡 Kérek egy tippet');add(d,'p',q.tip);
  }else add(view,'p','💡 '+q.tip,'tip');
+ const read=add(view,'details');read.open=mode==='sni';add(read,'summary','🔊 Feladat és lehetőségek felolvasása');
+ let audibleOptions=[];
+ function spokenTask(){
+  const labels=['Első','Második','Harmadik'];
+  const heading=q.k==='choice'?'Válaszlehetőségek a képernyő sorrendjében.':'A rakható elemek a képernyő sorrendjében.';
+  const items=audibleOptions.map((x,n)=>labels[n]+': '+x+(/[.!?]$/.test(x)?'':'.')).join(' ');
+  return q.q+' '+q.p+' '+heading+' '+items;
+ }
+ voiceControls(read,spokenTask,'Feladat és lehetőségek');
+ add(read,'p','Helyesírási feladatnál a leírt alakot is nézd meg!','muted');
  const controls=add(view,'div'),feedback=add(view,'div');feedback.hidden=true;
  const nav=add(view,'div',undefined,'actions');
  btn(nav,'Vissza a térképre',()=>{if(!round||window.confirm('Visszalépsz? Ez a megkezdett kör nem mentődik.'))home();});
- const read=add(view,'details');add(read,'summary','🔊 Feladat felolvasása');voiceControls(read,q.q+' '+q.p,'Felolvasás');
  let reset=()=>{}, finished=false;
  function respond(ok,message){
   if(current!==round||finished)return;
@@ -174,6 +184,7 @@ function question(){
   controls.className='choices';
   const pool=q.opts.map((_,i)=>i), alternatives=pool.filter(x=>x!==q.right);
   const indices=shuffle(mode==='sni'?[q.right,alternatives[0]]:pool);
+  audibleOptions=indices.map(i=>q.opts[i]);
   let buttons=[], used=new Set();
   reset=()=>{buttons.forEach((b,k)=>b.disabled=used.has(indices[k]));buttons.find(b=>!b.disabled)?.focus();};
   for(const i of indices){
@@ -197,7 +208,9 @@ function question(){
    check.disabled=retry.disabled=true;buttons.forEach(([b])=>b.disabled=true);
    respond(bad===-1,bad===-1?q.why:'Nézd meg a(z) '+(bad+1)+'. helyet! '+q.tip);
   },'primary');
-  for(const i of shuffle(q.opts.map((_,i)=>i)))buttons.push([btn(bank,q.opts[i],()=>{if(chosen.includes(i))return;chosen.push(i);set();if(chosen.length===q.opts.length)check.focus();else buttons.find(([b])=>!b.disabled)?.[0].focus();}),i]);
+  const visibleOrder=shuffle(q.opts.map((_,i)=>i));
+  audibleOptions=visibleOrder.map(i=>q.opts[i]);
+  for(const i of visibleOrder)buttons.push([btn(bank,q.opts[i],()=>{if(chosen.includes(i))return;chosen.push(i);set();if(chosen.length===q.opts.length)check.focus();else buttons.find(([b])=>!b.disabled)?.[0].focus();}),i]);
   reset=()=>{chosen=[];retry.disabled=false;set();buttons[0]?.[0].focus();};set();
  }
  focus(h);
