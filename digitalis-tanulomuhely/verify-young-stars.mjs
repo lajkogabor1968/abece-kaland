@@ -8,14 +8,14 @@ class E{
  get textContent(){return (this.text||'')+this.children.map(x=>x.textContent).join('');}
  append(...nodes){for(const x of nodes){this.children.push(x);x.parent=this;}}
  replaceChildren(){this.children=[];}
- setAttribute(k,v){this.attrs[k]=v;}
+ setAttribute(k,v){this.attrs[k]=String(v);}getAttribute(k){return this.attrs[k]??null;}
  focus(){}scrollIntoView(){}
 }
 const root=new E('section'), saved=new Map(), heard=[];
 class Speech{constructor(t){this.text=t;}}
 const sys={getVoices:()=>[{lang:'en-GB'},{lang:'hu-HU'}],cancel(){},speak(u){heard.push([u.lang,u.text]);u.onstart?.();u.onend?.();}};
 const win={speechSynthesis:sys,SpeechSynthesisUtterance:Speech,addEventListener(){}};
-const context={window:win,document:{getElementById:()=>root,createElement:t=>new E(t)},location:{search:''},URLSearchParams,SpeechSynthesisUtterance:Speech,localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)}};
+const context={window:win,document:{getElementById:()=>root,createElement:t=>new E(t),createElementNS:(_,t)=>new E(t)},location:{search:''},URLSearchParams,SpeechSynthesisUtterance:Speech,localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)}};
 runInNewContext(read('young-stars-data.js'),context);
 runInNewContext(read('young-stars-plus.js'),context);
 const engine=read('young-stars.js');
@@ -114,3 +114,74 @@ press('Következő lépés →');see('Indokold a választ!');
 press('🔊 Angol minta');assert.match(heard.at(-1)[1],/What do you think/);
 press('Következő lépés →');see('Melyik nyom segített?');
 console.log('32 bonus rounds (96 probes), local word review and teacher-led role exchange verified.');
+
+let wordRounds=0;
+function attrs(name,value){return walk(root).find(e=>e.attrs[name]===value);}
+function click(e){assert.ok(e&&!e.disabled);e.onclick();}
+boot('?mod=szavak');see('Melyik kötet szavaival játsszunk?');
+for(const b of books){
+ for(const [i,u] of b.units.entries()){
+  const base='?mod=szavak&kotet='+b.volume+'&kuldetes='+(i+1)+'&jatek=';
+  boot(base+'par');see('Kösd össze a párokat!');
+  const l=walk(root).filter(e=>e.tag==='button'&&e.attrs['aria-pressed']==='false');
+  for(const [k,item] of l.entries()){
+   click(item);
+   const target=heard.at(-1)[1];
+   if(k===0){picture(u.words.find(w=>w[0]!==target)[1]);see('Ez nem pár');}
+   picture(u.words.find(w=>w[0]===target)[1]);
+   assert.ok(item.disabled);wordRounds++;
+  }
+  assert.equal(walk(root).filter(e=>e.className==='pair-found').length,5);
+  press('🌟 Eredményem');see('Elsőre: 4 / 5 szó');
+  for(const id of ['raketa',...(b.volume>1?['kapu']:[]),...(b.volume>2?['szerelo']:[])]){
+   boot(base+id);
+   for(let n=0;n<5;n++){
+    let word;
+    if(id==='kapu'){
+     const clue=walk(root).find(e=>e.className==='prompt').textContent;
+     word=u.words.find(w=>w[2]+' '+w[1]===clue);
+     press(word[0]);
+    }else{
+     press('🔊 Hallgasd meg a szót!');
+     word=u.words.find(w=>w[0]===heard.at(-1)[1]);assert.ok(word);
+     if(id==='raketa'){
+      if(n===0){const wrong=walk(root).find(e=>e.className==='picture'&&e.attrs['aria-label']!==word[1]);click(wrong);see('Ez egy másik kép');}
+      picture(word[1]);
+     }else{
+      const keys=()=>walk(root).filter(e=>e.className==='chipBtn'&&!e.disabled);
+      click(keys()[0]);press('↶ Egy betű vissza');
+      for(const c of Array.from(word[0].toLowerCase()).filter(x=>x!==' '))click(keys().find(e=>e.textContent===c));
+      press('Ellenőrzés');
+     }
+    }
+    press(n===4?'🌟 Eredményem':'Következő szó →');wordRounds++;
+   }
+   see('Elsőre: '+(id==='raketa'?4:5)+' / 5 szó');
+  }
+ }
+}
+assert.equal(wordRounds,520);
+const translated={sun:'nap',kite:'sárkány',tree:'fa',ball:'labda',flower:'virág',clock:'óra',door:'ajtó',lamp:'lámpa',chair:'szék',table:'asztal',bird:'madár',sign:'tábla',bench:'pad',lake:'tó',mountain:'hegy',house:'ház',train:'vonat',river:'folyó',bridge:'híd'};
+for(const b of books){
+ boot('?mod=szavak&kotet='+b.volume+'&jatek=szin');
+ for(let n=0;n<5;n++){
+  press('🔊 Hallgasd az utasítást!');
+  const [,object,color]=/^Colour the (.+) (red|blue|green|yellow|purple)\.$/.exec(heard.at(-1)[1]);
+  const region=attrs('aria-label',translated[object]);
+  if(n===0){click(region);see('Először válassz színt');}
+  const colors=walk(root).filter(e=>e.parent?.className==='color-palette');
+  if(n===0){click(colors.find(e=>!e.textContent.endsWith(' '+color)));click(region);see('Most válaszd ki hozzá a kért színt');}
+  click(colors.find(e=>e.textContent.endsWith(' '+color)));
+  if(n===1)region.onkeydown({key:'Enter',preventDefault(){}});else click(region);
+  see((n+1)+' / 5 rész kész');
+  assert.notEqual(region.children[0].attrs.fill,'#ffffff');
+ }
+ see('Picture complete!');
+ see('Elsőre: 4 / 5 rész');
+ press('🎨 Új színekkel festek');see('0 / 5 rész kész');
+}
+boot('?mod=ora');
+assert.ok(walk(root).some(x=>x.href==='young-stars.html?kotet=1&kuldetes=1&mod=szavak'));
+assert.ok(walk(root).some(x=>x.href==='young-stars.html?kotet=1&mod=szavak&jatek=szin'));
+assert.equal(Object.keys(JSON.parse(saved.get('dtm.young-stars.v1')).wordMarks).length,108);
+console.log('104 word games (520 rounds), 4 colouring scenes (20 paint targets), audio, clues, retries and teacher shortcuts verified.');

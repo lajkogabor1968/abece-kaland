@@ -10,7 +10,7 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d&&typeof d==='object
 const done=saved.done&&typeof saved.done==='object'&&!Array.isArray(saved.done)?saved.done:{};
 function record(name){const x=saved[name];return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}
 const bonus=record('bonus'), tricky=record('tricky');
-function store(){try{localStorage.setItem(KEY,JSON.stringify({...saved,done,bonus,tricky}));return true;}catch{return false;}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify({...saved,done,bonus,tricky,wordMarks}));return true;}catch{return false;}}
 const el=(tag,txt,c)=>{const a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(c)a.className=c;return a;};
 const put=(p,tag,t,c)=>{const a=el(tag,t,c);p.append(a);return a;};
 const btn=(p,txt,fn,c)=>{const x=put(p,'button',txt,c);x.type='button';x.onclick=fn;return x;};
@@ -60,6 +60,7 @@ function home(){
  const last=saved.last&&books.find(b=>b.volume===saved.last.volume);
  if(last&&last.units[saved.last.index])btn(root,'▶ Folytatom: '+last.units[saved.last.index].titleHu,()=>launch(last,saved.last.index),'primary');
  const actions=put(root,'div',undefined,'row');
+ btn(actions,'🎮 Szójátékok',wordHub,'primary');
  btn(actions,'👥 Tanórai játékvezető',()=>classroom());
  const guide=put(root,'details');put(guide,'summary','Melyik kötetnél kezdjük?');
  put(guide,'p','A kor csak támpont, nem belépési feltétel. Mind a négy kötet szabadon megnyitható.');
@@ -78,6 +79,7 @@ function world(b){
  put(root,'p','⭐ '+n+' / '+b.units.length+' csillag','chip');
  const r=put(root,'div',undefined,'grid');
  b.units.forEach((x,i)=>tile(r,(i+1)+'. '+x.titleHu,x.title,done[b.volume+':'+i]===true?'⭐':arts[b.volume-1],()=>launch(b,i),b.volume));
+ tile(r,'Szójátékok','Képek, hangok, színküldetés és összekötő','🎮',()=>wordTopics(b),b.volume);
  const extra=bonusGroup(b);
  if(extra.length)tile(r,'Titkos küldetések','Külön kihívások · '+extra.filter((_,i)=>bonus[b.volume+':'+i]===true).length+' / '+extra.length+' jelvény','🧭',()=>bonusMenu(b),b.volume);
  const pending=reviewList(b);
@@ -127,7 +129,7 @@ function lexicon(){
   b.setAttribute('aria-label',hu+'; angolul '+en+'. Felolvasás.');
  });
  kidAudio('Nyomd meg a képeket, és hallgasd meg a szavakat! Utána kezdődhet a képjáték.');
- const r=put(root,'div',undefined,'row');btn(r,'▶ Képjáték',()=>listenPictures(), 'primary');btn(r,'← A térképhez',()=>world(book));
+ const r=put(root,'div',undefined,'row');btn(r,'▶ Képjáték',()=>listenPictures(), 'primary');btn(r,'🎮 Szójátékok',()=>wordPicker(book,unitIndex));btn(r,'← A térképhez',()=>world(book));
 }
 function feedback(p,good,text){
  p.replaceChildren();const b=put(p,'div',undefined,good?'feedback ok':'feedback');
@@ -357,6 +359,271 @@ function reviewWords(b){
  }
  if(list.length)draw();else world(b);
 }
+
+const wordGames=[
+ ['raketa','Rakétarakodó','Hallgasd meg, melyik kép kerüljön a rakétába!','🚀',1],
+ ['par','Csillagpárok','Kösd össze az angol szót a hozzá tartozó képpel.','🔗',1],
+ ['kapu','Szókapu','Találd meg a képhez illő angol szót.','🪐',2],
+ ['szerelo','Szószerelő','Rakd össze az angol szót betűlapokból.','🧩',3]
+];
+const wordMarks=record('wordMarks');
+function wordHub(){
+ clear();book=null;unit=null;const h=title('Szójátékok');
+ put(root,'p','Melyik kötet szavaival játsszunk?');
+ const g=put(root,'div',undefined,'grid');
+ for(const b of books)tile(g,'Young Stars '+b.volume,'Szójátékok és színező',arts[b.volume-1],()=>wordTopics(b),b.volume);
+ btn(root,'← A bolygókhoz',home);focus(h);
+}
+function wordTopics(b){
+ clear();book=b;unit=null;const h=title('Szójátékok · Young Stars '+b.volume);
+ const g=put(root,'div',undefined,'grid');
+ tile(g,'Színküldetés','Színezz ki egy rajzot angol utasítás alapján.','🎨',()=>colorGame(b),b.volume);
+ b.units.forEach((u,i)=>tile(g,u.titleHu,u.title,'✨',()=>wordPicker(b,i),b.volume));
+ btn(root,'← Másik kötet',wordHub);btn(root,'← A kalandtérképhez',()=>world(b));focus(h);
+}
+function wordPicker(b,i){
+ clear();book=b;unit=b.units[i];unitIndex=i;
+ put(root,'p','Szójátékok · '+b.volume+'. kötet','marker');
+ const h=title(unit.titleHu), g=put(root,'div',undefined,'grid');
+ for(const [id,name,desc,icon,min] of wordGames)if(b.volume>=min)tile(g,name,desc,wordMarks[b.volume+':'+i+':'+id]?'⭐':icon,()=>playWords(b,i,id),b.volume);
+ btn(root,'← Másik téma',()=>wordTopics(b));focus(h);
+}
+function gameProgress(at,total,icon){
+ const p=put(root,'div',undefined,'game-progress');
+ p.setAttribute('role','img');p.setAttribute('aria-label',at+' teljesítve, összesen '+total);
+ for(let i=0;i<total;i++)put(p,'span',i<at?icon:'◇',i<at?'filled':undefined).setAttribute('aria-hidden','true');
+}
+function gameFinish(hd,sub,again,back){
+ clear();const h=title(hd);
+ put(root,'div','🌟','badge-pop').setAttribute('aria-hidden','true');put(root,'p',sub,'prompt');
+ const row=put(root,'div',undefined,'row');btn(row,'Újrajátszom',again,'primary');btn(row,'Másik játék',back);focus(h);
+}
+function wordCard(parent,w,fn,withText=false){
+ const x=btn(parent,'',fn,'picture');
+ put(x,'span',w[2],'icon').setAttribute('aria-hidden','true');
+ if(withText)put(x,'small',w[1]);x.setAttribute('aria-label',w[1]);return x;
+}
+function playWords(b,i,id){
+ const g=wordGames.find(x=>x[0]===id&&x[4]<=b.volume);
+ if(!g){wordPicker(b,i);return;}
+ book=b;unit=b.units[i];unitIndex=i;
+ const items=shuffle(unit.words), mk=b.volume+':'+i+':'+id;
+ let at=0, first=0;
+ const back=()=>wordPicker(b,i), again=()=>playWords(b,i,id);
+ const finish=()=>{wordMarks[mk]=true;store();gameFinish(g[1]+' kész!','Elsőre: '+first+' / '+items.length+' szó. Mind az öt szót végigjátszottad.',again,back);};
+ if(id==='par'){drawPairs();return;}
+ function draw(){
+  clear();
+  put(root,'p',unit.titleHu+' · '+g[1],'marker');
+  const h=title(id==='raketa'?'Mit vigyen a rakéta?':id==='kapu'?'Melyik az angol szó?':'Szereld össze a szót!');
+  gameProgress(at,items.length,id==='raketa'?'📦':'⭐');
+  const w=items[at], spell=id==='szerelo', photo=id==='raketa';
+  const instruction=photo?'Hallgasd meg a szót, aztán koppints a megfelelő képre.':spell?'Koppints a betűkre a megfelelő sorrendben!':'Nézd meg a képet, és válaszd ki az angol szót!';
+  put(root,'p',instruction);kidAudio(instruction);
+  const a=photo||spell?sound(root,'🔊 Hallgasd meg a szót!',()=>w[0]):put(root,'p','','muted status');
+  if(!photo)put(root,'p',w[2]+' '+w[1],'prompt');
+  if(photo||spell){const d=put(root,'details');put(d,'summary','Mutasd a szót írásban!');put(d,'p',w[0]).lang='en-GB';}
+  const out=put(root,'div',undefined,spell?'row':photo?'picture-grid':'choices');
+  let assembled,typed=[],wrong=false,locked=false,buttons=[],actions;
+  if(spell){
+   assembled=put(root,'div','','word-strip spell-hint');assembled.setAttribute('aria-live','polite');assembled.lang='en-GB';
+   actions=put(root,'div',undefined,'row');
+  }
+  const fb=put(root,'div');fb.setAttribute('role','status');
+  function fail(msg){
+   wrong=true;tricky[vocabKey(b,i,w)]=true;store();
+   const box=feedback(fb,false,msg);btn(box,'🔊 Meghallgatom',()=>voice(w[0],a));
+  }
+  function success(){
+   locked=true;buttons.forEach(x=>x.disabled=true);
+   if(!wrong)first++;
+   if(actions)actions.replaceChildren();
+   const box=feedback(fb,true,w[0]+' = '+w[1]);
+   btn(box,'🔊 Hallgasd meg',()=>voice(w[0],a));
+   btn(box,at+1===items.length?'🌟 Eredményem':'Következő szó →',()=>{at++;if(at===items.length)finish();else draw();},'primary').focus();
+  }
+  if(spell){
+   const parts=Array.from(w[0].toLowerCase()).filter(x=>x!==' ');
+   const sorted=shuffle(parts);
+   if(sorted.join('')===parts.join('')&&new Set(parts).size>1){
+    const different=sorted.findIndex(x=>x!==sorted[0]);[sorted[0],sorted[different]]=[sorted[different],sorted[0]];
+   }
+   function refresh(){
+    let n=0;assembled.textContent=Array.from(w[0]).map(c=>c===' '?'  ':n<typed.length?typed[n++].letter:((n++),'_')).join(' ');
+    check.disabled=typed.length!==parts.length;
+   }
+   const check=btn(actions,'Ellenőrzés',()=>{if(locked||typed.length!==parts.length)return;
+    if(typed.map(x=>x.letter).join('')!==parts.join('')){fail('Nézd meg, melyik betű kerül előre! Újrakezdheted, vagy egyesével is javíthatsz.');return;}success();},'primary');
+   btn(actions,'↶ Egy betű vissza',()=>{const x=typed.pop();if(x){x.b.disabled=false;refresh();x.b.focus();}});
+   btn(actions,'Újrakezdem',()=>{typed=[];buttons.forEach(x=>x.disabled=false);refresh();fb.replaceChildren();buttons[0]?.focus();});
+   for(const letter of sorted){
+    const x=btn(out,letter,()=>{if(locked||x.disabled)return;x.disabled=true;typed.push({letter,b:x});refresh();
+     if(!check.disabled)check.focus();else buttons.find(z=>!z.disabled)?.focus();},'chipBtn');x.lang='en-GB';buttons.push(x);
+   }
+   refresh();
+  }else{
+   const opts=shuffle([w,...shuffle(items.filter(x=>x!==w)).slice(0,photo&&b.volume===1?2:3)]);
+   for(const opt of opts){
+    const choose=()=>{if(locked)return;if(opt!==w){fail(photo?'Ez egy másik kép. Hallgasd meg újra!':'Ez másik szó. Nézd meg újra a képet!');return;}success();};
+    const x=photo?wordCard(out,opt,choose,b.volume>1):btn(out,opt[0],choose);
+    if(!photo)x.lang='en-GB';buttons.push(x);
+   }
+  }
+  btn(root,'← Játékválasztás',back);focus(h);
+ }
+ function drawPairs(){
+  clear();
+  put(root,'p',unit.titleHu+' · Csillagpárok','marker');const h=title('Kösd össze a párokat!');
+  const intro='Válassz balról egy angol szót, aztán jobbról egy képet. Ha összetartoznak, megjelenik köztük a csillag.';
+  put(root,'p',intro);kidAudio(intro);
+  const stack=put(root,'div',undefined,'pair-grid');
+  const wordsPanel=put(stack,'div',undefined,'pair-column'), picsPanel=put(stack,'div',undefined,'pair-column');
+  put(wordsPanel,'h3',b.volume===1?'Hangok':'Szavak');put(picsPanel,'h3','Képek');
+  const line=put(root,'p','','muted status');line.setAttribute('role','status');
+  const pairs=put(root,'ul',undefined,'matched-pairs');pairs.setAttribute('aria-label','Már összekötött párok');
+  const fb=put(root,'div');fb.setAttribute('role','status');
+  let selected=null, missed=new Set();const left=new Map(),right=new Map();
+  function select(w){
+   if(left.get(w).disabled)return;
+   selected=w;for(const [v,x] of left)x.setAttribute('aria-pressed',String(v===w));
+   feedback(fb,true,'Most válassz hozzá egy képet!');
+   voice(w[0],line);
+  }
+  items.forEach((w,n)=>{
+   const x=btn(wordsPanel,b.volume===1?'🔊 '+(n+1):'🔊 '+w[0],()=>select(w));
+   if(b.volume>1)x.lang='en-GB';x.setAttribute('aria-pressed','false');
+   if(b.volume===1)x.setAttribute('aria-label',(n+1)+'. angol hang');left.set(w,x);
+  });
+  const fallback=put(root,'details');put(fallback,'summary','A hangok írásban');
+  const help=put(fallback,'ol');
+  for(const w of items)put(help,'li',w[0]).lang='en-GB';
+  for(const w of shuffle(items)){
+   const x=wordCard(picsPanel,w,()=>{
+    if(x.disabled)return;
+    if(!selected){feedback(fb,false,'Először válassz egy angol szót a másik oszlopból!');return;}
+    if(w!==selected){
+     missed.add(selected);tricky[vocabKey(b,i,selected)]=true;store();
+     const wanted=selected;const box=feedback(fb,false,'Ez nem pár. Hallgasd meg még egyszer!');
+     btn(box,'🔊 Újrahallgatom',()=>voice(wanted[0],line));return;
+    }
+    const l=left.get(w);l.disabled=x.disabled=true;l.setAttribute('aria-pressed','false');
+    l.className='found-pair';x.className='picture found-pair';
+    const item=put(pairs,'li',undefined,'pair-found');put(item,'span',w[0]).lang='en-GB';
+    put(item,'b',' ── ★ ── ');put(item,'span',w[2]+' '+w[1]);
+    if(!missed.has(w))first++;at++;selected=null;
+    const box=feedback(fb,true,at+' / '+items.length+' pár megvan!');
+    if(at===items.length)btn(box,'🌟 Eredményem',finish,'primary').focus();
+    else [...left.values()].find(z=>!z.disabled)?.focus();
+   },b.volume>1);right.set(w,x);
+  }
+  btn(root,'← Játékválasztás',back);focus(h);
+ }
+ draw();
+}
+
+const paints=[
+ ['red','piros','#f16e73','●'],['blue','kék','#6ca9fa','≈'],['green','zöld','#69c593','▲'],
+ ['yellow','sárga','#f5ce54','✦'],['purple','lila','#bf9be8','◆']
+];
+// Original line drawings. Each object has a single paintable region, except body and outline details marked as ink.
+const scenes=[
+ ['Játék a kertben',[
+  ['sun','nap','M339 54a27 27 0 1 0 54 0a27 27 0 1 0 -54 0Z','M366 15v7m0 64v8m-39-40h7m64 0h8m-68-28 6 6m44 44 6 6m0-56-6 6m-44 44-6 6'],
+  ['kite','sárkány','M183 102l34-47 34 47-34 40Z','M183 102h68m-34-47v87q-18 17 10 34q12 12 0 25'],
+  ['tree','fa','M45 145Q18 143 23 119q1-12 16-16-2-29 26-28 22-1 26 24 22 4 22 22-1 23-26 24Z','M63 146v50h12v-50'],
+  ['ball','labda','M259 201a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z','M264 187q27 3 35 32m-10-42q-3 27-25 34'],
+  ['flower','virág','M376 146q-14-16-23-4-7 11 7 19-16 7-11 20 8 13 24-1 9 17 22 10 11-7 0-22 17-4 16-17-1-15-20-10-4-16-15-14-9 2 0 19Z','M379 184v42m0-18q12-15 25-9m-25 14q-10-12-19-9']
+ ]],
+ ['A titkos szoba',[
+  ['clock','óra','M52 62a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z','M77 46v17l11 8'],
+  ['door','ajtó','M317 216V53h93v163Z','M394 133h7'],
+  ['lamp','lámpa','M231 74h42l18 42h-77Z','M252 116v95m-33 0h67'],
+  ['chair','szék','M36 116h50v48h44v26H36Z','M45 190v29m73-29v29'],
+  ['table','asztal','M135 152h150v24H135Z','M150 177v42m120-42v42']
+ ]],
+ ['Nyomok a parkban',[
+  ['tree','fa','M39 141Q18 137 20 114q0-15 18-21-3-30 27-33 24 0 29 30 21 3 21 25 0 25-24 26Z','M62 141v52h14v-52'],
+  ['bird','madár','M179 74q0-24 19-21 13 3 11 15l14 6-16 7q-8 22-32 19l-16-3Z','M195 65h1m-28 25 18-9'],
+  ['sign','tábla','M324 48h79v47h-79Z','M356 96v48m15-48v48m-36-72h55m-9-10 10 10-10 10'],
+  ['bench','pad','M258 125h117v28H258Z M247 158h139v15H247Z','M258 174v22m118-22v22'],
+  ['lake','tó','M32 211q18-17 58-17 24-32 81-24 36 4 50 22 18 2 21 14 2 15-30 17H73q-38 0-41-12Z','M78 207h40m24 4h51m-52-23h22']
+ ]],
+ ['Utazás a hegyek között',[
+  ['mountain','hegy','M27 137l61-87 30 43 26-67 72 111Z','M70 76l18 10 14-13m26-9 16 11 20-13'],
+  ['house','ház','M307 110V64l43-37 47 37v46Z','M323 64h12v13h-12Zm43 0h12v13h-12Zm-24 46V83h13v27'],
+  ['train','vonat','M49 193h134v-16h32v-40h30v40h27v26H49Z','M67 203a11 11 0 1 0 22 0m80 0a11 11 0 1 0 22 0m37 0a11 11 0 1 0 22 0m-16-54h10'],
+  ['river','folyó','M289 240q65-21 55-32-37-23-28-39 9-22 104-31v20q-62 7-63 18-2 7 28 15 36 16-17 49Z','M397 152h10m-65 31 12 6m-9 28-14 8'],
+  ['bridge','híd','M299 125h101v14h-101Z','M310 140v18m73-18v14m-72-9q38-20 73 0']
+ ]]
+];
+function colorGame(b){
+ book=b;unit=null;const [scene,objects]=scenes[b.volume-1], order=shuffle(objects), palette=shuffle(paints);
+ const mk=b.volume+':szin';let at=0,paint=null, first=0, wrong=false;
+ clear();put(root,'p','Young Stars '+b.volume+' · 🎨 Színküldetés','marker');
+ const h=title(scene);
+ const how='Válassz egy színt, majd koppints a rajzon arra, amit ki szeretnél festeni.';
+ put(root,'p',how);kidAudio(how);
+ const task=put(root,'h3','','prompt');task.lang='en-GB';task.setAttribute('aria-live','polite');
+ const phrase=()=>at<order.length?'Colour the '+order[at][0]+' '+palette[at][0]+'.':'';
+ const a=sound(root,'🔊 Hallgasd az utasítást!',phrase);
+ const helps=put(root,'details');put(helps,'summary','Magyar segítség');
+ const hu=put(helps,'p');if(b.volume===1)sound(helps,'🔊 Magyarul',()=>hu.textContent,'hu-HU');
+ const note=put(root,'p','0 / '+objects.length+' rész kész','marker');note.setAttribute('aria-live','polite');
+ const pad=put(root,'div',undefined,'color-palette');pad.setAttribute('role','group');pad.setAttribute('aria-label','Színek');
+ const swatches=[];
+ for(const ink of paints){
+  const c=btn(pad,ink[3]+' '+ink[0],()=>{
+   paint=ink;for(const x of swatches)x.setAttribute('aria-pressed',String(x===c));
+   label.textContent='Kiválasztva: '+ink[1];voice(ink[0],a);
+  });
+  c.lang='en-GB';c.style.backgroundColor=ink[2];c.setAttribute('aria-pressed','false');swatches.push(c);
+ }
+ const label=put(root,'p','','status muted');label.setAttribute('role','status');
+ const svg=(parent,tag,attrs)=>{
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;
+ };
+ const frame=svg(root,'svg',{viewBox:'0 0 430 245',class:'color-scene',role:'group','aria-label':scene});
+ svg(frame,'path',{d:'M11 231H419M17 25h20m-10-10v20m100 15h18m-9-9v18m262 50h14m-7-7v14',class:'scenery'});
+ const fb=put(root,'div');fb.setAttribute('role','status');
+ const groups=[];
+ const alternate=put(root,'details');put(alternate,'summary','Nagy gombok a rajz részeihez');
+ const big=put(alternate,'div',undefined,'row');
+ const status=()=>{task.textContent=phrase();hu.textContent='A(z) '+order[at][1]+' kiszínezése. Szín: '+palette[at][1]+'.';helps.open=false;};
+ for(const o of objects){
+  const group=svg(frame,'g',{class:'paint-area',tabindex:'0',role:'button','aria-label':o[1]});
+  const region=svg(group,'path',{d:o[2],class:'paint-region',fill:'#ffffff'});
+  svg(group,'path',{d:o[3],class:'paint-lines','aria-hidden':'true'});
+  function apply(){
+   if(at===order.length||group.getAttribute('aria-disabled')==='true')return;
+   if(!paint){feedback(fb,false,'Először válassz színt!');return;}
+   if(o!==order[at]||paint!==palette[at]){
+    wrong=true;const box=feedback(fb,false,o!==order[at]?'Ez a rajz egy másik része. Hallgasd meg, mit kér a játék!':'Ezt a részt találtad meg. Most válaszd ki hozzá a kért színt!');
+    btn(box,'🔊 Újrahallgatom',()=>voice(phrase(),a));return;
+   }
+   if(!wrong)first++;wrong=false;
+   region.setAttribute('fill',paint[2]);group.setAttribute('aria-disabled','true');group.setAttribute('tabindex','-1');
+   group.setAttribute('aria-label',o[1]+' · '+paint[1]+' · kész'); large.disabled=true;large.textContent='✓ '+o[1];
+   const box=feedback(fb,true,o[0]+' = '+o[1]+' · '+paint[0]+' = '+paint[1]);
+   at++;note.textContent=at+' / '+objects.length+' rész kész';
+   paint=null;swatches.forEach(c=>c.setAttribute('aria-pressed','false'));label.textContent='';
+   if(at===order.length){
+    task.textContent='Picture complete!';hu.textContent='A rajz elkészült.';wordMarks[mk]=true;store();
+    groups.forEach(x=>x.setAttribute('aria-disabled','true'));
+    const again=btn(box,'🎨 Új színekkel festek',()=>colorGame(b),'primary');again.focus();
+    put(box,'p','Elsőre: '+first+' / '+objects.length+' rész. A teljes rajz elkészült!');
+   }else{
+    status();btn(box,'🔊 Következő utasítás',()=>voice(phrase(),a),'primary').focus();
+   }
+  }
+  const large=btn(big,o[1],apply);
+  group.onclick=apply;
+  group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();apply();}};
+  groups.push(group);
+ }
+ status();btn(root,'← A szójátékokhoz',()=>wordTopics(b));focus(h);
+}
+
 function classroom(){
  clear();book=null;unit=null;
  const h=title('Tanórai játékvezető');
@@ -404,6 +671,8 @@ function classroom(){
   else btn(choices,'Újrakezdem a menetet',()=>{stepIndex=0;render(true);});
   const base='young-stars.html?kotet='+b.volume+'&kuldetes='+(k+1);
   link(choices,'Alapküldetés megnyitása',base);
+  link(choices,'Szójátékok ehhez a témához',base+'&mod=szavak');
+  link(choices,'Színküldetés', 'young-stars.html?kotet='+b.volume+'&mod=szavak&jatek=szin');
   if(bonusGroup(b)[k])link(choices,'Titkos küldetés megnyitása',base+'&mod=titkos');
   hints.textContent='A játéklinket kivetítheted vagy megoszthatod. A nézet nem tárol tanulói adatot.';
   if(move)focus(phaseTitle);
@@ -416,6 +685,12 @@ const b=books.find(x=>x.volume===toNumber(path.get('kotet')));
 const j=toNumber(path.get('kuldetes'))-1;
 if(books.length!==4){title('A játéklista nem töltődött be.');put(root,'p','Frissítsd az oldalt, vagy később próbáld újra.');}
 else if(path.get('mod')==='ora')classroom();
+else if(path.get('mod')==='szavak'){
+ if(!b)wordHub();
+ else if(path.get('jatek')==='szin')colorGame(b);
+ else if(Number.isInteger(j)&&b.units[j])playWords(b,j,path.get('jatek'));
+ else wordTopics(b);
+}
 else if(b&&path.get('mod')==='titkos'&&Number.isInteger(j)&&bonusGroup(b)[j])bonusRound(b,j);
 else if(b&&path.get('mod')==='titkos')bonusMenu(b);
 else if(b&&Number.isInteger(j)&&b.units[j])launch(b,j);
