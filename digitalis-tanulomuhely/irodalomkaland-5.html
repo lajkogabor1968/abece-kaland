@@ -1962,13 +1962,13 @@ function jvWordQuestMatch(memory){
  draw();
 }
 function jvWordQuestQuiz(){
- const p=screen('🏆 Szókincsbajnokság',jvWordQuestMenu),z=jvWordQuestState(),pool=jvWordQuestPool(),limit=level==='sni'?6:level==='btmn'?10:16;
+ const p=screen('🏆 Szókincsbajnokság',jvWordQuestMenu),z=jvWordQuestState(),pool=jvWordQuestPool(),limit=16;
  if(!pool.length){el(p,'p','Először tanulj meg néhány szót és a kapcsolódó énekeket!','reading');btn(p,'Szókártyák',jvWordQuestMenu,'primary');return;}
  const ids=[...shuffle(pool.filter(i=>!z.passed[i])),...shuffle(pool.filter(i=>z.passed[i]))].slice(0,limit),a=el(p,'div');let at=0,score=0;const tracker=literatureTrack(p,true);
  function draw(){a.replaceChildren();jvGameMeter(a,at,ids.length,'Kérdések');const partial=el(a,'p','Eddigi eredmény: '+score+' / '+ids.length+' pont · '+Math.round(100*score/ids.length)+'%'+' · Jegyjavaslat: '+((p=>p>=90?5:p>=75?4:p>=60?3:p>=40?2:1))(100*score/ids.length),'small');partial.setAttribute('role','status');if(at===ids.length){const pct=Math.round(100*score/ids.length);z.best=Math.max(z.best||0,pct);put();el(a,'h3',score+' / '+ids.length+' · '+pct+'%');el(a,'p','Oldalelhagyások: '+tracker.stop(),'small');el(a,'p','Mutasd meg az eredményt a tanárodnak! A jegyjavaslat határai: 40/60/75/90%.','small');el(a,'p','Minden helyes válasszal újabb szó kerül a megszerzett szókincsbe.','reading');btn(a,'Új kihívás',jvWordQuestQuiz,'primary');btn(a,'Vissza a szókincskalandhoz',jvWordQuestMenu);return;}
- const i=ids[at],x=jvWordQuestBank[i],reverse=at%2===1,correct=x[reverse?0:2],wrong=shuffle(jvWordQuestBank.filter((_,k)=>k!==i)).slice(0,level==='sni'?1:2).map(w=>w[reverse?0:2]);el(a,'h3',reverse?'Melyik szó jelentése ez?':'Mit jelent ez a szó?');el(a,'p',x[reverse?2:0],'reading');const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
+ const i=ids[at],x=jvWordQuestBank[i],reverse=at%2===1,correct=x[reverse?0:2],wrong=shuffle(jvWordQuestBank.filter((_,k)=>k!==i)).slice(0,level==='sni'||level==='btmn'?1:2).map(w=>w[reverse?0:2]);el(a,'h3',reverse?'Melyik szó jelentése ez?':'Mit jelent ez a szó?');el(a,'p',x[reverse?2:0],'reading');const tray=el(a,'div'),fb=el(a,'p','','feedback');fb.setAttribute('role','status');let answered=false;
  function answer(v){if(answered)return;answered=true;tray.querySelectorAll('button').forEach(b=>b.disabled=true);const ok=v===correct;if(ok){score++;z.passed[i]=true;put();}partial.textContent='Eddigi eredmény: '+score+' / '+ids.length+' pont · '+Math.round(100*score/ids.length)+'%'+' · Jegyjavaslat: '+((p=>p>=90?5:p>=75?4:p>=60?3:p>=40?2:1))(100*score/ids.length);fb.textContent=(ok?'Helyes! ':'A helyes válasz: '+correct+'. ')+x[0]+' – '+x[2];fb.className='feedback '+(ok?'good':'bad');btn(a,'Következő →',()=>{at++;draw();},'primary');}
- shuffle([correct,...wrong]).forEach(w=>btn(tray,w,()=>answer(w)));btn(tray,'Nem tudom',()=>answer(''),'back');
+ shuffle([correct,...wrong]).forEach(w=>{const choice=btn(tray,w,()=>answer(w));if(choice&&choice.style){choice.style.minHeight='48px';choice.style.whiteSpace='normal';}});btn(tray,'Nem tudom',()=>answer(''),'back');
  }
  draw();
 }
