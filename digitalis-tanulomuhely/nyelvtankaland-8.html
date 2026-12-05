@@ -8,7 +8,7 @@
 <body><main><header><a href="./index.html#grammar/8">← Digitális Tanulóműhely</a><p class="subtitle">NyelvtanKaland · 8. osztály</p><h1>Mondatmentő állomás</h1><p>Az összetett mondat és a tagmondathatár</p></header>
 <ol id="route" class="map" aria-label="A küldetés állomásai"></ol><section id="screen" class="card" aria-label="Mai küldetés"></section>
 <details class="settings"><summary>Segítség beállítása</summary><label for="profile">Mennyi segítséget kérsz?</label><select id="profile"><option value="normal">Alapjáték</option><option value="btmn">Több tipp</option><option value="sni">Több tipp, nagyobb betűk</option></select><p class="meta">Ugyanazok a feladatok. A segítség mértéke változik. Bármikor válthatsz.</p></details>
-<details><summary>Tanórai kapcsolat</summary><p>Cél: az egyszerű és az összetett mondat megkülönböztetése, a tagmondathatár felismerése. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_8_nat2020/">Oktatási Hivatal · Magyar nyelv 8., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek. Hat tanulókártya, 16 gyakorlófeladat és 8 önálló tudáspróba (4 feleletválasztás, 4 mondatírás). A tudáspróba minden módban azonos; a kis- és nagybetűt, a záró pontot és a szóközöket a vesszőgyakorlásnál nem pontozzuk. A gyakorlás és a tudáspróba pontszáma külön jelenik meg.</p></details>
+<details><summary>Tanórai kapcsolat</summary><p>Cél: az egyszerű és az összetett mondat megkülönböztetése, a tagmondathatár felismerése. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_8_nat2020/">Oktatási Hivatal · Magyar nyelv 8., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek. Hat tanulókártya, 16 gyakorlófeladat és 8 önálló tudáspróba (4 feleletválasztás, 4 mondatírás). A tudáspróba minden módban azonos; a kis- és nagybetűt, a záró pontot és a szóközöket a vesszőgyakorlásnál nem pontozzuk. A gyakorlás és a tudáspróba pontszáma külön jelenik meg. A hanggal jelölt gyakorlóelemek felolvashatók; a tudáspróba szöveges.</p></details>
 <footer>Nincs belépés, név, osztály vagy visszaszámlálás. A lap nem küld eredményt a tanárnak.</footer><noscript>A játékhoz engedélyezd a JavaScriptet. A tankönyv fenti linkje anélkül is megnyitható.</noscript></main>
 <script>
 'use strict';
@@ -77,7 +77,8 @@ function button(txt,action,cls=''){const e=el('button',txt,cls);e.type='button';
 let phase=0,index=0,score=0,previousWrong=false,answered=false,failedOpts=new Set(),fixedOpts=null,voiceToken=0;
 const selectedMode=new URLSearchParams(location.search).get('mode');if(['normal','btmn','sni'].includes(selectedMode))profile.value=selectedMode;
 function stop(){voiceToken++;window.Evfolyam68Hang?.stop();}
-function audio(p,description){
+function audio(p,description,available=true){
+ if(!available){p.append(el('p','Ehhez a részhez még nincs felvétel. Olvasd el a képernyőn!','meta'));return;}
  const row=el('div','','actions'),status=el('p','','audio-status');status.setAttribute('role','status');
  function say(rate){stop();const token=voiceToken;const text=description.replace(/\|/g,', itt válik ketté: ');
  const show=s=>{if(token===voiceToken)status.textContent=s;};
@@ -94,7 +95,7 @@ function draw(){
  stop();view.replaceChildren();mark();profile.disabled=phase===3||phase===4;document.body.classList.toggle('larger',profile.value==='sni');
  if(phase===0){
  const s=steps[index];title('1 / 4 · Tanulás '+(index+1)+'/'+steps.length,s.title);
- view.append(el('p',s.line,'sentence'),el('p',s.tip));audio(view,s.title+' '+s.line+' '+s.tip);
+ view.append(el('p',s.line,'sentence'),el('p',s.tip));audio(view,s.title+' '+s.line+' '+s.tip,index<3);
  if(index>0)view.append(button('Előző nyom',()=>{index--;draw();}));
  view.append(button(index+1===steps.length?'Kipróbálom':'Következő nyom',()=>advance(steps.length),'primary full'));return;
  }
@@ -109,16 +110,17 @@ function draw(){
  }
  const list=phase===1?practice:puzzles;const q=list[index];
  title((phase===1?'2 / 4 · Gyakorlás ':'3 / 4 · Adásmentés ')+(index+1)+'/'+list.length,q.ask);
- view.append(el('p',q.line,'sentence'));audio(view,q.ask+' '+q.line);const details=el('details');details.append(el('summary','Tippet kérek'),el('p',q.tip));audio(details,q.tip);details.open=profile.value!=='normal'||previousWrong;
+ const recorded=index<4;
+ view.append(el('p',q.line,'sentence'));audio(view,q.ask+' '+q.line,recorded&&(phase===1||index!==0));const details=el('details');details.append(el('summary','Tippet kérek'),el('p',q.tip));if(recorded)audio(details,q.tip);details.open=profile.value!=='normal'||previousWrong;
  const options=el('div','','choices'),status=el('p','','feedback');status.setAttribute('role','status');view.append(details,options,status);
  const answer=q.opts[0];if(!fixedOpts)fixedOpts=shuffle(q.opts);
  const visible=profile.value==='sni'?fixedOpts.filter(x=>x===answer||x===q.opts[1]):fixedOpts;
- function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány az adásmentés':'Önálló tudáspróba indítása'):'Következő feladat',()=>advance(list.length),'primary full');audio(view,q.why);view.append(n);return n;}
+ function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány az adásmentés':'Önálló tudáspróba indítása'):'Következő feladat',()=>advance(list.length),'primary full');if(recorded)audio(view,q.why);view.append(n);return n;}
  for(const opt of visible){const b=button(opt,()=>{if(answered)return;if(opt!==answer){previousWrong=true;failedOpts.add(opt);b.classList.add('bad');b.disabled=true;details.open=true;status.className='feedback error';status.textContent='Próbáld újra! '+q.tip;const next=[...options.children].find(x=>!x.disabled);next?.focus();return;}
  if(!previousWrong)score++;answered=true;b.classList.add('good');for(const o of options.children)o.disabled=true;result().focus();});
  b.disabled=answered||failedOpts.has(opt);if(answered&&opt===answer)b.classList.add('good');else if(failedOpts.has(opt))b.classList.add('bad');options.append(b);}
  if(answered)result();else if(previousWrong){status.textContent='Próbáld újra! '+q.tip;status.classList.add('error');}
- if(phase===2&&visible.length){
+ if(phase===2&&recorded&&visible.length){
  const d=el('details');d.append(el('summary','Válaszok felolvasása'));for(const opt of visible){d.append(el('p',opt));audio(d,opt.replace(/,/g,'; vessző;'));}view.append(d);
  }
 }
