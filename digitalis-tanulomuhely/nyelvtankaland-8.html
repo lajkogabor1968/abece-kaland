@@ -59,11 +59,12 @@ const checkBank=[
  {line:'Peti rajzolt és színezett.',ask:'Másold le helyesen! Ha kell, tegyél vesszőt.',key:'Peti rajzolt és színezett.',why:'Az és itt halmozott állítmányokat kapcsol össze, nem kell vessző.'},
  {line:'A szél elcsendesedett kisütött a nap.',ask:'Írd le a mondatot a hiányzó vesszővel!',key:'A szél elcsendesedett, kisütött a nap.',why:'Kötőszó nélkül is vessző választja el a tagmondatokat.'}
 ];
-let checkAt=0,checkAnswers=[];
+let checkAt=0,checkAnswers=[],checkLeaves=0;
+document.addEventListener('visibilitychange',()=>{if(phase===3&&document.visibilityState==='hidden')checkLeaves++;});
 function normalizeCheck(x){return x.normalize('NFC').trim().replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s*\.$/,'').toLocaleLowerCase('hu');}
 function drawCheck(){
  const q=checkBank[checkAt];title('4 / 4 · Önálló tudáspróba '+(checkAt+1)+'/'+checkBank.length,q.ask);
- view.append(el('p',q.line,'sentence'),el('p','Egy válasz számít. Az értékelést a végén látod. A „Nem tudom” 0 pont.','meta'));
+ view.append(el('p',q.line,'sentence'),el('p','Egy válasz számít. Az értékelést a végén látod. A „Nem tudom” 0 pont. A próba közben a lap elrejtését a rendszer számolja.','meta'));
  let submitted=false;
  const submit=(value)=>{if(submitted)return;submitted=true;checkAnswers.push({q,value,correct:q.key?normalizeCheck(value)===normalizeCheck(q.key):value===q.opts[0]});checkAt++;if(checkAt===checkBank.length)phase=4;draw();};
  if(q.key){
@@ -90,7 +91,7 @@ function mark(){route.replaceChildren(...labels.map((v,i)=>{const li=el('li',v,i
 function title(k,s){view.append(el('p',k,'step'));const h=el('h2',s);view.append(h);h.tabIndex=-1;h.focus({preventScroll:true});}
 function advance(len){index++;previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;if(index>=len){index=0;phase++;}draw();}
 function draw(){
- stop();view.replaceChildren();mark();document.body.classList.toggle('larger',profile.value==='sni');
+ stop();view.replaceChildren();mark();profile.disabled=phase===3||phase===4;document.body.classList.toggle('larger',profile.value==='sni');
  if(phase===0){
  const s=steps[index];title('1 / 4 · Tanulás '+(index+1)+'/'+steps.length,s.title);
  view.append(el('p',s.line,'sentence'),el('p',s.tip));audio(view,s.title+' '+s.line+' '+s.tip);
@@ -102,9 +103,9 @@ function draw(){
  title('Küldetésjelentés','Adás helyreállítva!');
  const points=checkAnswers.filter(a=>a.correct).length;
  view.append(el('p','Gyakorlás – első válaszra helyes: '+score+' / '+(practice.length+puzzles.length)+'.'),el('h3','Önálló tudáspróba: '+points+' / '+checkBank.length+' pont ('+Math.round(points/checkBank.length*100)+'%)'),el('p','Tanulási mód: '+profile.options[profile.selectedIndex].textContent+'. A tudáspróba minden módban azonos. Ez gyakorlóeredmény, nem hivatalos osztályzat.'),el('p','Ha órán vagy, mutasd meg a képernyőt a tanárodnak!'));
- const review=el('details');review.append(el('summary','Válaszok és magyarázatok'));for(const a of checkAnswers){const item=el('div');item.append(el('p',(a.correct?'✓ ':'✗ ')+a.q.line),el('p','Válaszod: '+a.value),el('p','Helyes: '+(a.q.key||a.q.opts[0])+' — '+a.q.why));review.append(item);}view.append(review);
+ const review=el('details');review.append(el('summary','Válaszok és magyarázatok'));for(const a of checkAnswers){const item=el('div');item.append(el('p',(a.correct?'✓ ':'✗ ')+a.q.line),el('p','Válaszod: '+a.value),el('p','Helyes: '+(a.q.key||a.q.opts[0])+' — '+a.q.why));review.append(item);}view.append(el('p','Tudáspróba közben észlelt oldalelhagyás: '+checkLeaves+'. Ez technikai jelzés, önmagában nem bizonyít szabálytalanságot.'),review);
  const extra=el('details');extra.append(el('summary','Ráadás: írj egy saját üzenetet!'),el('p','Írj két rövid tagmondatot a mai napodról! Kapcsold őket össze az és vagy az ezért szóval. Nézd meg, jó helyen van-e a vessző.'));
- const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','Hamarabb indultam, ezért elértem a buszt. Első állítmány: indultam. Második: elértem.'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;checkAt=0;checkAnswers=[];previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;draw();},'primary full'));return;
+ const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','Hamarabb indultam, ezért elértem a buszt. Első állítmány: indultam. Második: elértem.'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;checkAt=0;checkAnswers=[];checkLeaves=0;previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;draw();},'primary full'));return;
  }
  const list=phase===1?practice:puzzles;const q=list[index];
  title((phase===1?'2 / 4 · Gyakorlás ':'3 / 4 · Adásmentés ')+(index+1)+'/'+list.length,q.ask);
