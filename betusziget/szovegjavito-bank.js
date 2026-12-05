@@ -111,8 +111,8 @@ BANK.push(...[
     "topic": "szovegjav6",
     "grade": 6,
     "type": "fix",
-    "prompt": "Javítsd ki a helyesírási hibákat! Írd le mindkét mondatot, a záró írásjelekkel együtt, a szöveg tartalmát ne változtasd meg. A versenyen két ezer pontot gyűjtöttünk. A másik csapat kétezeregyszáz pontot szerzett.",
-    "answer": "A versenyen kétezer pontot gyűjtöttünk. A másik csapat kétezer-egyszáz pontot szerzett.",
+    "prompt": "Javítsd ki a helyesírási hibákat! Írd le mindkét mondatot, a záró írásjelekkel együtt, a szöveg tartalmát ne változtasd meg. A versenyen két ezer pontot gyűjtöttünk. A másik csapat kétezerháromszáz pontot szerzett.",
+    "answer": "A versenyen kétezer pontot gyűjtöttünk. A másik csapat kétezer-háromszáz pontot szerzett.",
     "wrong": [],
     "why": "Kétezerig egybeírjuk a számneveket; kétezer felett a nem kerek ezres számokat hármas számcsoportok szerint kötőjellel tagoljuk.",
     "hint": "Figyelj a tulajdonnevekre, az igekötőkre, a számnevekre és a fokozásra."
