@@ -394,7 +394,7 @@ function shell(t){
  put(root,'p',book.volume+'. kötet · '+(unitIndex+1)+'. küldetés','marker');
  const h=title(t);
  const pips=put(root,'ol',undefined,'pips');pips.setAttribute('aria-label','A küldetés állomásai');
- for(const [i,t] of ['Szavak','Képjáték','Mese','Próba','Beszéd','Csillagpróba'].entries()){
+ for(const [i,t] of ['Szavak','Képjáték','Mese','Próba','Beszéd','Olvasás–írás','Csillagpróba'].entries()){
   const x=put(pips,'li',i<step?'✓ '+t:t);if(i===step)x.setAttribute('aria-current','step');
  }
  focus(h);
@@ -597,7 +597,7 @@ function sequence(){
 }
 function dialogueLesson(){
  const d=unit.dialogue;
- if(!d){practiceMission();return;}
+ if(!d){literacyLesson();return;}
  step=4;shell('Beszélgessünk angolul!');
  put(root,'p','Hallgasd meg a kérdést, válassz választ, majd mondd ki hangosan!');
  const question=put(root,'div',undefined,'story');
@@ -614,14 +614,73 @@ function dialogueLesson(){
  locked=true;buttons.forEach(x=>x.disabled=true);
  const good=feedback(fb,true,d.answerHu);
  sound(good,'🔊 Mondd utánam!',()=>d.answer);
- btn(good,'Csillagpróba →',practiceMission,'primary').focus();
+ btn(good,'Betűk és mondatok →',literacyLesson,'primary').focus();
  });b.lang='en-GB';buttons.push(b);
  sound(row,'🔊',()=>option);
  }
  nav();
 }
+function literacyLesson(){
+ step=5;
+ const level=book.volume;
+ const words=shuffle(unit.words.filter(w=>/^[a-zA-Z]+$/.test(w[0])));
+ const selected=words.slice(0,level===1?2:3);
+ const jobs=selected.map(w=>({type:level===1?'initial':level===2?'build':'write',w}));
+ if(level>=3)jobs.push({type:'sentence'});
+ if(level===4)jobs.push({type:'reading'});
+ let at=0,first=0,errors=0;
+ const norm=x=>String(x).normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+ function draw(){
+  if(at===jobs.length){shell('Olvasáspróba kész!');put(root,'p','Elsőre helyes: '+first+' / '+jobs.length,'prompt');put(root,'p','Téves próbálkozások: '+errors);btn(root,'Csillagpróba →',practiceMission,'primary');nav();return;}
+  const j=jobs[at];shell('Betűk és mondatok · '+(at+1)+' / '+jobs.length);
+  const fb=put(root,'div');fb.setAttribute('role','status');
+  let clean=true,locked=false;
+  function correct(message){if(locked)return;locked=true;if(clean)first++;const good=feedback(fb,true,message);btn(good,'Tovább →',()=>{at++;draw();},'primary').focus();}
+  function wrong(message){if(locked)return;clean=false;errors++;feedback(fb,false,message);}
+  if(j.type==='initial'){
+   const [en,hu,icon]=j.w;
+   put(root,'p','Melyik betűvel kezdődik az angol szó?');
+   put(root,'p',icon,'prompt').style.fontSize='3rem';
+   sound(root,'🔊 Hallgasd meg!',()=>en);
+   put(root,'p',en,'prompt').lang='en-GB';
+   const answer=en[0].toUpperCase();
+   const opts=shuffle([answer,...shuffle([...new Set(words.map(w=>w[0][0].toUpperCase()).concat(['A','B','M','S']))].filter(x=>x!==answer)).slice(0,2)]);
+   const grid=put(root,'div',undefined,'row');
+   for(const letter of opts)btn(grid,letter,()=>letter===answer?correct(en+' – '+hu):wrong('Nézd meg a szó első betűjét!'),'chipBtn');
+  }else if(j.type==='build'){
+   const [en,hu,icon]=j.w;
+   put(root,'p','Rakd össze a szót a betűkből!');
+   put(root,'p',icon+' '+hu,'prompt');sound(root,'🔊 Hallgasd meg!',()=>en);
+   const hint=put(root,'details');put(hint,'summary','Mutasd a szót!');put(hint,'p',en).lang='en-GB';
+   const tray=put(root,'div',undefined,'row'),built=put(root,'div',undefined,'word-strip');
+   built.setAttribute('aria-live','polite');let value='';const buttons=[];
+   const actions=put(root,'div',undefined,'row');
+   const check=btn(actions,'Ellenőrzés',()=>{if(locked)return;if(norm(value)===norm(en)){buttons.forEach(b=>b.disabled=true);check.disabled=true;reset.disabled=true;correct(en+' – '+hu);}else wrong('Hallgasd meg újra, vagy nyisd meg a mintát!');},'primary');check.disabled=true;
+   const reset=btn(actions,'Újrakezdem',()=>{if(locked)return;value='';built.textContent='';buttons.forEach(b=>b.disabled=false);check.disabled=true;fb.replaceChildren();});
+   for(const letter of shuffle([...en.toLowerCase()])){const b=btn(tray,letter,()=>{if(locked||b.disabled)return;b.disabled=true;value+=letter;built.textContent=value;check.disabled=value.length!==en.length;},'chipBtn');buttons.push(b);}
+  }else if(j.type==='reading'){
+   put(root,'p','Olvasd el a történetet, majd válaszolj!');
+   const text=put(root,'div',undefined,'story');for(const line of unit.story)put(text,'p',line).lang='en-GB';
+   sound(root,'🔊 Felolvasás',()=>unit.story.join(' '));
+   const q=unit.storyQuestion;put(root,'h3',q.q);
+   const grid=put(root,'div',undefined,'choices');for(const opt of shuffle(q.answers))btn(grid,opt,()=>opt===q.answers[0]?correct(q.why):wrong('Keresd meg a választ a szövegben!'));
+  }else{
+   const isSentence=j.type==='sentence',target=isSentence?unit.line:j.w[0];
+   put(root,'p',isSentence?'Írd le a hallott angol mondatot!':'Írd le a hallott angol szót!');
+   put(root,'p',isSentence?unit.lineHu:j.w[2]+' '+j.w[1],'prompt');
+   sound(root,'🔊 Hallgasd meg!',()=>target);
+   const input=put(root,'input');input.type='text';input.lang='en-GB';input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');input.setAttribute('aria-label','Angol válasz');input.style.cssText='width:100%;min-height:48px;font:inherit;border:2px solid #aeb8db;border-radius:8px;padding:8px';
+   const hint=put(root,'details');put(hint,'summary','Segítség: mutasd a mintát!');put(hint,'p',target).lang='en-GB';hint.addEventListener('toggle',()=>{if(hint.open&&!locked)clean=false;});
+   const check=btn(root,'Ellenőrzés',()=>{if(locked||!input.value.trim())return;if(norm(input.value)===norm(target)){input.disabled=true;check.disabled=true;correct(target);}else wrong('Próbáld újra! Figyelj a betűkre és a szavak sorrendjére.');},'primary');
+   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check.click();}});
+  }
+  root.append(fb);nav();
+ }
+ draw();
+}
+
 function practiceMission(){
- step=5;shell('Csillagpróba');
+ step=6;shell('Csillagpróba');
  const jobs=shuffle(unit.words).map(w=>({w,reverse:book.volume>=3&&Math.random()<.5}));
  let at=0,first=0,mistakes=0;
  function draw(){
