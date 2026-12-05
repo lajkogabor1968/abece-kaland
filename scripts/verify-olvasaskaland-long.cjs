@@ -49,7 +49,11 @@ for(const grade of [5,6,7,8])for(const mode of ['normal','btmn','sni']){
   for(let n=0;n<3;n++){
    page.expect('Visszanézek a szövegbe');
    assert(!page.app.querySelectorAll('details').find(d=>d.textContent.startsWith('Visszanézek a szövegbe')).open);
-   page.click('Megfogalmaztam – mutasd a válaszokat!');
+   assert(!page.app.querySelectorAll('button').some(b=>b.textContent==='Megfogalmaztam – mutasd a válaszokat!'));
+   assert.equal(page.app.querySelectorAll('h3').filter(h=>h.textContent===entry.q[n][0]).length,1);
+   const reading=page.app.querySelectorAll('details').find(d=>d.textContent.startsWith('Visszanézek a szövegbe'));
+   assert(reading.querySelectorAll('button').some(b=>b.textContent.includes('Szöveg felolvasása')));
+   const option=page.b(page.expr('tasks[i].answer'));assert(!option.parent.hidden&&option.parent.style.display!=='none');
    page.click(page.expr('tasks[i].answer'));page.expect(entry.q[n][4]);page.click('Következő kérdés →');
   }
   const task=page.expr('tasks[i]');

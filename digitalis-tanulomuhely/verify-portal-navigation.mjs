@@ -34,7 +34,7 @@ for(const n of [5,6,7,8]){
  const {links,root}=screen('#evfolyam/'+n);
  assert.equal(root.children.find(x=>x.tag==='h2').textContent,n+'. osztály: mit szeretnél tanulni?');
  assert(links.includes('#'));
- for(const expected of ['nyelvtankaland-'+n+'.html','irodalomkaland-'+n+'.html','olvasaskaland.html?osztaly='+n,'betusziget/?osztaly='+n]){
+ for(const expected of ['nyelvtankaland-'+n+'.html','irodalomkaland-'+n+'.html','olvasaskaland.html?osztaly='+n,'olvasaskaland.html?osztaly='+n+'&ut=hosszabb','betusziget/?osztaly='+n]){
   assert.equal(links.filter(x=>x.endsWith(expected)).length,1,expected);
  }
  for(const v of [7,8])assert.equal(links.includes('https://lajkogabor1968.github.io/angolapp-'+v+'/'),n===v);

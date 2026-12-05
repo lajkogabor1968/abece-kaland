@@ -102,6 +102,7 @@ function schoolGrade(grade){
   const subtitle=id==='reading'?'Olvasás és szövegértés':id==='en'?'Leckék és játékok':(grade==='6'||grade==='8')?primary[0]:'Leckék és játékok';
   tile(grid,icon,title,subtitle,primary[3].startsWith('https://')?primary[3]:base+primary[3]);
  }
+ tile(grid,'📚','Hosszabb szövegek','Két olvasmány, játékos feladatokkal',base+'abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly='+grade+'&ut=hosszabb');
  tile(grid,'🔤','Betűsziget','Betűk és helyesírás',base+'abece-kaland/betusziget/?osztaly='+grade);
  root.append(grid);
  const extras=make('details',null,'home-more grade-secondary');extras.append(make('summary','Még több feladat és lecke'));
