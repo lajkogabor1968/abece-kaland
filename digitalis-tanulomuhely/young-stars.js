@@ -128,7 +128,7 @@ function shell(t){
  put(root,'p',book.volume+'. kötet · '+(unitIndex+1)+'. küldetés','marker');
  const h=title(t);
  const pips=put(root,'ol',undefined,'pips');pips.setAttribute('aria-label','A küldetés állomásai');
- for(const [i,t] of ['Szavak','Képjáték','Mese','Próba','Csillagpróba'].entries()){
+ for(const [i,t] of ['Szavak','Képjáték','Mese','Próba','Beszéd','Csillagpróba'].entries()){
   const x=put(pips,'li',i<step?'✓ '+t:t);if(i===step)x.setAttribute('aria-current','step');
  }
  focus(h);
@@ -269,7 +269,7 @@ function memory(){
    if(deck[x].i===deck[y].i){
     cards[x].className=cards[y].className='memo matched';shown=[];busy=false;matches++;
     status.textContent='Pár megvan! '+matches+' / 3';
-    if(matches===3)btn(box,'Csillagpróba →',practiceMission,'primary').focus();
+    if(matches===3)btn(box,'Beszédpróba →',dialogueLesson,'primary').focus();
    }else{
     status.textContent='Ez két külön kép.';
     btn(box,'Visszafordítom',()=>{
@@ -303,7 +303,7 @@ function sentence(){
    return;
   }
   locked=true;buttons.forEach(x=>x.disabled=true);check.disabled=reset.disabled=true;
-  const b=feedback(fb,true,unit.line+' = '+unit.lineHu);btn(b,book.volume===4?'Utolsó próba: mesesorrend →':'Csillagpróba →',book.volume===4?sequence:practiceMission,'primary').focus();
+  const b=feedback(fb,true,unit.line+' = '+unit.lineHu);btn(b,book.volume===4?'Utolsó próba: mesesorrend →':'Beszédpróba →',book.volume===4?sequence:dialogueLesson,'primary').focus();
  },'primary');
  const reset=btn(actions,'Újrakezdem',()=>{if(locked)return;selected=[];buttons.forEach(x=>x.disabled=false);assembled.textContent='';check.disabled=true;fb.replaceChildren();});
  check.disabled=true;
@@ -322,15 +322,40 @@ function sequence(){
   if(!chosen.every((v,i)=>v===i)){
    const wrong=feedback(fb,false,'Nézd meg, melyik mondat hangzik el először!');btn(wrong,'🔊 Meghallgatom',()=>voice(unit.story.join(' '),status));return;
   }
-  check.disabled=reset.disabled=true;const good=feedback(fb,true,'Megvan a mese eredeti sorrendje.');btn(good,'Csillagpróba →',practiceMission,'primary').focus();
+  check.disabled=reset.disabled=true;const good=feedback(fb,true,'Megvan a mese eredeti sorrendje.');btn(good,'Beszédpróba →',dialogueLesson,'primary').focus();
  },'primary');
  const reset=btn(controls,'Újrakezdem',()=>{chosen=[];built.replaceChildren();fb.replaceChildren();buttons.forEach(b=>b.disabled=false);check.disabled=true;buttons[0]?.focus();});
  check.disabled=true;
  for(const i of order){const b=btn(tray,unit.story[i],()=>{if(b.disabled)return;chosen.push(i);b.disabled=true;put(built,'li',unit.story[i]).lang='en-GB';check.disabled=chosen.length!==unit.story.length;});b.lang='en-GB';buttons.push(b);}
  nav();
 }
+function dialogueLesson(){
+ const d=unit.dialogue;
+ if(!d){practiceMission();return;}
+ step=4;shell('Beszélgessünk angolul!');
+ put(root,'p','Hallgasd meg a kérdést, válassz választ, majd mondd ki hangosan!');
+ const question=put(root,'div',undefined,'story');
+ put(question,'p',d.question,'prompt').lang='en-GB';
+ sound(question,'🔊 Hallgasd meg a kérdést!',()=>d.question);
+ const help=put(question,'details');put(help,'summary','Magyar segítség');put(help,'p',d.questionHu);
+ const choices=put(root,'div',undefined,'choices'),fb=put(root,'div');fb.setAttribute('role','status');
+ let locked=false;const buttons=[];
+ for(const option of shuffle(d.options)){
+ const row=put(choices,'div',undefined,'row');
+ const b=btn(row,option,()=>{
+ if(locked)return;
+ if(option!==d.answer){feedback(fb,false,'Gondold át, mire kérdez rá a mondat!');return;}
+ locked=true;buttons.forEach(x=>x.disabled=true);
+ const good=feedback(fb,true,d.answerHu);
+ sound(good,'🔊 Mondd utánam!',()=>d.answer);
+ btn(good,'Csillagpróba →',practiceMission,'primary').focus();
+ });b.lang='en-GB';buttons.push(b);
+ sound(row,'🔊',()=>option);
+ }
+ nav();
+}
 function practiceMission(){
- step=4;shell('Csillagpróba');
+ step=5;shell('Csillagpróba');
  const jobs=shuffle(unit.words).map(w=>({w,reverse:book.volume>=3&&Math.random()<.5}));
  let at=0,first=0,mistakes=0;
  function draw(){
