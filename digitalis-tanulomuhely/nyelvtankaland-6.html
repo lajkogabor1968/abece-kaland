@@ -7,19 +7,24 @@
 </style></head>
 <body><main><header><a href="./index.html#grammar/6">← Digitális Tanulóműhely</a><p class="subtitle">NyelvtanKaland · 6. osztály</p><h1>Névmentő expedíció</h1><p>A főnév: köznév és tulajdonnév</p></header>
 <ol id="route" class="map" aria-label="A küldetés állomásai"></ol><section id="screen" class="card" aria-label="Mai küldetés"></section>
-<details class="settings"><summary>Segítség beállítása</summary><label for="profile">Mennyi segítséget kérsz?</label><select id="profile"><option value="normal">Alapjáték</option><option value="btmn">Több tipp</option><option value="sni">Több tipp, nagyobb betűk</option></select><p class="meta">Ugyanazok a feladatok. A segítség mértéke változik. Bármikor válthatsz.</p></details>
-<details><summary>Tanórai kapcsolat</summary><p>Cél: a főnév felismerése, a köznév és a tulajdonnév megkülönböztetése. A nagybetűs minták személynevek, állatnevek és egyszerű földrajzi nevek. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_6_nat2020/">Oktatási Hivatal · Magyar nyelv 6., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek.</p></details>
+<details class="settings"><summary>Segítség beállítása</summary><label for="profile">Mennyi segítséget kérsz?</label><select id="profile"><option value="normal">Alapjáték</option><option value="btmn">Több tipp</option><option value="sni">Több tipp, nagyobb betűk</option></select><p class="meta">Ugyanazok a feladatok. A segítség mértéke változik. A gyakorlás végéig válthatsz.</p></details>
+<details><summary>Tanórai kapcsolat</summary><p>Cél: a főnév felismerése, a köznév és a tulajdonnév megkülönböztetése. A nagybetűs minták személynevek, állatnevek és egyszerű földrajzi nevek. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_6_nat2020/">Oktatási Hivatal · Magyar nyelv 6., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek. Hat tanulókártya, 16 gyakorlófeladat és 8 önálló tudáspróba (4 feleletválasztás, 4 írásbeli válasz). A kis- és nagybetű a névírási feladatokban számít. A tudáspróba és a gyakorlás eredménye külön jelenik meg.</p></details>
 <footer>Nincs belépés, név, osztály vagy visszaszámlálás. A lap nem küld eredményt a tanárnak.</footer><noscript>A játékhoz engedélyezd a JavaScriptet. A tankönyv fenti linkje anélkül is megnyitható.</noscript></main>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
 const view=byId('screen'),profile=byId('profile'),route=byId('route');
-const labels=['Nyomok','Gyakorlás','Címkementés','Jelentés'];
+const labels=['Tanulás','Gyakorlás','Címkementés','Tudáspróba','Eredmény'];
 const steps=[
  {title:'Mit nevezünk meg?',line:'madár, hátizsák, bátorság',tip:'A főnév megnevezhet élőlényt, tárgyat vagy akár gondolatban létező dolgot. A bátorság is főnév, pedig nem lehet megfogni.'},
  {title:'Sok hasonló vagy egy név?',line:'folyó – Tisza • kutya – Bodri',tip:'A folyó és a kutya köznév: sok hasonlóra használhatjuk. A Tisza és a Bodri tulajdonnév: egy folyó vagy egy kutya neve.'},
  {title:'A nagybetű önmagában nem elég!',line:'Kutya vár a kapuban. Bodri a neve.',tip:'A kutya itt is köznév, csak a mondat eleje miatt írtuk nagybetűvel. A Bodri tulajdonnév, ezért mondat közben is nagybetűs: A kapunál Bodri vár.'}
 ];
+steps.push(
+ {title:'A főnév toldalékot is kaphat',line:'könyv – könyvek – könyvben',tip:'A könyv főnév marad akkor is, ha többes szám jelet vagy ragot kap. A mondatban a toldalékos alakot is fel kell ismernünk.'},
+ {title:'Nem csak tárgyak neve',line:'barátság – vihar – szabadság',tip:'A főnév jelenséget, érzést, állapotot vagy elvont fogalmat is megnevezhet. A Mi? és Ki? kérdés segíthet, de a jelentést és a mondatbeli használatot is figyeld.'},
+ {title:'Köznév és tulajdonnév együtt',line:'város – Szeged; folyó – Duna; macska – Cirmi',tip:'A köznév egy fajtát jelöl, a tulajdonnév azonosít. Az itt szereplő egyszerű személy-, állat- és földrajzi neveket nagy kezdőbetűvel írjuk.'}
+);
 const practice=[
  {line:'lámpa – ragyog – fényes',ask:'Melyik szó főnév?',opts:['lámpa','ragyog','fényes'],tip:'Melyik szó nevez meg egy tárgyat?',why:'A lámpa tárgyat nevez meg. A ragyog cselekvést, a fényes tulajdonságot jelöl.'},
  {line:'öröm – örül – vidám',ask:'Melyik szó főnév?',opts:['öröm','vidám','örül'],tip:'Olyan szót keress, amely egy érzést nevez meg!',why:'Az öröm egy érzés neve. Az örül ige, a vidám melléknév.'},
@@ -32,6 +37,41 @@ const puzzles=[
  {line:'A folyó neve hiányzik: A hajó a … vizén úszik.',ask:'Melyik címkét teszed vissza?',opts:['Tisza','tisza'],say:['Tisza, nagy kezdőbetűvel','tisza, kis kezdőbetűvel'],tip:'A folyó nevét a mondat közepén is nagybetűvel kezdjük.',why:'A Tisza földrajzi tulajdonnév, ezért nagy kezdőbetűs.'},
  {line:'Egy tárgy neve hiányzik: A ládában három … van.',ask:'Melyik címkével zárul a küldetés?',opts:['lámpa','Lámpa'],say:['lámpa, kis kezdőbetűvel','Lámpa, nagy kezdőbetűvel'],tip:'Nincs külön nevük. A szó nem a mondat elején áll.',why:'A lámpa köznév, ebben a mondatban kisbetűvel írjuk.'}
 ];
+practice.push(
+ {line:'A diákok a könyvtárban olvasnak.',ask:'Melyik két szó főnév?',opts:['diákok, könyvtárban','könyvtárban, olvasnak','diákok, olvasnak'],tip:'Keresd a személy és a hely nevét!',why:'A diák és a könyvtár toldalékos főnevek.'},
+ {line:'bátor – bátorság – bátorít',ask:'Melyik főnév?',opts:['bátorság','bátor','bátorít'],tip:'Melyik nevezi meg a tulajdonságot fogalomként?',why:'A bátorság főnév, a bátor melléknév, a bátorít ige.'},
+ {line:'A Duna mellett sétáltunk.',ask:'Milyen főnév a Duna?',opts:['Tulajdonnév','Köznév'],tip:'Egy meghatározott folyó nevét olvasod.',why:'A Duna földrajzi tulajdonnév.'},
+ {line:'A szél meglendítette az ágakat.',ask:'Melyik két szó főnév?',opts:['szél, ágakat','szél, meglendítette','ágakat, meglendítette'],tip:'Mi mozgott, és mi mozgatta?',why:'A szél és az ág főnév, az ágakat toldalékos alak.'}
+);
+puzzles.push(
+ {line:'A térképen egy települést jelölünk: Szolnok.',ask:'Melyik a helyes címke?',opts:['Szolnok','szolnok'],say:['Szolnok, nagy kezdőbetűvel','szolnok, kis kezdőbetűvel'],tip:'A település neve tulajdonnév.',why:'A Szolnok nevet nagybetűvel kezdjük.'},
+ {line:'A hátizsákban két … van.',ask:'Válaszd ki a helyes köznevet!',opts:['füzet','Füzet'],say:['füzet, kis kezdőbetűvel','Füzet, nagy kezdőbetűvel'],tip:'Nem név, és nem a mondat elején áll.',why:'A füzet itt köznév, ezért kisbetűs.'},
+ {line:'A kutyánkat Mázlinak hívják.',ask:'Melyik szó tulajdonnév?',opts:['Mázlinak','kutyánkat','hívják'],tip:'A rag leválasztása után keresd az állat nevét!',why:'A Mázli toldalékos tulajdonnév.'},
+ {line:'A táborban vidámság uralkodott.',ask:'Melyik szó elvont főnév?',opts:['vidámság','táborban','uralkodott'],tip:'Olyasmit keress, amit nem lehet megfogni!',why:'A vidámság érzést, állapotot megnevező főnév.'}
+);
+const checkBank=[
+ {line:'csend – csendes – elcsendesedik',ask:'Melyik főnév?',opts:['csend','csendes','elcsendesedik'],why:'A csend állapotot megnevező főnév.'},
+ {line:'A tanulók a teremben dolgoznak.',ask:'Melyik két szó főnév?',opts:['tanulók, teremben','teremben, dolgoznak','tanulók, dolgoznak'],why:'A tanuló és a terem toldalékos főnevek.'},
+ {line:'A macskánk neve Pamacs.',ask:'Melyik tulajdonnév?',opts:['Pamacs','macskánk','neve'],why:'A Pamacs az állat saját neve.'},
+ {line:'Könyvek sorakoznak a polcon.',ask:'A Könyvek szó milyen főnév?',opts:['Köznév','Tulajdonnév'],why:'A nagybetű csak a mondatkezdés miatt szükséges.'},
+ {line:'A térképen a duna feliratot látod.',ask:'Írd le a folyó nevét helyesen!',key:'Duna',why:'Az egyszerű földrajzi tulajdonnevet nagybetűvel kezdjük.'},
+ {line:'A térképen a gyula feliratot látod.',ask:'Írd le a település nevét helyesen!',key:'Gyula',why:'A település neve tulajdonnév.'},
+ {line:'A táskában egy Ceruza van.',ask:'Írd le helyesen a nagybetűvel hibásan írt szót!',key:'ceruza',why:'A ceruza itt mondat belsejében álló köznév.'},
+ {line:'A parkban játszik a kutya. A neve buksi.',ask:'Írd le helyesen a kutya nevét!',key:'Buksi',why:'Az állat saját nevét nagybetűvel kezdjük.'}
+];
+let checkAt=0,checkAnswers=[],checkLeaves=0;
+document.addEventListener('visibilitychange',()=>{if(phase===3&&document.visibilityState==='hidden')checkLeaves++;});
+function normalizeCheck(x){return x.normalize('NFC').trim();}
+function drawCheck(){
+ const q=checkBank[checkAt];title('4 / 4 · Önálló tudáspróba '+(checkAt+1)+'/'+checkBank.length,q.ask);
+ view.append(el('p',q.line,'sentence'),el('p','Egy válasz számít. Az értékelést a végén látod. A „Nem tudom” 0 pont. A lap elrejtését a rendszer számolja.','meta'));
+ let submitted=false;
+ const submit=(value)=>{if(submitted)return;submitted=true;checkAnswers.push({q,value,correct:q.key?normalizeCheck(value)===normalizeCheck(q.key):value===q.opts[0]});checkAt++;if(checkAt===checkBank.length)phase=4;draw();};
+ if(q.key){
+  const label=el('label','A válaszod:');const inp=el('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.style.cssText='display:block;width:100%;font:inherit;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #7392a8;color:inherit;background:#142134';label.append(inp);const next=button('Válasz rögzítése',()=>{if(inp.value.trim())submit(inp.value)},'primary full');next.disabled=true;inp.oninput=()=>{next.disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){e.preventDefault();submit(inp.value)}};view.append(label,next);
+ }else{const opts=el('div','','choices');for(const opt of shuffle(q.opts))opts.append(button(opt,()=>submit(opt)));view.append(opts);}
+ view.append(button('Nem tudom',()=>submit('Nem tudom'),'full'));
+}
 function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
 function button(txt,action,cls=''){const e=el('button',txt,cls);e.type='button';e.onclick=action;return e;}
 let phase=0,index=0,score=0,previousWrong=false,answered=false,failedOpts=new Set(),fixedOpts=null,voiceToken=0;
@@ -51,26 +91,29 @@ function mark(){route.replaceChildren(...labels.map((v,i)=>{const li=el('li',v,i
 function title(k,s){view.append(el('p',k,'step'));const h=el('h2',s);view.append(h);h.tabIndex=-1;h.focus({preventScroll:true});}
 function advance(len){index++;previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;if(index>=len){index=0;phase++;}draw();}
 function draw(){
- stop();view.replaceChildren();mark();document.body.classList.toggle('larger',profile.value==='sni');
+ stop();view.replaceChildren();mark();profile.disabled=phase===3||phase===4;document.body.classList.toggle('larger',profile.value==='sni');
  if(phase===0){
- const s=steps[index];title('1 / 3 · Nyom '+(index+1)+'/'+steps.length,s.title);
+ const s=steps[index];title('1 / 4 · Tanulás '+(index+1)+'/'+steps.length,s.title);
  view.append(el('p',s.line,'sentence'),el('p',s.tip));audio(view,s.title+' '+s.line+' '+s.tip);
  if(index>0)view.append(button('Előző nyom',()=>{index--;draw();}));
  view.append(button(index+1===steps.length?'Kipróbálom':'Következő nyom',()=>advance(steps.length),'primary full'));return;
  }
- if(phase===3){
+ if(phase===3){drawCheck();return;}
+ if(phase===4){
  title('Küldetésjelentés','A címkék a helyükre kerültek!');
- view.append(el('p','Mind a négy címkét sikerült megmentened.'),el('p','Első válaszra helyes: '+score+' / '+(practice.length+puzzles.length)+'.'),el('p','Ha órán vagy, mutasd meg a képernyőt a tanárodnak!'));
+ const points=checkAnswers.filter(a=>a.correct).length;
+ view.append(el('p','Gyakorlás – első válaszra helyes: '+score+' / '+(practice.length+puzzles.length)+'.'),el('h3','Önálló tudáspróba: '+points+' / '+checkBank.length+' pont ('+Math.round(points/checkBank.length*100)+'%)'),el('p','Tanulási mód: '+profile.options[profile.selectedIndex].textContent+'. A tudáspróba minden módban azonos. Ez gyakorlóeredmény, nem hivatalos osztályzat.'),el('p','Ha órán vagy, mutasd meg a képernyőt a tanárodnak!'));
+ const review=el('details');review.append(el('summary','Válaszok és magyarázatok'));for(const a of checkAnswers){const item=el('div');item.append(el('p',(a.correct?'✓ ':'✗ ')+a.q.line),el('p','Válaszod: '+a.value),el('p','Helyes: '+(a.q.key||a.q.opts[0])+' — '+a.q.why));review.append(item);}view.append(el('p','Tudáspróba közben észlelt oldalelhagyás: '+checkLeaves+'. Ez technikai jelzés, önmagában nem bizonyít szabálytalanságot.'),review);
  const extra=el('details');extra.append(el('summary','Ráadás: készíts két címkepárt!'),el('p','Írj két főnevet és melléjük egy-egy tulajdonnevet! Kezdheted egy állat és egy település nevével. A neveket kezdd nagybetűvel, de ne írj személyes adatot!'));
- const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','macska – Kócos • város – Szeged'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;draw();},'primary full'));return;
+ const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','macska – Kócos • város – Szeged'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;checkAt=0;checkAnswers=[];checkLeaves=0;previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;draw();},'primary full'));return;
  }
  const list=phase===1?practice:puzzles;const q=list[index];
- title((phase===1?'2 / 3 · Gyakorlás ':'3 / 3 · Címkementés ')+(index+1)+'/'+list.length,q.ask);
- if(phase===2&&index===0)view.append(el('p','A tábor felszereléséről és térképéről leesett négy címke. Tedd őket vissza a helyükre!','meta'));view.append(el('p',q.line,'sentence'));audio(view,q.ask+' '+q.line);const details=el('details');details.append(el('summary','Tippet kérek'),el('p',q.tip));audio(details,q.tip);details.open=profile.value!=='normal'||previousWrong;
+ title((phase===1?'2 / 4 · Gyakorlás ':'3 / 4 · Címkementés ')+(index+1)+'/'+list.length,q.ask);
+ if(phase===2&&index===0)view.append(el('p','A tábor felszereléséről és térképéről leesett nyolc címke. Tedd őket vissza a helyükre!','meta'));view.append(el('p',q.line,'sentence'));audio(view,q.ask+' '+q.line);const details=el('details');details.append(el('summary','Tippet kérek'),el('p',q.tip));audio(details,q.tip);details.open=profile.value!=='normal'||previousWrong;
  const options=el('div','','choices'),status=el('p','','feedback');status.setAttribute('role','status');view.append(details,options,status);
  const answer=q.opts[0];if(!fixedOpts)fixedOpts=shuffle(q.opts);
  const visible=profile.value==='sni'?fixedOpts.filter(x=>x===answer||x===q.opts[1]):fixedOpts;
- function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány a címkementés':'Eredmény megnyitása'):'Következő feladat',()=>advance(list.length),'primary full');audio(view,q.why);view.append(n);return n;}
+ function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány a címkementés':'Önálló tudáspróba indítása'):'Következő feladat',()=>advance(list.length),'primary full');audio(view,q.why);view.append(n);return n;}
  for(const opt of visible){const b=button(opt,()=>{if(answered)return;if(opt!==answer){previousWrong=true;failedOpts.add(opt);b.classList.add('bad');b.disabled=true;details.open=true;status.className='feedback error';status.textContent='Próbáld újra! '+q.tip;const next=[...options.children].find(x=>!x.disabled);next?.focus();return;}
  if(!previousWrong)score++;answered=true;b.classList.add('good');for(const o of options.children)o.disabled=true;result().focus();});
  if(q.say)b.setAttribute('aria-label',q.say[q.opts.indexOf(opt)]);b.disabled=answered||failedOpts.has(opt);if(answered&&opt===answer)b.classList.add('good');else if(failedOpts.has(opt))b.classList.add('bad');options.append(b);}
