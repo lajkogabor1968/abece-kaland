@@ -27,12 +27,16 @@ function stopVoice(){
  speechToken++;window.speechSynthesis?.cancel();
  if(hungarianAudio){hungarianAudio.onplaying=null;hungarianAudio.onended=null;hungarianAudio.onerror=null;hungarianAudio.pause();hungarianAudio.removeAttribute('src');hungarianAudio.load();hungarianAudio=null;}
 }
-function playHungarian(text,status,token,slow){
- const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
+function hungarianClip(text){
  const clean=String(text).normalize('NFC').replace(/\s+/gu,' ').trim();
  const url=window.YoungStarsHungarianAudio?.[clean];
+ return typeof url==='string'&&/^audio\/elevenlabs\/[a-f0-9]{32}\.mp3$/.test(url)?url:null;
+}
+function playHungarian(text,status,token,slow){
+ const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
+ const url=hungarianClip(text);
  const unavailable=()=>tell('Most nincs hang. Használd az írott segítséget!');
- if(typeof url!=='string'||!/^audio\/elevenlabs\/[a-f0-9]{32}\.mp3$/.test(url)){unavailable();return false;}
+ if(!url){unavailable();return false;}
  const audio=new Audio(HU_AUDIO_ORIGIN+url);hungarianAudio=audio;
  audio.playbackRate=slow?.75:1;
  audio.onplaying=()=>tell('Szól a hang…');
@@ -62,7 +66,7 @@ function sound(parent,label,get,language='en-GB'){
  btn(row,'■ Leállítom',()=>{stopVoice();status.textContent='A hang leállt.';});
  return status;
 }
-function kidAudio(text){if(book?.volume===1)sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');}
+function kidAudio(text){if(book&&(book.volume===1||hungarianClip(text)))sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');}
 function tile(parent,label,sub,icon,fn,tint){
  const b=btn(parent,'',fn,'tile');b.dataset.tint=tint;
  const i=put(b,'i',icon);i.setAttribute('aria-hidden','true');
