@@ -21,6 +21,7 @@ main#main:has(> iframe[title="Megnyitott tananyag"]) > #catalog{display:none!imp
 <noscript><p>A szűréshez engedélyezd a JavaScriptet. Az alkalmazások közvetlenül is elérhetők:</p><ul><li><a href="https://lajkogabor1968.github.io/angolapp-7/">AngolApp 7</a></li><li><a href="https://lajkogabor1968.github.io/angolapp-8/">AngolApp 8</a></li><li><a href="https://lajkogabor1968.github.io/english-adventure/">English Adventure</a></li><li><a href="https://lajkogabor1968.github.io/idiom-adventure/">Idiom Adventure</a></li><li><a href="https://lajkogabor1968.github.io/abece-kaland/betusziget/">Betűsziget</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/">Magyar–orosz Tanműhely</a></li></ul></noscript>
 <section class="teacher" aria-labelledby="teacher-title"><h2 id="teacher-title">Tanári központ</h2><p id="teacher-status" role="status"></p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button> <a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a></section>
 </main><footer><div class="wrap">Digitális Tanulóműhely · önálló alkalmazások közös gyűjtőfelülete</div></footer>
+<script src="./mai-tanora-adatok.js?v=20261204-hatodik"></script>
 <script>
 'use strict';
 const base='https://lajkogabor1968.github.io/';
@@ -70,6 +71,29 @@ function searchScreen(){
   let count=0;for(const group of catalog)for(const [id,level,apps] of group.grades){
    const found=apps.filter(a=>a[3]&&searchMatches(q,[group.title,level,...a.slice(0,3)]));
    if(!found.length)continue;count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
+  }
+  if(!count){
+   const text=norm(q);const gmatch=text.match(/^([5-8])(?:\s*\.\s*|\s+)(?:osztaly\s*)?(.*)$/);
+   const scoped=gmatch&&gmatch[2]&&!/^(ora|lecke)\b/.test(gmatch[2]);
+   const query=scoped?gmatch[2]:q;
+   const byLesson=[];for(const [key,rows] of Object.entries(window.TodayLessonCatalog||{})){
+    const k=key.match(/^(grammar|lit)([5-8])$/);if(!k||(scoped&&gmatch[1]!==k[2])||!Array.isArray(rows))continue;
+    const type=k[1]==='grammar'?'Magyar nyelvtan':'Irodalom';
+    for(const row of rows){
+     if(row.state!=='lesson'||!searchMatches(query,[row.title,type]))continue;
+     const params=new URLSearchParams({subject:k[1],grade:k[2],ora:String(row.n)});
+     byLesson.push({name:row.title,context:k[2]+'. osztály · '+type,href:'./mai-tanora.html?'+params});
+    }
+   }
+   if(byLesson.length){
+    out.append(make('h3','Elérhető tanórák','search-heading'));
+    const ls=make('div',null,'app-list');for(const hit of byLesson.slice(0,12)){
+     const item=make('div',null,'app-item');link(item,hit.name,hit.href,'app-open');item.append(make('p',hit.context,'section-label'));ls.append(item);
+    }
+    out.append(ls);
+    status.textContent=byLesson.length+' tanórai találat.'+(byLesson.length>12?' Az első 12 látszik; pontosítsd a keresést!':'');
+    return;
+   }
   }
   status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb keresést!';
  };
