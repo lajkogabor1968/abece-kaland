@@ -102,6 +102,7 @@ function world(b){
  const r=put(root,'div',undefined,'grid');
  b.units.forEach((x,i)=>tile(r,(i+1)+'. '+x.titleHu,x.title,done[b.volume+':'+i]===true?'⭐':arts[b.volume-1],()=>launch(b,i),b.volume));
  tile(r,'Szójátékok','Képek, hangok, színküldetés és összekötő','🎮',()=>wordTopics(b),b.volume);
+ tile(r,adventureData[b.volume-1].name,'Játékos alkalmazás · előbb tanulj!',adventureData[b.volume-1].icon,()=>adventure(b),b.volume);
  const extra=bonusGroup(b);
  if(extra.length)tile(r,'Titkos küldetések','Külön kihívások · '+extra.filter((_,i)=>bonus[b.volume+':'+i]===true).length+' / '+extra.length+' jelvény','🧭',()=>bonusMenu(b),b.volume);
  const pending=reviewList(b);
@@ -109,6 +110,86 @@ function world(b){
  if(b.volume===1)tile(r,'ABC-rakéta','Hallgasd meg a betűket!','🔤',alphabet,1);
  btn(root,'← Másik kötet',home);focus(h);
 }
+
+// Original interactive situational games.
+const adventureData=[
+ {name:'Rakétapakoló',icon:'🚀',intro:'Rakd a megfelelő tárgyakat a rakétába!',topic:4,items:[['Put the ball in the rocket.','labda','⚽'],['Put the teddy in the rocket.','mackó','🧸'],['Put the kite in the rocket.','papírsárkány','🪁'],['Put the train in the rocket.','vonat','🚂'],['Put the doll in the rocket.','baba','🪆']]},
+ {name:'Gyümölcspiac',icon:'🛒',intro:'Szolgáld ki az angolul beszélő vásárlókat!',topic:13,items:[['Two apples, please.','két alma','🍎🍎'],['Three oranges, please.','három narancs','🍊🍊🍊'],['A lemon, please.','egy citrom','🍋'],['Some grapes, please.','szőlő','🍇'],['A basket, please.','kosár','🧺']]},
+ {name:'Könyvtári útvesztő',icon:'🧭',intro:'Kövesd az angol útbaigazítást!',topic:11,items:[]},
+ {name:'Bőröndpakoló',icon:'🧳',intro:'Készítsd össze a kiránduláshoz szükséges tárgyakat!',topic:9,items:[['Pack a torch.','zseblámpa','🔦'],['Pack a map.','térkép','🗺️'],['Pack a tent.','sátor','⛺'],['Pack a backpack.','hátizsák','🎒'],['Pack a bottle of water.','víz','💧']]}
+];
+function adventure(b){
+ book=b;const data=adventureData[b.volume-1];const index=data.topic;
+ if(!done[b.volume+':'+index]){
+ clear();const h=title(data.icon+' '+data.name);
+ put(root,'p','Először tanuld meg a játékhoz szükséges angolt!');
+ btn(root,'▶ Felkészülök: '+b.units[index].titleHu,()=>launch(b,index),'primary');
+ btn(root,'← A térképhez',()=>world(b));focus(h);return;
+ }
+ if(b.volume===3){mazeAdventure(b);return;}
+ const tasks=shuffle(data.items);let at=0,score=0,errors=0;
+ function draw(){
+ clear();const h=title(data.icon+' '+data.name);
+ put(root,'p',data.intro);
+ put(root,'p','Küldetés: '+(at+1)+' / '+tasks.length,'chip');
+ const task=tasks[at];sound(root,'🔊 Angol utasítás',()=>task[0]);
+ const read=put(root,'details');put(read,'summary','Mutasd az utasítást!');put(read,'p',task[0],'prompt').lang='en-GB';
+ const tray=put(root,'div',undefined,'game-progress');
+ for(let i=0;i<tasks.length;i++)put(tray,'span',i<at?tasks[i][2]:'☆',i<at?'filled':'');
+ const grid=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
+ let first=true,locked=false;const buttons=[];
+ for(const item of shuffle([task,...shuffle(data.items.filter(x=>x!==task)).slice(0,3)])){
+ const x=btn(grid,'',()=>{
+ if(locked)return;
+ if(item!==task){first=false;errors++;feedback(fb,false,'Hallgasd meg még egyszer!');return;}
+ locked=true;if(first)score++;buttons.forEach(y=>y.disabled=true);
+ const good=feedback(fb,true,task[2]+' '+task[1]);btn(good,at+1===tasks.length?'Eredményem →':'Következő →',()=>{at++;if(at===tasks.length)finish();else draw();},'primary').focus();
+ },'picture');put(x,'span',item[2],'icon');x.setAttribute('aria-label',item[1]);buttons.push(x);
+ }
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ function finish(){adventureResult(b,data,score,tasks.length,errors);}
+ draw();
+}
+function adventureResult(b,data,score,total,errors){
+ clear();const h=title('🏅 '+data.name+' – kész!');
+ put(root,'p','Elsőre helyes: '+score+' / '+total,'prompt');
+ put(root,'p',Math.round(100*score/total)+'% · Téves próbálkozások: '+errors);
+ const marks=record('adventures');marks[b.volume]=Math.max(marks[b.volume]||0,score);saved={...saved,adventures:marks};store();
+ btn(root,'Újrajátszom',()=>adventure(b),'primary');btn(root,'← A térképhez',()=>world(b));focus(h);
+}
+function mazeAdventure(b){
+ const data=adventureData[2], moves=[['Go straight.','up'],['Turn right.','right'],['Go straight.','up'],['Turn left.','left'],['Go straight.','up']];
+ let at=0,x=1,y=4,heading=0,score=0,errors=0;
+ const directions=['up','right','down','left'];
+ const delta=[[0,-1],[1,0],[0,1],[-1,0]];
+ function draw(){
+ clear();const h=title('🧭 Könyvtári útvesztő');
+ put(root,'p','Juss el a könyvtárhoz! A nyíl mutatja, merre nézel. A fordulás nem lépés.');
+ put(root,'p','Utasítás: '+(at+1)+' / '+moves.length,'chip');
+ const board=put(root,'div');board.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:320px;margin:12px auto';
+ for(let row=0;row<5;row++)for(let col=0;col<4;col++){
+ const active=col===x&&row===y,goal=col===2&&row===2;
+ const c=put(board,'div',active?['⬆️','➡️','⬇️','⬅️'][heading]:goal?'📚':'·');
+ c.style.cssText='display:grid;place-items:center;aspect-ratio:1;border:1px solid #aeb8db;border-radius:8px;font-size:1.6rem;background:'+(active?'#ffeb99':goal?'#b9edcc':'#edf2ff');
+ }
+ const task=moves[at];sound(root,'🔊 Hallgasd meg az utasítást!',()=>task[0]);
+ const details=put(root,'details');put(details,'summary','Mutasd a mondatot!');put(details,'p',task[0],'prompt');
+ const row=put(root,'div',undefined,'row'),fb=put(root,'div');fb.setAttribute('role','status');let first=true,locked=false;
+ for(const [label,k] of [['⬆️ Előre','up'],['↪️ Jobbra fordulok','right'],['↩️ Balra fordulok','left']]){
+ btn(row,label,()=>{
+ if(locked)return;
+ if(k!==task[1]){first=false;errors++;feedback(fb,false,'Figyelj az angol irányra!');return;}
+ locked=true;if(first)score++;
+ if(k==='right')heading=(heading+1)%4;else if(k==='left')heading=(heading+3)%4;else{x+=delta[heading][0];y+=delta[heading][1];}
+ at++;if(at===moves.length)adventureResult(b,data,score,moves.length,errors);else draw();
+ });
+ }
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ draw();
+}
+
 function alphabet(){
  clear();
  const h=title('ABC-rakéta');
