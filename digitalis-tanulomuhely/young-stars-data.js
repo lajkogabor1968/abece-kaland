@@ -83,6 +83,16 @@ window.YoungStarsData = [
           "circle": "szököl",
           "square": "szkveö",
           "triangle": "trájengöl"
+        },
+        "dialogue": {
+          "question": "Hello! What's your name?",
+          "questionHu": "Szia! Mi a neved?",
+          "answer": "I'm Mia.",
+          "answerHu": "Mia vagyok.",
+          "options": [
+            "I'm Mia.",
+            "I'm six."
+          ]
         }
       },
       {
@@ -162,6 +172,16 @@ window.YoungStarsData = [
           "school bag": "szkúl beg",
           "red": "red",
           "blue": "blú"
+        },
+        "dialogue": {
+          "question": "What colour is your pencil?",
+          "questionHu": "Milyen színű a ceruzád?",
+          "answer": "It's blue.",
+          "answerHu": "Kék.",
+          "options": [
+            "It's blue.",
+            "It's a pencil."
+          ]
         }
       },
       {
@@ -243,6 +263,16 @@ window.YoungStarsData = [
           "eight": "éjt",
           "nine": "nájn",
           "ten": "ten"
+        },
+        "dialogue": {
+          "question": "How many rockets?",
+          "questionHu": "Hány rakéta?",
+          "answer": "Six rockets.",
+          "answerHu": "Hat rakéta.",
+          "options": [
+            "Six rockets.",
+            "Blue rockets."
+          ]
         }
       },
       {
@@ -325,6 +355,16 @@ window.YoungStarsData = [
           "mum": "mam",
           "dad": "ded",
           "bed": "bed"
+        },
+        "dialogue": {
+          "question": "Where's your cat?",
+          "questionHu": "Hol van a cicád?",
+          "answer": "On the bed.",
+          "answerHu": "Az ágyon.",
+          "options": [
+            "On the bed.",
+            "It's black."
+          ]
         }
       },
       {
@@ -405,6 +445,16 @@ window.YoungStarsData = [
           "train": "tréjn",
           "teddy": "tedi",
           "kite": "kájt"
+        },
+        "dialogue": {
+          "question": "Have you got a teddy?",
+          "questionHu": "Van játékmackód?",
+          "answer": "Yes, I have.",
+          "answerHu": "Igen, van.",
+          "options": [
+            "Yes, I have.",
+            "Yes, I can."
+          ]
         }
       },
       {
@@ -484,6 +534,16 @@ window.YoungStarsData = [
           "milk": "milk",
           "water": "vótö",
           "bread": "bred"
+        },
+        "dialogue": {
+          "question": "Would you like an apple?",
+          "questionHu": "Szeretnél egy almát?",
+          "answer": "Yes, please.",
+          "answerHu": "Igen, kérek.",
+          "options": [
+            "Yes, please.",
+            "I'm six."
+          ]
         }
       },
       {
@@ -564,6 +624,16 @@ window.YoungStarsData = [
           "foot": "fut",
           "eye": "áj",
           "ear": "iö"
+        },
+        "dialogue": {
+          "question": "Can you clap?",
+          "questionHu": "Tudsz tapsolni?",
+          "answer": "Yes, I can.",
+          "answerHu": "Igen, tudok.",
+          "options": [
+            "Yes, I can.",
+            "Yes, I am."
+          ]
         }
       },
       {
@@ -644,6 +714,16 @@ window.YoungStarsData = [
           "bird": "böd",
           "duck": "dak",
           "sun": "szan"
+        },
+        "dialogue": {
+          "question": "What's that in the pond?",
+          "questionHu": "Mi van ott a tóban?",
+          "answer": "A duck.",
+          "answerHu": "Egy kacsa.",
+          "options": [
+            "A duck.",
+            "A tree."
+          ]
         }
       },
       {
@@ -717,6 +797,16 @@ window.YoungStarsData = [
           "name": "néjm",
           "candle": "kendöl",
           "cake": "kéjk"
+        },
+        "dialogue": {
+          "question": "How old are you?",
+          "questionHu": "Hány éves vagy?",
+          "answer": "I'm six.",
+          "answerHu": "Hatéves vagyok.",
+          "options": [
+            "I'm six.",
+            "I'm Pip."
+          ]
         }
       },
       {
@@ -791,6 +881,16 @@ window.YoungStarsData = [
           "moon": "mún",
           "morning": "móning",
           "night": "nájt"
+        },
+        "dialogue": {
+          "question": "It's bedtime. Good night!",
+          "questionHu": "Ideje lefeküdni. Jó éjszakát!",
+          "answer": "Good night!",
+          "answerHu": "Jó éjszakát!",
+          "options": [
+            "Good night!",
+            "Good morning!"
+          ]
         }
       },
       {
@@ -868,6 +968,16 @@ window.YoungStarsData = [
           "three": "thrí",
           "four": "fó",
           "five": "fájv"
+        },
+        "dialogue": {
+          "question": "How many fingers on one hand?",
+          "questionHu": "Hány ujj van egy kézen?",
+          "answer": "Five.",
+          "answerHu": "Öt.",
+          "options": [
+            "Five.",
+            "Three."
+          ]
         }
       },
       {
@@ -943,6 +1053,16 @@ window.YoungStarsData = [
           "sister": "szisztö",
           "brother": "bradhö",
           "baby": "béjbi"
+        },
+        "dialogue": {
+          "question": "Who's she?",
+          "questionHu": "Ki ő?",
+          "answer": "My mum.",
+          "answerHu": "Az anyukám.",
+          "options": [
+            "My mum.",
+            "My dad."
+          ]
         }
       }
     ]
@@ -1021,6 +1141,16 @@ window.YoungStarsData = [
           "red": "red",
           "green": "grín",
           "seven": "szevön"
+        },
+        "dialogue": {
+          "question": "What's your name?",
+          "questionHu": "Mi a neved?",
+          "answer": "My name is Max.",
+          "answerHu": "Maxnak hívnak.",
+          "options": [
+            "My name is Max.",
+            "I'm seven."
+          ]
         }
       },
       {
@@ -1093,6 +1223,16 @@ window.YoungStarsData = [
           "kitchen": "kicsin",
           "bedroom": "bedrúm",
           "sofa": "szóufö"
+        },
+        "dialogue": {
+          "question": "Where's Dad?",
+          "questionHu": "Hol van apa?",
+          "answer": "In the kitchen.",
+          "answerHu": "A konyhában.",
+          "options": [
+            "In the kitchen.",
+            "He's my dad."
+          ]
         }
       },
       {
@@ -1165,6 +1305,16 @@ window.YoungStarsData = [
           "robot": "róubot",
           "ball": "ból",
           "rabbit": "rebit"
+        },
+        "dialogue": {
+          "question": "What have you got?",
+          "questionHu": "Mid van?",
+          "answer": "I've got a robot.",
+          "answerHu": "Van egy robotom.",
+          "options": [
+            "I've got a robot.",
+            "I can jump."
+          ]
         }
       },
       {
@@ -1236,6 +1386,16 @@ window.YoungStarsData = [
           "goat": "góut",
           "swim": "szvim",
           "jump": "dzsamp"
+        },
+        "dialogue": {
+          "question": "Can a horse jump?",
+          "questionHu": "Tud ugrani a ló?",
+          "answer": "Yes, it can.",
+          "answerHu": "Igen, tud.",
+          "options": [
+            "Yes, it can.",
+            "Yes, it is."
+          ]
         }
       },
       {
@@ -1307,6 +1467,16 @@ window.YoungStarsData = [
           "three o'clock": "thrí öklok",
           "five o'clock": "fájv öklok",
           "hungry": "hangri"
+        },
+        "dialogue": {
+          "question": "What's the time?",
+          "questionHu": "Mennyi az idő?",
+          "answer": "It's three o'clock.",
+          "answerHu": "Három óra van.",
+          "options": [
+            "It's three o'clock.",
+            "I'm three."
+          ]
         }
       },
       {
@@ -1379,6 +1549,16 @@ window.YoungStarsData = [
           "banana": "bönánö",
           "music": "mjúzik",
           "maths": "methsz"
+        },
+        "dialogue": {
+          "question": "Do you like music?",
+          "questionHu": "Szereted a zenét?",
+          "answer": "Yes, I do.",
+          "answerHu": "Igen, szeretem.",
+          "options": [
+            "Yes, I do.",
+            "Yes, I am."
+          ]
         }
       },
       {
@@ -1453,6 +1633,16 @@ window.YoungStarsData = [
           "chair": "cseö",
           "notebook": "nóutbuk",
           "pencil": "penszöl"
+        },
+        "dialogue": {
+          "question": "How many pencils are on the desk?",
+          "questionHu": "Hány ceruza van a padon?",
+          "answer": "There are two.",
+          "answerHu": "Kettő van.",
+          "options": [
+            "There are two.",
+            "It's a pencil."
+          ]
         }
       },
       {
@@ -1525,6 +1715,16 @@ window.YoungStarsData = [
           "cap": "kep",
           "scarf": "szkáf",
           "rain": "réjn"
+        },
+        "dialogue": {
+          "question": "What are you wearing?",
+          "questionHu": "Mi van rajtad?",
+          "answer": "I'm wearing a coat.",
+          "answerHu": "Kabátot viselek.",
+          "options": [
+            "I'm wearing a coat.",
+            "I'm seven."
+          ]
         }
       },
       {
@@ -1599,6 +1799,16 @@ window.YoungStarsData = [
           "juice": "dzsúsz",
           "bowl": "bóul",
           "spoon": "szpún"
+        },
+        "dialogue": {
+          "question": "What would you like to drink?",
+          "questionHu": "Mit szeretnél inni?",
+          "answer": "Some juice, please.",
+          "answerHu": "Gyümölcslevet kérek.",
+          "options": [
+            "Some juice, please.",
+            "An egg, please."
+          ]
         }
       },
       {
@@ -1673,6 +1883,16 @@ window.YoungStarsData = [
           "toothbrush": "túthbras",
           "water": "vótö",
           "wash": "vos"
+        },
+        "dialogue": {
+          "question": "What do you use to brush your teeth?",
+          "questionHu": "Mivel mosol fogat?",
+          "answer": "A toothbrush.",
+          "answerHu": "Fogkefével.",
+          "options": [
+            "A toothbrush.",
+            "A spoon."
+          ]
         }
       },
       {
@@ -1749,6 +1969,16 @@ window.YoungStarsData = [
           "pear": "peö",
           "carrot": "keröt",
           "bag": "beg"
+        },
+        "dialogue": {
+          "question": "Can I help you?",
+          "questionHu": "Segíthetek?",
+          "answer": "A pear, please.",
+          "answerHu": "Egy körtét kérek.",
+          "options": [
+            "A pear, please.",
+            "I'm seven."
+          ]
         }
       },
       {
@@ -1825,6 +2055,16 @@ window.YoungStarsData = [
           "elephant": "elifönt",
           "monkey": "manki",
           "zebra": "zebrö"
+        },
+        "dialogue": {
+          "question": "Which animal has a long neck?",
+          "questionHu": "Melyik állatnak hosszú a nyaka?",
+          "answer": "A giraffe.",
+          "answerHu": "A zsiráfnak.",
+          "options": [
+            "A giraffe.",
+            "A zebra."
+          ]
         }
       },
       {
@@ -1900,6 +2140,16 @@ window.YoungStarsData = [
           "chair": "cseö",
           "under": "andö",
           "behind": "bihájnd"
+        },
+        "dialogue": {
+          "question": "Is the key on the table?",
+          "questionHu": "Az asztalon van a kulcs?",
+          "answer": "No, it's under the chair.",
+          "answerHu": "Nem, a szék alatt van.",
+          "options": [
+            "No, it's under the chair.",
+            "No, I can't."
+          ]
         }
       },
       {
@@ -1974,6 +2224,16 @@ window.YoungStarsData = [
           "grapes": "gréjpsz",
           "basket": "bászkit",
           "lemon": "lemön"
+        },
+        "dialogue": {
+          "question": "How many oranges would you like?",
+          "questionHu": "Hány narancsot szeretnél?",
+          "answer": "Two, please.",
+          "answerHu": "Kettőt kérek.",
+          "options": [
+            "Two, please.",
+            "Some milk, please."
+          ]
         }
       }
     ]
@@ -2052,6 +2312,16 @@ window.YoungStarsData = [
           "book": "buk",
           "schoolbag": "szkúlbeg",
           "tablet": "teblöt"
+        },
+        "dialogue": {
+          "question": "Please open your book.",
+          "questionHu": "Kérlek, nyisd ki a könyvedet!",
+          "answer": "All right.",
+          "answerHu": "Rendben.",
+          "options": [
+            "All right.",
+            "It's raining."
+          ]
         }
       },
       {
@@ -2126,6 +2396,16 @@ window.YoungStarsData = [
           "bedroom": "bedrúm",
           "lamp": "lemp",
           "sofa": "szóufö"
+        },
+        "dialogue": {
+          "question": "Where is the lamp?",
+          "questionHu": "Hol van a lámpa?",
+          "answer": "It's under the sofa.",
+          "answerHu": "A kanapé alatt van.",
+          "options": [
+            "It's under the sofa.",
+            "It's my sister."
+          ]
         }
       },
       {
@@ -2199,6 +2479,16 @@ window.YoungStarsData = [
           "draw": "dró",
           "swim": "szvim",
           "happy": "hepi"
+        },
+        "dialogue": {
+          "question": "What can you do?",
+          "questionHu": "Mit tudsz csinálni?",
+          "answer": "I can draw a plane.",
+          "answerHu": "Tudok repülőt rajzolni.",
+          "options": [
+            "I can draw a plane.",
+            "I'm eight."
+          ]
         }
       },
       {
@@ -2272,6 +2562,16 @@ window.YoungStarsData = [
           "feet": "fít",
           "teeth": "títh",
           "tail": "téjl"
+        },
+        "dialogue": {
+          "question": "How many feet has the robot got?",
+          "questionHu": "Hány lábfeje van a robotnak?",
+          "answer": "It's got four feet.",
+          "answerHu": "Négy lábfeje van.",
+          "options": [
+            "It's got four feet.",
+            "It can run."
+          ]
         }
       },
       {
@@ -2345,6 +2645,16 @@ window.YoungStarsData = [
           "beans": "bínz",
           "milk": "milk",
           "juice": "dzsúsz"
+        },
+        "dialogue": {
+          "question": "Does Leo like rice?",
+          "questionHu": "Szereti Leo a rizst?",
+          "answer": "Yes, he does.",
+          "answerHu": "Igen, szereti.",
+          "options": [
+            "Yes, he does.",
+            "Yes, he is."
+          ]
         }
       },
       {
@@ -2420,6 +2730,16 @@ window.YoungStarsData = [
           "bus": "basz",
           "station": "sztéjsön",
           "shop": "sop"
+        },
+        "dialogue": {
+          "question": "Is there a bus near the station?",
+          "questionHu": "Van busz az állomás közelében?",
+          "answer": "Yes, there is.",
+          "answerHu": "Igen, van.",
+          "options": [
+            "Yes, there is.",
+            "Yes, there are."
+          ]
         }
       },
       {
@@ -2493,6 +2813,16 @@ window.YoungStarsData = [
           "sunny": "szani",
           "breakfast": "brekföszt",
           "clock": "klok"
+        },
+        "dialogue": {
+          "question": "When do you have breakfast?",
+          "questionHu": "Mikor reggelizel?",
+          "answer": "At eight.",
+          "answerHu": "Nyolckor.",
+          "options": [
+            "At eight.",
+            "On eight."
+          ]
         }
       },
       {
@@ -2566,6 +2896,16 @@ window.YoungStarsData = [
           "scarf": "szkáf",
           "boots": "bútsz",
           "reading": "ríding"
+        },
+        "dialogue": {
+          "question": "What is Tom wearing?",
+          "questionHu": "Mit visel Tom?",
+          "answer": "Red boots.",
+          "answerHu": "Piros csizmát.",
+          "options": [
+            "Red boots.",
+            "He is running."
+          ]
         }
       },
       {
@@ -2641,6 +2981,16 @@ window.YoungStarsData = [
           "water": "vótö",
           "dig": "dig",
           "garden": "gádön"
+        },
+        "dialogue": {
+          "question": "What does Mia do in the garden?",
+          "questionHu": "Mit csinál Mia a kertben?",
+          "answer": "She waters the flowers.",
+          "answerHu": "Megöntözi a virágokat.",
+          "options": [
+            "She waters the flowers.",
+            "She is eight."
+          ]
         }
       },
       {
@@ -2715,6 +3065,16 @@ window.YoungStarsData = [
           "flower": "fláuö",
           "forest": "foriszt",
           "bin": "bin"
+        },
+        "dialogue": {
+          "question": "What do bees need?",
+          "questionHu": "Mire van szükségük a méheknek?",
+          "answer": "They need flowers.",
+          "answerHu": "Virágokra van szükségük.",
+          "options": [
+            "They need flowers.",
+            "They need shoes."
+          ]
         }
       },
       {
@@ -2789,6 +3149,16 @@ window.YoungStarsData = [
           "jump": "dzsamp",
           "dance": "dánsz",
           "ball": "ból"
+        },
+        "dialogue": {
+          "question": "Can Pip swim?",
+          "questionHu": "Tud Pip úszni?",
+          "answer": "No, but he can dance.",
+          "answerHu": "Nem, de tud táncolni.",
+          "options": [
+            "No, but he can dance.",
+            "No, he doesn't."
+          ]
         }
       },
       {
@@ -2865,6 +3235,16 @@ window.YoungStarsData = [
           "right": "rájt",
           "straight": "sztréjt",
           "corner": "kónö"
+        },
+        "dialogue": {
+          "question": "Excuse me, how do I get to the library?",
+          "questionHu": "Elnézést, hogyan jutok el a könyvtárba?",
+          "answer": "Go straight and turn left.",
+          "answerHu": "Menj egyenesen, majd fordulj balra.",
+          "options": [
+            "Go straight and turn left.",
+            "It's nine o'clock."
+          ]
         }
       },
       {
@@ -2941,6 +3321,16 @@ window.YoungStarsData = [
           "Wednesday": "venzdéj",
           "Thursday": "thözdéj",
           "Friday": "frájdéj"
+        },
+        "dialogue": {
+          "question": "When do you play football?",
+          "questionHu": "Mikor focizol?",
+          "answer": "On Monday.",
+          "answerHu": "Hétfőn.",
+          "options": [
+            "On Monday.",
+            "At Monday."
+          ]
         }
       },
       {
@@ -3017,6 +3407,16 @@ window.YoungStarsData = [
           "art": "át",
           "English": "inglis",
           "bell": "bel"
+        },
+        "dialogue": {
+          "question": "What lesson have we got at ten?",
+          "questionHu": "Milyen óránk van tízkor?",
+          "answer": "We've got music.",
+          "answerHu": "Énekóránk van.",
+          "options": [
+            "We've got music.",
+            "We've got a pencil."
+          ]
         }
       }
     ]
@@ -3099,6 +3499,16 @@ window.YoungStarsData = [
           "happy": "hepi",
           "nervous": "növösz",
           "skate": "szkéjt"
+        },
+        "dialogue": {
+          "question": "Can Mia skate?",
+          "questionHu": "Tud Mia korcsolyázni?",
+          "answer": "Yes, she can.",
+          "answerHu": "Igen, tud.",
+          "options": [
+            "Yes, she can.",
+            "Yes, she does."
+          ]
         }
       },
       {
@@ -3174,6 +3584,16 @@ window.YoungStarsData = [
           "scarf": "szkáf",
           "gloves": "glavz",
           "jacket": "dzsekit"
+        },
+        "dialogue": {
+          "question": "Whose scarf is this?",
+          "questionHu": "Kié ez a sál?",
+          "answer": "It's my cousin's.",
+          "answerHu": "Az unokatestvéremé.",
+          "options": [
+            "It's my cousin's.",
+            "It's on Monday."
+          ]
         }
       },
       {
@@ -3248,6 +3668,16 @@ window.YoungStarsData = [
           "running": "raning",
           "swimming": "szviming",
           "half past three": "háf pászt thrí"
+        },
+        "dialogue": {
+          "question": "What's Leo doing?",
+          "questionHu": "Mit csinál éppen Leo?",
+          "answer": "He's running to the pool.",
+          "answerHu": "Az uszodához fut.",
+          "options": [
+            "He's running to the pool.",
+            "He ran yesterday."
+          ]
         }
       },
       {
@@ -3323,6 +3753,16 @@ window.YoungStarsData = [
           "park": "pák",
           "behind": "bihájnd",
           "between": "bitvín"
+        },
+        "dialogue": {
+          "question": "Where's the cinema?",
+          "questionHu": "Hol van a mozi?",
+          "answer": "It's next to the park.",
+          "answerHu": "A park mellett van.",
+          "options": [
+            "It's next to the park.",
+            "It's half past three."
+          ]
         }
       },
       {
@@ -3397,6 +3837,16 @@ window.YoungStarsData = [
           "never": "nevö",
           "February": "februöri",
           "birthday": "böthdéj"
+        },
+        "dialogue": {
+          "question": "How often do you draw?",
+          "questionHu": "Milyen gyakran rajzolsz?",
+          "answer": "I sometimes draw.",
+          "answerHu": "Néha rajzolok.",
+          "options": [
+            "I sometimes draw.",
+            "I drew yesterday."
+          ]
         }
       },
       {
@@ -3471,6 +3921,16 @@ window.YoungStarsData = [
           "cheese": "csíz",
           "lemonade": "lemönéjd",
           "cup": "kap"
+        },
+        "dialogue": {
+          "question": "Can I have some grapes, please?",
+          "questionHu": "Kaphatok egy kis szőlőt?",
+          "answer": "Of course. Here you are.",
+          "answerHu": "Persze. Tessék.",
+          "options": [
+            "Of course. Here you are.",
+            "I'm nine."
+          ]
         }
       },
       {
@@ -3546,6 +4006,16 @@ window.YoungStarsData = [
           "castle": "kászöl",
           "went": "vent",
           "saw": "szó"
+        },
+        "dialogue": {
+          "question": "How did you get to the castle?",
+          "questionHu": "Hogyan jutottatok el a várhoz?",
+          "answer": "We went by train.",
+          "answerHu": "Vonattal mentünk.",
+          "options": [
+            "We went by train.",
+            "We go tomorrow."
+          ]
         }
       },
       {
@@ -3623,6 +4093,16 @@ window.YoungStarsData = [
           "mountain": "máuntin",
           "longer": "longö",
           "fastest": "fásztiszt"
+        },
+        "dialogue": {
+          "question": "Which is faster, a bike or a train?",
+          "questionHu": "Melyik gyorsabb, a bicikli vagy a vonat?",
+          "answer": "A train is faster.",
+          "answerHu": "A vonat gyorsabb.",
+          "options": [
+            "A train is faster.",
+            "A bike is taller."
+          ]
         }
       },
       {
@@ -3698,6 +4178,16 @@ window.YoungStarsData = [
           "helmet": "helmit",
           "stop": "sztop",
           "road": "róud"
+        },
+        "dialogue": {
+          "question": "The traffic light is red. What should we do?",
+          "questionHu": "Piros a lámpa. Mit tegyünk?",
+          "answer": "We should stop.",
+          "answerHu": "Meg kell állnunk.",
+          "options": [
+            "We should stop.",
+            "We should run across."
+          ]
         }
       },
       {
@@ -3774,6 +4264,16 @@ window.YoungStarsData = [
           "map": "mep",
           "backpack": "bekpek",
           "lake": "léjk"
+        },
+        "dialogue": {
+          "question": "What are you going to do tomorrow?",
+          "questionHu": "Mit fogsz csinálni holnap?",
+          "answer": "I'm going to camp.",
+          "answerHu": "Táborozni fogok.",
+          "options": [
+            "I'm going to camp.",
+            "I went camping yesterday."
+          ]
         }
       },
       {
@@ -3851,6 +4351,16 @@ window.YoungStarsData = [
           "rest": "reszt",
           "water": "vótö",
           "better": "betö"
+        },
+        "dialogue": {
+          "question": "How do you feel today?",
+          "questionHu": "Hogy érzed magad ma?",
+          "answer": "I feel better, thanks.",
+          "answerHu": "Jobban, köszönöm.",
+          "options": [
+            "I feel better, thanks.",
+            "I am going to the cinema."
+          ]
         }
       },
       {
@@ -3927,6 +4437,16 @@ window.YoungStarsData = [
           "ticket": "tikit",
           "laughed": "láft",
           "clapped": "klept"
+        },
+        "dialogue": {
+          "question": "What did you see yesterday?",
+          "questionHu": "Mit láttál tegnap?",
+          "answer": "I saw a puppet show.",
+          "answerHu": "Bábelőadást láttam.",
+          "options": [
+            "I saw a puppet show.",
+            "I see it tomorrow."
+          ]
         }
       },
       {
@@ -4004,6 +4524,16 @@ window.YoungStarsData = [
           "medal": "medöl",
           "help": "help",
           "finished": "finist"
+        },
+        "dialogue": {
+          "question": "Did Mia finish the race?",
+          "questionHu": "Befejezte Mia a versenyt?",
+          "answer": "Yes, she did.",
+          "answerHu": "Igen, befejezte.",
+          "options": [
+            "Yes, she did.",
+            "Yes, she does."
+          ]
         }
       },
       {
@@ -4083,6 +4613,16 @@ window.YoungStarsData = [
           "seat": "szít",
           "first": "föszt",
           "second": "szekönd"
+        },
+        "dialogue": {
+          "question": "Where did you sit?",
+          "questionHu": "Hol ültetek?",
+          "answer": "In the second row.",
+          "answerHu": "A második sorban.",
+          "options": [
+            "In the second row.",
+            "At two o'clock."
+          ]
         }
       },
       {
@@ -4160,6 +4700,16 @@ window.YoungStarsData = [
           "bridge": "bridzs",
           "umbrella": "ambrelö",
           "walking": "vóking"
+        },
+        "dialogue": {
+          "question": "What were you doing when it started to rain?",
+          "questionHu": "Mit csináltatok, amikor eleredt az eső?",
+          "answer": "We were walking.",
+          "answerHu": "Éppen sétáltunk.",
+          "options": [
+            "We were walking.",
+            "We will walk tomorrow."
+          ]
         }
       },
       {
@@ -4235,6 +4785,16 @@ window.YoungStarsData = [
           "beach": "bícs",
           "shell": "sel",
           "sent": "szent"
+        },
+        "dialogue": {
+          "question": "What did you send to Pip?",
+          "questionHu": "Mit küldtél Pipnek?",
+          "answer": "I sent a postcard.",
+          "answerHu": "Képeslapot küldtem.",
+          "options": [
+            "I sent a postcard.",
+            "I am sending it tomorrow."
+          ]
         }
       }
     ]
