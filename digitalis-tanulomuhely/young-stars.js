@@ -52,25 +52,31 @@ function playHungarian(text,status,token,slow){
  audio.onerror=unavailable;
  try{tell('Indítom a hangot…');audio.play().catch(unavailable);return true;}catch{unavailable();return false;}
 }
-function voice(text,status,{lang='en-GB',slow=false}={}){
+function voice(text,status,{lang='en-GB',slow=false,onUnavailable}={}){
  stopVoice();const token=speechToken;
  if(lang==='hu-HU')return playHungarian(text,status,token,slow);
+ const fail=()=>{
+  if(token!==speechToken||!status.isConnected)return;
+  status.textContent=onUnavailable?'Az angol hang most nem érhető el. Az írott segítség megnyílt.':'Az angol hang most nem érhető el. A játék szöveggel folytatható.';
+  onUnavailable?.();
+ };
  const synth=window.speechSynthesis;
- if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Most nincs hang. A szöveg és a játék elérhető.';return false;}
+ if(!synth||!window.SpeechSynthesisUtterance){fail();return false;}
  const list=synth.getVoices(), code=lang.slice(0,2).toLowerCase();
  const same=v=>v.lang.toLowerCase().split(/[-_]/)[0]===code;
  const v=list.find(x=>x.lang.toLowerCase().replace('_','-')===lang.toLowerCase())||list.find(same);
- if(list.length&&!v){status.textContent=code==='en'?'Nincs angol hang a készüléken. Nyisd meg az írott változatot!':'Nincs magyar hang a készüléken. Az utasítás itt olvasható.';return false;}
+ if(list.length&&!v){fail();return false;}
  const u=new SpeechSynthesisUtterance(text);u.lang=lang;if(v)u.voice=v;u.rate=slow?.75:book?.volume===1?.85:.95;
  const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
- u.onstart=()=>tell('Szól a hang…');u.onend=()=>tell('Elhangzott.');u.onerror=()=>tell('Nem indult el a hang. Használd az írott segítséget!');
- try{tell('Indítom a hangot…');synth.speak(u);return true;}catch{tell('Nem indult el a hang. Használd az írott segítséget!');return false;}
+ u.onstart=()=>tell('Szól a hang…');u.onend=()=>tell('Elhangzott.');u.onerror=fail;
+ try{tell('Indítom a hangot…');synth.speak(u);return true;}catch{fail();return false;}
 }
-function sound(parent,label,get,language='en-GB'){
+function sound(parent,label,get,language='en-GB',onUnavailable){
  const row=put(parent,'div',undefined,'row');
  const status=put(parent,'p','','muted status');status.setAttribute('role','status');
- btn(row,label,()=>voice(get(),status,{lang:language}));
- if(language==='en-GB')btn(row,'Lassabban',()=>voice(get(),status,{slow:true}));
+ btn(row,label,()=>voice(get(),status,{lang:language,onUnavailable}));
+ const slow=btn(row,'Lassabban',()=>voice(get(),status,{lang:language,slow:true,onUnavailable}));
+ if(language==='hu-HU')slow.setAttribute('aria-label','Magyar felolvasás lassabban');
  btn(row,'■ Leállítom',()=>{stopVoice();status.textContent='A hang leállt.';});
  return status;
 }
@@ -511,8 +517,10 @@ function listenPictures(){
   shell('Találd meg a képet!');
   const target=jobs[at], n=book.volume===1?3:4;
   put(root,'p',(at+1)+' / '+jobs.length,'marker');
-  const ready=sound(root,'🔊 Hallgasd meg a szót!',()=>target[0]);
-  const show=put(root,'details');put(show,'summary','Mutasd a szót írásban!');const read=put(show,'p',target[0],'prompt');read.lang='en-GB';
+  let show;
+  const showWritten=()=>{show.open=true;};
+  const ready=sound(root,'🔊 Hallgasd meg a szót!',()=>target[0],'en-GB',showWritten);
+  show=put(root,'details');put(show,'summary','Mutasd a szót írásban!');const read=put(show,'p',target[0],'prompt');read.lang='en-GB';
   kidAudio('Hallgasd meg az angol szót! Koppints arra a képre, amelyik hozzá illik!');
   const opts=shuffle([target,...shuffle(unit.words.filter(x=>x!==target)).slice(0,n-1)]);
   const grid=put(root,'div',undefined,'picture-grid'), fb=put(root,'div');fb.setAttribute('role','status');
@@ -520,7 +528,7 @@ function listenPictures(){
   for(const [en,hu,icon] of opts){
    const b=btn(grid,'',()=>{
     if(locked)return;
-    if(en!==target[0]){tricky[vocabKey(book,unitIndex,target)]=true;store();const wrong=feedback(fb,false,hu+' nem az. Hallgasd meg még egyszer!');btn(wrong,'🔊 Újrahallgatom',()=>voice(target[0],ready));return;}
+    if(en!==target[0]){tricky[vocabKey(book,unitIndex,target)]=true;store();const wrong=feedback(fb,false,hu+' nem az. Hallgasd meg még egyszer!');btn(wrong,'🔊 Újrahallgatom',()=>voice(target[0],ready,{onUnavailable:showWritten}));return;}
     locked=true;buttons.forEach(x=>x.disabled=true);
     const good=feedback(fb,true,target[0]+' = '+target[1]);
     const go=btn(good,at+1===jobs.length?'Jöhet a mese →':'Következő kép →',()=>{at++;if(at===jobs.length)story();else draw();},'primary');go.focus();
@@ -534,11 +542,13 @@ function listenPictures(){
 }
 function story(){
  step=2;shell('Hallgasd meg a mesét!');
- const status=sound(root,'🔊 Mesét hallgatok',()=>unit.story.join(' '));
+ let writtenStory;
+ const showWritten=book.volume===1?()=>{writtenStory.open=true;}:undefined;
+ const status=sound(root,'🔊 Mesét hallgatok',()=>unit.story.join(' '),'en-GB',showWritten);
  if(book.volume>1){
   const box=put(root,'div',undefined,'story');for(const line of unit.story)put(box,'p',line).lang='en-GB';
  }else{
-  const d=put(root,'details');put(d,'summary','A mese leírva');for(const line of unit.story)put(d,'p',line).lang='en-GB';
+  writtenStory=put(root,'details');put(writtenStory,'summary','A mese leírva');for(const line of unit.story)put(writtenStory,'p',line).lang='en-GB';
  }
  if(Array.isArray(unit.storyHu)){
   const d=put(root,'details'), translation=unit.storyHu.join(' ');
@@ -555,7 +565,7 @@ function story(){
   if(locked)return;
   if(ans!==q.answers[0]){
    const b=feedback(fb,false,'Hallgasd meg a mesét újra, és figyelj a kérdésre!');
-   btn(b,'🔊 Újra meghallgatom',()=>voice(unit.story.join(' '),status));return;
+   btn(b,'🔊 Újra meghallgatom',()=>voice(unit.story.join(' '),status,{onUnavailable:showWritten}));return;
   }
   locked=true;buttons.forEach(x=>x.disabled=true);
   const b=feedback(fb,true,q.why);if(photoAnswers&&hungarianClip(q.why))sound(b,'🔊 Miért ez a jó válasz?',()=>q.why,'hu-HU');const go=btn(b,'Tanuljunk mondatokat →',grammarLesson,'primary');go.focus();
@@ -760,9 +770,11 @@ function practiceMission(){
   const {w,reverse}=jobs[at];
   const prompt=book.volume===1?'Melyik képet hallod?':reverse?'Melyik az angol szó?':'Mit jelent az angol szó?';
   put(root,'h3',prompt);
-  if(!reverse||hungarianClip(w[1]))sound(root,'🔊 Hallgasd meg!',()=>reverse?w[1]:w[0],reverse?'hu-HU':'en-GB');
+  let writtenWord;
+  const showWritten=book.volume===1?()=>{writtenWord.open=true;}:undefined;
+  if(!reverse||hungarianClip(w[1]))sound(root,'🔊 Hallgasd meg!',()=>reverse?w[1]:w[0],reverse?'hu-HU':'en-GB',showWritten);
   if(book.volume>1)put(root,'p',reverse?w[1]:w[0],'prompt');
-  else {const d=put(root,'details');put(d,'summary','Mutasd a szót!');put(d,'p',w[0]);}
+  else {writtenWord=put(root,'details');put(writtenWord,'summary','Mutasd a szót!');put(writtenWord,'p',w[0]);}
   const pool=unit.words.filter(x=>x[0]!==w[0]&&(reverse||x[2]!==w[2]||book.volume>1)&& (reverse?x[0]!==w[0]:x[1]!==w[1]));
   const choices=shuffle([w,...shuffle(pool).slice(0,book.volume===1?2:3)]);
   const grid=put(root,'div',undefined,'picture-grid'), fb=put(root,'div');fb.setAttribute('role','status');
