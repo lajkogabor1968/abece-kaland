@@ -99,6 +99,7 @@ function world(b){
  const h=title('Young Stars '+b.volume+' · Kalandtérkép');
  const n=b.units.filter((_,i)=>done[b.volume+':'+i]===true).length;
  put(root,'p','⭐ '+n+' / '+b.units.length+' csillag','chip');
+ const actions=put(root,'div',undefined,'row');btn(actions,'⭐ Fejlődésem',()=>learningProgress(b));btn(actions,'🔄 Vegyes ismétlés',()=>mixedReview(b));
  const r=put(root,'div',undefined,'grid');
  b.units.forEach((x,i)=>tile(r,(i+1)+'. '+x.titleHu,x.title,done[b.volume+':'+i]===true?'⭐':arts[b.volume-1],()=>launch(b,i),b.volume));
  tile(r,'Szójátékok','Képek, hangok, színküldetés és összekötő','🎮',()=>wordTopics(b),b.volume);
@@ -322,6 +323,55 @@ function themedAdventure(b,data,longMode){
  const marks=record('themedAdventures');marks[data.id]=Math.max(marks[data.id]||0,Math.round(100*score/tasks.length));saved={...saved,themedAdventures:marks};store();
  btn(root,'Újrajátszom',()=>themedAdventure(b,data),'primary');btn(root,'← A térképhez',()=>world(b));focus(h);
  }
+ draw();
+}
+
+function learningProgress(b){
+ clear();book=b;unit=null;const h=title('⭐ Young Stars '+b.volume+' · Fejlődésem');
+ const results=record('lessonResults');const total=b.units.length;
+ const completed=b.units.filter((_,i)=>done[b.volume+':'+i]===true).length;
+ put(root,'p','Elvégzett leckék: '+completed+' / '+total,'prompt');
+ const meter=put(root,'progress');meter.max=total;meter.value=completed;meter.setAttribute('aria-label','Elvégzett leckék');meter.style.cssText='width:100%;height:22px';
+ const known=b.units.map((_,i)=>results[b.volume+':'+i]).filter(x=>x&&Number.isFinite(x.last));
+ if(known.length)put(root,'p','Legutóbbi Csillagpróbák átlaga: '+Math.round(known.reduce((n,x)=>n+x.last,0)/known.length)+'% ('+known.length+' mért lecke).');
+ put(root,'p','A készülék böngészőjében tárolt eredmények. Közösen használt tableten több gyermek eredménye keveredhet.','muted');
+ const review=reviewList(b);if(review.length)btn(root,'🔄 Nehezebb szavak gyakorlása ('+review.length+')',()=>reviewWords(b),'primary');
+ const next=b.units.findIndex((_,i)=>!done[b.volume+':'+i]);
+ if(next>=0)btn(root,'▶ Ajánlott következő lecke: '+b.units[next].titleHu,()=>launch(b,next),'primary');
+ const grid=put(root,'div',undefined,'choices');
+ b.units.forEach((u,i)=>{
+ const k=b.volume+':'+i,x=results[k];const row=put(grid,'div',undefined,'story');
+ put(row,'strong',(i+1)+'. '+u.titleHu);
+ put(row,'p',x&&Number.isFinite(x.last)?'Legutóbbi: '+x.last+'% · Legjobb: '+x.best+'% · Befejezett próbák: '+x.attempts:done[k]?'Elvégezve · korábbi részletes eredmény nincs':'Még nincs befejezve');
+ btn(row,x&&x.last<80?'🔄 Gyakorlom újra':'Megnyitom',()=>launch(b,i));
+ });
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+}
+function mixedReview(b){
+ book=b;unit=null;
+ const pool=b.units.flatMap((u,i)=>done[b.volume+':'+i]===true?u.words.map(w=>({w,i,u})):[]);
+ const unique=new Map();for(const item of shuffle(pool)){if(!unique.has(item.w[0]))unique.set(item.w[0],item);}
+ const all=[...unique.values()];
+ if(all.length<3){clear();const h=title('Vegyes ismétlés');put(root,'p','Először teljesíts legalább egy leckét!');btn(root,'← A térképhez',()=>world(b),'primary');focus(h);return;}
+ const priority=all.filter(x=>tricky[vocabKey(b,x.i,x.w)]===true),rest=all.filter(x=>!priority.includes(x));
+ const jobs=[...shuffle(priority),...shuffle(rest)].slice(0,10);
+ let at=0,score=0,errors=0;
+ function draw(){
+ clear();const h=title('🔄 Vegyes ismétlés · '+(at+1)+' / '+jobs.length);
+ const target=jobs[at];const w=target.w;
+ sound(root,'🔊 Hallgasd meg a szót!',()=>w[0]);const hint=put(root,'details');put(hint,'summary','Mutasd a szót!');put(hint,'p',w[0]).lang='en-GB';
+ const candidates=all.filter(x=>x!==target&&x.w[1]!==w[1]&&(b.volume>1||x.w[2]!==w[2]));
+ const opts=shuffle([target,...shuffle(candidates).slice(0,2)]);
+ const grid=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
+ let first=true,locked=false;const buttons=[];
+ for(const x of opts){const z=btn(grid,'',()=>{
+ if(locked)return;if(x!==target){first=false;errors++;tricky[vocabKey(b,target.i,w)]=true;store();feedback(fb,false,'Hallgasd meg újra!');return;}
+ locked=true;if(first){score++;delete tricky[vocabKey(b,target.i,w)];store();}buttons.forEach(y=>y.disabled=true);
+ const good=feedback(fb,true,w[0]+' – '+w[1]);btn(good,at+1===jobs.length?'Eredményem':'Következő →',()=>{at++;if(at===jobs.length)finish();else draw();},'primary').focus();
+ },'picture');put(z,'span',x.w[2],'icon');if(b.volume>1)put(z,'small',x.w[1]);z.setAttribute('aria-label',x.w[1]);buttons.push(z);}
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ function finish(){clear();const h=title('⭐ Ismétlés kész!');put(root,'p','Elsőre helyes: '+score+' / '+jobs.length,'prompt');put(root,'p',Math.round(100*score/jobs.length)+'% · Téves próbálkozások: '+errors);btn(root,'Új ismétlés',()=>mixedReview(b),'primary');btn(root,'Fejlődésem',()=>learningProgress(b));btn(root,'← A térképhez',()=>world(b));focus(h);}
  draw();
 }
 
@@ -601,6 +651,7 @@ function practiceMission(){
   nav();
  }
  function finish(){
+  const results=record('lessonResults'),k=key(),old=results[k]||{},pct=Math.round(100*first/jobs.length);results[k]={last:pct,best:Math.max(Number(old.best)||0,pct),attempts:(Number(old.attempts)||0)+1,first,total:jobs.length,mistakes};saved={...saved,lessonResults:results};store();
   shell('A csillagpróba kész!');
   put(root,'p','Elsőre helyes: '+first+' / '+jobs.length,'prompt');
   put(root,'p','Eredmény: '+Math.round(100*first/jobs.length)+'% · Téves próbálkozások: '+mistakes);
