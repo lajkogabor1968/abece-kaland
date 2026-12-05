@@ -1,4 +1,4 @@
-// Hungarian Young Stars 1 clips, matched to the published female ElevenLabs catalog.
+// Hungarian Young Stars clips matched to the published female ElevenLabs catalog.
 window.YoungStarsHungarianAudio = {
   "Nyomd meg a képeket, és hallgasd meg a szavakat! Utána kezdődhet a képjáték.": "audio/elevenlabs/df94cfcc749f8564ad9c12fe32d9d7fe.mp3",
   "Hallgasd meg az angol szót! Koppints arra a képre, amelyik hozzá illik!": "audio/elevenlabs/26bf1efeb302807587fb8391acbde300.mp3",
@@ -82,5 +82,33 @@ window.YoungStarsHungarianAudio = {
   "A(z) virág kiszínezése. Szín: kék.": "audio/elevenlabs/121700e617a7d71029fed1a9511799e3.mp3",
   "A(z) virág kiszínezése. Szín: zöld.": "audio/elevenlabs/2420b8421e1e4d50d487b3a39b3acba3.mp3",
   "A(z) virág kiszínezése. Szín: sárga.": "audio/elevenlabs/603bf2950a57584880c4f5f35aa72939.mp3",
-  "A(z) virág kiszínezése. Szín: lila.": "audio/elevenlabs/2ce164ed2995f0f094994fc072e3a413.mp3"
+  "A(z) virág kiszínezése. Szín: lila.": "audio/elevenlabs/2ce164ed2995f0f094994fc072e3a413.mp3",
+  "Szia, Pip vagyok. Ma hatéves vagyok!": "audio/elevenlabs/6b48f7265d9a3d7f37ca56f8f584bb00.mp3",
+  "Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! Hány éves Pip?": "audio/elevenlabs/b3a3e266fe4977d2740e32c95c1184d3.mp3",
+  "Jó reggelt, Pip! Jó éjszakát, Hold!": "audio/elevenlabs/7dbca17a856f7782226213f5d615f7eb.mp3",
+  "Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! Mit mond Pip a Holdnak?": "audio/elevenlabs/a581165603811be4d719a18bb129364f.mp3",
+  "Egy csillag nekem. Két csillag neked. Három csillag az égen.": "audio/elevenlabs/219cb0a6697bd92e4790553efdd5c9a6.mp3",
+  "Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! Hány csillag van az égen?": "audio/elevenlabs/0bfed8f9ca8018e671bc930730c4ef2d.mp3",
+  "Ő az anyukám. Ő a kisöcsém.": "audio/elevenlabs/aa07744c7b5764ee9ffd48fb4bb5aa0d.mp3",
+  "Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! Kit mutat be másodikként?": "audio/elevenlabs/2a276555e458cc5a72ebb1fa6b61c2dd.mp3",
+  "Maxnak van egy tojása. Pip gyümölcslevet szeretne.": "audio/elevenlabs/55d09ee82c4922a7147fc4c221b6cbb8.mp3",
+  "Moss kezet, Pip! Most használd a törölközőt.": "audio/elevenlabs/42462cbba0a71f6dcdcec29c28dcbc7f.mp3",
+  "Kaphatok egy körtét? Igen. Két érmét kérek.": "audio/elevenlabs/22f461b8fcb1cb64a2a1838c41825876.mp3",
+  "Nézd a zsiráfokat! Két elefántot látok.": "audio/elevenlabs/41865a08ff2e20ab639d3bb0627a45a6.mp3",
+  "A dobozban van a kulcs? Nem. A szék alatt van.": "audio/elevenlabs/a7ef1b8dc61b73b836fc69657819fa01.mp3",
+  "Hány almát szeretnél? Három almát kérek.": "audio/elevenlabs/ea027ba1d6a2db9241a085db098eb81b.mp3",
+  "Mia megöntözi a virágokat. Pip elültet egy magot.": "audio/elevenlabs/61c3f19ae2e80210a8eb840a288ad214.mp3",
+  "A méheknek virágokra van szükségük. A szemetet a kukába tesszük.": "audio/elevenlabs/e8e031e4066fc05151c310a668aeb544.mp3",
+  "Mia tud úszni. Pip tud táncolni, de úszni nem tud.": "audio/elevenlabs/0673f698d395e9c0d4f3bc792a2d1c38.mp3",
+  "Hol van a könyvtár? Menj egyenesen, majd fordulj balra.": "audio/elevenlabs/0fe2c5217bf4fe7d8ce73ac275e7fccb.mp3",
+  "Hétfőn focizom. Pénteken meglátogatom a nagymamát.": "audio/elevenlabs/ff99a51ac52d6f9811f02cef9c5fe1de.mp3",
+  "Kilenc órakor matematikaóránk van. Tíz órakor énekóránk van.": "audio/elevenlabs/c91d4121dd8ae55ec2c8d63f30232b2a.mp3",
+  "Piros a lámpa. Ne kelj át az úton. Most zöld. Nézz mindkét irányba.": "audio/elevenlabs/5396e510886cd8ea9566d3ce4c6f0e18.mp3",
+  "Holnap egy tó mellett fogunk táborozni. Mia zseblámpát fog hozni.": "audio/elevenlabs/0ba3c8721f56a4ed8a8fae206327f1c3.mp3",
+  "Tegnap Pipnek fájt a feje. Pihent és vizet ivott. Ma jobban érzi magát.": "audio/elevenlabs/0dc742d76f2e75ac38888a97b8cda50b.mp3",
+  "Tegnap bábelőadást láttunk. Mia nevetett, és mindannyian tapsoltunk.": "audio/elevenlabs/509d8f49652ce399d0898f63fec19a78.mp3",
+  "Tegnap Mia futóversenyen indult. Befejezte a versenyt és érmet kapott. A futók egy állatmenhelyet támogattak.": "audio/elevenlabs/a1bf285701c1ef69ad38d08dab6557c8.mp3",
+  "Szombaton moziba mentünk. A második sorban ültünk. A film vicces volt.": "audio/elevenlabs/c0f402cdba6b683fb5b4133bd1aaa1ef.mp3",
+  "Az erdőben sétáltunk, amikor eleredt az eső. Pip kinyitotta az esernyőjét.": "audio/elevenlabs/694c6675324b1d81d7e17f816937e3cf.mp3",
+  "Mia kagylót talált a tengerparton. Vett egy képeslapot, és elküldte Pipnek.": "audio/elevenlabs/984da82e4f75ee5d27b89e59fa33dfa7.mp3"
 };
