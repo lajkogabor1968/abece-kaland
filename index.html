@@ -50,13 +50,19 @@ main{max-width:1120px;margin:auto;padding:24px 16px 42px}.hero{text-align:center
 </main><script>
 'use strict';
 const alphabet=['a','á','b','c','cs','d','dz','dzs','e','é','f','g','gy','h','i','í','j','k','l','ly','m','n','ny','o','ó','ö','ő','p','q','r','s','sz','t','ty','u','ú','ü','ű','v','w','x','y','z','zs'];
-const wordGroups=[["alma","ablak","áfonya","barack","béka","cica","csiga","dió","eper","érem","fagyi","füzet"],["alma","almás","almalé","ablak","ablakos","ábra","ábrázol","barack","barátság","cica","citrom","csiga"]];
+const wordGroups=[["alma","ablak","áfonya","barack","béka","cica","csiga","dió","eper","érem","fagyi","füzet"],["alma","almás","almalé","ablak","ábra","ábrázol","egér","éger","megy","meggy","mező","mész"]];
 const lyQuestions=[["hajó","j",["j","ly"]],["gólya","ly",["j","ly"]],["folyó","ly",["ly","j"]],["ajtó","j",["ly","j"]],["bagoly","ly",["j","ly"]],["tej","j",["ly","j"]],["helyes","ly",["j","ly"]],["vaj","j",["ly","j"]],["mély","ly",["ly","j"]],["játék","j",["ly","j"]]];
 const firstQuestions=[["csiga","cs",["cs","c","sz","s"]],["gyertya","gy",["gy","g","j","ty"]],["nyuszi","ny",["ny","n","ly","gy"]],["zsiráf","zs",["zs","z","sz","s"]],["dzsem","dzs",["dzs","dz","d","zs"]],["lyuk","ly",["ly","j","l","ny"]],["szilva","sz",["sz","s","z","cs"]],["tyúk","ty",["ty","t","gy","ny"]],["barack","b",["b","p","d","v"]],["őz","ő",["ő","ö","ó","o"]],["újság","ú",["ú","u","ü","ű"]],["érem","é",["é","e","í","á"]]];
 const middleQuestions=[["madár","d",["d","t","g","b"]],["kalács","l",["l","r","n","m"]],["virág","r",["r","l","n","v"]],["kacsa","cs",["cs","c","sz","s"]],["cipő","p",["p","b","t","f"]],["kenyér","ny",["ny","n","ly","j"]],["tavasz","v",["v","f","b","m"]],["méhecske","cs",["cs","c","sz","s"]],["szilva","l",["l","r","n","m"]],["bogár","g",["g","k","d","b"]]];
 const initialUnits=[...alphabet].sort((a,b)=>b.length-a.length);
 function units(w){let a=[];let v=w.toLowerCase();while(v.length){let c=initialUnits.find(x=>v.startsWith(x));if(!c)throw Error('Unknown letter: '+v);a.push(c);v=v.slice(c.length);}return a;}
-function compareWords(a,b){const x=units(a),y=units(b);for(let i=0;i<Math.min(x.length,y.length);i++){let d=alphabet.indexOf(x[i])-alphabet.indexOf(y[i]);if(d)return d;}return x.length-y.length;}
+// AkH. 12., 14. pont: rövid és hosszú magánhangzók elsődlegesen azonos értékűek.
+const shortVowel={'á':'a','é':'e','í':'i','ó':'o','ő':'ö','ú':'u','ű':'ü'};
+const doubledUnits=initialUnits.filter(x=>x.length>1).map(x=>[x[0]+x,x]).sort((a,b)=>b[0].length-a[0].length);
+function sortUnits(w){const result=[];let v=w.normalize('NFC').toLowerCase();while(v){const doubled=doubledUnits.find(([pattern])=>v.startsWith(pattern));if(doubled){result.push(doubled[1],doubled[1]);v=v.slice(doubled[0].length);continue;}const c=initialUnits.find(x=>v.startsWith(x));if(!c)throw Error('Ismeretlen betű: '+v);result.push(c);v=v.slice(c.length);}return result;}
+function compareWords(a,b){const x=sortUnits(a),y=sortUnits(b);const weight=c=>alphabet.indexOf(shortVowel[c]||c);for(let i=0;i<Math.min(x.length,y.length);i++){const d=weight(x[i])-weight(y[i]);if(d)return d;}if(x.length!==y.length)return x.length-y.length;for(let i=0;i<x.length;i++){const d=alphabet.indexOf(x[i])-alphabet.indexOf(y[i]);if(d)return d;}return 0;}
+// A saját, egyszerű közszavakból álló bankhoz; nem általános tulajdonnév- vagy összetétel-elemző.
+
 const $=id=>document.getElementById(id), tiles=$('tiles');
 let stage=1,chosen=[],current=[],placed=0,history=[],questions=[],questionIndex=0,questionKind='',points=0,rounds=0,finished=false,review=false,started=0,elapsed=0,ticker=null,best=null;
 const randomInt=n=>Math.floor(Math.random()*n);
@@ -148,7 +154,7 @@ function loadRound(){
  render();if(quiz)renderMissing();clockStart();
  show(stage===1?'Kattints a betűkre a helyes ábécésorrendben!':
  kind==='letters'?'Rendezd sorba a betűket!':
- kind==='words'?'Kattints a szavakra ábécésorrendben!':
+ kind==='words'?'Kattints a szavakra ábécésorrendben! A rövid és hosszú magánhangzó azonos értékű, ha később eltér a szó. Csak egyébként azonos szavaknál kerül a rövid előre. A meggy szóban a ggy két gy-nek számít.':
  kind==='ly'?'J vagy ly hiányzik? Válassz!':
  kind==='initial'?'Melyik betű hiányzik a szó ELEJÉRŐL?':
  'Melyik betű hiányzik a szó KÖZEPÉRŐL?');
@@ -179,9 +185,9 @@ function finishRound(){
   $('phaseLabel').textContent='1. küldetés teljesítve!';
   $('nextRound').textContent='⚡ Irány a villámkör!';
   $('nextRound').classList.remove('hidden');
-  show('🏆 BRAVÓ! A teljes magyar ábécét hibátlanul sorba rendezted '+fmt(elapsed)+' alatt! Megnyílt a villámkör!','win');
+  show('🏆 BRAVÓ! A teljes magyar ábécét helyes sorrendbe rendezted '+fmt(elapsed)+' alatt! Megnyílt a villámkör!','win');
  }else{
-  rounds++;let bonus=Math.max(10,Math.round((questions.length?questions.length:chosen.length)*20/(1+elapsed/30)));points+=bonus;
+  rounds++;let bonus=(questions.length?questions.length:chosen.length)*10;points+=bonus;
   if(best===null||elapsed<best){best=elapsed;$('best').textContent=fmt(best);}
   $('points').textContent=points;$('rounds').textContent=rounds;
   if(rounds===7){
@@ -192,12 +198,12 @@ function finishRound(){
    $('newGame').disabled=true;
    $('speedSize').disabled=true;
    $('finishPanel').classList.remove('hidden');
-   $('finalScore').textContent='Összesített pontszámod: '+points+' ⭐ · Legjobb villámköri időd: '+fmt(best)+' ⏱️';
+   $('finalScore').textContent='Összesített teljesítési pontszámod: '+points+' ⭐ · Legjobb villámköri időd: '+fmt(best)+' ⏱️';
    show('🌟 ÜGYES VOLTÁL! Mind a hét villámkört sikeresen teljesítetted!','win');
   }else{
    $('nextRound').textContent='⚡ Következő villámkör ('+(rounds+1)+'/7)';
    $('nextRound').classList.remove('hidden');
-   show('🌟 Sikerült a(z) '+rounds+'. villámkör! Időd: '+fmt(elapsed)+' · +'+bonus+' pont.','win');
+   show('🌟 Sikerült a(z) '+rounds+'. villámkör! Időd: '+fmt(elapsed)+' · +'+bonus+' teljesítési pont. A tempó nem csökkenti a pontszámot.','win');
   }
  }
  render();
