@@ -103,6 +103,7 @@ function world(b){
  b.units.forEach((x,i)=>tile(r,(i+1)+'. '+x.titleHu,x.title,done[b.volume+':'+i]===true?'⭐':arts[b.volume-1],()=>launch(b,i),b.volume));
  tile(r,'Szójátékok','Képek, hangok, színküldetés és összekötő','🎮',()=>wordTopics(b),b.volume);
  tile(r,adventureData[b.volume-1].name,'Játékos alkalmazás · előbb tanulj!',adventureData[b.volume-1].icon,()=>adventure(b),b.volume);
+ for(const game of extraAdventures.filter(g=>g.volume===b.volume))tile(r,game.name,done[b.volume+':'+game.topic]?'Játssz angolul!':'Előbb teljesítsd a felkészítő leckét!',game.icon,()=>themedAdventure(b,game),b.volume);
  const extra=bonusGroup(b);
  if(extra.length)tile(r,'Titkos küldetések','Külön kihívások · '+extra.filter((_,i)=>bonus[b.volume+':'+i]===true).length+' / '+extra.length+' jelvény','🧭',()=>bonusMenu(b),b.volume);
  const pending=reviewList(b);
@@ -186,6 +187,66 @@ function mazeAdventure(b){
  });
  }
  btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ draw();
+}
+
+
+const extraAdventures=[
+ {id:'zoo',volume:1,topic:7,name:'Állati kincskeresés',icon:'🐾',intro:'Keresd meg a park lakóit!',tasks:[
+ ['Find the bird.','madár','🐦'],['Find the duck.','kacsa','🦆'],['Find the flower.','virág','🌼'],['Find the tree.','fa','🌳'],['Find the sun.','nap','☀️']]},
+ {id:'dress',volume:2,topic:7,name:'Öltöztesd fel a hőst!',icon:'👕',intro:'Készítsd fel a hőst az esős napra!',tasks:[
+ ['Put on the coat.','kabát','🧥'],['Put on the boots.','csizma','🥾'],['Put on the cap.','sapka','🧢'],['Put on the scarf.','sál','🧣']]},
+ {id:'restaurant',volume:3,topic:4,name:'Csillagétterem',icon:'🍽️',intro:'Vidd a megfelelő ételt a vendég asztalához!',tasks:[
+ ['A sandwich, please.','szendvics','🥪'],['Some rice, please.','rizs','🍚'],['Some beans, please.','bab','🫘'],['Rice and beans, please.','rizs és bab','🍚🫘'],['Two sandwiches, please.','két szendvics','🥪🥪']]},
+ {id:'travel',volume:4,topic:6,name:'Utazási nyomozó',icon:'🚆',intro:'Derítsd ki, mit mesélnek a kirándulók!',tasks:[
+ ['We went by train.','Vonattal mentünk.','🚆'],['We visited a castle.','Meglátogattunk egy várat.','🏰'],['We saw a big clock.','Láttunk egy nagy órát.','🕰️'],['We saw a lake.','Láttunk egy tavat.','🌊'],['We walked in the forest.','Az erdőben sétáltunk.','🌳']]}
+];
+function themedAdventure(b,data){
+ book=b;
+ if(!done[b.volume+':'+data.topic]){
+ clear();const h=title(data.icon+' '+data.name);
+ put(root,'p','Először teljesítsd a felkészítő leckét!');
+ btn(root,'▶ '+b.units[data.topic].titleHu,()=>launch(b,data.topic),'primary');
+ btn(root,'← A térképhez',()=>world(b));focus(h);return;
+ }
+ const tasks=data.id==='dress'?data.tasks.slice():shuffle(data.tasks);
+ let at=0,score=0,errors=0;const collected=[];
+ function draw(){
+ clear();const h=title(data.icon+' '+data.name);
+ put(root,'p',data.intro);
+ put(root,'p',(at+1)+' / '+tasks.length,'chip');
+ const stage=put(root,'div',undefined,'story');
+ stage.style.cssText='text-align:center;min-height:145px;background:linear-gradient(#d9eeff,#fff7d4);border:2px solid #b5c8ec';
+ put(stage,'p',data.id==='dress'?'🧍':data.id==='restaurant'?'🧑‍🍳  🍽️':data.id==='travel'?'🗺️  🔎':'🌳  🔍  🌳').style.fontSize='2.5rem';
+ const rack=put(stage,'div',undefined,'game-progress');
+ rack.style.justifyContent='center';
+ collected.forEach(t=>put(rack,'span',t[2],'filled'));
+ if(!collected.length)put(stage,'p','Kezdődhet a küldetés!');
+ const task=tasks[at];sound(root,'🔊 Hallgasd meg!',()=>task[0]);
+ const help=put(root,'details');put(help,'summary','Mutasd angolul!');put(help,'p',task[0],'prompt').lang='en-GB';
+ const grid=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
+ let first=true,locked=false;const buttons=[];
+ for(const item of shuffle([task,...shuffle(data.tasks.filter(t=>t!==task)).slice(0, b.volume===1?2:3)])){
+ const x=btn(grid,'',()=>{
+ if(locked)return;
+ if(item!==task){first=false;errors++;feedback(fb,false,'Hallgasd meg újra, és keresd a megfelelő képet!');return;}
+ locked=true;if(first)score++;buttons.forEach(y=>y.disabled=true);
+ collected.push(task);put(rack,'span',task[2],'filled');
+ const good=feedback(fb,true,task[1]);btn(good,at+1===tasks.length?'🏅 Eredményem':'Következő →',()=>{at++;if(at===tasks.length)finish();else draw();},'primary').focus();
+ },'picture');
+ put(x,'span',item[2],'icon');
+ if(b.volume>1)put(x,'small',item[1]);
+ x.setAttribute('aria-label',item[1]);buttons.push(x);
+ }
+ btn(root,'← A térképhez',()=>world(b));focus(h);
+ }
+ function finish(){
+ clear();const h=title('🏅 '+data.name+' – teljesítve!');
+ put(root,'p','Elsőre helyes: '+score+' / '+tasks.length,'prompt');
+ put(root,'p',Math.round(100*score/tasks.length)+'% · Téves próbálkozások: '+errors);
+ const marks=record('themedAdventures');marks[data.id]=Math.max(marks[data.id]||0,score);saved={...saved,themedAdventures:marks};store();
+ btn(root,'Újrajátszom',()=>themedAdventure(b,data),'primary');btn(root,'← A térképhez',()=>world(b));focus(h);
  }
  draw();
 }
