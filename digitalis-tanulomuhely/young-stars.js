@@ -21,10 +21,28 @@ const key=()=>book.volume+':'+unitIndex;
 const vocabKey=(b,index,word)=>b.volume+':'+index+':'+word[0];
 const title=t=>put(root,'h2',t,'focus');
 const clear=()=>{stopVoice();root.replaceChildren();};
-let speechToken=0;
-function stopVoice(){speechToken++;window.speechSynthesis?.cancel();}
+let speechToken=0, hungarianAudio=null;
+const HU_AUDIO_ORIGIN='https://lajkogabor1968.github.io/magyar-orosz/';
+function stopVoice(){
+ speechToken++;window.speechSynthesis?.cancel();
+ if(hungarianAudio){hungarianAudio.onplaying=null;hungarianAudio.onended=null;hungarianAudio.onerror=null;hungarianAudio.pause();hungarianAudio.removeAttribute('src');hungarianAudio.load();hungarianAudio=null;}
+}
+function playHungarian(text,status,token,slow){
+ const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
+ const clean=String(text).normalize('NFC').replace(/\s+/gu,' ').trim();
+ const url=window.YoungStarsHungarianAudio?.[clean];
+ const unavailable=()=>tell('Most nincs hang. Használd az írott segítséget!');
+ if(typeof url!=='string'||!/^audio\/elevenlabs\/[a-f0-9]{32}\.mp3$/.test(url)){unavailable();return false;}
+ const audio=new Audio(HU_AUDIO_ORIGIN+url);hungarianAudio=audio;
+ audio.playbackRate=slow?.75:1;
+ audio.onplaying=()=>tell('Szól a hang…');
+ audio.onended=()=>tell('Elhangzott.');
+ audio.onerror=unavailable;
+ try{tell('Indítom a hangot…');audio.play().catch(unavailable);return true;}catch{unavailable();return false;}
+}
 function voice(text,status,{lang='en-GB',slow=false}={}){
  stopVoice();const token=speechToken;
+ if(lang==='hu-HU')return playHungarian(text,status,token,slow);
  const synth=window.speechSynthesis;
  if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Most nincs hang. A szöveg és a játék elérhető.';return false;}
  const list=synth.getVoices(), code=lang.slice(0,2).toLowerCase();
