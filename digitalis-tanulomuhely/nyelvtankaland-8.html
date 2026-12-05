@@ -8,18 +8,23 @@
 <body><main><header><a href="./index.html#grammar/8">← Digitális Tanulóműhely</a><p class="subtitle">NyelvtanKaland · 8. osztály</p><h1>Mondatmentő állomás</h1><p>Az összetett mondat és a tagmondathatár</p></header>
 <ol id="route" class="map" aria-label="A küldetés állomásai"></ol><section id="screen" class="card" aria-label="Mai küldetés"></section>
 <details class="settings"><summary>Segítség beállítása</summary><label for="profile">Mennyi segítséget kérsz?</label><select id="profile"><option value="normal">Alapjáték</option><option value="btmn">Több tipp</option><option value="sni">Több tipp, nagyobb betűk</option></select><p class="meta">Ugyanazok a feladatok. A segítség mértéke változik. Bármikor válthatsz.</p></details>
-<details><summary>Tanórai kapcsolat</summary><p>Cél: az egyszerű és az összetett mondat megkülönböztetése, a tagmondathatár felismerése. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_8_nat2020/">Oktatási Hivatal · Magyar nyelv 8., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek.</p></details>
+<details><summary>Tanórai kapcsolat</summary><p>Cél: az egyszerű és az összetett mondat megkülönböztetése, a tagmondathatár felismerése. Az önálló gyakorlás nem hivatalos dolgozat.</p><p><a href="https://www.nkp.hu/tankonyv/magyar_nyelv_8_nat2020/">Oktatási Hivatal · Magyar nyelv 8., NAT 2020 · NKP-okostankönyv</a></p><p><a href="https://www.oktatas.hu/kozneveles/kerettantervek/2020_nat/kerettanterv_alt_isk_5_8">Oktatási Hivatal · Magyar nyelv és irodalom kerettanterv, 5–8. évfolyam</a></p><p>A magyarázat, a példák és a játék feladatai saját készítésűek. Hat tanulókártya, 16 gyakorlófeladat és 8 önálló tudáspróba (4 feleletválasztás, 4 mondatírás). A tudáspróba minden módban azonos; a kis- és nagybetűt, a záró pontot és a szóközöket a vesszőgyakorlásnál nem pontozzuk. A gyakorlás és a tudáspróba pontszáma külön jelenik meg.</p></details>
 <footer>Nincs belépés, név, osztály vagy visszaszámlálás. A lap nem küld eredményt a tanárnak.</footer><noscript>A játékhoz engedélyezd a JavaScriptet. A tankönyv fenti linkje anélkül is megnyitható.</noscript></main>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
 const view=byId('screen'),profile=byId('profile'),route=byId('route');
-const labels=['Nyomok','Gyakorlás','Adásmentés','Jelentés'];
+const labels=['Tanulás','Gyakorlás','Adásmentés','Tudáspróba','Eredmény'];
 const steps=[
  {title:'Keresd a mondat központját!',line:'Dóri a kapuban vár.',tip:'Mit állítunk Dóriról? Azt, hogy vár. Ebben az egyszerű mondatban a vár az állítmány.'},
  {title:'Keresd meg a tagmondatokat!',line:'Dóri a kapuban vár, Nándi a pályán edz.',tip:'Két tagmondat van. Az első központja a vár, a másodiké az edz. A határon vessző áll.'},
  {title:'Ne csak az igéket számold!',line:'Dóri rajzol és fest.',tip:'Ebben a példában Dórihoz együtt tartozik a két állítmány: rajzol és fest. Így ez halmozott állítmányú egyszerű mondat. A két állítmány közé itt nem teszünk vesszőt.'}
 ];
+steps.push(
+ {title:'Kötőszó nélkül is lehet összetett mondat',line:'Elállt az eső, kisütött a nap.',tip:'Az első tagmondat az esőről, a második a napról állít valamit. Nincs kötőszó, mégis vessző választja el a tagmondatokat.'},
+ {title:'A tagmondat határa',line:'Azt remélem, hogy időben megérkezünk.',tip:'Az első tagmondat állítmánya a remélem, a másodiké a megérkezünk. A hogy kötőszó elé vessző kerül.'},
+ {title:'Az alany lehet rejtett is',line:'Azt hittem, hogy elkések.',tip:'Mindkét tagmondatban az én az alany, bár nem mondjuk ki. A tagmondatokat a nyelvtani szerkezet és a jelentés alapján különítjük el; nem elég az alanyokat megszámolni.'}
+);
 const practice=[
  {line:'Lea a lépcsőn ül.',ask:'Hány tagmondatot találsz?',opts:['Egyet','Kettőt','Hármat'],tip:'Mit állítunk Leáról?',why:'Az ül az egyetlen állítmány. Ez egyszerű mondat.'},
  {line:'Bezárt a büfé, ezért a téren ettünk.',ask:'Hány tagmondatot találsz?',opts:['Kettőt','Egyet','Hármat'],tip:'Keresd meg, mi történt a büfével, és mit tettünk mi!',why:'Az egyik tagmondat központja a bezárt, a másiké az ettünk.'},
@@ -27,11 +32,45 @@ const practice=[
  {line:'Csendes volt a terem, amikor elindult a vetítés.',ask:'Melyik két rész a tagmondatok központja?',opts:['csendes volt és elindult','volt és elindult','csendes volt és vetítés'],tip:'Mit állítunk a teremről? Mit állítunk a vetítésről?',why:'A csendes volt teljes állítmány. A másik tagmondat állítmánya az elindult.'}
 ];
 const puzzles=[
- {line:'Nándi integetett Dóri elindult.',ask:'Melyik jelpár mutatja a tagmondathatárt?',opts:['Nándi integetett | Dóri elindult.','Nándi | integetett Dóri elindult.','Nándi integetett Dóri | elindult.'],tip:'Az első cselekvés Nándié, a második Dórié.',why:'Nándi integetett, Dóri elindult.'},
+ {line:'Nándi integetett Dóri elindult.',ask:'Melyik változat mutatja a tagmondathatárt?',opts:['Nándi integetett | Dóri elindult.','Nándi | integetett Dóri elindult.','Nándi integetett Dóri | elindult.'],tip:'Az első cselekvés Nándié, a második Dórié.',why:'Nándi integetett, Dóri elindult.'},
  {line:'A termet bezárták ezért kint vártunk.',ask:'Hol legyen a vessző?',opts:['A termet bezárták, ezért kint vártunk.','A termet, bezárták ezért kint vártunk.','A termet bezárták ezért, kint vártunk.'],tip:'Keresd a bezárták és a vártunk tagmondatát!',why:'Az ezért vezeti be a második tagmondatot. Az ezért elé kerül a vessző.'},
  {line:'Dóri rajzolt és Máté lefényképezte a plakátot.',ask:'Hol legyen a vessző?',opts:['Dóri rajzolt, és Máté lefényképezte a plakátot.','Dóri rajzolt és Máté lefényképezte, a plakátot.','Dóri rajzolt és Máté lefényképezte a plakátot.'],tip:'Most nem egy szereplőhöz tartozik mindkét cselekvés.',why:'Itt az és két tagmondatot kapcsol össze, ezért előtte vessző áll.'},
  {line:'Dóri rajzolt és festett.',ask:'Melyik változatot küldöd adásba?',opts:['Dóri rajzolt és festett.','Dóri rajzolt, és festett.','Dóri, rajzolt és festett.'],tip:'Az és itt nem tagmondatokat, hanem az egyszerű mondat két állítmányát kapcsolja össze.',why:'Ebben az egyszerű mondatban nem kell vessző az és elé.'}
 ];
+practice.push(
+ {line:'A kertben nyílnak a virágok, a fákon madarak énekelnek.',ask:'Hány tagmondat van?',opts:['Kettő','Egy','Három'],tip:'Mi történik a virágokkal és a madarakkal?',why:'A nyílnak és az énekelnek két külön tagmondat állítmánya.'},
+ {line:'Azt kérdezte, mikor indul a vonat.',ask:'Melyik két szó az állítmány?',opts:['kérdezte, indul','azt, mikor','kérdezte, vonat'],tip:'Mit tett valaki, és mit állítunk a vonatról?',why:'A kérdezte és az indul a két tagmondat állítmánya.'},
+ {line:'A szoba világos és tágas.',ask:'Egyszerű vagy összetett mondat?',opts:['Egyszerű','Összetett'],tip:'Mindkét tulajdonság a szobához tartozik.',why:'A két névszói állítmány halmozott; ez egyszerű mondat.'},
+ {line:'Bár fáradt voltam, befejeztem a feladatot.',ask:'Hol kezdődik a második tagmondat?',opts:['befejeztem','fáradt','voltam'],tip:'Figyeld a vessző utáni állítmányt!',why:'A befejeztem szóval kezdődik a második tagmondat.'}
+);
+puzzles.push(
+ {line:'Megszólalt a csengő mindenki elindult.',ask:'Hol a tagmondathatár?',opts:['Megszólalt a csengő, mindenki elindult.','Megszólalt, a csengő mindenki elindult.','Megszólalt a csengő mindenki, elindult.'],tip:'Két külön esemény követi egymást.',why:'A csengő és a mindenki közé kerül a vessző.'},
+ {line:'Nem mentünk ki mert esett az eső.',ask:'Javítsd az írásjelet!',opts:['Nem mentünk ki, mert esett az eső.','Nem mentünk, ki mert esett az eső.','Nem mentünk ki mert, esett az eső.'],tip:'A mert új tagmondatot vezet be.',why:'A mert elé kerül a vessző.'},
+ {line:'A könyv érdekes és tanulságos.',ask:'Melyik írásmód helyes?',opts:['A könyv érdekes és tanulságos.','A könyv érdekes, és tanulságos.'],tip:'Az és a könyv két tulajdonságát kapcsolja össze.',why:'Az és előtt itt nincs vessző.'},
+ {line:'Azt hallottam hogy holnap melegebb lesz.',ask:'Melyik változat helyes?',opts:['Azt hallottam, hogy holnap melegebb lesz.','Azt, hallottam hogy holnap melegebb lesz.','Azt hallottam hogy, holnap melegebb lesz.'],tip:'A hogy elé tedd a tagmondathatárt!',why:'A hogy kötőszó elé vessző kell.'}
+);
+const checkBank=[
+ {line:'A vonat megállt, az utasok leszálltak.',ask:'Hány tagmondat van?',opts:['Kettő','Egy','Három'],why:'A megállt és a leszálltak két tagmondat központja.'},
+ {line:'A kutya vidám és játékos.',ask:'Milyen a mondat?',opts:['Egyszerű','Összetett'],why:'A két névszói állítmány halmozott.'},
+ {line:'Megkérdeztem, hogy mikor érkezik a vendég.',ask:'Melyik két szó az állítmány?',opts:['megkérdeztem, érkezik','megkérdeztem, vendég','mikor, érkezik'],why:'A megkérdeztem és az érkezik a két állítmány.'},
+ {line:'A lámpa kialudt, ezért gyertyát gyújtottunk.',ask:'Melyik szóval kezdődik a második tagmondat?',opts:['ezért','gyertyát','kialudt'],why:'Az ezért kapcsolja a második tagmondatot az elsőhöz.'},
+ {line:'Sötétedett ezért hazamentünk.',ask:'Írd le a mondatot a hiányzó vesszővel!',key:'Sötétedett, ezért hazamentünk.',why:'Az ezért két tagmondatot kapcsol össze.'},
+ {line:'Tudom hogy sikerülni fog.',ask:'Írd le a mondatot a hiányzó vesszővel!',key:'Tudom, hogy sikerülni fog.',why:'A hogy elé kerül a vessző.'},
+ {line:'Peti rajzolt és színezett.',ask:'Másold le helyesen! Ha kell, tegyél vesszőt.',key:'Peti rajzolt és színezett.',why:'Az és itt halmozott állítmányokat kapcsol össze, nem kell vessző.'},
+ {line:'A szél elcsendesedett kisütött a nap.',ask:'Írd le a mondatot a hiányzó vesszővel!',key:'A szél elcsendesedett, kisütött a nap.',why:'Kötőszó nélkül is vessző választja el a tagmondatokat.'}
+];
+let checkAt=0,checkAnswers=[];
+function normalizeCheck(x){return x.normalize('NFC').trim().replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s*\.$/,'').toLocaleLowerCase('hu');}
+function drawCheck(){
+ const q=checkBank[checkAt];title('4 / 4 · Önálló tudáspróba '+(checkAt+1)+'/'+checkBank.length,q.ask);
+ view.append(el('p',q.line,'sentence'),el('p','Egy válasz számít. Az értékelést a végén látod. A „Nem tudom” 0 pont.','meta'));
+ let submitted=false;
+ const submit=(value)=>{if(submitted)return;submitted=true;checkAnswers.push({q,value,correct:q.key?normalizeCheck(value)===normalizeCheck(q.key):value===q.opts[0]});checkAt++;if(checkAt===checkBank.length)phase=4;draw();};
+ if(q.key){
+  const label=el('label','A javított mondatod:');const inp=el('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.style.cssText='display:block;width:100%;font:inherit;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #7392a8;color:inherit;background:#142134';label.append(inp);const next=button('Válasz rögzítése',()=>{if(inp.value.trim())submit(inp.value)},'primary full');next.disabled=true;inp.oninput=()=>{next.disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){e.preventDefault();submit(inp.value)}};view.append(label,next);
+ }else{const opts=el('div','','choices');for(const opt of shuffle(q.opts))opts.append(button(opt,()=>submit(opt)));view.append(opts);}
+ view.append(button('Nem tudom',()=>submit('Nem tudom'),'full'));
+}
 function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
 function button(txt,action,cls=''){const e=el('button',txt,cls);e.type='button';e.onclick=action;return e;}
 let phase=0,index=0,score=0,previousWrong=false,answered=false,failedOpts=new Set(),fixedOpts=null,voiceToken=0;
@@ -53,24 +92,27 @@ function advance(len){index++;previousWrong=false;answered=false;failedOpts=new 
 function draw(){
  stop();view.replaceChildren();mark();document.body.classList.toggle('larger',profile.value==='sni');
  if(phase===0){
- const s=steps[index];title('1 / 3 · Nyom '+(index+1)+'/'+steps.length,s.title);
+ const s=steps[index];title('1 / 4 · Tanulás '+(index+1)+'/'+steps.length,s.title);
  view.append(el('p',s.line,'sentence'),el('p',s.tip));audio(view,s.title+' '+s.line+' '+s.tip);
  if(index>0)view.append(button('Előző nyom',()=>{index--;draw();}));
  view.append(button(index+1===steps.length?'Kipróbálom':'Következő nyom',()=>advance(steps.length),'primary full'));return;
  }
- if(phase===3){
+ if(phase===3){drawCheck();return;}
+ if(phase===4){
  title('Küldetésjelentés','Adás helyreállítva!');
- view.append(el('p','Mind a négy üzenetet sikerült helyreállítanod.'),el('p','Első válaszra helyes: '+score+' / '+(practice.length+puzzles.length)+'.'),el('p','Ha órán vagy, mutasd meg a képernyőt a tanárodnak!'));
+ const points=checkAnswers.filter(a=>a.correct).length;
+ view.append(el('p','Gyakorlás – első válaszra helyes: '+score+' / '+(practice.length+puzzles.length)+'.'),el('h3','Önálló tudáspróba: '+points+' / '+checkBank.length+' pont ('+Math.round(points/checkBank.length*100)+'%)'),el('p','Tanulási mód: '+profile.options[profile.selectedIndex].textContent+'. A tudáspróba minden módban azonos. Ez gyakorlóeredmény, nem hivatalos osztályzat.'),el('p','Ha órán vagy, mutasd meg a képernyőt a tanárodnak!'));
+ const review=el('details');review.append(el('summary','Válaszok és magyarázatok'));for(const a of checkAnswers){const item=el('div');item.append(el('p',(a.correct?'✓ ':'✗ ')+a.q.line),el('p','Válaszod: '+a.value),el('p','Helyes: '+(a.q.key||a.q.opts[0])+' — '+a.q.why));review.append(item);}view.append(review);
  const extra=el('details');extra.append(el('summary','Ráadás: írj egy saját üzenetet!'),el('p','Írj két rövid tagmondatot a mai napodról! Kapcsold őket össze az és vagy az ezért szóval. Nézd meg, jó helyen van-e a vessző.'));
- const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','Siettem a buszhoz, ezért hamarabb indultam. Első állítmány: siettem. Második: indultam.'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;draw();},'primary full'));return;
+ const model=el('details');model.append(el('summary','Segítség: mutass egy mintát!'),el('p','Hamarabb indultam, ezért elértem a buszt. Első állítmány: indultam. Második: elértem.'));extra.append(model);view.append(extra,button('Újra játszom',()=>{phase=0;index=0;score=0;checkAt=0;checkAnswers=[];previousWrong=false;answered=false;failedOpts=new Set();fixedOpts=null;draw();},'primary full'));return;
  }
  const list=phase===1?practice:puzzles;const q=list[index];
- title((phase===1?'2 / 3 · Gyakorlás ':'3 / 3 · Adásmentés ')+(index+1)+'/'+list.length,q.ask);
+ title((phase===1?'2 / 4 · Gyakorlás ':'3 / 4 · Adásmentés ')+(index+1)+'/'+list.length,q.ask);
  view.append(el('p',q.line,'sentence'));audio(view,q.ask+' '+q.line);const details=el('details');details.append(el('summary','Tippet kérek'),el('p',q.tip));audio(details,q.tip);details.open=profile.value!=='normal'||previousWrong;
  const options=el('div','','choices'),status=el('p','','feedback');status.setAttribute('role','status');view.append(details,options,status);
  const answer=q.opts[0];if(!fixedOpts)fixedOpts=shuffle(q.opts);
  const visible=profile.value==='sni'?fixedOpts.filter(x=>x===answer||x===q.opts[1]):fixedOpts;
- function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány az adásmentés':'Eredmény megnyitása'):'Következő feladat',()=>advance(list.length),'primary full');audio(view,q.why);view.append(n);return n;}
+ function result(){status.className='feedback';status.textContent='Megvan! '+q.why;const n=button(index+1===list.length?(phase===1?'Irány az adásmentés':'Önálló tudáspróba indítása'):'Következő feladat',()=>advance(list.length),'primary full');audio(view,q.why);view.append(n);return n;}
  for(const opt of visible){const b=button(opt,()=>{if(answered)return;if(opt!==answer){previousWrong=true;failedOpts.add(opt);b.classList.add('bad');b.disabled=true;details.open=true;status.className='feedback error';status.textContent='Próbáld újra! '+q.tip;const next=[...options.children].find(x=>!x.disabled);next?.focus();return;}
  if(!previousWrong)score++;answered=true;b.classList.add('good');for(const o of options.children)o.disabled=true;result().focus();});
  b.disabled=answered||failedOpts.has(opt);if(answered&&opt===answer)b.classList.add('good');else if(failedOpts.has(opt))b.classList.add('bad');options.append(b);}
