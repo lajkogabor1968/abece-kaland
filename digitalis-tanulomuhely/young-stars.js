@@ -150,6 +150,17 @@ function lexicon(){
   if(book.volume!==1)put(b,'small',hu,'muted');
   b.setAttribute('aria-label',hu+'; angolul '+en+'. Felolvasás.');
  });
+ if(unit.pronunciation){
+ const help=put(root,'details');put(help,'summary','Kiejtés magyar betűkkel');
+ put(help,'p','A magyar betűk csak segítenek. Mindig hallgasd meg az angol hangot is! A th hangnál a nyelved hegye finoman a fogaid közé kerül.');
+ const list=put(help,'div',undefined,'choices');
+ for(const [en,hu] of unit.words){
+ const row=put(list,'div',undefined,'story');
+ put(row,'strong',en).lang='en-GB';put(row,'p',unit.pronunciation[en]+' · '+hu);
+ btn(row,'🔊 Meghallgatom',()=>voice(en,status));
+ btn(row,'Lassabban',()=>voice(en,status,{slow:true}));
+ }
+ }
  kidAudio('Nyomd meg a képeket, és hallgasd meg a szavakat! Utána kezdődhet a képjáték.');
  const r=put(root,'div',undefined,'row');btn(r,'▶ Képjáték',()=>listenPictures(), 'primary');btn(r,'🎮 Szójátékok',()=>wordPicker(book,unitIndex));btn(r,'← A térképhez',()=>world(book));
 }
