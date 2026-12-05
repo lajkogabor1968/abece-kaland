@@ -8,15 +8,16 @@
 .grade-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.grade-links a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--accent);font-weight:700;text-decoration:none}.grade-links a:hover{border-color:var(--accent);text-decoration:underline}
 
 header{background:transparent;color:var(--ink);padding:24px 0 10px}header h1{font-size:clamp(1.45rem,4vw,2.15rem);margin:0;letter-spacing:-.02em}.wrap{max-width:880px}main.wrap{padding:12px 24px 30px}.screen-title{font-size:clamp(1.18rem,3vw,1.55rem);margin:12px 0 20px}.screen-title:focus{outline:none}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{display:flex;align-items:center;gap:15px;min-height:100px;padding:19px;background:white;border:1px solid #cbded8;border-radius:16px;text-decoration:none;color:var(--ink)}.choice:hover{background:#e9f4ee;border-color:#5c9580}.choice-icon{font-size:2rem;line-height:1;min-width:46px;text-align:center;color:#14695e;font-weight:700}.choice-text{min-width:0;display:grid;gap:2px}.choice-text strong{font-size:1.08rem;overflow-wrap:anywhere}.choice-text small{font-size:.85rem;color:var(--muted)}.choice-grid .choice:last-child:nth-child(odd){grid-column:1/-1}.grade-grid .choice{min-height:74px}.grade-grid .choice-icon{font-size:1.35rem}.back-link,.quiet-link{display:inline-block;padding:10px 2px;color:var(--accent);font-size:.9rem}.quiet-link{margin-top:12px}.section-label{color:var(--muted);margin:-12px 0 18px}.app-list{display:grid;gap:10px}.app-item{background:white;border:1px solid #d9e3e5;border-radius:12px;padding:4px 15px}.app-open{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;text-decoration:none;color:var(--ink);font-weight:650;padding:10px 0}.app-open:hover{color:var(--accent)}.app-arrow{color:var(--accent);flex:none}.app-detail{border-top:1px solid #edf1ef;color:var(--muted);font-size:.85rem;padding:6px 0}.app-detail summary,.pending-list summary{cursor:pointer}.app-detail p{margin:6px 0}.embedded-link{display:block;padding:7px 0}.pending-list{margin:18px 0;font-size:.85rem;color:var(--muted)}.pending-list a{display:block;margin:0}.search-heading{margin:18px 0 6px;font-size:.95rem}#search{display:block;margin:8px 0 12px}.teacher{margin-top:26px;padding:10px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;font-size:.83rem}.teacher h2{font-size:.95rem;margin-bottom:6px}.teacher button{font-size:.85rem;padding:8px 10px;min-height:40px}.teacher a{font-size:.85rem;margin:5px 12px 5px 0}footer{display:none}@media(max-width:530px){main.wrap{padding:8px 16px 20px}.choice-grid{grid-template-columns:1fr;gap:8px}.choice{min-height:74px;padding:12px 14px}.choice-icon{font-size:1.65rem}.choice-text strong{font-size:1rem}.screen-title{margin:8px 0 12px}.teacher{margin-top:14px}} 
-/* Megnyitott tananyagnál a kezdőoldali tantárgyválasztó ne jelenjen meg. */
+.home-section{margin:0 0 22px}.home-section h3{margin:0 0 8px;font-size:1.04rem}.home-today{background:#e8f4ee;border-color:#76a694;margin:0 0 18px;min-height:64px}.home-grades{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.home-grades .choice{justify-content:center;min-height:58px;padding:8px 4px;gap:0;text-align:center}.home-grades .choice-icon{display:none}.home-grades .choice-text strong{font-size:.98rem;overflow-wrap:normal}.home-more{margin-top:14px}.home-more>summary{cursor:pointer;min-height:44px;padding:9px 0;color:var(--accent);font-weight:650}.home-more>.choice-grid{margin-top:6px}.quiet-link.visible-search{min-height:44px;font-weight:650;margin-top:0}.grade-secondary{margin-top:18px}.search-status{color:var(--muted);font-size:.9rem;min-height:1.4em}@media(max-width:530px){.home-grades{grid-template-columns:repeat(2,minmax(0,1fr))}.home-section{margin-bottom:18px}.home-today{margin-bottom:14px}}
+ /* Megnyitott tananyagnál a kezdőoldali tantárgyválasztó ne jelenjen meg. */
 main#main:has(> iframe[title="Megnyitott tananyag"]) > #catalog{display:none!important}
 </style>
 </head>
 <body>
-<a class="sr skip" href="#main">Ugrás a tananyaghoz</a>
+<a class="sr skip" id="skip-to-main" href="#main">Ugrás a tananyaghoz</a>
 <header><div class="wrap"><h1>Digitális Tanulóműhely</h1></div></header>
-<main class="wrap" id="main">
-<div id="catalog" aria-live="polite"></div>
+<main class="wrap" id="main" tabindex="-1">
+<div id="catalog"></div>
 <noscript><p>A szűréshez engedélyezd a JavaScriptet. Az alkalmazások közvetlenül is elérhetők:</p><ul><li><a href="https://lajkogabor1968.github.io/angolapp-7/">AngolApp 7</a></li><li><a href="https://lajkogabor1968.github.io/angolapp-8/">AngolApp 8</a></li><li><a href="https://lajkogabor1968.github.io/english-adventure/">English Adventure</a></li><li><a href="https://lajkogabor1968.github.io/idiom-adventure/">Idiom Adventure</a></li><li><a href="https://lajkogabor1968.github.io/abece-kaland/betusziget/">Betűsziget</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/">Magyar–orosz Tanműhely</a></li></ul></noscript>
 <section class="teacher" aria-labelledby="teacher-title"><h2 id="teacher-title">Tanári központ</h2><p id="teacher-status" role="status"></p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button> <a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a></section>
 </main><footer><div class="wrap">Digitális Tanulóműhely · önálló alkalmazások közös gyűjtőfelülete</div></footer>
@@ -27,6 +28,15 @@ const catalog=[{"id":"en","title":"Angol nyelv","grades":[["young","Young Stars 
 
 catalog.push({"id":"reading","title":"OlvasásKaland","grades":[["5","5. osztály",[["OlvasásKaland","Olvasásfejlesztés","Szóolvasás és szövegértés, három gyakorlási módban.","abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly=5"]]],["6","6. osztály",[["OlvasásKaland","Olvasásfejlesztés","Szóolvasás és szövegértés, három gyakorlási módban.","abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly=6"]]],["7","7. osztály",[["OlvasásKaland","Olvasásfejlesztés","Szóolvasás és szövegértés, három gyakorlási módban.","abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly=7"]]],["8","8. osztály",[["OlvasásKaland","Olvasásfejlesztés","Szóolvasás és szövegértés, három gyakorlási módban.","abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly=8"]]]]});
 const root=document.getElementById('catalog');
+const gradeIds=['5','6','7','8'];
+const skip=document.getElementById('skip-to-main'), main=document.getElementById('main');
+if(skip&&main)skip.addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});
+function addToCatalog(group,level,item){
+ const bank=catalog.find(g=>g.id===group)?.grades.find(g=>g[0]===level)?.[2];
+ if(bank&&!bank.some(x=>x[3]===item[3]))bank.push(item);
+}
+addToCatalog('grammar','5',['Mondatmentő – kis- és nagybetűk, mondatvégi írásjelek','13. óra · játékos helyesírás','Mondatkezdés, írásjelek és a helyes kezdőbetű gyakorlása. A végén ellenőrizhető a ténylegesen kapott feladatsor.','abece-kaland/digitalis-tanulomuhely/mondatmento.html?diak=1&mode=normal']);
+for(const level of ['A2','B1'])addToCatalog('hu',level,[level+' · Helyzetgyakorló · Ситуации','Hallásértés · gyakorlás','Négy hétköznapi párbeszédhelyzet. A hallásértés pontja külön látszik.','magyar-orosz/'+level.toLowerCase()+'-communication-lab.html']);
 const homeChoices=[
  ['betu','🔤','Betűsziget',''],
  ['reading','📚','OlvasásKaland','5–8. osztály'],
@@ -38,14 +48,73 @@ const homeChoices=[
 function make(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
 function norm(s){return s.toLocaleLowerCase('hu').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function route(group='',grade=''){return '#'+[group,grade].filter(Boolean).map(encodeURIComponent).join('/');}
+function searchMatches(q,parts){
+ const words=norm(q).match(/[\p{L}\p{N}]+/gu)||[];
+ const content=norm(parts.join(' ')).match(/[\p{L}\p{N}]+/gu)||[];
+ return words.length>0&&words.every(word=>content.some(token=>/^\d+$/.test(word)?token===word:token.includes(word)));
+}
 function nav(group='',grade=''){const h=route(group,grade);if(location.hash===h)render();else location.hash=h;}
-function parseRoute(hash){try{const [g='',v='',...rest]=hash.replace(/^#/,'').split('/').map(decodeURIComponent);if(rest.length)return ['',''];if(g==='search'||g==='betu')return [g,''];if(g==='young')return ['en','young'];const group=catalog.find(x=>x.id===g);if(!group)return ['',''];return [g,group.grades.some(x=>x[0]===v)?v:''];}catch(e){return ['',''];}}
+function parseRoute(hash){try{const [g='',v='',...rest]=hash.replace(/^#/,'').split('/').map(decodeURIComponent);if(rest.length)return ['',''];if(g==='evfolyam')return gradeIds.includes(v)?[g,v]:['',''];if(g==='search'||g==='betu')return [g,''];if(g==='young')return ['en','young'];const group=catalog.find(x=>x.id===g);if(!group)return ['',''];return [g,group.grades.some(x=>x[0]===v)?v:''];}catch(e){return ['',''];}}
 function link(parent,label,href,cls){const a=make('a',label,cls);a.href=href;parent.append(a);return a;}
 function tile(parent,icon,title,subtitle,href){const a=link(parent,'',href,'choice');const mark=make('span',icon,'choice-icon');mark.setAttribute('aria-hidden','true');const text=make('span',null,'choice-text');text.append(make('strong',title));if(subtitle)text.append(make('small',subtitle));a.append(mark,text);return a;}
 function heading(title,back){if(back!==null)link(root,'← Vissza',back,'back-link');const h=make('h2',title,'screen-title');h.tabIndex=-1;root.append(h);}
 function entries(parent,items,group){const list=make('div',null,'app-list');for(const [name,tag,desc,path] of items){if(!path)continue;const href=path.startsWith('https://')?path:base+path;const item=make('div',null,'app-item');const a=link(item,name,href,'app-open');a.append(make('span',' →','app-arrow'));const detail=make('details',null,'app-detail');detail.append(make('summary',group==='hu'?'Részletek · Подробнее':'Részletek'),make('p',desc));if(new URL(href).origin===location.origin)link(detail,'Tanári nézet / Tanulóműhelyben megnyitás','?tananyag='+encodeURIComponent(href),'embedded-link');item.append(detail);list.append(item);}parent.append(list);const pending=items.filter(a=>!a[3]);if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Tervezett tananyagok'));pending.forEach(a=>d.append(make('p',a[0])));parent.append(d);}if(!items.length)parent.append(make('p','Nincs találat.'));}
-function searchScreen(){heading('Tananyag keresése','#');const label=make('label','Írd be, mit keresel!');label.htmlFor='search';const input=make('input');input.type='search';input.id='search';input.placeholder='Pl. Toldi, angol, helyesírás';const out=make('div');root.append(label,input,out);input.oninput=()=>{out.replaceChildren();const q=norm(input.value.trim());if(!q)return;let count=0;for(const group of catalog)for(const [id,label,apps] of group.grades){const found=apps.filter(a=>a[3]&&norm([group.title,label,...a.slice(0,3)].join(' ')).includes(q));if(!found.length)continue;count+=found.length;out.append(make('h3',group.title+' · '+label,'search-heading'));entries(out,found,group.id);}if(!count)out.append(make('p','Nincs találat.'));};}
-function render(){const [g,v]=parseRoute(location.hash);root.replaceChildren();if(!g){heading('Mit szeretnél tanulni?',null);const grid=make('div',null,'choice-grid');tile(grid,'📅','Mai tanórám','Keresd ki a mai leckét!','./mai-tanora.html');tile(grid,'⭐','Young Stars','Angol játékút · 1–4. kötet','./young-stars.html');homeChoices.forEach(([id,icon,title,subtitle])=>tile(grid,icon,title,subtitle,route(id)));root.append(grid);link(root,'⌕ Tananyag keresése',route('search'),'quiet-link');return;}
+function searchScreen(){
+ heading('Tananyag keresése','#');
+ const label=make('label','Írd be, mit keresel!');label.htmlFor='search';
+ const input=make('input');input.type='search';input.id='search';input.placeholder='Pl. 7. állítmány, A2 hallásértés';
+ const status=make('p','','search-status');status.setAttribute('role','status');
+ const out=make('div');root.append(label,input,status,out);
+ input.oninput=()=>{
+  out.replaceChildren();const q=input.value.trim();status.textContent='';if(!q)return;
+  let count=0;for(const group of catalog)for(const [id,level,apps] of group.grades){
+   const found=apps.filter(a=>a[3]&&searchMatches(q,[group.title,level,...a.slice(0,3)]));
+   if(!found.length)continue;count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
+  }
+  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb keresést!';
+ };
+}
+function homeScreen(){
+ heading('Mit szeretnél tanulni?',null);
+ tile(root,'📅','Mai tanórám','A mai leckét keresem','./mai-tanora.html').className+=' home-today';
+ const school=make('section',null,'home-section');school.append(make('h3','Válaszd ki az osztályodat!'));
+ const grades=make('div',null,'choice-grid home-grades');
+ for(const n of gradeIds)tile(grades,n,n+'. osztály','',route('evfolyam',n));
+ school.append(grades);root.append(school);
+ const other=make('section',null,'home-section');other.append(make('h3','Külön tanulási utak'));
+ const ways=make('div',null,'choice-grid');
+ tile(ways,'⭐','Young Stars','Angol játékok · 6–9 éveseknek','./young-stars.html');
+ tile(ways,'🇭🇺','Magyarul tanulok','Felnőtteknek · Учу венгерский',route('hu'));
+ other.append(ways);root.append(other);
+ link(root,'Tananyag keresése',route('search'),'quiet-link visible-search');
+ const bySubject=make('details',null,'home-more');bySubject.append(make('summary','Tantárgy szerint keresek'));
+ const grid=make('div',null,'choice-grid');
+ homeChoices.filter(([id])=>id!=='hu').forEach(([id,icon,title,subtitle])=>tile(grid,icon,title,subtitle,route(id)));
+ bySubject.append(grid);root.append(bySubject);
+}
+function schoolGrade(grade){
+ heading(grade+'. osztály: mit szeretnél tanulni?','#');
+ const grid=make('div',null,'choice-grid');
+ for(const [id,icon,title] of [['grammar','📘','Magyar nyelvtan'],['lit','📖','Irodalom'],['en','🇬🇧','Angol nyelv'],['reading','📚','OlvasásKaland']]){
+  const bank=catalog.find(g=>g.id===id)?.grades.find(x=>x[0]===grade)?.[2]||[];
+  const apps=bank.filter(a=>a[3]);if(!apps.length)continue;
+  const primary=id==='grammar'?apps.find(a=>a[3].endsWith('/nyelvtankaland-'+grade+'.html'))||apps[0]:apps[0];
+  const subtitle=id==='reading'?'Olvasás és szövegértés':id==='en'?'Leckék és játékok':(grade==='6'||grade==='8')?primary[0]:'Leckék és játékok';
+  tile(grid,icon,title,subtitle,primary[3].startsWith('https://')?primary[3]:base+primary[3]);
+ }
+ tile(grid,'🔤','Betűsziget','Betűk és helyesírás',base+'abece-kaland/betusziget/?osztaly='+grade);
+ root.append(grid);
+ const extras=make('details',null,'home-more grade-secondary');extras.append(make('summary','Még több feladat és lecke'));
+ const more=make('div',null,'choice-grid grade-grid');
+ tile(more,'📘','Minden nyelvtananyag','',route('grammar',grade));
+ tile(more,'📖','Minden irodalomanyag','',route('lit',grade));
+ if(['7','8'].includes(grade))tile(more,'🇬🇧','Minden angolanyag','',route('en',grade));
+ if(grade==='5')tile(more,'!?','Mondatmentő','Mondatkezdés és írásjelek',base+catalog.find(g=>g.id==='grammar').grades.find(x=>x[0]===grade)[2].find(x=>x[0].startsWith('Mondatmentő'))[3]);
+ if(grade==='7')tile(more,'✏️','Nyelvtani feladatlapok','',base+'abece-kaland/digitalis-tanulomuhely/nyelvtan-munkafuzet-7.html');
+ extras.append(more);root.append(extras);
+}
+function render(){const [g,v]=parseRoute(location.hash);root.replaceChildren();if(!g){homeScreen();return;}
+ if(g==='evfolyam'){schoolGrade(v);return;}
  if(g==='search'){searchScreen();return;}
  if(g==='betu'){heading('Betűsziget – válaszd ki az osztályodat!','#');const grid=make('div',null,'choice-grid grade-grid');for(let n=5;n<=8;n++)tile(grid,String(n),n+'. osztály','',new URL('../betusziget/?osztaly='+n,location.href).href);root.append(grid);return;}
  const group=catalog.find(x=>x.id===g);if(!v){heading(g==='hu'?'Magyarul tanulok · Учу венгерский':group.title,'#');const grid=make('div',null,'choice-grid grade-grid');for(const [id,label,apps] of group.grades){const available=apps.filter(a=>a[3]);if(!available.length)continue;const href=g==='reading'?base+available[0][3]:route(g,id);tile(grid,/^\d+$/.test(id)?id:id==='allhu'?'📚':id==='culture'?'🏛️':/^[AB][12]$/.test(id)?id:'＋',label,'',href);}root.append(grid);const pending=group.grades.filter(x=>!x[2].some(a=>a[3]));if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Fejlesztés alatt'));pending.forEach(([id,label])=>link(d,label,route(g,id),'quiet-link'));root.append(d);}return;}
