@@ -1064,6 +1064,274 @@ window.YoungStarsData = [
             "My dad."
           ]
         }
+      },
+      {
+        "title": "Rainbow Balloons",
+        "titleHu": "Szivárványléggömbök",
+        "topic": "Színek",
+        "words": [
+          [
+            "yellow",
+            "sárga",
+            "🟨"
+          ],
+          [
+            "green",
+            "zöld",
+            "🟩"
+          ],
+          [
+            "pink",
+            "rózsaszín",
+            "🩷"
+          ],
+          [
+            "purple",
+            "lila",
+            "🟪"
+          ],
+          [
+            "balloon",
+            "léggömb",
+            "🎈"
+          ]
+        ],
+        "story": [
+          "Pip has a yellow balloon.",
+          "Mia has a pink balloon."
+        ],
+        "storyHu": [
+          "Pipnek sárga léggömbje van.",
+          "Miának rózsaszín léggömbje van."
+        ],
+        "storyQuestion": {
+          "q": "Milyen színű Pip léggömbje?",
+          "answers": [
+            "Sárga.",
+            "Lila.",
+            "Rózsaszín."
+          ],
+          "why": "Pipnek sárga léggömbje van. Miának rózsaszín léggömbje van.",
+          "icons": [
+            "🟨",
+            "🟪",
+            "🩷"
+          ]
+        },
+        "line": "It is yellow.",
+        "lineHu": "Sárga.",
+        "tiles": [
+          "It",
+          "is",
+          "yellow"
+        ],
+        "grammar": {
+          "title": "It is",
+          "rule": "Színeket az It is után mondhatunk.",
+          "example": "It is pink.",
+          "translation": "Rózsaszín.",
+          "question": "It ___ pink.",
+          "answers": [
+            "is",
+            "am"
+          ]
+        },
+        "pronunciation": {
+          "yellow": "jelóu",
+          "green": "grín",
+          "pink": "pink",
+          "purple": "pöpöl",
+          "balloon": "bölún"
+        },
+        "dialogue": {
+          "question": "What colour is Pip's balloon?",
+          "questionHu": "Milyen színű Pip léggömbje?",
+          "answer": "It's yellow.",
+          "answerHu": "Sárga.",
+          "options": [
+            "It's yellow.",
+            "It's a train."
+          ]
+        }
+      },
+      {
+        "title": "Little Pet Parade",
+        "titleHu": "Kisállatparádé",
+        "topic": "Háziállatok",
+        "words": [
+          [
+            "rabbit",
+            "nyúl",
+            "🐇"
+          ],
+          [
+            "fish",
+            "hal",
+            "🐟"
+          ],
+          [
+            "hamster",
+            "hörcsög",
+            "🐹"
+          ],
+          [
+            "turtle",
+            "teknős",
+            "🐢"
+          ],
+          [
+            "mouse",
+            "egér",
+            "🐭"
+          ]
+        ],
+        "story": [
+          "Look at my rabbit!",
+          "It is small."
+        ],
+        "storyHu": [
+          "Nézd a nyuszimat!",
+          "Kicsi."
+        ],
+        "storyQuestion": {
+          "q": "Melyik állatot mutatja meg?",
+          "answers": [
+            "Nyulat.",
+            "Halat.",
+            "Teknőst."
+          ],
+          "why": "Nézd a nyuszimat! Kicsi.",
+          "icons": [
+            "🐇",
+            "🐟",
+            "🐢"
+          ]
+        },
+        "line": "I have a rabbit.",
+        "lineHu": "Van egy nyulam.",
+        "tiles": [
+          "I",
+          "have",
+          "a",
+          "rabbit"
+        ],
+        "grammar": {
+          "title": "I have",
+          "rule": "Az I have azt jelenti: van nekem.",
+          "example": "I have a fish.",
+          "translation": "Van egy halam.",
+          "question": "I ___ a fish.",
+          "answers": [
+            "have",
+            "is"
+          ]
+        },
+        "pronunciation": {
+          "rabbit": "rebit",
+          "fish": "fis",
+          "hamster": "hemsztö",
+          "turtle": "tötöl",
+          "mouse": "máusz"
+        },
+        "dialogue": {
+          "question": "What pet have you got?",
+          "questionHu": "Milyen háziállatod van?",
+          "answer": "A rabbit.",
+          "answerHu": "Egy nyulam.",
+          "options": [
+            "A rabbit.",
+            "A red bag."
+          ]
+        }
+      },
+      {
+        "title": "Sleepy Teddy",
+        "titleHu": "Álmos mackó",
+        "topic": "Érzelmek és közérzet",
+        "words": [
+          [
+            "happy",
+            "boldog",
+            "😀"
+          ],
+          [
+            "sad",
+            "szomorú",
+            "😢"
+          ],
+          [
+            "tired",
+            "fáradt",
+            "😴"
+          ],
+          [
+            "hungry",
+            "éhes",
+            "🍽️"
+          ],
+          [
+            "thirsty",
+            "szomjas",
+            "🥤"
+          ]
+        ],
+        "story": [
+          "Teddy is tired.",
+          "Pip puts Teddy on the bed."
+        ],
+        "storyHu": [
+          "Mackó fáradt.",
+          "Pip az ágyra teszi Mackót."
+        ],
+        "storyQuestion": {
+          "q": "Hogy érzi magát Mackó?",
+          "answers": [
+            "Fáradt.",
+            "Éhes.",
+            "Boldog."
+          ],
+          "why": "Mackó fáradt. Pip az ágyra teszi Mackót.",
+          "icons": [
+            "😴",
+            "🍽️",
+            "😀"
+          ]
+        },
+        "line": "I am tired.",
+        "lineHu": "Fáradt vagyok.",
+        "tiles": [
+          "I",
+          "am",
+          "tired"
+        ],
+        "grammar": {
+          "title": "I am",
+          "rule": "Az I am után elmondhatod, hogyan érzed magad.",
+          "example": "I am happy.",
+          "translation": "Boldog vagyok.",
+          "question": "I ___ happy.",
+          "answers": [
+            "am",
+            "is"
+          ]
+        },
+        "pronunciation": {
+          "happy": "hepi",
+          "sad": "szed",
+          "tired": "tájd",
+          "hungry": "hangri",
+          "thirsty": "thöszti"
+        },
+        "dialogue": {
+          "question": "How are you?",
+          "questionHu": "Hogy vagy?",
+          "answer": "I'm tired.",
+          "answerHu": "Fáradt vagyok.",
+          "options": [
+            "I'm tired.",
+            "I'm Pip's teddy bear."
+          ]
+        }
       }
     ]
   },
@@ -2233,6 +2501,276 @@ window.YoungStarsData = [
           "options": [
             "Two, please.",
             "Some milk, please."
+          ]
+        }
+      },
+      {
+        "title": "The Garden Basket",
+        "titleHu": "Kerti kosár",
+        "topic": "Zöldségek és többes szám",
+        "words": [
+          [
+            "potato",
+            "burgonya",
+            "🥔"
+          ],
+          [
+            "tomato",
+            "paradicsom",
+            "🍅"
+          ],
+          [
+            "onion",
+            "hagyma",
+            "🧅"
+          ],
+          [
+            "pepper",
+            "paprika",
+            "🫑"
+          ],
+          [
+            "carrot",
+            "sárgarépa",
+            "🥕"
+          ]
+        ],
+        "story": [
+          "Mia has two carrots.",
+          "She puts them in a basket."
+        ],
+        "storyHu": [
+          "Miának két sárgarépája van.",
+          "Egy kosárba teszi őket."
+        ],
+        "storyQuestion": {
+          "q": "Hány sárgarépája van?",
+          "answers": [
+            "Kettő.",
+            "Három.",
+            "Öt."
+          ],
+          "why": "Miának két sárgarépája van. Egy kosárba teszi őket.",
+          "icons": [
+            "2️⃣",
+            "3️⃣",
+            "5️⃣"
+          ]
+        },
+        "line": "I have two carrots.",
+        "lineHu": "Két sárgarépám van.",
+        "tiles": [
+          "I",
+          "have",
+          "two",
+          "carrots"
+        ],
+        "grammar": {
+          "title": "Többes szám",
+          "rule": "A legtöbb főnév többes számban s végződést kap.",
+          "example": "Three peppers.",
+          "translation": "Három paprika.",
+          "question": "Three ___.",
+          "answers": [
+            "peppers",
+            "pepper"
+          ]
+        },
+        "pronunciation": {
+          "potato": "pötéjtóu",
+          "tomato": "tömátóu",
+          "onion": "anjön",
+          "pepper": "pepö",
+          "carrot": "keröt"
+        },
+        "dialogue": {
+          "question": "How many carrots have you got?",
+          "questionHu": "Hány sárgarépád van?",
+          "answer": "Two.",
+          "answerHu": "Kettő.",
+          "options": [
+            "Two.",
+            "In the garden."
+          ]
+        }
+      },
+      {
+        "title": "A Room for Pip",
+        "titleHu": "Pip szobája",
+        "topic": "Lakás, bútorok",
+        "words": [
+          [
+            "table",
+            "asztal",
+            "🪑"
+          ],
+          [
+            "window",
+            "ablak",
+            "🪟"
+          ],
+          [
+            "door",
+            "ajtó",
+            "🚪"
+          ],
+          [
+            "wardrobe",
+            "ruhaszekrény",
+            "🚪👕"
+          ],
+          [
+            "bed",
+            "ágy",
+            "🛏️"
+          ]
+        ],
+        "story": [
+          "Pip has a small room.",
+          "There is a bed next to the window."
+        ],
+        "storyHu": [
+          "Pipnek kis szobája van.",
+          "Az ablak mellett van egy ágy."
+        ],
+        "storyQuestion": {
+          "q": "Mi van az ablak mellett?",
+          "answers": [
+            "Egy ágy.",
+            "Egy szekrény.",
+            "Egy asztal."
+          ],
+          "why": "Pipnek kis szobája van. Az ablak mellett van egy ágy.",
+          "icons": [
+            "🛏️",
+            "🚪👕",
+            "🪑"
+          ]
+        },
+        "line": "There is a bed.",
+        "lineHu": "Van egy ágy.",
+        "tiles": [
+          "There",
+          "is",
+          "a",
+          "bed"
+        ],
+        "grammar": {
+          "title": "There is",
+          "rule": "Egyetlen dolog jelenlétét a There is szerkezettel mondhatod el.",
+          "example": "There is a window.",
+          "translation": "Van egy ablak.",
+          "question": "There ___ a window.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        },
+        "pronunciation": {
+          "table": "téjböl",
+          "window": "vindóu",
+          "door": "dó",
+          "wardrobe": "vódróub",
+          "bed": "bed"
+        },
+        "dialogue": {
+          "question": "Is there a bed in your room?",
+          "questionHu": "Van ágy a szobádban?",
+          "answer": "Yes, there is.",
+          "answerHu": "Igen, van.",
+          "options": [
+            "Yes, there is.",
+            "Yes, I can."
+          ]
+        }
+      },
+      {
+        "title": "The Weather Window",
+        "titleHu": "Időjárásablak",
+        "topic": "Időjárás",
+        "words": [
+          [
+            "windy",
+            "szeles",
+            "💨"
+          ],
+          [
+            "cloudy",
+            "felhős",
+            "☁️"
+          ],
+          [
+            "snowy",
+            "havas",
+            "🌨️"
+          ],
+          [
+            "hot",
+            "meleg",
+            "🥵"
+          ],
+          [
+            "cold",
+            "hideg",
+            "🥶"
+          ]
+        ],
+        "story": [
+          "It is snowy today.",
+          "Max puts on his coat."
+        ],
+        "storyHu": [
+          "Ma havazik.",
+          "Max felveszi a kabátját."
+        ],
+        "storyQuestion": {
+          "q": "Milyen az idő?",
+          "answers": [
+            "Havas.",
+            "Szeles.",
+            "Meleg."
+          ],
+          "why": "Ma havazik. Max felveszi a kabátját.",
+          "icons": [
+            "🌨️",
+            "💨",
+            "🥵"
+          ]
+        },
+        "line": "It is cold today.",
+        "lineHu": "Ma hideg van.",
+        "tiles": [
+          "It",
+          "is",
+          "cold",
+          "today"
+        ],
+        "grammar": {
+          "title": "It is",
+          "rule": "Az időjárást gyakran az It is szerkezettel fejezzük ki.",
+          "example": "It is windy.",
+          "translation": "Szeles az idő.",
+          "question": "It ___ windy.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        },
+        "pronunciation": {
+          "windy": "vindi",
+          "cloudy": "kláudi",
+          "snowy": "sznóui",
+          "hot": "hot",
+          "cold": "kóuld"
+        },
+        "dialogue": {
+          "question": "What's the weather like?",
+          "questionHu": "Milyen az idő?",
+          "answer": "It's snowy.",
+          "answerHu": "Havazik.",
+          "options": [
+            "It's snowy.",
+            "It's a coat."
           ]
         }
       }
@@ -3416,6 +3954,276 @@ window.YoungStarsData = [
           "options": [
             "We've got music.",
             "We've got a pencil."
+          ]
+        }
+      },
+      {
+        "title": "The Bus Stop",
+        "titleHu": "A buszmegálló",
+        "topic": "Közlekedés és kérdések",
+        "words": [
+          [
+            "bus stop",
+            "buszmegálló",
+            "🚏"
+          ],
+          [
+            "driver",
+            "sofőr",
+            "🧑‍✈️"
+          ],
+          [
+            "ticket",
+            "jegy",
+            "🎟️"
+          ],
+          [
+            "wait",
+            "várni",
+            "⏳"
+          ],
+          [
+            "school",
+            "iskola",
+            "🏫"
+          ]
+        ],
+        "story": [
+          "Mia waits at the bus stop.",
+          "She takes the bus to school."
+        ],
+        "storyHu": [
+          "Mia a buszmegállóban vár.",
+          "Busszal megy iskolába."
+        ],
+        "storyQuestion": {
+          "q": "Hová megy Mia?",
+          "answers": [
+            "Iskolába.",
+            "Moziba.",
+            "A boltba."
+          ],
+          "why": "Mia a buszmegállóban vár. Busszal megy iskolába.",
+          "icons": [
+            "🏫",
+            "🎬",
+            "🏪"
+          ]
+        },
+        "line": "She takes the bus.",
+        "lineHu": "Busszal megy.",
+        "tiles": [
+          "She",
+          "takes",
+          "the",
+          "bus"
+        ],
+        "grammar": {
+          "title": "Does",
+          "rule": "He és she mellett egyszerű jelen idejű kérdésben does segédigét használunk.",
+          "example": "Does Mia take the bus?",
+          "translation": "Busszal megy Mia?",
+          "question": "___ Mia take the bus?",
+          "answers": [
+            "Does",
+            "Do"
+          ]
+        },
+        "pronunciation": {
+          "bus stop": "basz sztop",
+          "driver": "drájvö",
+          "ticket": "tikit",
+          "wait": "véjt",
+          "school": "szkúl"
+        },
+        "dialogue": {
+          "question": "How do you get to school?",
+          "questionHu": "Hogyan jutsz el az iskolába?",
+          "answer": "I take the bus.",
+          "answerHu": "Busszal megyek.",
+          "options": [
+            "I take the bus.",
+            "At eight o'clock."
+          ]
+        }
+      },
+      {
+        "title": "Saturday Shopping",
+        "titleHu": "Szombati vásárlás",
+        "topic": "Árak és mennyiség",
+        "words": [
+          [
+            "pound",
+            "font",
+            "💷"
+          ],
+          [
+            "price",
+            "ár",
+            "🏷️"
+          ],
+          [
+            "cheap",
+            "olcsó",
+            "🪙"
+          ],
+          [
+            "expensive",
+            "drága",
+            "💰"
+          ],
+          [
+            "shopkeeper",
+            "boltos",
+            "🧑‍💼"
+          ]
+        ],
+        "story": [
+          "Pip wants a toy car.",
+          "It costs three pounds."
+        ],
+        "storyHu": [
+          "Pip játékautót szeretne.",
+          "Három fontba kerül."
+        ],
+        "storyQuestion": {
+          "q": "Mennyibe kerül az autó?",
+          "answers": [
+            "Három fontba.",
+            "Öt fontba.",
+            "Két fontba."
+          ],
+          "why": "Pip játékautót szeretne. Három fontba kerül.",
+          "icons": [
+            "3️⃣",
+            "5️⃣",
+            "2️⃣"
+          ]
+        },
+        "line": "It costs three pounds.",
+        "lineHu": "Három fontba kerül.",
+        "tiles": [
+          "It",
+          "costs",
+          "three",
+          "pounds"
+        ],
+        "grammar": {
+          "title": "How much",
+          "rule": "Az árat a How much kérdéssel tudhatod meg.",
+          "example": "How much is the book?",
+          "translation": "Mennyibe kerül a könyv?",
+          "question": "How ___ is the book?",
+          "answers": [
+            "much",
+            "many"
+          ]
+        },
+        "pronunciation": {
+          "pound": "páund",
+          "price": "prájsz",
+          "cheap": "csíp",
+          "expensive": "ikszpensziv",
+          "shopkeeper": "sopkípö"
+        },
+        "dialogue": {
+          "question": "How much is the toy car?",
+          "questionHu": "Mennyibe kerül a játékautó?",
+          "answer": "Three pounds.",
+          "answerHu": "Három fontba.",
+          "options": [
+            "Three pounds.",
+            "Three cars."
+          ]
+        }
+      },
+      {
+        "title": "Sunday Chores",
+        "titleHu": "Vasárnapi házimunka",
+        "topic": "Egyszerű jelen, tagadás",
+        "words": [
+          [
+            "clean",
+            "takarítani",
+            "🧹"
+          ],
+          [
+            "wash",
+            "mosni",
+            "🫧"
+          ],
+          [
+            "help",
+            "segíteni",
+            "🤝"
+          ],
+          [
+            "tidy",
+            "rendet rakni",
+            "🧺"
+          ],
+          [
+            "plate",
+            "tányér",
+            "🍽️"
+          ]
+        ],
+        "story": [
+          "Pip cleans his room on Sunday.",
+          "He does not wash the plates."
+        ],
+        "storyHu": [
+          "Pip vasárnap kitakarítja a szobáját.",
+          "Nem mosogatja el a tányérokat."
+        ],
+        "storyQuestion": {
+          "q": "Mit csinál Pip vasárnap?",
+          "answers": [
+            "Kitakarítja a szobáját.",
+            "Elmosogat.",
+            "Focizik."
+          ],
+          "why": "Pip vasárnap kitakarítja a szobáját. Nem mosogatja el a tányérokat.",
+          "icons": [
+            "🧹",
+            "🍽️",
+            "⚽"
+          ]
+        },
+        "line": "He cleans his room.",
+        "lineHu": "Kitakarítja a szobáját.",
+        "tiles": [
+          "He",
+          "cleans",
+          "his",
+          "room"
+        ],
+        "grammar": {
+          "title": "doesn't",
+          "rule": "He vagy she után a doesn't tagad, utána az ige alapformája áll.",
+          "example": "She doesn't cook.",
+          "translation": "Nem főz.",
+          "question": "She doesn't ___.",
+          "answers": [
+            "cook",
+            "cooks"
+          ]
+        },
+        "pronunciation": {
+          "clean": "klín",
+          "wash": "vos",
+          "help": "help",
+          "tidy": "tájdi",
+          "plate": "pléjt"
+        },
+        "dialogue": {
+          "question": "Do you help at home?",
+          "questionHu": "Segítesz otthon?",
+          "answer": "Yes, I tidy my room.",
+          "answerHu": "Igen, rendet rakok a szobámban.",
+          "options": [
+            "Yes, I tidy my room.",
+            "I am ten."
           ]
         }
       }
@@ -4794,6 +5602,272 @@ window.YoungStarsData = [
           "options": [
             "I sent a postcard.",
             "I am sending it tomorrow."
+          ]
+        }
+      },
+      {
+        "title": "The Underground Adventure",
+        "titleHu": "Metrókaland",
+        "topic": "Metró, utazás",
+        "words": [
+          [
+            "underground",
+            "metró",
+            "🚇"
+          ],
+          [
+            "platform",
+            "peron",
+            "🚉"
+          ],
+          [
+            "station",
+            "állomás",
+            "🚉🏢"
+          ],
+          [
+            "exit",
+            "kijárat",
+            "🚪"
+          ],
+          [
+            "arrived",
+            "megérkezett",
+            "✅"
+          ]
+        ],
+        "story": [
+          "We took the underground to the museum.",
+          "We arrived at ten and found the exit."
+        ],
+        "storyHu": [
+          "Metróval mentünk a múzeumba.",
+          "Tízkor érkeztünk meg, és megtaláltuk a kijáratot."
+        ],
+        "storyQuestion": {
+          "q": "Mikor érkeztek meg?",
+          "answers": [
+            "Tízkor.",
+            "Kilenckor.",
+            "Délben."
+          ],
+          "why": "Metróval mentünk a múzeumba. Tízkor érkeztünk meg, és megtaláltuk a kijáratot.",
+          "icons": [
+            "🔟",
+            "9️⃣",
+            "🕛"
+          ]
+        },
+        "line": "We arrived at ten.",
+        "lineHu": "Tízkor érkeztünk meg.",
+        "tiles": [
+          "We",
+          "arrived",
+          "at",
+          "ten"
+        ],
+        "grammar": {
+          "title": "arrived",
+          "rule": "Az arrive szabályos múlt ideje arrived.",
+          "example": "She arrived late.",
+          "translation": "Későn érkezett.",
+          "question": "Yesterday she ___ late.",
+          "answers": [
+            "arrived",
+            "arrives"
+          ]
+        },
+        "pronunciation": {
+          "underground": "andögráund",
+          "platform": "pletform",
+          "station": "sztéjsön",
+          "exit": "ekszit",
+          "arrived": "örájvd"
+        },
+        "dialogue": {
+          "question": "How did you get to the museum?",
+          "questionHu": "Hogyan jutottatok el a múzeumba?",
+          "answer": "We took the underground.",
+          "answerHu": "Metróval mentünk.",
+          "options": [
+            "We took the underground.",
+            "We will go tomorrow."
+          ]
+        }
+      },
+      {
+        "title": "The Lost Lunchbox",
+        "titleHu": "Az eltűnt uzsonnásdoboz",
+        "topic": "Birtokos névmások",
+        "words": [
+          [
+            "lunchbox",
+            "uzsonnásdoboz",
+            "🍱"
+          ],
+          [
+            "mine",
+            "enyém",
+            "🙋"
+          ],
+          [
+            "yours",
+            "tiéd",
+            "🫵"
+          ],
+          [
+            "hers",
+            "övé (lányé)",
+            "👧"
+          ],
+          [
+            "ours",
+            "miénk",
+            "👥"
+          ]
+        ],
+        "story": [
+          "Mia found a red lunchbox.",
+          "Pip said, 'It's mine!'"
+        ],
+        "storyHu": [
+          "Mia egy piros uzsonnásdobozt talált.",
+          "Pip azt mondta: „Ez az enyém!”"
+        ],
+        "storyQuestion": {
+          "q": "Kié a doboz?",
+          "answers": [
+            "Pipé.",
+            "Miáé.",
+            "A tanáré."
+          ],
+          "why": "Mia egy piros uzsonnásdobozt talált. Pip azt mondta: „Ez az enyém!”"
+        },
+        "line": "It's mine.",
+        "lineHu": "Ez az enyém.",
+        "tiles": [
+          "It's",
+          "mine"
+        ],
+        "grammar": {
+          "title": "mine / yours",
+          "rule": "A mine és a yours önálló birtokos névmások, utánuk nem kell főnév.",
+          "example": "This bag is yours.",
+          "translation": "Ez a táska a tiéd.",
+          "question": "Ez a táska a tiéd: This bag is ___.",
+          "answers": [
+            "yours",
+            "your"
+          ]
+        },
+        "pronunciation": {
+          "lunchbox": "lancsboksz",
+          "mine": "májn",
+          "yours": "józ",
+          "hers": "höz",
+          "ours": "áuöz"
+        },
+        "dialogue": {
+          "question": "Whose lunchbox is this?",
+          "questionHu": "Kié ez az uzsonnásdoboz?",
+          "answer": "It's mine.",
+          "answerHu": "Az enyém.",
+          "options": [
+            "It's mine.",
+            "It's Monday."
+          ]
+        }
+      },
+      {
+        "title": "The Weekend Plan",
+        "titleHu": "Hétvégi terv",
+        "topic": "Jövőbeli tervek",
+        "words": [
+          [
+            "weekend",
+            "hétvége",
+            "📅"
+          ],
+          [
+            "picnic",
+            "piknik",
+            "🧺"
+          ],
+          [
+            "invite",
+            "meghívni",
+            "💌"
+          ],
+          [
+            "bring",
+            "hozni",
+            "🎒"
+          ],
+          [
+            "weather",
+            "időjárás",
+            "🌤️"
+          ]
+        ],
+        "story": [
+          "We are going to have a picnic on Sunday.",
+          "Mia is going to bring some sandwiches."
+        ],
+        "storyHu": [
+          "Vasárnap piknikezni fogunk.",
+          "Mia szendvicseket fog hozni."
+        ],
+        "storyQuestion": {
+          "q": "Mit fog hozni Mia?",
+          "answers": [
+            "Szendvicseket.",
+            "Almát.",
+            "Vizet."
+          ],
+          "why": "Vasárnap piknikezni fogunk. Mia szendvicseket fog hozni.",
+          "icons": [
+            "🥪",
+            "🍎",
+            "💧"
+          ]
+        },
+        "line": "We are going to have a picnic.",
+        "lineHu": "Piknikezni fogunk.",
+        "tiles": [
+          "We",
+          "are",
+          "going",
+          "to",
+          "have",
+          "a",
+          "picnic"
+        ],
+        "grammar": {
+          "title": "going to",
+          "rule": "A be going to után az ige alapformája áll.",
+          "example": "I am going to invite Pip.",
+          "translation": "Meg fogom hívni Pipet.",
+          "question": "I am going to ___ Pip.",
+          "answers": [
+            "invite",
+            "invited"
+          ]
+        },
+        "pronunciation": {
+          "weekend": "víkend",
+          "picnic": "piknik",
+          "invite": "invájt",
+          "bring": "bring",
+          "weather": "vedhö"
+        },
+        "dialogue": {
+          "question": "What are you going to do on Sunday?",
+          "questionHu": "Mit fogsz csinálni vasárnap?",
+          "answer": "I'm going to have a picnic.",
+          "answerHu": "Piknikezni fogok.",
+          "options": [
+            "I'm going to have a picnic.",
+            "I went yesterday."
           ]
         }
       }
