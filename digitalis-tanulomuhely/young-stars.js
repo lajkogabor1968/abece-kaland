@@ -128,7 +128,7 @@ function shell(t){
  put(root,'p',book.volume+'. kötet · '+(unitIndex+1)+'. küldetés','marker');
  const h=title(t);
  const pips=put(root,'ol',undefined,'pips');pips.setAttribute('aria-label','A küldetés állomásai');
- for(const [i,t] of ['Szavak','Képjáték','Mese','Próba'].entries()){
+ for(const [i,t] of ['Szavak','Képjáték','Mese','Próba','Csillagpróba'].entries()){
   const x=put(pips,'li',i<step?'✓ '+t:t);if(i===step)x.setAttribute('aria-current','step');
  }
  focus(h);
@@ -229,7 +229,7 @@ function memory(){
    if(deck[x].i===deck[y].i){
     cards[x].className=cards[y].className='memo matched';shown=[];busy=false;matches++;
     status.textContent='Pár megvan! '+matches+' / 3';
-    if(matches===3)btn(box,'⭐ Begyűjtöm a csillagot',reward,'primary').focus();
+    if(matches===3)btn(box,'Csillagpróba →',practiceMission,'primary').focus();
    }else{
     status.textContent='Ez két külön kép.';
     btn(box,'Visszafordítom',()=>{
@@ -263,7 +263,7 @@ function sentence(){
    return;
   }
   locked=true;buttons.forEach(x=>x.disabled=true);check.disabled=reset.disabled=true;
-  const b=feedback(fb,true,unit.line+' = '+unit.lineHu);btn(b,book.volume===4?'Utolsó próba: mesesorrend →':'⭐ Begyűjtöm a csillagot',book.volume===4?sequence:reward,'primary').focus();
+  const b=feedback(fb,true,unit.line+' = '+unit.lineHu);btn(b,book.volume===4?'Utolsó próba: mesesorrend →':'Csillagpróba →',book.volume===4?sequence:practiceMission,'primary').focus();
  },'primary');
  const reset=btn(actions,'Újrakezdem',()=>{if(locked)return;selected=[];buttons.forEach(x=>x.disabled=false);assembled.textContent='';check.disabled=true;fb.replaceChildren();});
  check.disabled=true;
@@ -282,12 +282,50 @@ function sequence(){
   if(!chosen.every((v,i)=>v===i)){
    const wrong=feedback(fb,false,'Nézd meg, melyik mondat hangzik el először!');btn(wrong,'🔊 Meghallgatom',()=>voice(unit.story.join(' '),status));return;
   }
-  check.disabled=reset.disabled=true;const good=feedback(fb,true,'Megvan a mese eredeti sorrendje.');btn(good,'⭐ Begyűjtöm a csillagot',reward,'primary').focus();
+  check.disabled=reset.disabled=true;const good=feedback(fb,true,'Megvan a mese eredeti sorrendje.');btn(good,'Csillagpróba →',practiceMission,'primary').focus();
  },'primary');
  const reset=btn(controls,'Újrakezdem',()=>{chosen=[];built.replaceChildren();fb.replaceChildren();buttons.forEach(b=>b.disabled=false);check.disabled=true;buttons[0]?.focus();});
  check.disabled=true;
  for(const i of order){const b=btn(tray,unit.story[i],()=>{if(b.disabled)return;chosen.push(i);b.disabled=true;put(built,'li',unit.story[i]).lang='en-GB';check.disabled=chosen.length!==unit.story.length;});b.lang='en-GB';buttons.push(b);}
  nav();
+}
+function practiceMission(){
+ step=4;shell('Csillagpróba');
+ const jobs=shuffle(unit.words).map(w=>({w,reverse:book.volume>=3&&Math.random()<.5}));
+ let at=0,first=0,mistakes=0;
+ function draw(){
+  shell('Csillagpróba · '+(at+1)+' / '+jobs.length);
+  const {w,reverse}=jobs[at];
+  const prompt=book.volume===1?'Melyik képet hallod?':reverse?'Melyik az angol szó?':'Mit jelent az angol szó?';
+  put(root,'h3',prompt);
+  const status=sound(root,'🔊 Hallgasd meg!',()=>reverse?w[1]:w[0],reverse?'hu-HU':'en-GB');
+  if(book.volume>1)put(root,'p',reverse?w[1]:w[0],'prompt');
+  else {const d=put(root,'details');put(d,'summary','Mutasd a szót!');put(d,'p',w[0]);}
+  const pool=unit.words.filter(x=>x[0]!==w[0]&&(reverse||x[2]!==w[2]||book.volume>1)&& (reverse?x[0]!==w[0]:x[1]!==w[1]));
+  const choices=shuffle([w,...shuffle(pool).slice(0,book.volume===1?2:3)]);
+  const grid=put(root,'div',undefined,'picture-grid'), fb=put(root,'div');fb.setAttribute('role','status');
+  let clean=true,locked=false;const buttons=[];
+  for(const x of choices){
+   const b=btn(grid,'',()=>{
+    if(locked)return;
+    if(x!==w){clean=false;mistakes++;tricky[vocabKey(book,unitIndex,w)]=true;store();feedback(fb,false,'Próbáld újra!');return;}
+    locked=true;if(clean)first++;buttons.forEach(y=>y.disabled=true);
+    const good=feedback(fb,true,w[0]+' – '+w[1]);
+    btn(good,at+1===jobs.length?'Eredményem →':'Következő →',()=>{at++;if(at===jobs.length)finish();else draw();},'primary').focus();
+   },'picture');
+   if(!reverse)put(b,'span',x[2],'icon');
+   if(book.volume>1)put(b,'small',reverse?x[0]:x[1]);
+   b.setAttribute('aria-label',reverse?x[0]:x[1]);buttons.push(b);
+  }
+  nav();
+ }
+ function finish(){
+  shell('A csillagpróba kész!');
+  put(root,'p','Elsőre helyes: '+first+' / '+jobs.length,'prompt');
+  put(root,'p','Eredmény: '+Math.round(100*first/jobs.length)+'% · Téves próbálkozások: '+mistakes);
+  btn(root,'⭐ Csillagom átvétele',reward,'primary');nav();
+ }
+ draw();
 }
 function reward(){
  const fresh=done[key()]!==true;done[key()]=true;const ok=store();
