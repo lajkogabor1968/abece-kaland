@@ -20,7 +20,7 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 const key=()=>book.volume+':'+unitIndex;
 const vocabKey=(b,index,word)=>b.volume+':'+index+':'+word[0];
 const title=t=>put(root,'h2',t,'focus');
-const clear=()=>{stopVoice();root.replaceChildren();};
+const clear=()=>{stopVoice();root.classList.remove('beginner-active');root.replaceChildren();};
 let speechToken=0, hungarianAudio=null;
 const HU_AUDIO_ORIGIN='https://lajkogabor1968.github.io/magyar-orosz/';
 function stopVoice(){
@@ -32,11 +32,19 @@ function hungarianClip(text){
  const url=window.YoungStarsHungarianAudio?.[clean];
  return typeof url==='string'&&/^audio\/elevenlabs\/[a-f0-9]{32}\.mp3$/.test(url)?url:null;
 }
+function localHungarian(text,status,token,slow){
+ const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
+ const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
+ if(!voice||!window.SpeechSynthesisUtterance){tell('Nincs magyar készülékhang. Kérj segítséget egy felnőttől!');return false;}
+ const u=new SpeechSynthesisUtterance(text);u.lang=voice.lang;u.voice=voice;u.rate=slow?.75:1;
+ u.onstart=()=>tell('Magyar készülékhang szól.');u.onend=()=>tell('Elhangzott.');u.onerror=()=>tell('Nem indult el a magyar hang.');
+ try{synth.speak(u);return true;}catch{tell('Nem indult el a magyar hang.');return false;}
+}
 function playHungarian(text,status,token,slow){
  const tell=m=>{if(token===speechToken&&status.isConnected)status.textContent=m;};
  const url=hungarianClip(text);
- const unavailable=()=>tell('Most nincs hang. Használd az írott segítséget!');
- if(!url){unavailable();return false;}
+ const unavailable=()=>{if(token!==speechToken)return;if(hungarianAudio){hungarianAudio.onended=null;hungarianAudio.onerror=null;hungarianAudio.pause();hungarianAudio=null;}localHungarian(text,status,token,slow);};
+ if(!url){return localHungarian(text,status,token,slow);}
  const audio=new Audio(HU_AUDIO_ORIGIN+url);hungarianAudio=audio;
  audio.playbackRate=slow?.75:1;
  audio.onplaying=()=>tell('Szól a hang…');
@@ -68,8 +76,7 @@ function sound(parent,label,get,language='en-GB'){
 }
 function kidAudio(text){
  if(!book)return;
- if(hungarianClip(text))sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');
- else if(book.volume===1)put(root,'p',text,'muted');
+ if(hungarianClip(text)||book.volume===1)sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');
 }
 function tile(parent,label,sub,icon,fn,tint){
  const b=btn(parent,'',fn,'tile');b.dataset.tint=tint;
@@ -77,9 +84,66 @@ function tile(parent,label,sub,icon,fn,tint){
  const words=put(b,'span');put(words,'strong',label);if(sub)put(words,'small',sub);
  return b;
 }
+// Olvasást nem igénylő, külön kezdőút. Nem írja felül a teljes leckék csillagait.
+function beginnerRoute(b=books.find(x=>x.volume===1),i=0){
+ if(!b||!b.units[i]){home();return;}
+ book=b;unit=b.units[i];unitIndex=i;
+ const words=unit.words.filter(w=>Array.isArray(w)&&w[0]&&w[1]&&w[2]);
+ if(words.length<3){launch(b,i);return;}
+ const jobs=shuffle(words).slice(0,Math.min(5,words.length));
+ let at=0,learnAt=0,firstScore=0,correct=0,errors=0,skips=0;
+ function base(icon,label){clear();const h=title(icon+' '+label);root.classList.add('beginner-active');focus(h);return h;}
+ function action(p,icon,label,fn,primary=false){const x=btn(p,icon+' '+label,fn,primary?'primary beginner-action':'beginner-action');x.setAttribute('aria-label',label);return x;}
+ function guide(text){const row=put(root,'div',undefined,'row');const status=put(root,'p','','muted status');status.setAttribute('role','status');action(row,'🔊','Mit csináljak?',()=>voice(text,status,{lang:'hu-HU'}));}
+ function exit(){action(root,'🏠','Kezdőlap',()=>home());}
+ function progress(n,total){const p=put(root,'p',Array.from({length:total},(_,k)=>k<n?'★':'☆').join(' '),'beginner-stars');p.setAttribute('aria-label',n+' / '+total+' lépés');}
+ function learn(){
+  base('👂','Hallgasd!');progress(learnAt,words.length);
+  const w=words[learnAt];guide('Koppints a nagy képre! Hallgasd meg a szót angolul, majd mondd utána! A nyíllal továbbmehetsz.');
+  const status=put(root,'p','','muted status');status.setAttribute('role','status');
+  const g=put(root,'div',undefined,'beginner-single');const pic=btn(g,'',()=>voice(w[0],status),'picture beginner-picture');
+  put(pic,'span',w[2],'icon').setAttribute('aria-hidden','true');put(pic,'small','🔊');pic.setAttribute('aria-label',w[1]+' angol hangja');
+  const row=put(root,'div',undefined,'row');action(row,'🔊','Újra',()=>voice(w[0],status,{slow:true}));action(row,'➡️',learnAt+1<words.length?'Következő':'Játék',()=>{if(++learnAt<words.length)learn();else play()},true);
+  exit();
+ }
+ function play(){
+  base('🎯','Keresd a képet!');progress(at,jobs.length);
+  guide('Koppints a hangszóróra! Hallgasd meg az angol szót! Utána válaszd ki a hozzá tartozó képet.');
+  const target=jobs[at],status=put(root,'p','','muted status');status.setAttribute('role','status');
+  const row=put(root,'div',undefined,'row'),g=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
+  let listened=false,locked=false,first=true;const buttons=[];
+  function next(){if(++at<jobs.length)play();else result();}
+  action(row,'🔊','Angol szó',()=>{
+   // A képek csak a ténylegesen befejeződött angol hang után nyílnak meg.
+   const synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Nincs angol hang. Kérj segítséget, vagy lépj tovább!';return;}
+   const voices=synth.getVoices();const v=voices.find(x=>/^en-GB$/i.test(x.lang))||voices.find(x=>/^en(?:[-_]|$)/i.test(x.lang));
+   if(!v){status.textContent='Nem található angol hang. Kérj segítséget, vagy lépj tovább!';return;}
+   stopVoice();const token=speechToken,u=new SpeechSynthesisUtterance(target[0]);u.lang=v.lang;u.voice=v;u.rate=.85;
+   u.onend=()=>{if(token!==speechToken||!g.isConnected||locked)return;listened=true;buttons.forEach(x=>x.disabled=false);status.textContent='Most válassz képet!';};
+   u.onerror=()=>{if(token===speechToken&&g.isConnected)status.textContent='A hang nem szólalt meg. Próbáld újra vagy lépj tovább!';};
+   status.textContent='Hallgasd!';try{synth.speak(u);}catch{status.textContent='A hang nem indult el.';}
+  },true);
+  for(const w of shuffle([target,...shuffle(words.filter(x=>x[0]!==target[0]&&x[2]!==target[2])).slice(0,2)])){
+   const x=btn(g,'',()=>{if(!listened||locked)return;if(w[0]!==target[0]){first=false;errors++;feedback(fb,false,'🔊 Hallgasd meg újra!');return;}locked=true;correct++;if(first)firstScore++;buttons.forEach(y=>y.disabled=true);const box=feedback(fb,true,'⭐');action(box,'➡️','Tovább',next,true).focus();},'picture beginner-picture');
+   put(x,'span',w[2],'icon').setAttribute('aria-hidden','true');x.setAttribute('aria-label',w[1]);x.disabled=true;buttons.push(x);
+  }
+  action(root,'⏭️','Most kihagyom',()=>{if(locked)return;locked=true;skips++;next();});exit();
+ }
+ function result(){
+  base('⭐','Ügyes voltál!');progress(correct,jobs.length);
+  put(root,'p','Elsőre helyes: '+firstScore+' / '+jobs.length+' · Megoldott: '+correct+' · Kihagyott: '+skips,'prompt');
+  put(root,'p','Ez külön gyakorlás, nem a teljes lecke csillaga. A kihagyott hangfeladatokat később újra próbálhatod.','muted');
+  guide('Véget ért a játék! Ha szeretnél még játszani, koppints a kör alakú nyílra! A jobbra mutató nyíllal a következő témához jutsz.');
+  action(root,'🔄','Újra',()=>beginnerRoute(b,i),true);if(b.units[i+1])action(root,'➡️','Következő téma',()=>beginnerRoute(b,i+1),true);
+  action(root,'🗺️','Minden téma',()=>world(b));exit();
+ }
+ base('🚀','Első angol kalandom');guide('Üdv! Koppints a nagy rakétára! Először angol szavakat hallgatunk, utána képeket keresünk.');
+ action(root,'🚀','Indulás',learn,true);action(root,'🗺️','Témát választok',()=>world(b));exit();
+}
 function home(){
  clear();book=null;unit=null;
  const h=title('Válassz bolygót!');
+ const first=books.find(b=>b.volume===1);if(first){const intro=put(root,'div',undefined,'beginner-entry');const start=tile(intro,'Első angol kalandom','Képek és hangok · olvasás nélkül','🚀',()=>beginnerRoute(first,0),1);start.classList.add('primary');sound(intro,'🔊 Segítség az induláshoz',()=> 'Ha most kezded az angolt, koppints a nagy rakétára!','hu-HU');}
  put(root,'p','A számok a köteteket jelölik. Bármelyiket kipróbálhatod.');
  const r=put(root,'div',undefined,'grid');
  books.forEach((b,i)=>tile(r,'Young Stars '+b.volume,'Kb. '+b.age+' éveseknek',arts[i],()=>world(b),b.volume));
@@ -113,6 +177,7 @@ function world(b){
  if(extra.length)tile(r,'Titkos küldetések','Külön kihívások · '+extra.filter((_,i)=>bonus[b.volume+':'+i]===true).length+' / '+extra.length+' jelvény','🧭',()=>bonusMenu(b),b.volume);
  const pending=reviewList(b);
  if(pending.length)tile(r,'Szavak újra','A nehezebben ment szavak · '+pending.length,'🛰️',()=>reviewWords(b),b.volume);
+ if(b.volume===1){const first=b.units.findIndex((_,i)=>!done[b.volume+':'+i]);tile(root,'Képes-hangos gyakorlás','Kezdőknek · olvasás nélkül','🚀',()=>beginnerRoute(b,Math.max(0,first)),1);}
  if(b.volume===1)tile(r,'ABC-rakéta','Hallgasd meg a betűket!','🔤',alphabet,1);
  btn(root,'← Másik kötet',home);focus(h);
 }
