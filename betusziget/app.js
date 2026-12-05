@@ -107,7 +107,7 @@ function startSummary(){
  location.assign(url.href);
 }
 function renderSummarySetup(){
- shell(`<section class="intro"><button class="back-link" data-action="nav" data-view="home">← Vissza a térképre</button><div class="card"><div class="eyebrow">${profile().grade}. OSZTÁLY · 40 PONT</div><h1>Összefoglaló teszt</h1><p>Minden elérhető témakörből kapsz önállóan, hanganyag nélkül megoldható feladatot. A kérdések sorrendje és válogatása változik.</p><p>Minden helyes válasz 1 pont. Nincs súgó, nincs javítás és nincs megoldókulcs. A végén csak a pontszámodat és a százalékos eredményedet látod. A kihagyott feladat 0 pont.</p><button class="btn" data-action="summaryStart">Teszt indítása →</button></div></section>`);
+ shell(`<section class="intro"><button class="back-link" data-action="nav" data-view="home">← Vissza a térképre</button><div class="card"><div class="eyebrow">${profile().grade}. OSZTÁLY · 40 PONT</div><h1>Összefoglaló teszt</h1><p>A tanári teszt rögzített témaköreiből kapsz önállóan, hanganyag nélkül megoldható feladatot. A kiegészítő szövegjavító műhelyek a gyakorlásban és a saját tesztekben érhetők el. A kérdések sorrendje és válogatása változik.</p><p>Minden helyes válasz 1 pont. Nincs súgó, nincs javítás és nincs megoldókulcs. A végén csak a pontszámodat és a százalékos eredményedet látod. A kihagyott feladat 0 pont.</p><button class="btn" data-action="summaryStart">Teszt indítása →</button></div></section>`);
 }
 function makeQueue(mode,topic,count,challenge=false,daily=false){
  let pool=availableItems(mode).filter(q=>topic==='all'||q.topic===topic);
