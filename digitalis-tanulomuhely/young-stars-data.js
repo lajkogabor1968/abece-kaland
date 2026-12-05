@@ -76,6 +76,13 @@ window.YoungStarsData = [
             "an",
             "a"
           ]
+        },
+        "pronunciation": {
+          "hello": "helóu",
+          "star": "sztá",
+          "circle": "szököl",
+          "square": "szkveö",
+          "triangle": "trájengöl"
         }
       },
       {
@@ -148,6 +155,13 @@ window.YoungStarsData = [
             "is",
             "am"
           ]
+        },
+        "pronunciation": {
+          "pencil": "penszöl",
+          "book": "buk",
+          "school bag": "szkúl beg",
+          "red": "red",
+          "blue": "blú"
         }
       },
       {
@@ -222,6 +236,13 @@ window.YoungStarsData = [
             "can",
             "am"
           ]
+        },
+        "pronunciation": {
+          "six": "sziksz",
+          "seven": "szevön",
+          "eight": "éjt",
+          "nine": "nájn",
+          "ten": "ten"
         }
       },
       {
@@ -297,6 +318,13 @@ window.YoungStarsData = [
             "on",
             "am"
           ]
+        },
+        "pronunciation": {
+          "cat": "ket",
+          "dog": "dog",
+          "mum": "mam",
+          "dad": "ded",
+          "bed": "bed"
         }
       },
       {
@@ -370,6 +398,13 @@ window.YoungStarsData = [
             "have",
             "is"
           ]
+        },
+        "pronunciation": {
+          "ball": "ból",
+          "doll": "dol",
+          "train": "tréjn",
+          "teddy": "tedi",
+          "kite": "kájt"
         }
       },
       {
@@ -442,6 +477,13 @@ window.YoungStarsData = [
             "like",
             "am"
           ]
+        },
+        "pronunciation": {
+          "apple": "epöl",
+          "banana": "bönánö",
+          "milk": "milk",
+          "water": "vótö",
+          "bread": "bred"
         }
       },
       {
@@ -515,6 +557,13 @@ window.YoungStarsData = [
             "has",
             "have"
           ]
+        },
+        "pronunciation": {
+          "head": "hed",
+          "hand": "hend",
+          "foot": "fut",
+          "eye": "áj",
+          "ear": "iö"
         }
       },
       {
@@ -588,6 +637,13 @@ window.YoungStarsData = [
             "a",
             "an"
           ]
+        },
+        "pronunciation": {
+          "tree": "trí",
+          "flower": "fláuö",
+          "bird": "böd",
+          "duck": "dak",
+          "sun": "szan"
         }
       },
       {
@@ -654,6 +710,13 @@ window.YoungStarsData = [
             "am",
             "is"
           ]
+        },
+        "pronunciation": {
+          "birthday": "böthdéj",
+          "six": "sziksz",
+          "name": "néjm",
+          "candle": "kendöl",
+          "cake": "kéjk"
         }
       },
       {
@@ -721,6 +784,13 @@ window.YoungStarsData = [
             "Good night!",
             "Good morning!"
           ]
+        },
+        "pronunciation": {
+          "hello": "helóu",
+          "goodbye": "gudbáj",
+          "moon": "mún",
+          "morning": "móning",
+          "night": "nájt"
         }
       },
       {
@@ -791,6 +861,13 @@ window.YoungStarsData = [
             "stars",
             "star"
           ]
+        },
+        "pronunciation": {
+          "one": "van",
+          "two": "tú",
+          "three": "thrí",
+          "four": "fó",
+          "five": "fájv"
         }
       },
       {
@@ -859,6 +936,13 @@ window.YoungStarsData = [
             "is",
             "are"
           ]
+        },
+        "pronunciation": {
+          "mum": "mam",
+          "dad": "ded",
+          "sister": "szisztö",
+          "brother": "bradhö",
+          "baby": "béjbi"
         }
       }
     ]
@@ -930,6 +1014,13 @@ window.YoungStarsData = [
             "is",
             "are"
           ]
+        },
+        "pronunciation": {
+          "hello": "helóu",
+          "blue": "blú",
+          "red": "red",
+          "green": "grín",
+          "seven": "szevön"
         }
       },
       {
@@ -995,6 +1086,13 @@ window.YoungStarsData = [
             "in",
             "am"
           ]
+        },
+        "pronunciation": {
+          "sister": "szisztö",
+          "brother": "bradhö",
+          "kitchen": "kicsin",
+          "bedroom": "bedrúm",
+          "sofa": "szóufö"
         }
       },
       {
@@ -1060,6 +1158,13 @@ window.YoungStarsData = [
             "got",
             "get"
           ]
+        },
+        "pronunciation": {
+          "eyes": "ájz",
+          "nose": "nóuz",
+          "robot": "róubot",
+          "ball": "ból",
+          "rabbit": "rebit"
         }
       },
       {
@@ -1124,6 +1229,13 @@ window.YoungStarsData = [
             "fly",
             "flies"
           ]
+        },
+        "pronunciation": {
+          "duck": "dak",
+          "horse": "hósz",
+          "goat": "góut",
+          "swim": "szvim",
+          "jump": "dzsamp"
         }
       },
       {
@@ -1188,6 +1300,13 @@ window.YoungStarsData = [
             "o'clock",
             "clock"
           ]
+        },
+        "pronunciation": {
+          "clock": "klok",
+          "one o'clock": "van öklok",
+          "three o'clock": "thrí öklok",
+          "five o'clock": "fájv öklok",
+          "hungry": "hangri"
         }
       },
       {
@@ -1253,6 +1372,13 @@ window.YoungStarsData = [
             "and",
             "am"
           ]
+        },
+        "pronunciation": {
+          "cheese": "csíz",
+          "water": "vótö",
+          "banana": "bönánö",
+          "music": "mjúzik",
+          "maths": "methsz"
         }
       },
       {
@@ -1320,6 +1446,13 @@ window.YoungStarsData = [
             "are",
             "is"
           ]
+        },
+        "pronunciation": {
+          "board": "bód",
+          "desk": "deszk",
+          "chair": "cseö",
+          "notebook": "nóutbuk",
+          "pencil": "penszöl"
         }
       },
       {
@@ -1385,6 +1518,13 @@ window.YoungStarsData = [
             "wearing",
             "wear"
           ]
+        },
+        "pronunciation": {
+          "coat": "kóut",
+          "boots": "bútsz",
+          "cap": "kep",
+          "scarf": "szkáf",
+          "rain": "réjn"
         }
       },
       {
@@ -1452,6 +1592,13 @@ window.YoungStarsData = [
             "Some",
             "A"
           ]
+        },
+        "pronunciation": {
+          "toast": "tóuszt",
+          "egg": "eg",
+          "juice": "dzsúsz",
+          "bowl": "bóul",
+          "spoon": "szpún"
         }
       },
       {
@@ -1519,6 +1666,13 @@ window.YoungStarsData = [
             "Brush",
             "Brushes"
           ]
+        },
+        "pronunciation": {
+          "soap": "szóup",
+          "towel": "táuöl",
+          "toothbrush": "túthbras",
+          "water": "vótö",
+          "wash": "vos"
         }
       },
       {
@@ -1588,6 +1742,13 @@ window.YoungStarsData = [
             "have",
             "has"
           ]
+        },
+        "pronunciation": {
+          "coin": "kojn",
+          "shop": "sop",
+          "pear": "peö",
+          "carrot": "keröt",
+          "bag": "beg"
         }
       },
       {
@@ -1657,6 +1818,13 @@ window.YoungStarsData = [
             "lions",
             "lion"
           ]
+        },
+        "pronunciation": {
+          "lion": "lájön",
+          "giraffe": "dzsöráf",
+          "elephant": "elifönt",
+          "monkey": "manki",
+          "zebra": "zebrö"
         }
       },
       {
@@ -1725,6 +1893,13 @@ window.YoungStarsData = [
             "under",
             "on"
           ]
+        },
+        "pronunciation": {
+          "key": "kí",
+          "box": "boksz",
+          "chair": "cseö",
+          "under": "andö",
+          "behind": "bihájnd"
         }
       },
       {
@@ -1792,6 +1967,13 @@ window.YoungStarsData = [
             "many",
             "much"
           ]
+        },
+        "pronunciation": {
+          "apple": "epöl",
+          "orange": "orindzs",
+          "grapes": "gréjpsz",
+          "basket": "bászkit",
+          "lemon": "lemön"
         }
       }
     ]
@@ -1863,6 +2045,13 @@ window.YoungStarsData = [
             "Close",
             "Closes"
           ]
+        },
+        "pronunciation": {
+          "ruler": "rúlö",
+          "pencil": "penszöl",
+          "book": "buk",
+          "schoolbag": "szkúlbeg",
+          "tablet": "teblöt"
         }
       },
       {
@@ -1930,6 +2119,13 @@ window.YoungStarsData = [
             "on",
             "under"
           ]
+        },
+        "pronunciation": {
+          "sister": "szisztö",
+          "kitchen": "kicsin",
+          "bedroom": "bedrúm",
+          "lamp": "lemp",
+          "sofa": "szóufö"
         }
       },
       {
@@ -1996,6 +2192,13 @@ window.YoungStarsData = [
             "sing",
             "sings"
           ]
+        },
+        "pronunciation": {
+          "artist": "átiszt",
+          "pilot": "pájlöt",
+          "draw": "dró",
+          "swim": "szvim",
+          "happy": "hepi"
         }
       },
       {
@@ -2062,6 +2265,13 @@ window.YoungStarsData = [
             "has",
             "have"
           ]
+        },
+        "pronunciation": {
+          "eyes": "ájz",
+          "ears": "iöz",
+          "feet": "fít",
+          "teeth": "títh",
+          "tail": "téjl"
         }
       },
       {
@@ -2128,6 +2338,13 @@ window.YoungStarsData = [
             "likes",
             "like"
           ]
+        },
+        "pronunciation": {
+          "sandwich": "szen(d)vics",
+          "rice": "rájsz",
+          "beans": "bínz",
+          "milk": "milk",
+          "juice": "dzsúsz"
         }
       },
       {
@@ -2196,6 +2413,13 @@ window.YoungStarsData = [
             "is",
             "are"
           ]
+        },
+        "pronunciation": {
+          "library": "lájbröri",
+          "park": "pák",
+          "bus": "basz",
+          "station": "sztéjsön",
+          "shop": "sop"
         }
       },
       {
@@ -2262,6 +2486,13 @@ window.YoungStarsData = [
             "at",
             "on"
           ]
+        },
+        "pronunciation": {
+          "Saturday": "szetödéj",
+          "rainy": "réjni",
+          "sunny": "szani",
+          "breakfast": "brekföszt",
+          "clock": "klok"
         }
       },
       {
@@ -2328,6 +2559,13 @@ window.YoungStarsData = [
             "is",
             "are"
           ]
+        },
+        "pronunciation": {
+          "cap": "kep",
+          "jacket": "dzsekit",
+          "scarf": "szkáf",
+          "boots": "bútsz",
+          "reading": "ríding"
         }
       },
       {
@@ -2396,6 +2634,13 @@ window.YoungStarsData = [
             "plants",
             "plant"
           ]
+        },
+        "pronunciation": {
+          "seed": "szíd",
+          "flower": "fláuö",
+          "water": "vótö",
+          "dig": "dig",
+          "garden": "gádön"
         }
       },
       {
@@ -2463,6 +2708,13 @@ window.YoungStarsData = [
             "need",
             "needs"
           ]
+        },
+        "pronunciation": {
+          "bee": "bí",
+          "butterfly": "batöfláj",
+          "flower": "fláuö",
+          "forest": "foriszt",
+          "bin": "bin"
         }
       },
       {
@@ -2530,6 +2782,13 @@ window.YoungStarsData = [
             "fly",
             "flies"
           ]
+        },
+        "pronunciation": {
+          "swim": "szvim",
+          "run": "ran",
+          "jump": "dzsamp",
+          "dance": "dánsz",
+          "ball": "ból"
         }
       },
       {
@@ -2599,6 +2858,13 @@ window.YoungStarsData = [
             "Go",
             "Goes"
           ]
+        },
+        "pronunciation": {
+          "library": "lájbröri",
+          "left": "left",
+          "right": "rájt",
+          "straight": "sztréjt",
+          "corner": "kónö"
         }
       },
       {
@@ -2668,6 +2934,13 @@ window.YoungStarsData = [
             "on",
             "at"
           ]
+        },
+        "pronunciation": {
+          "Monday": "mandéj",
+          "Tuesday": "tyúzdéj",
+          "Wednesday": "venzdéj",
+          "Thursday": "thözdéj",
+          "Friday": "frájdéj"
         }
       },
       {
@@ -2737,6 +3010,13 @@ window.YoungStarsData = [
             "at",
             "in"
           ]
+        },
+        "pronunciation": {
+          "maths": "methsz",
+          "music": "mjúzik",
+          "art": "át",
+          "English": "inglis",
+          "bell": "bel"
         }
       }
     ]
@@ -2812,6 +3092,13 @@ window.YoungStarsData = [
             "ride",
             "rides"
           ]
+        },
+        "pronunciation": {
+          "tall": "tól",
+          "short": "sót",
+          "happy": "hepi",
+          "nervous": "növösz",
+          "skate": "szkéjt"
         }
       },
       {
@@ -2880,6 +3167,13 @@ window.YoungStarsData = [
             "have",
             "has"
           ]
+        },
+        "pronunciation": {
+          "cousin": "kazön",
+          "sister": "szisztö",
+          "scarf": "szkáf",
+          "gloves": "glavz",
+          "jacket": "dzsekit"
         }
       },
       {
@@ -2947,6 +3241,13 @@ window.YoungStarsData = [
             "are",
             "is"
           ]
+        },
+        "pronunciation": {
+          "reading": "ríding",
+          "painting": "péjnting",
+          "running": "raning",
+          "swimming": "szviming",
+          "half past three": "háf pászt thrí"
         }
       },
       {
@@ -3015,6 +3316,13 @@ window.YoungStarsData = [
             "next",
             "under"
           ]
+        },
+        "pronunciation": {
+          "museum": "mjúzíöm",
+          "cinema": "szinömö",
+          "park": "pák",
+          "behind": "bihájnd",
+          "between": "bitvín"
         }
       },
       {
@@ -3082,6 +3390,13 @@ window.YoungStarsData = [
             "sometimes",
             "never"
           ]
+        },
+        "pronunciation": {
+          "always": "ólvéjz",
+          "sometimes": "szamtájmz",
+          "never": "nevö",
+          "February": "februöri",
+          "birthday": "böthdéj"
         }
       },
       {
@@ -3149,6 +3464,13 @@ window.YoungStarsData = [
             "some",
             "a"
           ]
+        },
+        "pronunciation": {
+          "grapes": "gréjpsz",
+          "pear": "peö",
+          "cheese": "csíz",
+          "lemonade": "lemönéjd",
+          "cup": "kap"
         }
       },
       {
@@ -3217,6 +3539,13 @@ window.YoungStarsData = [
             "went",
             "go"
           ]
+        },
+        "pronunciation": {
+          "yesterday": "jesztödéj",
+          "train": "tréjn",
+          "castle": "kászöl",
+          "went": "vent",
+          "saw": "szó"
         }
       },
       {
@@ -3287,6 +3616,13 @@ window.YoungStarsData = [
             "than",
             "then"
           ]
+        },
+        "pronunciation": {
+          "river": "rivö",
+          "lake": "léjk",
+          "mountain": "máuntin",
+          "longer": "longö",
+          "fastest": "fásztiszt"
         }
       },
       {
@@ -3355,6 +3691,13 @@ window.YoungStarsData = [
             "run",
             "runs"
           ]
+        },
+        "pronunciation": {
+          "crossing": "kroszing",
+          "traffic light": "trefik lájt",
+          "helmet": "helmit",
+          "stop": "sztop",
+          "road": "róud"
         }
       },
       {
@@ -3424,6 +3767,13 @@ window.YoungStarsData = [
             "visit",
             "visited"
           ]
+        },
+        "pronunciation": {
+          "tent": "tent",
+          "torch": "tócs",
+          "map": "mep",
+          "backpack": "bekpek",
+          "lake": "léjk"
         }
       },
       {
@@ -3494,6 +3844,13 @@ window.YoungStarsData = [
             "had",
             "have"
           ]
+        },
+        "pronunciation": {
+          "doctor": "doktö",
+          "headache": "hedéjk",
+          "rest": "reszt",
+          "water": "vótö",
+          "better": "betö"
         }
       },
       {
@@ -3563,6 +3920,13 @@ window.YoungStarsData = [
             "saw",
             "see"
           ]
+        },
+        "pronunciation": {
+          "puppet": "papit",
+          "stage": "sztéjdzs",
+          "ticket": "tikit",
+          "laughed": "láft",
+          "clapped": "klept"
         }
       },
       {
@@ -3633,6 +3997,13 @@ window.YoungStarsData = [
             "got",
             "gets"
           ]
+        },
+        "pronunciation": {
+          "race": "réjsz",
+          "runner": "ranö",
+          "medal": "medöl",
+          "help": "help",
+          "finished": "finist"
         }
       },
       {
@@ -3705,6 +4076,13 @@ window.YoungStarsData = [
             "third",
             "three"
           ]
+        },
+        "pronunciation": {
+          "cinema": "szinömö",
+          "screen": "szkrín",
+          "seat": "szít",
+          "first": "föszt",
+          "second": "szekönd"
         }
       },
       {
@@ -3775,6 +4153,13 @@ window.YoungStarsData = [
             "were",
             "was"
           ]
+        },
+        "pronunciation": {
+          "rain": "réjn",
+          "path": "páth",
+          "bridge": "bridzs",
+          "umbrella": "ambrelö",
+          "walking": "vóking"
         }
       },
       {
@@ -3843,6 +4228,13 @@ window.YoungStarsData = [
             "sent",
             "send"
           ]
+        },
+        "pronunciation": {
+          "postcard": "póusztkád",
+          "stamp": "sztemp",
+          "beach": "bícs",
+          "shell": "sel",
+          "sent": "szent"
         }
       }
     ]
