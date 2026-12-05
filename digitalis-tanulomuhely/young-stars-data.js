@@ -612,6 +612,122 @@ window.YoungStarsData = [
           "night,",
           "Moon"
         ]
+      },
+      {
+        "title": "Five Little Stars",
+        "titleHu": "Öt kis csillag",
+        "topic": "Számok egytől ötig",
+        "words": [
+          [
+            "one",
+            "egy",
+            "1️⃣"
+          ],
+          [
+            "two",
+            "kettő",
+            "2️⃣"
+          ],
+          [
+            "three",
+            "három",
+            "3️⃣"
+          ],
+          [
+            "four",
+            "négy",
+            "4️⃣"
+          ],
+          [
+            "five",
+            "öt",
+            "5️⃣"
+          ]
+        ],
+        "story": [
+          "One star for me.",
+          "Two stars for you.",
+          "Three stars in the sky."
+        ],
+        "storyHu": [
+          "Egy csillag nekem.",
+          "Két csillag neked.",
+          "Három csillag az égen."
+        ],
+        "storyQuestion": {
+          "q": "Hány csillag van az égen?",
+          "answers": [
+            "Három.",
+            "Kettő.",
+            "Öt."
+          ],
+          "why": "Egy csillag nekem. Két csillag neked. Három csillag az égen."
+        },
+        "line": "I see three stars.",
+        "lineHu": "Három csillagot látok.",
+        "tiles": [
+          "I",
+          "see",
+          "three",
+          "stars"
+        ]
+      },
+      {
+        "title": "The Family Photo",
+        "titleHu": "A családi fénykép",
+        "topic": "Családtagok és my",
+        "words": [
+          [
+            "mum",
+            "anya",
+            "👩"
+          ],
+          [
+            "dad",
+            "apa",
+            "👨"
+          ],
+          [
+            "sister",
+            "lánytestvér",
+            "👧"
+          ],
+          [
+            "brother",
+            "fiútestvér",
+            "👦"
+          ],
+          [
+            "baby",
+            "kisbaba",
+            "👶"
+          ]
+        ],
+        "story": [
+          "This is my mum.",
+          "This is my baby brother."
+        ],
+        "storyHu": [
+          "Ő az anyukám.",
+          "Ő a kisöcsém."
+        ],
+        "storyQuestion": {
+          "q": "Kit mutat be másodikként?",
+          "answers": [
+            "A kisöccsét.",
+            "Az apukáját.",
+            "A nővérét."
+          ],
+          "why": "Ő az anyukám. Ő a kisöcsém."
+        },
+        "line": "This is my mum.",
+        "lineHu": "Ő az anyukám.",
+        "tiles": [
+          "This",
+          "is",
+          "my",
+          "mum"
+        ]
       }
     ]
   },
@@ -1219,6 +1335,177 @@ window.YoungStarsData = [
           "have",
           "a",
           "pear"
+        ]
+      },
+      {
+        "title": "Zoo Bingo",
+        "titleHu": "Állatkerti bingó",
+        "topic": "Állatok és többes szám",
+        "words": [
+          [
+            "lion",
+            "oroszlán",
+            "🦁"
+          ],
+          [
+            "giraffe",
+            "zsiráf",
+            "🦒"
+          ],
+          [
+            "elephant",
+            "elefánt",
+            "🐘"
+          ],
+          [
+            "monkey",
+            "majom",
+            "🐒"
+          ],
+          [
+            "zebra",
+            "zebra",
+            "🦓"
+          ]
+        ],
+        "story": [
+          "Look at the giraffes!",
+          "I can see two elephants."
+        ],
+        "storyHu": [
+          "Nézd a zsiráfokat!",
+          "Két elefántot látok."
+        ],
+        "storyQuestion": {
+          "q": "Melyik állatból lát kettőt?",
+          "answers": [
+            "Elefántból.",
+            "Zebrából.",
+            "Oroszlánból."
+          ],
+          "why": "Nézd a zsiráfokat! Két elefántot látok."
+        },
+        "line": "I can see two elephants.",
+        "lineHu": "Két elefántot látok.",
+        "tiles": [
+          "I",
+          "can",
+          "see",
+          "two",
+          "elephants"
+        ]
+      },
+      {
+        "title": "The Lost Key",
+        "titleHu": "Az elveszett kulcs",
+        "topic": "Helyviszonyok és kérdések",
+        "words": [
+          [
+            "key",
+            "kulcs",
+            "🔑"
+          ],
+          [
+            "box",
+            "doboz",
+            "📦"
+          ],
+          [
+            "chair",
+            "szék",
+            "🪑"
+          ],
+          [
+            "under",
+            "alatt",
+            "⬇️"
+          ],
+          [
+            "behind",
+            "mögött",
+            "↩️"
+          ]
+        ],
+        "story": [
+          "Is the key in the box? No, it isn't.",
+          "It's under the chair."
+        ],
+        "storyHu": [
+          "A dobozban van a kulcs? Nem.",
+          "A szék alatt van."
+        ],
+        "storyQuestion": {
+          "q": "Hol van a kulcs?",
+          "answers": [
+            "A szék alatt.",
+            "A dobozban.",
+            "A szék mögött."
+          ],
+          "why": "A dobozban van a kulcs? Nem. A szék alatt van."
+        },
+        "line": "It's under the chair.",
+        "lineHu": "A szék alatt van.",
+        "tiles": [
+          "It's",
+          "under",
+          "the",
+          "chair"
+        ]
+      },
+      {
+        "title": "The Fruit Stall",
+        "titleHu": "A gyümölcsös stand",
+        "topic": "Élelmiszerek és how many",
+        "words": [
+          [
+            "apple",
+            "alma",
+            "🍎"
+          ],
+          [
+            "orange",
+            "narancs",
+            "🍊"
+          ],
+          [
+            "grapes",
+            "szőlő",
+            "🍇"
+          ],
+          [
+            "basket",
+            "kosár",
+            "🧺"
+          ],
+          [
+            "lemon",
+            "citrom",
+            "🍋"
+          ]
+        ],
+        "story": [
+          "How many apples do you want?",
+          "Three apples, please."
+        ],
+        "storyHu": [
+          "Hány almát szeretnél?",
+          "Három almát kérek."
+        ],
+        "storyQuestion": {
+          "q": "Hány almát kér a vásárló?",
+          "answers": [
+            "Hármat.",
+            "Négyet.",
+            "Ötöt."
+          ],
+          "why": "Hány almát szeretnél? Három almát kérek."
+        },
+        "line": "Three apples, please.",
+        "lineHu": "Három almát kérek.",
+        "tiles": [
+          "Three",
+          "apples,",
+          "please"
         ]
       }
     ]
@@ -1836,6 +2123,180 @@ window.YoungStarsData = [
           "Pip",
           "can",
           "dance"
+        ]
+      },
+      {
+        "title": "The Library Trail",
+        "titleHu": "Könyvtári nyomkeresés",
+        "topic": "Útbaigazítás és felszólítás",
+        "words": [
+          [
+            "library",
+            "könyvtár",
+            "📚"
+          ],
+          [
+            "left",
+            "balra",
+            "⬅️"
+          ],
+          [
+            "right",
+            "jobbra",
+            "➡️"
+          ],
+          [
+            "straight",
+            "egyenesen",
+            "⬆️"
+          ],
+          [
+            "corner",
+            "sarok",
+            "📐"
+          ]
+        ],
+        "story": [
+          "Where is the library?",
+          "Go straight and turn left."
+        ],
+        "storyHu": [
+          "Hol van a könyvtár?",
+          "Menj egyenesen, majd fordulj balra."
+        ],
+        "storyQuestion": {
+          "q": "Merre kell fordulni?",
+          "answers": [
+            "Balra.",
+            "Jobbra.",
+            "Visszafelé."
+          ],
+          "why": "Hol van a könyvtár? Menj egyenesen, majd fordulj balra."
+        },
+        "line": "Turn left at the corner.",
+        "lineHu": "Fordulj balra a sarkon.",
+        "tiles": [
+          "Turn",
+          "left",
+          "at",
+          "the",
+          "corner"
+        ]
+      },
+      {
+        "title": "Monday Mission",
+        "titleHu": "Hétfői küldetés",
+        "topic": "A hét napjai és napirend",
+        "words": [
+          [
+            "Monday",
+            "hétfő",
+            "📅"
+          ],
+          [
+            "Tuesday",
+            "kedd",
+            "📅"
+          ],
+          [
+            "Wednesday",
+            "szerda",
+            "📅"
+          ],
+          [
+            "Thursday",
+            "csütörtök",
+            "📅"
+          ],
+          [
+            "Friday",
+            "péntek",
+            "📅"
+          ]
+        ],
+        "story": [
+          "On Monday I play football.",
+          "On Friday I visit Grandma."
+        ],
+        "storyHu": [
+          "Hétfőn focizom.",
+          "Pénteken meglátogatom a nagymamát."
+        ],
+        "storyQuestion": {
+          "q": "Mikor látogatja meg a nagymamát?",
+          "answers": [
+            "Pénteken.",
+            "Hétfőn.",
+            "Kedden."
+          ],
+          "why": "Hétfőn focizom. Pénteken meglátogatom a nagymamát."
+        },
+        "line": "I play football on Monday.",
+        "lineHu": "Hétfőn focizom.",
+        "tiles": [
+          "I",
+          "play",
+          "football",
+          "on",
+          "Monday"
+        ]
+      },
+      {
+        "title": "The School Bell",
+        "titleHu": "Az iskolai csengő",
+        "topic": "Tantárgyak és időpontok",
+        "words": [
+          [
+            "maths",
+            "matematika",
+            "🔢"
+          ],
+          [
+            "music",
+            "ének-zene",
+            "🎵"
+          ],
+          [
+            "art",
+            "rajz",
+            "🎨"
+          ],
+          [
+            "English",
+            "angol",
+            "🔤"
+          ],
+          [
+            "bell",
+            "csengő",
+            "🔔"
+          ]
+        ],
+        "story": [
+          "We have maths at nine.",
+          "We have music at ten."
+        ],
+        "storyHu": [
+          "Kilenc órakor matematikaóránk van.",
+          "Tíz órakor énekóránk van."
+        ],
+        "storyQuestion": {
+          "q": "Mikor van az énekóra?",
+          "answers": [
+            "Tízkor.",
+            "Kilenckor.",
+            "Nyolckor."
+          ],
+          "why": "Kilenc órakor matematikaóránk van. Tíz órakor énekóránk van."
+        },
+        "line": "We have music at ten.",
+        "lineHu": "Tíz órakor énekóránk van.",
+        "tiles": [
+          "We",
+          "have",
+          "music",
+          "at",
+          "ten"
         ]
       }
     ]
@@ -2530,6 +2991,242 @@ window.YoungStarsData = [
           "a",
           "puppet",
           "show"
+        ]
+      },
+      {
+        "title": "The Charity Run",
+        "titleHu": "Futás jó célért",
+        "topic": "Sportesemény és múlt idő",
+        "words": [
+          [
+            "race",
+            "verseny",
+            "🏁"
+          ],
+          [
+            "runner",
+            "futó",
+            "🏃"
+          ],
+          [
+            "medal",
+            "érem",
+            "🏅"
+          ],
+          [
+            "help",
+            "segíteni",
+            "🤝"
+          ],
+          [
+            "finished",
+            "befejezte",
+            "✅"
+          ]
+        ],
+        "story": [
+          "Yesterday Mia ran in a race.",
+          "She finished the race and got a medal.",
+          "The runners helped an animal shelter."
+        ],
+        "storyHu": [
+          "Tegnap Mia futóversenyen indult.",
+          "Befejezte a versenyt és érmet kapott.",
+          "A futók egy állatmenhelyet támogattak."
+        ],
+        "storyQuestion": {
+          "q": "Kiknek segítettek a futók?",
+          "answers": [
+            "Egy állatmenhelynek.",
+            "Egy mozinak.",
+            "Egy boltnak."
+          ],
+          "why": "Tegnap Mia futóversenyen indult. Befejezte a versenyt és érmet kapott. A futók egy állatmenhelyet támogattak."
+        },
+        "line": "Mia got a medal.",
+        "lineHu": "Mia érmet kapott.",
+        "tiles": [
+          "Mia",
+          "got",
+          "a",
+          "medal"
+        ]
+      },
+      {
+        "title": "Cinema Saturday",
+        "titleHu": "Szombati mozi",
+        "topic": "Mozi, sorszámok és múlt idő",
+        "words": [
+          [
+            "cinema",
+            "mozi",
+            "🎬"
+          ],
+          [
+            "screen",
+            "vetítővászon",
+            "📽️"
+          ],
+          [
+            "seat",
+            "ülőhely",
+            "💺"
+          ],
+          [
+            "first",
+            "első",
+            "1️⃣"
+          ],
+          [
+            "second",
+            "második",
+            "2️⃣"
+          ]
+        ],
+        "story": [
+          "We went to the cinema on Saturday.",
+          "We sat in the second row.",
+          "The film was funny."
+        ],
+        "storyHu": [
+          "Szombaton moziba mentünk.",
+          "A második sorban ültünk.",
+          "A film vicces volt."
+        ],
+        "storyQuestion": {
+          "q": "Melyik sorban ültek?",
+          "answers": [
+            "A másodikban.",
+            "Az elsőben.",
+            "A harmadikban."
+          ],
+          "why": "Szombaton moziba mentünk. A második sorban ültünk. A film vicces volt."
+        },
+        "line": "We sat in the second row.",
+        "lineHu": "A második sorban ültünk.",
+        "tiles": [
+          "We",
+          "sat",
+          "in",
+          "the",
+          "second",
+          "row"
+        ]
+      },
+      {
+        "title": "The Rainy Hike",
+        "titleHu": "Esős kirándulás",
+        "topic": "Kirándulás és folyamatos múlt idő",
+        "words": [
+          [
+            "rain",
+            "eső",
+            "🌧️"
+          ],
+          [
+            "path",
+            "ösvény",
+            "🥾"
+          ],
+          [
+            "bridge",
+            "híd",
+            "🌉"
+          ],
+          [
+            "umbrella",
+            "esernyő",
+            "☂️"
+          ],
+          [
+            "walking",
+            "sétálva",
+            "🚶"
+          ]
+        ],
+        "story": [
+          "We were walking in the forest when it started to rain.",
+          "Pip opened his umbrella."
+        ],
+        "storyHu": [
+          "Az erdőben sétáltunk, amikor eleredt az eső.",
+          "Pip kinyitotta az esernyőjét."
+        ],
+        "storyQuestion": {
+          "q": "Mit nyitott ki Pip?",
+          "answers": [
+            "Az esernyőjét.",
+            "A táskáját.",
+            "Az ajtót."
+          ],
+          "why": "Az erdőben sétáltunk, amikor eleredt az eső. Pip kinyitotta az esernyőjét."
+        },
+        "line": "We were walking in the forest.",
+        "lineHu": "Az erdőben sétáltunk.",
+        "tiles": [
+          "We",
+          "were",
+          "walking",
+          "in",
+          "the",
+          "forest"
+        ]
+      },
+      {
+        "title": "A Postcard from the Coast",
+        "titleHu": "Képeslap a tengerpartról",
+        "topic": "Posta, vakáció és egyszerű múlt",
+        "words": [
+          [
+            "postcard",
+            "képeslap",
+            "💌"
+          ],
+          [
+            "stamp",
+            "bélyeg",
+            "✉️"
+          ],
+          [
+            "beach",
+            "tengerpart",
+            "🏖️"
+          ],
+          [
+            "shell",
+            "kagyló",
+            "🐚"
+          ],
+          [
+            "sent",
+            "küldött",
+            "📮"
+          ]
+        ],
+        "story": [
+          "Mia found a shell on the beach.",
+          "She bought a postcard and sent it to Pip."
+        ],
+        "storyHu": [
+          "Mia kagylót talált a tengerparton.",
+          "Vett egy képeslapot, és elküldte Pipnek."
+        ],
+        "storyQuestion": {
+          "q": "Mit küldött Mia Pipnek?",
+          "answers": [
+            "Képeslapot.",
+            "Kagylót.",
+            "Kalapot."
+          ],
+          "why": "Mia kagylót talált a tengerparton. Vett egy képeslapot, és elküldte Pipnek."
+        },
+        "line": "She sent a postcard.",
+        "lineHu": "Képeslapot küldött.",
+        "tiles": [
+          "She",
+          "sent",
+          "a",
+          "postcard"
         ]
       }
     ]
