@@ -119,7 +119,37 @@ const adventureData=[
  {name:'Könyvtári útvesztő',icon:'🧭',intro:'Kövesd az angol útbaigazítást!',topic:11,items:[]},
  {name:'Bőröndpakoló',icon:'🧳',intro:'Készítsd össze a kiránduláshoz szükséges tárgyakat!',topic:9,items:[['Pack a torch.','zseblámpa','🔦'],['Pack a map.','térkép','🗺️'],['Pack a tent.','sátor','⛺'],['Pack a backpack.','hátizsák','🎒'],['Pack a bottle of water.','víz','💧']]}
 ];
-function adventure(b){
+
+// Alternate utterances preserve a single unambiguous target per picture.
+const adventureVariants={
+ 'Rakétapakoló':[
+ ['Find the ball.','Can you find the ball?'],['Find the teddy.','Where is the teddy?'],['Find the kite.','Can you see the kite?'],['Find the train.','Where is the train?'],['Find the doll.','Can you see the doll?']],
+ 'Gyümölcspiac':[
+ ['Can I have two apples?','I would like two apples.'],['Can I have three oranges?','I would like three oranges.'],['Can I have a lemon?','I would like a lemon.'],['Can I have some grapes?','I would like some grapes.'],['Can I have a basket?','I need a basket.']],
+ 'Bőröndpakoló':[
+ ['We need a torch.','Find the torch.'],['We need a map.','Find the map.'],['We need a tent.','Find the tent.'],['We need a backpack.','Find the backpack.'],['We need some water.','Find the water.']],
+ zoo:[
+ ['Where is the bird?','Can you see the bird?'],['Where is the duck?','Can you see the duck?'],['Where is the flower?','Can you see the flower?'],['Where is the tree?','Can you see the tree?'],['Where is the sun?','Can you see the sun?']],
+ dress:[
+ ['Find the coat.','It is cold. Put on the coat.'],['Find the boots.','It is wet. Put on the boots.'],['Find the cap.','Put the cap on your head.'],['Find the scarf.','Put the scarf around your neck.']],
+ restaurant:[
+ ['Can I have a sandwich?','I would like one sandwich.'],['Can I have some rice?','I would like some rice.'],['Can I have some beans?','I would like some beans.'],['Can I have rice and beans?','I would like both rice and beans.'],['Can I have two sandwiches?','I would like two sandwiches.']],
+ travel:[
+ ['We travelled by train.','Our journey was by train.'],['We went to a castle.','We explored a castle.'],['There was a big clock.','We found a big clock.'],['We visited a lake.','There was a lake.'],['We went for a walk in the forest.','We walked among the trees.']]
+};
+function variedInstruction(data,task){
+ const bank=data.tasks||data.items, alternatives=adventureVariants[data.id||data.name]?.[bank.indexOf(task)]||[];
+ return shuffle([task[0],...alternatives])[0];
+}
+function chooseAdventureMode(parent,start){
+ put(parent,'h3','Mennyit szeretnél játszani?');
+ const row=put(parent,'div',undefined,'row');
+ btn(row,'Rövid játék',()=>start(false),'primary');
+ btn(row,'Nagy kaland',()=>start(true));
+ put(parent,'p','A nagy kalandban többféle angol megfogalmazást hallasz.','muted');
+}
+
+function adventure(b,longMode){
  book=b;const data=adventureData[b.volume-1];const index=data.topic;
  if(!done[b.volume+':'+index]){
  clear();const h=title(data.icon+' '+data.name);
@@ -127,14 +157,15 @@ function adventure(b){
  btn(root,'▶ Felkészülök: '+b.units[index].titleHu,()=>launch(b,index),'primary');
  btn(root,'← A térképhez',()=>world(b));focus(h);return;
  }
- if(b.volume===3){mazeAdventure(b);return;}
- const tasks=shuffle(data.items);let at=0,score=0,errors=0;
+ if(b.volume===3){mazeAdventure(b,longMode);return;}
+ if(longMode===undefined){clear();const h=title(data.icon+' '+data.name);put(root,'p',data.intro);chooseAdventureMode(root,m=>adventure(b,m));btn(root,'← A térképhez',()=>world(b));focus(h);return;}
+ const tasks=longMode?[...shuffle(data.items),...shuffle(data.items)]:shuffle(data.items);let at=0,score=0,errors=0;
  function draw(){
  clear();const h=title(data.icon+' '+data.name);
  put(root,'p',data.intro);
  put(root,'p','Küldetés: '+(at+1)+' / '+tasks.length,'chip');
- const task=tasks[at];sound(root,'🔊 Angol utasítás',()=>task[0]);
- const read=put(root,'details');put(read,'summary','Mutasd az utasítást!');put(read,'p',task[0],'prompt').lang='en-GB';
+ const task=tasks[at],instruction=variedInstruction(data,task);sound(root,'🔊 Angol utasítás',()=>instruction);
+ const read=put(root,'details');put(read,'summary','Mutasd az utasítást!');put(read,'p',instruction,'prompt').lang='en-GB';
  const tray=put(root,'div',undefined,'game-progress');
  for(let i=0;i<tasks.length;i++)put(tray,'span',i<at?tasks[i][2]:'☆',i<at?'filled':'');
  const grid=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
@@ -156,11 +187,14 @@ function adventureResult(b,data,score,total,errors){
  clear();const h=title('🏅 '+data.name+' – kész!');
  put(root,'p','Elsőre helyes: '+score+' / '+total,'prompt');
  put(root,'p',Math.round(100*score/total)+'% · Téves próbálkozások: '+errors);
- const marks=record('adventures');marks[b.volume]=Math.max(marks[b.volume]||0,score);saved={...saved,adventures:marks};store();
+ const marks=record('adventures');marks[b.volume]=Math.max(marks[b.volume]||0,Math.round(100*score/total));saved={...saved,adventures:marks};store();
  btn(root,'Újrajátszom',()=>adventure(b),'primary');btn(root,'← A térképhez',()=>world(b));focus(h);
 }
-function mazeAdventure(b){
- const data=adventureData[2], moves=[['Go straight.','up'],['Turn right.','right'],['Go straight.','up'],['Turn left.','left'],['Go straight.','up']];
+function mazeAdventure(b,longMode){
+ const data=adventureData[2];if(longMode===undefined){clear();const h=title(data.icon+' '+data.name);chooseAdventureMode(root,m=>mazeAdventure(b,m));btn(root,'← A térképhez',()=>world(b));focus(h);return;}
+ const routes=longMode?[[0,1,0,3,0,1,0,3,0],[0,3,0,1,0,1,0,3,0]]:[[0,1,0,3,0],[0,3,0,1,0],[0,0,1,0,3]];
+ const route=shuffle(routes)[0];const commands={0:['Go straight.','up'],1:['Turn right.','right'],3:['Turn left.','left']};const moves=route.map(k=>commands[k]);
+ let gx=1,gy=4,gh=0;for(const k of route){if(k)gh=(gh+k)%4;else{gx+=[0,1,0,-1][gh];gy+=[-1,0,1,0][gh];}}
  let at=0,x=1,y=4,heading=0,score=0,errors=0;
  const directions=['up','right','down','left'];
  const delta=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -170,7 +204,7 @@ function mazeAdventure(b){
  put(root,'p','Utasítás: '+(at+1)+' / '+moves.length,'chip');
  const board=put(root,'div');board.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:320px;margin:12px auto';
  for(let row=0;row<5;row++)for(let col=0;col<4;col++){
- const active=col===x&&row===y,goal=col===2&&row===2;
+ const active=col===x&&row===y,goal=col===gx&&row===gy;
  const c=put(board,'div',active?['⬆️','➡️','⬇️','⬅️'][heading]:goal?'📚':'·');
  c.style.cssText='display:grid;place-items:center;aspect-ratio:1;border:1px solid #aeb8db;border-radius:8px;font-size:1.6rem;background:'+(active?'#ffeb99':goal?'#b9edcc':'#edf2ff');
  }
@@ -240,7 +274,7 @@ function adventureScene(stage,data,collected){
  stage.append(svg);return svg;
 }
 
-function themedAdventure(b,data){
+function themedAdventure(b,data,longMode){
  book=b;
  if(!done[b.volume+':'+data.topic]){
  clear();const h=title(data.icon+' '+data.name);
@@ -248,7 +282,8 @@ function themedAdventure(b,data){
  btn(root,'▶ '+b.units[data.topic].titleHu,()=>launch(b,data.topic),'primary');
  btn(root,'← A térképhez',()=>world(b));focus(h);return;
  }
- const tasks=data.id==='dress'?data.tasks.slice():shuffle(data.tasks);
+ if(longMode===undefined){clear();const h=title(data.icon+' '+data.name);put(root,'p',data.intro);chooseAdventureMode(root,m=>themedAdventure(b,data,m));btn(root,'← A térképhez',()=>world(b));focus(h);return;}
+ const base=shuffle(data.tasks);const tasks=longMode?[...base,...shuffle(data.tasks)]:base;
  let at=0,score=0,errors=0;const collected=[];
  function draw(){
  clear();const h=title(data.icon+' '+data.name);
@@ -261,8 +296,8 @@ function themedAdventure(b,data){
  rack.style.justifyContent='center';
  collected.forEach(t=>put(rack,'span',t[2],'filled'));
  if(!collected.length)put(stage,'p','Kezdődhet a küldetés!');
- const task=tasks[at];sound(root,'🔊 Hallgasd meg!',()=>task[0]);
- const help=put(root,'details');put(help,'summary','Mutasd angolul!');put(help,'p',task[0],'prompt').lang='en-GB';
+ const task=tasks[at],instruction=variedInstruction(data,task);sound(root,'🔊 Hallgasd meg!',()=>instruction);
+ const help=put(root,'details');put(help,'summary','Mutasd angolul!');put(help,'p',instruction,'prompt').lang='en-GB';
  const grid=put(root,'div',undefined,'picture-grid'),fb=put(root,'div');fb.setAttribute('role','status');
  let first=true,locked=false;const buttons=[];
  for(const item of shuffle([task,...shuffle(data.tasks.filter(t=>t!==task)).slice(0, b.volume===1?2:3)])){
@@ -270,7 +305,7 @@ function themedAdventure(b,data){
  if(locked)return;
  if(item!==task){first=false;errors++;feedback(fb,false,'Hallgasd meg újra, és keresd a megfelelő képet!');return;}
  locked=true;if(first)score++;buttons.forEach(y=>y.disabled=true);
- collected.push(task);scene.remove();scene=adventureScene(stage,data,collected);stage.insertBefore(scene,rack);put(rack,'span',task[2],'filled');
+ if(!collected.includes(task))collected.push(task);else if(data.id==='restaurant'){collected.splice(collected.indexOf(task),1);collected.push(task);}scene.remove();scene=adventureScene(stage,data,collected);stage.insertBefore(scene,rack);put(rack,'span',task[2],'filled');
  const good=feedback(fb,true,task[1]);btn(good,at+1===tasks.length?'🏅 Eredményem':'Következő →',()=>{at++;if(at===tasks.length)finish();else draw();},'primary').focus();
  },'picture');
  put(x,'span',item[2],'icon');
@@ -284,7 +319,7 @@ function themedAdventure(b,data){
  const finalScene=put(root,'div',undefined,'story');adventureScene(finalScene,data,collected);
  put(root,'p','Elsőre helyes: '+score+' / '+tasks.length,'prompt');
  put(root,'p',Math.round(100*score/tasks.length)+'% · Téves próbálkozások: '+errors);
- const marks=record('themedAdventures');marks[data.id]=Math.max(marks[data.id]||0,score);saved={...saved,themedAdventures:marks};store();
+ const marks=record('themedAdventures');marks[data.id]=Math.max(marks[data.id]||0,Math.round(100*score/tasks.length));saved={...saved,themedAdventures:marks};store();
  btn(root,'Újrajátszom',()=>themedAdventure(b,data),'primary');btn(root,'← A térképhez',()=>world(b));focus(h);
  }
  draw();
