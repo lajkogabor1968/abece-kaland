@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const script=fs.readFileSync(process.argv[2]||'digitalis-tanulomuhely/olvasaskaland.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 let assertions=0;
-function make(url,voice=true){
- let doc,spoken=0;
+function make(url,voice=true,clips={}){
+ let doc,spoken=0,recorded=[];
  class Node {
   constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.style={};this.attributes={};this.hidden=false;this.disabled=false;this.value='';this._text='';this.className='';
    this.classList={add:(cls)=>{this.className+=' '+cls},toggle:(cls,on)=>{let a=this.className.split(' ').filter(x=>x&&x!==cls);if(on)a.push(cls);this.className=a.join(' ')}};
@@ -24,11 +24,13 @@ function make(url,voice=true){
  doc={getElementById:()=>app,querySelector:()=>null,createElement:n=>new Node(n),addEventListener(){}};
  const synth={cancel(){},getVoices(){return [{lang:'hu-HU'}]},speak(){spoken++},addEventListener(){}};
  const speak=voice?{speechSynthesis:synth,SpeechSynthesisUtterance:class{constructor(t){this.text=t}}}:{};
- const ctx=vm.createContext({document:doc,window:speak,...speak,URLSearchParams,location:{search:url},confirm:()=>true,localStorage:{getItem:()=>null},queueMicrotask});
+ class Audio{constructor(path){this.path=path;recorded.push(this);}pause(){}play(){return Promise.resolve();}}
+ const win={...speak,TanuloElevenLabsPilot:{clips}};
+ const ctx=vm.createContext({document:doc,window:win,...speak,Audio,URLSearchParams,location:{search:url},confirm:()=>true,localStorage:{getItem:()=>null},queueMicrotask});
  vm.runInContext(script,ctx);const expr=x=>vm.runInContext(x,ctx);
  const b=name=>{let v=app.querySelectorAll('button').find(b=>typeof name==='string'?b.textContent===name:name.test(b.textContent));assert(v,'No button '+name+' in '+app.textContent.slice(0,320));return v;}; const click=name=>b(name).click();
  const expect=term=>{assert(app.textContent.includes(term),'Missing '+term);assertions++};
- return {app,ctx,expr,b,click,expect,spoken:()=>spoken};
+ return {app,ctx,expr,b,click,expect,spoken:()=>spoken,recorded};
 }
 
 let routes=0;
@@ -75,4 +77,14 @@ main.click(/^A hangosabbik javaslat · /);main.click('A feladatokhoz →');main.
 const variant=make('?osztaly=9&ut=hosszabb&tamogatas=constructor');
 variant.expect('5. osztály');variant.click('BTMN');variant.click(/^A háromszínű cserepolc · /);variant.click('A feladatokhoz →');
 assert.equal(variant.expr('rcLessonMode'),'btmn');assert(variant.app.querySelectorAll('details').some(d=>d.className==='task-helpers'&&d.open));
+const recordedEntry=make('?osztaly=5&ut=hosszabb').expr('rcExtended[5][0]');
+const mp3='audio/elevenlabs/'+'1'.repeat(32)+'.mp3';
+const clips={[JSON.stringify(['female',recordedEntry.body.normalize('NFC').replace(/\s+/gu,' ').trim()])]:mp3};
+const recordedPage=make('?osztaly=5&ut=hosszabb',false,clips);
+recordedPage.click(/^A macska a lépcső alatt · /);
+recordedPage.click('🔊 Szöveg felolvasása');
+assert.equal(recordedPage.recorded[0].path,'https://lajkogabor1968.github.io/magyar-orosz/'+mp3);
+assert.equal(recordedPage.recorded[0].playbackRate,1);
+recordedPage.click('Lassabban');assert.equal(recordedPage.recorded[1].playbackRate,.75);
+assert.equal(recordedPage.spoken(),0);
 console.log('PASS:',routes,'text-mode playthroughs;',assertions,'assertions; word ranges, menus, scoring and invalid links');
