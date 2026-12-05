@@ -202,6 +202,44 @@ const extraAdventures=[
  {id:'travel',volume:4,topic:6,name:'Utazási nyomozó',icon:'🚆',intro:'Derítsd ki, mit mesélnek a kirándulók!',tasks:[
  ['We went by train.','Vonattal mentünk.','🚆'],['We visited a castle.','Meglátogattunk egy várat.','🏰'],['We saw a big clock.','Láttunk egy nagy órát.','🕰️'],['We saw a lake.','Láttunk egy tavat.','🌊'],['We walked in the forest.','Az erdőben sétáltunk.','🌳']]}
 ];
+function adventureScene(stage,data,collected){
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 360 200');svg.setAttribute('role','img');svg.setAttribute('aria-label',data.name+' – '+collected.map(t=>t[1]).join(', '));svg.style.cssText='display:block;width:100%;max-width:560px;height:auto;margin:auto';
+ const n=(tag,attrs,text)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);if(text!==undefined)a.textContent=text;svg.append(a);return a;};
+ const rect=(x,y,w,h,fill,rx=0)=>n('rect',{x,y,width:w,height:h,fill,rx});
+ const circle=(cx,cy,r,fill)=>n('circle',{cx,cy,r,fill});
+ const line=(d,fill,stroke='#34456d',width=2)=>n('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+ const text=(x,y,t,size=28)=>n('text',{x,y,'text-anchor':'middle','font-size':size},t);
+ rect(0,0,360,200,'#deefff',15);
+ if(data.id==='dress'){
+ rect(0,146,360,54,'#b9dbe9');for(let i=0;i<8;i++)line('M'+(20+i*43)+' 15 l-7 16','none','#85b6d6',2);
+ circle(180,63,29,'#f8ce9e');line('M151 62 Q140 23 180 29 Q219 24 209 61 Q198 40 180 46 Q165 38 151 62','#76543e');
+ circle(169,65,3,'#334365');circle(191,65,3,'#334365');line('M173 76 Q180 83 187 76','none','#9b574f');
+ rect(155,92,50,53,'#f2b857',12);line('M156 99 L135 125 M204 99 L225 125','none','#f8ce9e',15);
+ rect(158,141,19,37,'#637ab5',5);rect(183,141,19,37,'#637ab5',5);
+ rect(151,173,27,13,'#fff8df',5);rect(183,173,27,13,'#fff8df',5);
+ const has=w=>collected.some(t=>t[1]===w);
+ if(has('kabát')){line('M155 91 L139 98 L124 126 L140 134 L154 116 L151 148 L209 148 L206 116 L220 134 L236 126 L221 98 L205 91 Z','#e3a331');line('M180 94 V148','none','#805929');}
+ if(has('csizma')){rect(155,157,24,29,'#4e8d92',5);rect(182,157,24,29,'#4e8d92',5);rect(148,176,31,11,'#315d66',5);rect(182,176,31,11,'#315d66',5);}
+ if(has('sapka')){line('M150 52 Q150 22 180 22 Q210 22 210 52 Z','#8465ba');rect(146,46,68,10,'#694da1',5);}
+ if(has('sál')){rect(151,87,58,14,'#dc6077',6);rect(192,96,13,35,'#dc6077',3);line('M196 126 v5 M201 126 v5','none','#96384e');}
+ }else if(data.id==='restaurant'){
+ rect(0,0,360,122,'#fce8cc',15);rect(28,14,92,69,'#b9e2f6',8);line('M74 15 V83 M29 49 H119','none','#fff',4);
+ rect(0,122,360,78,'#d7a47d');rect(20,116,320,73,'#f9e3cb',18);
+ circle(180,151,35,'#fff');circle(180,151,29,'#e1e9f4');circle(180,151,25,'#fff');
+ const last=collected[collected.length-1];if(last)text(180,162,last[2],last[2].length>4?23:33);else text(180,156,'☆',25);
+ circle(270,49,22,'#f8ce9e');rect(244,15,52,22,'#fff',8);rect(248,69,44,43,'#fff',8);circle(263,48,2.5,'#334365');circle(277,48,2.5,'#334365');line('M263 58 Q270 64 277 58','none','#9b574f');rect(48,131,7,43,'#8a99ae',3);rect(305,131,7,43,'#8a99ae',3);
+ }else if(data.id==='zoo'){
+ rect(0,105,360,95,'#b9dfa2');n('ellipse',{cx:235,cy:164,rx:100,ry:27,fill:'#a6d9f5'});
+ for(const x of [40,110,310]){rect(x-5,58,10,75,'#906d4e',3);circle(x,49,29,'#78b67c');circle(x-14,66,21,'#8bc78e');circle(x+14,63,19,'#70a874');}
+ for(const [i,t] of collected.entries()){const positions=[[72,115],[225,157],[145,160],[290,104],[305,32]];const xy=positions[data.tasks.indexOf(t)]||positions[i];text(xy[0],xy[1],t[2],30);}
+ }else{
+ rect(0,106,360,94,'#c7e4b7');line('M0 164 Q70 105 165 150 T360 145','none','#eabf85',24);line('M0 164 Q70 105 165 150 T360 145','none','#fff0d3',2);
+ collected.forEach((t,i)=>{const x=42+i*69;circle(x,136,18,'#fff9e6');text(x,143,t[2],25);circle(x,166,9,'#5168aa');text(x,170,String(i+1),11);});
+ }
+ stage.append(svg);return svg;
+}
+
 function themedAdventure(b,data){
  book=b;
  if(!done[b.volume+':'+data.topic]){
@@ -218,7 +256,7 @@ function themedAdventure(b,data){
  put(root,'p',(at+1)+' / '+tasks.length,'chip');
  const stage=put(root,'div',undefined,'story');
  stage.style.cssText='text-align:center;min-height:145px;background:linear-gradient(#d9eeff,#fff7d4);border:2px solid #b5c8ec';
- put(stage,'p',data.id==='dress'?'🧍':data.id==='restaurant'?'🧑‍🍳  🍽️':data.id==='travel'?'🗺️  🔎':'🌳  🔍  🌳').style.fontSize='2.5rem';
+ let scene=adventureScene(stage,data,collected);
  const rack=put(stage,'div',undefined,'game-progress');
  rack.style.justifyContent='center';
  collected.forEach(t=>put(rack,'span',t[2],'filled'));
@@ -232,7 +270,7 @@ function themedAdventure(b,data){
  if(locked)return;
  if(item!==task){first=false;errors++;feedback(fb,false,'Hallgasd meg újra, és keresd a megfelelő képet!');return;}
  locked=true;if(first)score++;buttons.forEach(y=>y.disabled=true);
- collected.push(task);put(rack,'span',task[2],'filled');
+ collected.push(task);scene.remove();scene=adventureScene(stage,data,collected);stage.insertBefore(scene,rack);put(rack,'span',task[2],'filled');
  const good=feedback(fb,true,task[1]);btn(good,at+1===tasks.length?'🏅 Eredményem':'Következő →',()=>{at++;if(at===tasks.length)finish();else draw();},'primary').focus();
  },'picture');
  put(x,'span',item[2],'icon');
@@ -243,6 +281,7 @@ function themedAdventure(b,data){
  }
  function finish(){
  clear();const h=title('🏅 '+data.name+' – teljesítve!');
+ const finalScene=put(root,'div',undefined,'story');adventureScene(finalScene,data,collected);
  put(root,'p','Elsőre helyes: '+score+' / '+tasks.length,'prompt');
  put(root,'p',Math.round(100*score/tasks.length)+'% · Téves próbálkozások: '+errors);
  const marks=record('themedAdventures');marks[data.id]=Math.max(marks[data.id]||0,score);saved={...saved,themedAdventures:marks};store();
