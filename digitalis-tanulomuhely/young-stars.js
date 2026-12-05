@@ -209,8 +209,37 @@ function story(){
    btn(b,'🔊 Újra meghallgatom',()=>voice(unit.story.join(' '),status));return;
   }
   locked=true;buttons.forEach(x=>x.disabled=true);
-  const b=feedback(fb,true,q.why);if(photoAnswers)sound(b,'🔊 Miért ez a jó válasz?',()=>q.why,'hu-HU');const go=btn(b,book.volume===1?'Jöhet a memóriajáték →':'Jöhet a mondatkirakó →',book.volume===1?memory:sentence,'primary');go.focus();
+  const b=feedback(fb,true,q.why);if(photoAnswers)sound(b,'🔊 Miért ez a jó válasz?',()=>q.why,'hu-HU');const go=btn(b,'Tanuljunk mondatokat →',grammarLesson,'primary');go.focus();
  },photoAnswers?'picture':undefined);if(photoAnswers){put(b,'span',q.icons[q.answers.indexOf(ans)],'icon').setAttribute('aria-hidden','true');b.setAttribute('aria-label',ans);}return b;});
+ nav();
+}
+function grammarLesson(){
+ step=3;shell('Tanuljunk mondatokat!');
+ const g=unit.grammar;
+ const next=()=>book.volume===1?memory():sentence();
+ if(!g){next();return;}
+ put(root,'h3',g.title);
+ put(root,'p',g.rule);
+ const status=sound(root,'🔊 Hallgasd meg a példát!',()=>g.example);
+ put(root,'p',g.example,'prompt').lang='en-GB';
+ put(root,'p',g.translation,'story-translate');
+ const model=put(root,'div',undefined,'story');
+ put(model,'p',unit.line,'prompt').lang='en-GB';
+ put(model,'p',unit.lineHu);
+ sound(model,'🔊 Mondd utánam!',()=>unit.line);
+ put(root,'h3','Most te következel!');
+ put(root,'p',g.question,'prompt');
+ const grid=put(root,'div',undefined,'choices'),fb=put(root,'div');fb.setAttribute('role','status');
+ let locked=false;const buttons=[];
+ for(const option of shuffle(g.answers)){
+ const b=btn(grid,option,()=>{
+ if(locked)return;
+ if(option!==g.answers[0]){feedback(fb,false,g.rule);return;}
+ locked=true;buttons.forEach(x=>x.disabled=true);
+ const good=feedback(fb,true,g.rule);
+ btn(good,'Jöhet a játék →',next,'primary').focus();
+ });b.lang='en-GB';buttons.push(b);
+ }
  nav();
 }
 function memory(){
