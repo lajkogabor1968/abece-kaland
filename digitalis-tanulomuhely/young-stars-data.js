@@ -501,6 +501,117 @@ window.YoungStarsData = [
           "Süt a nap.",
           "Látok egy kacsát és két madarat."
         ]
+      },
+      {
+        "title": "Pip's Birthday",
+        "titleHu": "Pip születésnapja",
+        "topic": "Életkor és bemutatkozás",
+        "words": [
+          [
+            "birthday",
+            "születésnap",
+            "🎂"
+          ],
+          [
+            "six",
+            "hat",
+            "6️⃣"
+          ],
+          [
+            "name",
+            "név",
+            "🏷️"
+          ],
+          [
+            "candle",
+            "gyertya",
+            "🕯️"
+          ],
+          [
+            "cake",
+            "torta",
+            "🍰"
+          ]
+        ],
+        "story": [
+          "Hello, I'm Pip.",
+          "I'm six today!"
+        ],
+        "storyHu": [
+          "Szia, Pip vagyok.",
+          "Ma hatéves vagyok!"
+        ],
+        "storyQuestion": {
+          "q": "Hány éves Pip?",
+          "answers": [
+            "Hat.",
+            "Hét.",
+            "Nyolc."
+          ],
+          "why": "Szia, Pip vagyok. Ma hatéves vagyok!"
+        },
+        "line": "I'm six.",
+        "lineHu": "Hatéves vagyok.",
+        "tiles": [
+          "I'm",
+          "six"
+        ]
+      },
+      {
+        "title": "Hello, Moon!",
+        "titleHu": "Szia, Hold!",
+        "topic": "Köszönés és elköszönés",
+        "words": [
+          [
+            "hello",
+            "szia",
+            "👋"
+          ],
+          [
+            "goodbye",
+            "viszlát",
+            "🚪"
+          ],
+          [
+            "moon",
+            "hold",
+            "🌙"
+          ],
+          [
+            "morning",
+            "reggel",
+            "🌅"
+          ],
+          [
+            "night",
+            "éjszaka",
+            "🌃"
+          ]
+        ],
+        "story": [
+          "Good morning, Pip!",
+          "Good night, Moon!"
+        ],
+        "storyHu": [
+          "Jó reggelt, Pip!",
+          "Jó éjszakát, Hold!"
+        ],
+        "storyQuestion": {
+          "q": "Mit mond Pip a Holdnak?",
+          "answers": [
+            "Jó éjszakát!",
+            "Jó reggelt!",
+            "Köszönöm!"
+          ],
+          "why": "Jó reggelt, Pip! Jó éjszakát, Hold!"
+        },
+        "line": "Good night, Moon!",
+        "lineHu": "Jó éjszakát, Hold!",
+        "tiles": [
+          "Good",
+          "night,",
+          "Moon"
+        ]
       }
     ]
   },
@@ -938,6 +1049,176 @@ window.YoungStarsData = [
           "wearing",
           "a",
           "scarf"
+        ]
+      },
+      {
+        "title": "Breakfast on Mars",
+        "titleHu": "Reggeli a Marson",
+        "topic": "Reggeli és egyszerű kérés",
+        "words": [
+          [
+            "toast",
+            "pirítós",
+            "🍞"
+          ],
+          [
+            "egg",
+            "tojás",
+            "🥚"
+          ],
+          [
+            "juice",
+            "gyümölcslé",
+            "🧃"
+          ],
+          [
+            "bowl",
+            "tál",
+            "🥣"
+          ],
+          [
+            "spoon",
+            "kanál",
+            "🥄"
+          ]
+        ],
+        "story": [
+          "Max has an egg.",
+          "Pip wants some juice."
+        ],
+        "storyHu": [
+          "Maxnak van egy tojása.",
+          "Pip gyümölcslevet szeretne."
+        ],
+        "storyQuestion": {
+          "q": "Mit szeretne Pip?",
+          "answers": [
+            "Gyümölcslevet.",
+            "Tojást.",
+            "Tejet."
+          ],
+          "why": "Maxnak van egy tojása. Pip gyümölcslevet szeretne."
+        },
+        "line": "Some juice, please!",
+        "lineHu": "Gyümölcslevet kérek!",
+        "tiles": [
+          "Some",
+          "juice,",
+          "please"
+        ]
+      },
+      {
+        "title": "Bubble Robot",
+        "titleHu": "Buborékrobot",
+        "topic": "Tisztálkodás és utasítások",
+        "words": [
+          [
+            "soap",
+            "szappan",
+            "🧼"
+          ],
+          [
+            "towel",
+            "törölköző",
+            "🧺"
+          ],
+          [
+            "toothbrush",
+            "fogkefe",
+            "🪥"
+          ],
+          [
+            "water",
+            "víz",
+            "💧"
+          ],
+          [
+            "wash",
+            "mosni",
+            "🫧"
+          ]
+        ],
+        "story": [
+          "Wash your hands, Pip!",
+          "Now use the towel."
+        ],
+        "storyHu": [
+          "Moss kezet, Pip!",
+          "Most használd a törölközőt."
+        ],
+        "storyQuestion": {
+          "q": "Mit használjon Pip kézmosás után?",
+          "answers": [
+            "Törölközőt.",
+            "Fogkefét.",
+            "Szappant."
+          ],
+          "why": "Moss kezet, Pip! Most használd a törölközőt."
+        },
+        "line": "Wash your hands!",
+        "lineHu": "Moss kezet!",
+        "tiles": [
+          "Wash",
+          "your",
+          "hands"
+        ]
+      },
+      {
+        "title": "The Moon Market",
+        "titleHu": "Holdpiac",
+        "topic": "Vásárlás és árak",
+        "words": [
+          [
+            "coin",
+            "érme",
+            "🪙"
+          ],
+          [
+            "shop",
+            "bolt",
+            "🏪"
+          ],
+          [
+            "pear",
+            "körte",
+            "🍐"
+          ],
+          [
+            "carrot",
+            "sárgarépa",
+            "🥕"
+          ],
+          [
+            "bag",
+            "táska",
+            "🛍️"
+          ]
+        ],
+        "story": [
+          "Can I have a pear, please?",
+          "Yes. Two coins, please."
+        ],
+        "storyHu": [
+          "Kaphatok egy körtét?",
+          "Igen. Két érmét kérek."
+        ],
+        "storyQuestion": {
+          "q": "Mennyibe kerül a körte?",
+          "answers": [
+            "Két érmébe.",
+            "Három érmébe.",
+            "Öt érmébe."
+          ],
+          "why": "Kaphatok egy körtét? Igen. Két érmét kérek."
+        },
+        "line": "Can I have a pear?",
+        "lineHu": "Kaphatok egy körtét?",
+        "tiles": [
+          "Can",
+          "I",
+          "have",
+          "a",
+          "pear"
         ]
       }
     ]
@@ -1386,6 +1667,175 @@ window.YoungStarsData = [
           "wearing",
           "red",
           "boots"
+        ]
+      },
+      {
+        "title": "Garden Helpers",
+        "titleHu": "Kerti segítők",
+        "topic": "Kert és egyes szám harmadik személy",
+        "words": [
+          [
+            "seed",
+            "mag",
+            "🌱"
+          ],
+          [
+            "flower",
+            "virág",
+            "🌼"
+          ],
+          [
+            "water",
+            "öntözni",
+            "💧"
+          ],
+          [
+            "dig",
+            "ásni",
+            "⛏️"
+          ],
+          [
+            "garden",
+            "kert",
+            "🏡"
+          ]
+        ],
+        "story": [
+          "Mia waters the flowers.",
+          "Pip plants a seed."
+        ],
+        "storyHu": [
+          "Mia megöntözi a virágokat.",
+          "Pip elültet egy magot."
+        ],
+        "storyQuestion": {
+          "q": "Mit csinál Mia?",
+          "answers": [
+            "Virágokat öntöz.",
+            "Magot ültet.",
+            "Fát mászik."
+          ],
+          "why": "Mia megöntözi a virágokat. Pip elültet egy magot."
+        },
+        "line": "Mia waters the flowers.",
+        "lineHu": "Mia megöntözi a virágokat.",
+        "tiles": [
+          "Mia",
+          "waters",
+          "the",
+          "flowers"
+        ]
+      },
+      {
+        "title": "A Home for Bees",
+        "titleHu": "Otthon a méheknek",
+        "topic": "Természetvédelem és egyszerű jelen",
+        "words": [
+          [
+            "bee",
+            "méh",
+            "🐝"
+          ],
+          [
+            "butterfly",
+            "pillangó",
+            "🦋"
+          ],
+          [
+            "flower",
+            "virág",
+            "🌼"
+          ],
+          [
+            "forest",
+            "erdő",
+            "🌳"
+          ],
+          [
+            "bin",
+            "szemetes",
+            "🗑️"
+          ]
+        ],
+        "story": [
+          "Bees need flowers.",
+          "We put litter in the bin."
+        ],
+        "storyHu": [
+          "A méheknek virágokra van szükségük.",
+          "A szemetet a kukába tesszük."
+        ],
+        "storyQuestion": {
+          "q": "Mire van szükségük a méheknek?",
+          "answers": [
+            "Virágokra.",
+            "Labdákra.",
+            "Kövekre."
+          ],
+          "why": "A méheknek virágokra van szükségük. A szemetet a kukába tesszük."
+        },
+        "line": "Bees need flowers.",
+        "lineHu": "A méheknek virágokra van szükségük.",
+        "tiles": [
+          "Bees",
+          "need",
+          "flowers"
+        ]
+      },
+      {
+        "title": "The Sports Club",
+        "titleHu": "Sportklub",
+        "topic": "Sport és képességek",
+        "words": [
+          [
+            "swim",
+            "úszni",
+            "🏊"
+          ],
+          [
+            "run",
+            "futni",
+            "🏃"
+          ],
+          [
+            "jump",
+            "ugrani",
+            "🦘"
+          ],
+          [
+            "dance",
+            "táncolni",
+            "💃"
+          ],
+          [
+            "ball",
+            "labda",
+            "⚽"
+          ]
+        ],
+        "story": [
+          "Mia can swim.",
+          "Pip can dance, but he can't swim."
+        ],
+        "storyHu": [
+          "Mia tud úszni.",
+          "Pip tud táncolni, de úszni nem tud."
+        ],
+        "storyQuestion": {
+          "q": "Mit tud Pip?",
+          "answers": [
+            "Táncolni.",
+            "Úszni.",
+            "Repülni."
+          ],
+          "why": "Mia tud úszni. Pip tud táncolni, de úszni nem tud."
+        },
+        "line": "Pip can dance.",
+        "lineHu": "Pip tud táncolni.",
+        "tiles": [
+          "Pip",
+          "can",
+          "dance"
         ]
       }
     ]
@@ -1848,6 +2298,238 @@ window.YoungStarsData = [
           "the",
           "red",
           "boat"
+        ]
+      },
+      {
+        "title": "Safe Street Squad",
+        "titleHu": "Biztonságos utca",
+        "topic": "Közlekedésbiztonság és tiltás",
+        "words": [
+          [
+            "crossing",
+            "gyalogátkelőhely",
+            "🚸"
+          ],
+          [
+            "traffic light",
+            "jelzőlámpa",
+            "🚦"
+          ],
+          [
+            "helmet",
+            "sisak",
+            "⛑️"
+          ],
+          [
+            "stop",
+            "megállni",
+            "🛑"
+          ],
+          [
+            "road",
+            "út",
+            "🛣️"
+          ]
+        ],
+        "story": [
+          "The light is red. Don't cross the road.",
+          "Now it is green. Look both ways."
+        ],
+        "storyHu": [
+          "Piros a lámpa. Ne kelj át az úton.",
+          "Most zöld. Nézz mindkét irányba."
+        ],
+        "storyQuestion": {
+          "q": "Mit kell tenni, ha piros a lámpa?",
+          "answers": [
+            "Meg kell állni.",
+            "Át kell futni.",
+            "El kell indulni."
+          ],
+          "why": "Piros a lámpa. Ne kelj át az úton. Most zöld. Nézz mindkét irányba."
+        },
+        "line": "Don't cross the road.",
+        "lineHu": "Ne kelj át az úton.",
+        "tiles": [
+          "Don't",
+          "cross",
+          "the",
+          "road"
+        ]
+      },
+      {
+        "title": "A Tent Under the Stars",
+        "titleHu": "Sátor a csillagok alatt",
+        "topic": "Kemping és vakációs tervek",
+        "words": [
+          [
+            "tent",
+            "sátor",
+            "⛺"
+          ],
+          [
+            "torch",
+            "zseblámpa",
+            "🔦"
+          ],
+          [
+            "map",
+            "térkép",
+            "🗺️"
+          ],
+          [
+            "backpack",
+            "hátizsák",
+            "🎒"
+          ],
+          [
+            "lake",
+            "tó",
+            "🌊"
+          ]
+        ],
+        "story": [
+          "Tomorrow we are going to camp by a lake.",
+          "Mia is going to bring a torch."
+        ],
+        "storyHu": [
+          "Holnap egy tó mellett fogunk táborozni.",
+          "Mia zseblámpát fog hozni."
+        ],
+        "storyQuestion": {
+          "q": "Mit visz Mia?",
+          "answers": [
+            "Zseblámpát.",
+            "Labdát.",
+            "Esernyőt."
+          ],
+          "why": "Holnap egy tó mellett fogunk táborozni. Mia zseblámpát fog hozni."
+        },
+        "line": "We are going to camp.",
+        "lineHu": "Táborozni fogunk.",
+        "tiles": [
+          "We",
+          "are",
+          "going",
+          "to",
+          "camp"
+        ]
+      },
+      {
+        "title": "Pip Feels Better",
+        "titleHu": "Pip jobban van",
+        "topic": "Egészség és egyszerű múlt",
+        "words": [
+          [
+            "doctor",
+            "orvos",
+            "🩺"
+          ],
+          [
+            "headache",
+            "fejfájás",
+            "🤕"
+          ],
+          [
+            "rest",
+            "pihenni",
+            "🛏️"
+          ],
+          [
+            "water",
+            "víz",
+            "💧"
+          ],
+          [
+            "better",
+            "jobban",
+            "🙂"
+          ]
+        ],
+        "story": [
+          "Yesterday Pip had a headache.",
+          "He rested and drank water.",
+          "Today he feels better."
+        ],
+        "storyHu": [
+          "Tegnap Pipnek fájt a feje.",
+          "Pihent és vizet ivott.",
+          "Ma jobban érzi magát."
+        ],
+        "storyQuestion": {
+          "q": "Mi fájt Pipnek tegnap?",
+          "answers": [
+            "A feje.",
+            "A lába.",
+            "A foga."
+          ],
+          "why": "Tegnap Pipnek fájt a feje. Pihent és vizet ivott. Ma jobban érzi magát."
+        },
+        "line": "Pip had a headache.",
+        "lineHu": "Pipnek fájt a feje.",
+        "tiles": [
+          "Pip",
+          "had",
+          "a",
+          "headache"
+        ]
+      },
+      {
+        "title": "The Puppet Show",
+        "titleHu": "Bábelőadás",
+        "topic": "Szórakozás és múlt idő",
+        "words": [
+          [
+            "puppet",
+            "báb",
+            "🧸"
+          ],
+          [
+            "stage",
+            "színpad",
+            "🎭"
+          ],
+          [
+            "ticket",
+            "jegy",
+            "🎟️"
+          ],
+          [
+            "laughed",
+            "nevetett",
+            "😄"
+          ],
+          [
+            "clapped",
+            "tapsolt",
+            "👏"
+          ]
+        ],
+        "story": [
+          "We saw a puppet show yesterday.",
+          "Mia laughed and we all clapped."
+        ],
+        "storyHu": [
+          "Tegnap bábelőadást láttunk.",
+          "Mia nevetett, és mindannyian tapsoltunk."
+        ],
+        "storyQuestion": {
+          "q": "Mit láttak tegnap?",
+          "answers": [
+            "Bábelőadást.",
+            "Focimeccset.",
+            "Vonatot."
+          ],
+          "why": "Tegnap bábelőadást láttunk. Mia nevetett, és mindannyian tapsoltunk."
+        },
+        "line": "We saw a puppet show.",
+        "lineHu": "Bábelőadást láttunk.",
+        "tiles": [
+          "We",
+          "saw",
+          "a",
+          "puppet",
+          "show"
         ]
       }
     ]
