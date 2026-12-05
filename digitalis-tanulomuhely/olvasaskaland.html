@@ -1511,6 +1511,27 @@ function rcStart(which){
  tasks=rcTasks(grade,which);i=score=away=0;resetRun();active=true;show();
 }
 
+
+// Rövid, nem diagnosztikai tájékozódó feladatsor. A hangos olvasást nem pontozza a gép.
+const skillProbeBank=[
+ {area:'szo',text:'kalap',question:'Melyik szó egyezik pontosan a mintával?',options:['kalap','kalpa','kapal'],key:'kalap'},
+ {area:'szo',text:'kerékpár',question:'Melyik szó egyezik pontosan a mintával?',options:['kerékpár','kerékpar','kerékprá'],key:'kerékpár'},
+ {area:'szo',text:'természetvédelem',question:'Melyik szó egyezik pontosan a mintával?',options:['természetvédelem','természetvédelemhez','természetvédelmi'],key:'természetvédelem'},
+ {area:'mondat',text:'A füzetet a könyv alá tette Lili.',question:'Hol van a füzet?',options:['A könyv alatt.','A könyv fölött.','A táskában.'],key:'A könyv alatt.'},
+ {area:'mondat',text:'Mielőtt Marci kiment, becsukta az ablakot.',question:'Mit tett először?',options:['Becsukta az ablakot.','Kiment.','Kinyitotta az ablakot.'],key:'Becsukta az ablakot.'},
+ {area:'mondat',text:'Csak azok maradtak a teremben, akik nem fejezték be a rajzot.',question:'Kik maradtak bent?',options:['Akiknek még nem készült el a rajzuk.','Akik már elkészültek.','Mindenki.'],key:'Akiknek még nem készült el a rajzuk.'},
+ {area:'szoveg',text:'Anna a könyvtárba indult. A bejáratnál észrevette, hogy a könyvtár csak délután nyit ki. Addig a közeli parkban várakozott.',question:'Miért nem ment be rögtön a könyvtárba?',options:['Még zárva volt.','Elveszítette a könyvét.','Nem találta a bejáratot.'],key:'Még zárva volt.'},
+ {area:'szoveg',text:'A csapat a szombati túrára készült. Pénteken esőt jósoltak, ezért mindenki esőkabátot csomagolt. Szombaton reggel mégis kisütött a nap.',question:'Mi alapján döntöttek az esőkabátról?',options:['A pénteki előrejelzés alapján.','A szombati napsütés alapján.','Egy korábbi túra fényképe alapján.'],key:'A pénteki előrejelzés alapján.'},
+ {area:'szoveg',text:'A szakkörön két növényt ugyanolyan cserépbe ültettek. Az egyiket napos helyre tették, a másikat árnyékba. Mindkettő ugyanannyi vizet kapott. Egy hét múlva megfigyelték a változásokat.',question:'Melyik körülmény különbözött a két növénynél?',options:['A fény mennyisége.','A víz mennyisége.','A cserép fajtája.'],key:'A fény mennyisége.'}
+];
+const skillNames={szo:'Írott szóalakok megkülönböztetése',mondat:'Mondatértés',szoveg:'Szövegértés'};
+let probeAt=0,probeAnswers=[];
+function probeStart(){stopReadingAudio();active=false;soloSession=false;probeAt=0;probeAnswers=[];probeShow();}
+function probePanel(title){stopReadingAudio();app.replaceChildren();const p=el('section','');p.className='solo-card student-start';const h=el('h2',title,p);soloFocus(h);return p;}
+function probeIntro(){const p=probePanel('Melyik gyakorlás segíthet nekem?');el('p','Kilenc rövid feladat következik. Nem dolgozat, nem diagnózis. Nincs időkorlát. A program nem méri a hangos olvasás pontosságát, sebességét vagy a betű–hang kapcsolatot. Az eredmény csak gyakorlási ajánlás.',p);el('p','Olvasd el magad a mintát és a válaszokat. Ha segítség nélkül most nem megy, válaszd a Nem tudom lehetőséget.',p);promptVoice(p,'Kilenc rövid feladat következik. Nem kell sietned. Ha nem tudod a választ, válaszd a Nem tudom gombot.');btn('Kezdem',probeStart,p,true);btn('Vissza',soloMenu,p);}
+function probeShow(){if(probeAt>=skillProbeBank.length){probeResult();return;}const q=skillProbeBank[probeAt],p=probePanel('Feladat '+(probeAt+1)+' / '+skillProbeBank.length);const bar=el('progress','',p);bar.max=skillProbeBank.length;bar.value=probeAt;bar.setAttribute('aria-label','Elvégzett feladatok');el('p',q.text,p).className='reading';el('h3',q.question,p);const choices=el('div','',p);choices.className='options';let sent=false;function submit(v){if(sent)return;sent=true;probeAnswers.push({area:q.area,ok:v===q.key,skip:v===null});probeAt++;probeShow();}for(const v of shuffle(q.options))btn(v,()=>submit(v),choices);btn('Nem tudom',()=>submit(null),choices);btn('Befejezem a felmérést',soloMenu,p);}
+function probeResult(){const p=probePanel('Ajánlott gyakorlás');const scores=Object.keys(skillNames).map(area=>({area,n:probeAnswers.filter(x=>x.area===area&&x.ok).length,skip:probeAnswers.filter(x=>x.area===area&&x.skip).length}));for(const x of scores)el('p',skillNames[x.area]+': '+x.n+'/3 helyes'+(x.skip?' · kihagyott: '+x.skip:''),p);const min=Math.min(...scores.map(x=>x.n));const targets=scores.filter(x=>x.n===min);el('p',min===3?'Ezek a rövid feladatok jól mentek. Próbáld a változatos gyakorlást!':'Érdemes ezek közül a gyakorlások közül választani. Három feladat területenként nem elég biztos készségbesoroláshoz.',p);const g=el('div','',p);g.className='options';if(min===3)btn('Vegyes gyakorlás',()=>{soloChoice='ajanlott';soloOptions()},g,true);else for(const x of targets)btn(skillNames[x.area]+' gyakorlása',()=>{soloChoice=x.area;soloOptions()},g,true);el('p','Ha a hangos olvasás, az összeolvasás vagy a betűk felismerése nehéz, kérj pedagógusi segítséget. A felmérés nem alkalmas diszlexia vagy SNI/BTMN megállapítására. Az eredményt nem küldjük és nem mentjük központilag.',p);btn('Tanárral tanulok',()=>setup(true),p);btn('Vissza a főmenübe',soloMenu,p);}
+
 function routeMenu(){soloMenu();}
 function soloMenu(){
  stopReadingAudio();active=false;soloSession=false;app.replaceChildren();
@@ -1524,6 +1545,7 @@ function soloMenu(){
  const longReading=el('div','',p);longReading.className='reading-entry';btn('📚 Hosszabb szövegek',rcLongMenu,longReading);
  const intro=el('details','',p);el('summary','🔊 Hallgasd meg, mit kell csinálni!',intro);
  promptVoice(intro,'Találd meg a négy nyomot! Koppints az Egyedül gyakorlok gombra. Nem kell sietned.','🔊 Útmutató meghallgatása');
+ const probe=el('div','',p);probe.className='reading-entry';btn('Melyik gyakorlás segíthet nekem?',probeIntro,probe);
  const more=el('details','',p);el('summary','Másik feladatot választok',more);
  const g=el('div','',more);g.className='options';
  for(const [id,title] of [['ajanlott','Vegyes gyakorlás'],['szo','Szavak olvasása'],['mondat','Mondatok megértése'],['szoveg','Történetek olvasása'],['hall','Hallás utáni feladatok'],['memoria','Emlékezet és figyelem']])btn(title,()=>{soloChoice=id;soloOptions()},g);
