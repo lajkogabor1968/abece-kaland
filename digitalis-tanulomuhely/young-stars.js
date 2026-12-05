@@ -66,7 +66,11 @@ function sound(parent,label,get,language='en-GB'){
  btn(row,'■ Leállítom',()=>{stopVoice();status.textContent='A hang leállt.';});
  return status;
 }
-function kidAudio(text){if(book&&(book.volume===1||hungarianClip(text)))sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');}
+function kidAudio(text){
+ if(!book)return;
+ if(hungarianClip(text))sound(root,'🔊 Mit csináljak?',()=>text,'hu-HU');
+ else if(book.volume===1)put(root,'p',text,'muted');
+}
 function tile(parent,label,sub,icon,fn,tint){
  const b=btn(parent,'',fn,'tile');b.dataset.tint=tint;
  const i=put(b,'i',icon);i.setAttribute('aria-hidden','true');
@@ -472,7 +476,10 @@ function story(){
   const d=put(root,'details');put(d,'summary','A mese leírva');for(const line of unit.story)put(d,'p',line).lang='en-GB';
  }
  if(Array.isArray(unit.storyHu)){
-  const d=put(root,'details');put(d,'summary','Magyar segítség');for(const line of unit.storyHu)put(d,'p',line,'story-translate');sound(d,'🔊 Magyarul is meghallgatom',()=>unit.storyHu.join(' '),'hu-HU');
+  const d=put(root,'details'), translation=unit.storyHu.join(' ');
+  put(d,'summary',hungarianClip(translation)?'Magyar segítség':'Magyar segítség (írásban)');
+  for(const line of unit.storyHu)put(d,'p',line,'story-translate');
+  if(hungarianClip(translation))sound(d,'🔊 Magyarul is meghallgatom',()=>translation,'hu-HU');
  }
  const q=unit.storyQuestion;
  kidAudio('Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! '+q.q);
@@ -486,7 +493,7 @@ function story(){
    btn(b,'🔊 Újra meghallgatom',()=>voice(unit.story.join(' '),status));return;
   }
   locked=true;buttons.forEach(x=>x.disabled=true);
-  const b=feedback(fb,true,q.why);if(photoAnswers)sound(b,'🔊 Miért ez a jó válasz?',()=>q.why,'hu-HU');const go=btn(b,'Tanuljunk mondatokat →',grammarLesson,'primary');go.focus();
+  const b=feedback(fb,true,q.why);if(photoAnswers&&hungarianClip(q.why))sound(b,'🔊 Miért ez a jó válasz?',()=>q.why,'hu-HU');const go=btn(b,'Tanuljunk mondatokat →',grammarLesson,'primary');go.focus();
  },photoAnswers?'picture':undefined);if(photoAnswers){put(b,'span',q.icons[q.answers.indexOf(ans)],'icon').setAttribute('aria-hidden','true');b.setAttribute('aria-label',ans);}return b;});
  nav();
 }
@@ -688,7 +695,7 @@ function practiceMission(){
   const {w,reverse}=jobs[at];
   const prompt=book.volume===1?'Melyik képet hallod?':reverse?'Melyik az angol szó?':'Mit jelent az angol szó?';
   put(root,'h3',prompt);
-  const status=sound(root,'🔊 Hallgasd meg!',()=>reverse?w[1]:w[0],reverse?'hu-HU':'en-GB');
+  if(!reverse||hungarianClip(w[1]))sound(root,'🔊 Hallgasd meg!',()=>reverse?w[1]:w[0],reverse?'hu-HU':'en-GB');
   if(book.volume>1)put(root,'p',reverse?w[1]:w[0],'prompt');
   else {const d=put(root,'details');put(d,'summary','Mutasd a szót!');put(d,'p',w[0]);}
   const pool=unit.words.filter(x=>x[0]!==w[0]&&(reverse||x[2]!==w[2]||book.volume>1)&& (reverse?x[0]!==w[0]:x[1]!==w[1]));
@@ -769,7 +776,7 @@ function bonusRound(b,i){
    const x=btn(choices,photo?'':option,()=>{
     if(over)return;
     const good=k===0, box=feedback(status,good,task.why);
-    if(photo)sound(box,'🔊 Magyarázat',()=>task.why,'hu-HU');
+    if(photo&&hungarianClip(task.why))sound(box,'🔊 Magyarázat',()=>task.why,'hu-HU');
     if(!good){btn(box,'🔊 Újrahallgatom az angol nyomot',()=>voice(task.audio,a));return;}
     over=true;buttons.forEach(y=>y.disabled=true);
     const go=btn(box,j+1===bank.length?'🏅 Jelvényem':'Következő nyom →',()=>{j++;draw();},'primary');go.focus();
