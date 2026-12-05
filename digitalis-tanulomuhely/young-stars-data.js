@@ -65,7 +65,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Szia! Pip vagyok.",
           "Nézd! Egy csillag!"
-        ]
+        ],
+        "grammar": {
+          "title": "a/an",
+          "rule": "Az a vagy an azt jelenti: egy. Az an magánhangzóval kezdődő kiejtés előtt áll.",
+          "example": "I see an apple.",
+          "translation": "Látok egy almát.",
+          "question": "I see ___ apple.",
+          "answers": [
+            "an",
+            "a"
+          ]
+        }
       },
       {
         "title": "The Missing Pencil",
@@ -126,7 +137,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Itt a ceruzám.",
           "Piros."
-        ]
+        ],
+        "grammar": {
+          "title": "It is",
+          "rule": "Az It is segítségével elmondhatod, milyen valami.",
+          "example": "It is green.",
+          "translation": "Zöld.",
+          "question": "It ___ green.",
+          "answers": [
+            "is",
+            "am"
+          ]
+        }
       },
       {
         "title": "Count the Rockets",
@@ -189,7 +211,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Hat rakétát látok.",
           "Az egyik kék."
-        ]
+        ],
+        "grammar": {
+          "title": "can",
+          "rule": "A can után az ige alapformája áll.",
+          "example": "I can jump.",
+          "translation": "Tudok ugrani.",
+          "question": "I ___ jump.",
+          "answers": [
+            "can",
+            "am"
+          ]
+        }
       },
       {
         "title": "Home for a Cat",
@@ -253,7 +286,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Ő a cicám.",
           "A cicám az ágyon van."
-        ]
+        ],
+        "grammar": {
+          "title": "on",
+          "rule": "Az on azt jelenti itt: rajta, valaminek a tetején.",
+          "example": "The book is on the bed.",
+          "translation": "A könyv az ágyon van.",
+          "question": "The book is ___ the bed.",
+          "answers": [
+            "on",
+            "am"
+          ]
+        }
       },
       {
         "title": "Toy Rocket",
@@ -315,7 +359,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Van egy mackóm.",
           "A mackómnak van egy papírsárkánya."
-        ]
+        ],
+        "grammar": {
+          "title": "have",
+          "rule": "Az I have azt jelenti: van nekem.",
+          "example": "I have a ball.",
+          "translation": "Van egy labdám.",
+          "question": "I ___ a ball.",
+          "answers": [
+            "have",
+            "is"
+          ]
+        }
       },
       {
         "title": "A Picnic for Pip",
@@ -376,7 +431,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Szeretem az almát.",
           "Vizet kérek!"
-        ]
+        ],
+        "grammar": {
+          "title": "like",
+          "rule": "Az I like segítségével elmondhatod, mit szeretsz.",
+          "example": "I like bananas.",
+          "translation": "Szeretem a banánt.",
+          "question": "I ___ bananas.",
+          "answers": [
+            "like",
+            "am"
+          ]
+        }
       },
       {
         "title": "Robot Moves",
@@ -438,7 +504,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Pipnek két keze van.",
           "Tapsolj, Pip!"
-        ]
+        ],
+        "grammar": {
+          "title": "has",
+          "rule": "Egy másik személyről beszélve: he has vagy she has.",
+          "example": "Mia has two eyes.",
+          "translation": "Miának két szeme van.",
+          "question": "Mia ___ two eyes.",
+          "answers": [
+            "has",
+            "have"
+          ]
+        }
       },
       {
         "title": "In the Park",
@@ -500,7 +577,18 @@ window.YoungStarsData = [
         "storyHu": [
           "Süt a nap.",
           "Látok egy kacsát és két madarat."
-        ]
+        ],
+        "grammar": {
+          "title": "a",
+          "rule": "Egyetlen állat előtt használhatod az a névelőt.",
+          "example": "I see a bird.",
+          "translation": "Látok egy madarat.",
+          "question": "I see ___ bird.",
+          "answers": [
+            "a",
+            "an"
+          ]
+        }
       },
       {
         "title": "Pip's Birthday",
@@ -555,7 +643,18 @@ window.YoungStarsData = [
         "tiles": [
           "I'm",
           "six"
-        ]
+        ],
+        "grammar": {
+          "title": "I'm",
+          "rule": "Az I'm az I am rövid alakja. Az életkorodat is elmondhatod vele.",
+          "example": "I'm seven.",
+          "translation": "Hétéves vagyok.",
+          "question": "I ___ seven.",
+          "answers": [
+            "am",
+            "is"
+          ]
+        }
       },
       {
         "title": "Hello, Moon!",
@@ -611,7 +710,18 @@ window.YoungStarsData = [
           "Good",
           "night,",
           "Moon"
-        ]
+        ],
+        "grammar": {
+          "title": "Köszönések",
+          "rule": "Reggel Good morning!, lefekvéskor Good night! a megfelelő köszönés.",
+          "example": "Good morning, Mia!",
+          "translation": "Jó reggelt, Mia!",
+          "question": "Lefekvéskor mit mondasz?",
+          "answers": [
+            "Good night!",
+            "Good morning!"
+          ]
+        }
       },
       {
         "title": "Five Little Stars",
@@ -670,7 +780,18 @@ window.YoungStarsData = [
           "see",
           "three",
           "stars"
-        ]
+        ],
+        "grammar": {
+          "title": "Többes szám",
+          "rule": "Ha több csillag van, a star végére s kerül: stars.",
+          "example": "I see two stars.",
+          "translation": "Két csillagot látok.",
+          "question": "Two ___.",
+          "answers": [
+            "stars",
+            "star"
+          ]
+        }
       },
       {
         "title": "The Family Photo",
@@ -727,7 +848,18 @@ window.YoungStarsData = [
           "is",
           "my",
           "mum"
-        ]
+        ],
+        "grammar": {
+          "title": "This is",
+          "rule": "A This is segítségével bemutathatsz valakit.",
+          "example": "This is my dad.",
+          "translation": "Ő az apukám.",
+          "question": "This ___ my dad.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        }
       }
     ]
   },
@@ -787,7 +919,18 @@ window.YoungStarsData = [
           "name",
           "is",
           "Max"
-        ]
+        ],
+        "grammar": {
+          "title": "My name is",
+          "rule": "A My name is után mondhatod a nevedet.",
+          "example": "My name is Mia.",
+          "translation": "Miának hívnak.",
+          "question": "My name ___ Mia.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        }
       },
       {
         "title": "The Sofa Search",
@@ -841,7 +984,18 @@ window.YoungStarsData = [
           "in",
           "the",
           "kitchen"
-        ]
+        ],
+        "grammar": {
+          "title": "in",
+          "rule": "Az in azt jelenti: valamiben vagy valahol bent.",
+          "example": "Pip is in the bedroom.",
+          "translation": "Pip a hálószobában van.",
+          "question": "Pip is ___ the bedroom.",
+          "answers": [
+            "in",
+            "am"
+          ]
+        }
       },
       {
         "title": "Toy Box Surprise",
@@ -895,7 +1049,18 @@ window.YoungStarsData = [
           "got",
           "a",
           "robot"
-        ]
+        ],
+        "grammar": {
+          "title": "have got",
+          "rule": "Az I have got azt jelenti: van nekem valamim.",
+          "example": "I have got a kite.",
+          "translation": "Van egy papírsárkányom.",
+          "question": "I have ___ a kite.",
+          "answers": [
+            "got",
+            "get"
+          ]
+        }
       },
       {
         "title": "Farm Olympics",
@@ -948,7 +1113,18 @@ window.YoungStarsData = [
           "horse",
           "can",
           "jump"
-        ]
+        ],
+        "grammar": {
+          "title": "can",
+          "rule": "A can után az ige nem kap s végződést.",
+          "example": "A bird can fly.",
+          "translation": "A madár tud repülni.",
+          "question": "A bird can ___.",
+          "answers": [
+            "fly",
+            "flies"
+          ]
+        }
       },
       {
         "title": "Clock Tower",
@@ -1001,7 +1177,18 @@ window.YoungStarsData = [
           "is",
           "three",
           "o'clock"
-        ]
+        ],
+        "grammar": {
+          "title": "o'clock",
+          "rule": "Egész órát az o'clock szóval is kifejezhetsz.",
+          "example": "It is five o'clock.",
+          "translation": "Öt óra van.",
+          "question": "It is five ___.",
+          "answers": [
+            "o'clock",
+            "clock"
+          ]
+        }
       },
       {
         "title": "Picnic Club",
@@ -1055,7 +1242,18 @@ window.YoungStarsData = [
           "music",
           "and",
           "bananas"
-        ]
+        ],
+        "grammar": {
+          "title": "and",
+          "rule": "Az and jelentése: és.",
+          "example": "I like apples and pears.",
+          "translation": "Szeretem az almát és a körtét.",
+          "question": "I like apples ___ pears.",
+          "answers": [
+            "and",
+            "am"
+          ]
+        }
       },
       {
         "title": "Classroom Detectives",
@@ -1111,7 +1309,18 @@ window.YoungStarsData = [
           "on",
           "the",
           "desk"
-        ]
+        ],
+        "grammar": {
+          "title": "There are",
+          "rule": "Több dolog jelenlétét a There are szerkezettel mondhatod el.",
+          "example": "There are three books.",
+          "translation": "Három könyv van.",
+          "question": "There ___ three books.",
+          "answers": [
+            "are",
+            "is"
+          ]
+        }
       },
       {
         "title": "Rainy Day Dress-up",
@@ -1165,7 +1374,18 @@ window.YoungStarsData = [
           "wearing",
           "a",
           "scarf"
-        ]
+        ],
+        "grammar": {
+          "title": "is wearing",
+          "rule": "A most viselt ruhadarabot az is wearing szerkezettel mondhatod el.",
+          "example": "Mia is wearing a hat.",
+          "translation": "Mia sapkát visel.",
+          "question": "Mia is ___ a hat.",
+          "answers": [
+            "wearing",
+            "wear"
+          ]
+        }
       },
       {
         "title": "Breakfast on Mars",
@@ -1221,7 +1441,18 @@ window.YoungStarsData = [
           "Some",
           "juice,",
           "please"
-        ]
+        ],
+        "grammar": {
+          "title": "some",
+          "rule": "A some itt meghatározatlan mennyiséget jelent.",
+          "example": "Some water, please.",
+          "translation": "Egy kis vizet kérek.",
+          "question": "___ water, please.",
+          "answers": [
+            "Some",
+            "A"
+          ]
+        }
       },
       {
         "title": "Bubble Robot",
@@ -1277,7 +1508,18 @@ window.YoungStarsData = [
           "Wash",
           "your",
           "hands"
-        ]
+        ],
+        "grammar": {
+          "title": "Felszólítás",
+          "rule": "Utasításnál az ige alapformája áll elöl.",
+          "example": "Brush your teeth!",
+          "translation": "Moss fogat!",
+          "question": "___ your teeth!",
+          "answers": [
+            "Brush",
+            "Brushes"
+          ]
+        }
       },
       {
         "title": "The Moon Market",
@@ -1335,7 +1577,18 @@ window.YoungStarsData = [
           "have",
           "a",
           "pear"
-        ]
+        ],
+        "grammar": {
+          "title": "Can I have",
+          "rule": "Udvariasan kérhetsz valamit a Can I have szerkezettel.",
+          "example": "Can I have an apple?",
+          "translation": "Kaphatok egy almát?",
+          "question": "Can I ___ an apple?",
+          "answers": [
+            "have",
+            "has"
+          ]
+        }
       },
       {
         "title": "Zoo Bingo",
@@ -1393,7 +1646,18 @@ window.YoungStarsData = [
           "see",
           "two",
           "elephants"
-        ]
+        ],
+        "grammar": {
+          "title": "Többes szám",
+          "rule": "A szám után a legtöbb főnév s végződést kap.",
+          "example": "Three lions are here.",
+          "translation": "Három oroszlán van itt.",
+          "question": "Three ___.",
+          "answers": [
+            "lions",
+            "lion"
+          ]
+        }
       },
       {
         "title": "The Lost Key",
@@ -1450,7 +1714,18 @@ window.YoungStarsData = [
           "under",
           "the",
           "chair"
-        ]
+        ],
+        "grammar": {
+          "title": "under",
+          "rule": "Az under jelentése: alatt.",
+          "example": "The ball is under the table.",
+          "translation": "A labda az asztal alatt van.",
+          "question": "A labda az asztal alatt van: The ball is ___ the table.",
+          "answers": [
+            "under",
+            "on"
+          ]
+        }
       },
       {
         "title": "The Fruit Stall",
@@ -1506,7 +1781,18 @@ window.YoungStarsData = [
           "Three",
           "apples,",
           "please"
-        ]
+        ],
+        "grammar": {
+          "title": "How many",
+          "rule": "Megszámlálható dolgok mennyiségére a How many kérdez rá.",
+          "example": "How many pears do you want?",
+          "translation": "Hány körtét szeretnél?",
+          "question": "How ___ pears do you want?",
+          "answers": [
+            "many",
+            "much"
+          ]
+        }
       }
     ]
   },
@@ -1566,7 +1852,18 @@ window.YoungStarsData = [
           "Open",
           "your",
           "schoolbag"
-        ]
+        ],
+        "grammar": {
+          "title": "Felszólítás",
+          "rule": "Utasításban az igével kezdjük a mondatot.",
+          "example": "Close your book.",
+          "translation": "Csukd be a könyvedet!",
+          "question": "___ your book!",
+          "answers": [
+            "Close",
+            "Closes"
+          ]
+        }
       },
       {
         "title": "The Missing Lamp",
@@ -1622,7 +1919,18 @@ window.YoungStarsData = [
           "under",
           "the",
           "sofa"
-        ]
+        ],
+        "grammar": {
+          "title": "under / on",
+          "rule": "Az under alatt, az on rajta jelentésű helyjelölő szó.",
+          "example": "The cat is on the sofa.",
+          "translation": "A macska a kanapén van.",
+          "question": "A macska a kanapén van: The cat is ___ the sofa.",
+          "answers": [
+            "on",
+            "under"
+          ]
+        }
       },
       {
         "title": "Talent Day",
@@ -1677,7 +1985,18 @@ window.YoungStarsData = [
           "draw",
           "a",
           "plane"
-        ]
+        ],
+        "grammar": {
+          "title": "can",
+          "rule": "A can után az ige alapformája áll, minden személyben.",
+          "example": "Leo can sing.",
+          "translation": "Leo tud énekelni.",
+          "question": "Leo can ___.",
+          "answers": [
+            "sing",
+            "sings"
+          ]
+        }
       },
       {
         "title": "Robot Friends",
@@ -1732,7 +2051,18 @@ window.YoungStarsData = [
           "got",
           "four",
           "feet"
-        ]
+        ],
+        "grammar": {
+          "title": "has got",
+          "rule": "He, she vagy it után has got áll, nem have got.",
+          "example": "She has got blue eyes.",
+          "translation": "Kék szeme van.",
+          "question": "She ___ got blue eyes.",
+          "answers": [
+            "has",
+            "have"
+          ]
+        }
       },
       {
         "title": "Picnic Partners",
@@ -1787,7 +2117,18 @@ window.YoungStarsData = [
           "rice",
           "and",
           "beans"
-        ]
+        ],
+        "grammar": {
+          "title": "likes",
+          "rule": "Egyszerű jelenben he/she/it után az ige általában s végződést kap.",
+          "example": "Mia likes soup.",
+          "translation": "Mia szereti a levest.",
+          "question": "Mia ___ soup.",
+          "answers": [
+            "likes",
+            "like"
+          ]
+        }
       },
       {
         "title": "Town Map Mission",
@@ -1844,7 +2185,18 @@ window.YoungStarsData = [
           "near",
           "the",
           "station"
-        ]
+        ],
+        "grammar": {
+          "title": "There is",
+          "rule": "Egyetlen dolog jelenlétét a There is fejezi ki.",
+          "example": "There is a shop near the park.",
+          "translation": "Van egy bolt a park közelében.",
+          "question": "There ___ a shop.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        }
       },
       {
         "title": "A Rainy Saturday",
@@ -1899,7 +2251,18 @@ window.YoungStarsData = [
           "breakfast",
           "at",
           "eight"
-        ]
+        ],
+        "grammar": {
+          "title": "at",
+          "rule": "Órában megadott időpont elé at kerül.",
+          "example": "I get up at seven.",
+          "translation": "Hétkor kelek.",
+          "question": "I get up ___ seven.",
+          "answers": [
+            "at",
+            "on"
+          ]
+        }
       },
       {
         "title": "The Costume Parade",
@@ -1954,7 +2317,18 @@ window.YoungStarsData = [
           "wearing",
           "red",
           "boots"
-        ]
+        ],
+        "grammar": {
+          "title": "is wearing",
+          "rule": "A most zajló cselekvést az am/is/are és az -ing alak együtt fejezi ki.",
+          "example": "He is wearing a coat.",
+          "translation": "Kabátot visel.",
+          "question": "He ___ wearing a coat.",
+          "answers": [
+            "is",
+            "are"
+          ]
+        }
       },
       {
         "title": "Garden Helpers",
@@ -2011,7 +2385,18 @@ window.YoungStarsData = [
           "waters",
           "the",
           "flowers"
-        ]
+        ],
+        "grammar": {
+          "title": "-s",
+          "rule": "Egyszerű jelenben egyes szám harmadik személyben az ige általában s végződésű.",
+          "example": "Pip plants seeds.",
+          "translation": "Pip magokat ültet.",
+          "question": "Pip ___ seeds.",
+          "answers": [
+            "plants",
+            "plant"
+          ]
+        }
       },
       {
         "title": "A Home for Bees",
@@ -2067,7 +2452,18 @@ window.YoungStarsData = [
           "Bees",
           "need",
           "flowers"
-        ]
+        ],
+        "grammar": {
+          "title": "Egyszerű jelen",
+          "rule": "Többes számú alany után az ige alapformáját használjuk.",
+          "example": "Birds need water.",
+          "translation": "A madaraknak vízre van szükségük.",
+          "question": "Birds ___ water.",
+          "answers": [
+            "need",
+            "needs"
+          ]
+        }
       },
       {
         "title": "The Sports Club",
@@ -2123,7 +2519,18 @@ window.YoungStarsData = [
           "Pip",
           "can",
           "dance"
-        ]
+        ],
+        "grammar": {
+          "title": "can't",
+          "rule": "A can't a cannot rövid alakja: nem tud.",
+          "example": "Pip can't fly.",
+          "translation": "Pip nem tud repülni.",
+          "question": "Pip can't ___.",
+          "answers": [
+            "fly",
+            "flies"
+          ]
+        }
       },
       {
         "title": "The Library Trail",
@@ -2181,7 +2588,18 @@ window.YoungStarsData = [
           "at",
           "the",
           "corner"
-        ]
+        ],
+        "grammar": {
+          "title": "Turn left",
+          "rule": "Útbaigazításkor az ige alapformájával kezdhetünk.",
+          "example": "Go straight.",
+          "translation": "Menj egyenesen!",
+          "question": "___ straight!",
+          "answers": [
+            "Go",
+            "Goes"
+          ]
+        }
       },
       {
         "title": "Monday Mission",
@@ -2239,7 +2657,18 @@ window.YoungStarsData = [
           "football",
           "on",
           "Monday"
-        ]
+        ],
+        "grammar": {
+          "title": "on Monday",
+          "rule": "A hét napjai előtt az on elöljárószót használjuk.",
+          "example": "I swim on Tuesday.",
+          "translation": "Kedden úszom.",
+          "question": "I swim ___ Tuesday.",
+          "answers": [
+            "on",
+            "at"
+          ]
+        }
       },
       {
         "title": "The School Bell",
@@ -2297,7 +2726,18 @@ window.YoungStarsData = [
           "music",
           "at",
           "ten"
-        ]
+        ],
+        "grammar": {
+          "title": "at ten",
+          "rule": "Az at pontos időpontot jelöl.",
+          "example": "We have English at nine.",
+          "translation": "Kilenckor angolóránk van.",
+          "question": "We have English ___ nine.",
+          "answers": [
+            "at",
+            "in"
+          ]
+        }
       }
     ]
   },
@@ -2361,7 +2801,18 @@ window.YoungStarsData = [
           "on",
           "the",
           "ice"
-        ]
+        ],
+        "grammar": {
+          "title": "can",
+          "rule": "A can képességet fejez ki; az utána álló ige alapformájú.",
+          "example": "She can ride a bike.",
+          "translation": "Tud biciklizni.",
+          "question": "She can ___.",
+          "answers": [
+            "ride",
+            "rides"
+          ]
+        }
       },
       {
         "title": "The Mixed-up Bags",
@@ -2418,7 +2869,18 @@ window.YoungStarsData = [
           "a",
           "green",
           "scarf"
-        ]
+        ],
+        "grammar": {
+          "title": "has got",
+          "rule": "Egyes szám harmadik személyben has got, többes számban have got áll.",
+          "example": "My friends have got bikes.",
+          "translation": "A barátaimnak van biciklijük.",
+          "question": "My friends ___ got bikes.",
+          "answers": [
+            "have",
+            "has"
+          ]
+        }
       },
       {
         "title": "A Race Against the Clock",
@@ -2474,7 +2936,18 @@ window.YoungStarsData = [
           "to",
           "the",
           "pool"
-        ]
+        ],
+        "grammar": {
+          "title": "Folyamatos jelen",
+          "rule": "A most zajló cselekvéshez am/is/are + ige-ing kell.",
+          "example": "They are swimming.",
+          "translation": "Éppen úsznak.",
+          "question": "They ___ swimming.",
+          "answers": [
+            "are",
+            "is"
+          ]
+        }
       },
       {
         "title": "The Town Map",
@@ -2531,7 +3004,18 @@ window.YoungStarsData = [
           "to",
           "the",
           "park"
-        ]
+        ],
+        "grammar": {
+          "title": "next to",
+          "rule": "A next to jelentése: mellett.",
+          "example": "The shop is next to the library.",
+          "translation": "A bolt a könyvtár mellett van.",
+          "question": "The shop is ___ to the library.",
+          "answers": [
+            "next",
+            "under"
+          ]
+        }
       },
       {
         "title": "The Secret Calendar",
@@ -2587,7 +3071,18 @@ window.YoungStarsData = [
           "in",
           "her",
           "notebook"
-        ]
+        ],
+        "grammar": {
+          "title": "sometimes",
+          "rule": "A sometimes azt jelenti: néha; általában a főige előtt áll.",
+          "example": "I sometimes read comics.",
+          "translation": "Néha képregényt olvasok.",
+          "question": "Néha olvasok: I ___ read.",
+          "answers": [
+            "sometimes",
+            "never"
+          ]
+        }
       },
       {
         "title": "The Picnic Basket",
@@ -2643,7 +3138,18 @@ window.YoungStarsData = [
           "some",
           "grapes",
           "please"
-        ]
+        ],
+        "grammar": {
+          "title": "some",
+          "rule": "A some többes számú megszámlálható vagy megszámlálhatatlan főnév előtt is állhat.",
+          "example": "Can I have some water?",
+          "translation": "Kaphatok egy kis vizet?",
+          "question": "Can I have ___ water?",
+          "answers": [
+            "some",
+            "a"
+          ]
+        }
       },
       {
         "title": "Yesterday's Ticket",
@@ -2700,7 +3206,18 @@ window.YoungStarsData = [
           "castle",
           "by",
           "train"
-        ]
+        ],
+        "grammar": {
+          "title": "went",
+          "rule": "A go múlt ideje rendhagyó: went.",
+          "example": "Yesterday I went to school.",
+          "translation": "Tegnap iskolába mentem.",
+          "question": "Yesterday I ___ to school.",
+          "answers": [
+            "went",
+            "go"
+          ]
+        }
       },
       {
         "title": "The River Challenge",
@@ -2759,7 +3276,18 @@ window.YoungStarsData = [
           "the",
           "red",
           "boat"
-        ]
+        ],
+        "grammar": {
+          "title": "-er than",
+          "rule": "Rövid mellékneveknél gyakran -er végződéssel és than szóval hasonlítunk össze.",
+          "example": "A train is faster than a bike.",
+          "translation": "A vonat gyorsabb a biciklinél.",
+          "question": "A train is faster ___ a bike.",
+          "answers": [
+            "than",
+            "then"
+          ]
+        }
       },
       {
         "title": "Safe Street Squad",
@@ -2816,7 +3344,18 @@ window.YoungStarsData = [
           "cross",
           "the",
           "road"
-        ]
+        ],
+        "grammar": {
+          "title": "Don't",
+          "rule": "Tiltó felszólítás: Don't + az ige alapformája.",
+          "example": "Don't run!",
+          "translation": "Ne fuss!",
+          "question": "Don't ___!",
+          "answers": [
+            "run",
+            "runs"
+          ]
+        }
       },
       {
         "title": "A Tent Under the Stars",
@@ -2874,7 +3413,18 @@ window.YoungStarsData = [
           "going",
           "to",
           "camp"
-        ]
+        ],
+        "grammar": {
+          "title": "going to",
+          "rule": "A be going to + ige alapformája tervezett cselekvést fejezhet ki.",
+          "example": "I am going to visit Grandma.",
+          "translation": "Meg fogom látogatni a nagymamát.",
+          "question": "I am going to ___ Grandma.",
+          "answers": [
+            "visit",
+            "visited"
+          ]
+        }
       },
       {
         "title": "Pip Feels Better",
@@ -2933,7 +3483,18 @@ window.YoungStarsData = [
           "had",
           "a",
           "headache"
-        ]
+        ],
+        "grammar": {
+          "title": "had",
+          "rule": "A have múlt ideje had.",
+          "example": "Yesterday I had a cold.",
+          "translation": "Tegnap meg voltam fázva.",
+          "question": "Yesterday I ___ a cold.",
+          "answers": [
+            "had",
+            "have"
+          ]
+        }
       },
       {
         "title": "The Puppet Show",
@@ -2991,7 +3552,18 @@ window.YoungStarsData = [
           "a",
           "puppet",
           "show"
-        ]
+        ],
+        "grammar": {
+          "title": "saw",
+          "rule": "A see múlt ideje saw.",
+          "example": "We saw a film.",
+          "translation": "Láttunk egy filmet.",
+          "question": "Yesterday we ___ a film.",
+          "answers": [
+            "saw",
+            "see"
+          ]
+        }
       },
       {
         "title": "The Charity Run",
@@ -3050,7 +3622,18 @@ window.YoungStarsData = [
           "got",
           "a",
           "medal"
-        ]
+        ],
+        "grammar": {
+          "title": "got",
+          "rule": "A get múlt ideje got.",
+          "example": "He got a present.",
+          "translation": "Ajándékot kapott.",
+          "question": "Yesterday he ___ a present.",
+          "answers": [
+            "got",
+            "gets"
+          ]
+        }
       },
       {
         "title": "Cinema Saturday",
@@ -3111,7 +3694,18 @@ window.YoungStarsData = [
           "the",
           "second",
           "row"
-        ]
+        ],
+        "grammar": {
+          "title": "Sorszámnevek",
+          "rule": "A first elsőt, a second másodikat, a third harmadikat jelent.",
+          "example": "I sit in the third row.",
+          "translation": "A harmadik sorban ülök.",
+          "question": "Harmadik:",
+          "answers": [
+            "third",
+            "three"
+          ]
+        }
       },
       {
         "title": "The Rainy Hike",
@@ -3170,7 +3764,18 @@ window.YoungStarsData = [
           "in",
           "the",
           "forest"
-        ]
+        ],
+        "grammar": {
+          "title": "Folyamatos múlt",
+          "rule": "A múltban éppen zajló cselekvéshez was/were + ige-ing használható.",
+          "example": "They were playing when it rained.",
+          "translation": "Játszottak, amikor esett az eső.",
+          "question": "They ___ playing.",
+          "answers": [
+            "were",
+            "was"
+          ]
+        }
       },
       {
         "title": "A Postcard from the Coast",
@@ -3227,7 +3832,18 @@ window.YoungStarsData = [
           "sent",
           "a",
           "postcard"
-        ]
+        ],
+        "grammar": {
+          "title": "sent",
+          "rule": "A send múlt ideje sent.",
+          "example": "I sent a letter yesterday.",
+          "translation": "Tegnap levelet küldtem.",
+          "question": "I ___ a letter yesterday.",
+          "answers": [
+            "sent",
+            "send"
+          ]
+        }
       }
     ]
   }
