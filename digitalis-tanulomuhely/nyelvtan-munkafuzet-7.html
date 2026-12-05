@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--ink:#172e43;--indigo:#414085;--mist:#edf1ff}body{margin:0;background:#f2f5fc;color:var(--ink);font:1.04rem/1.53 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:clamp(12px,4vw,25px)}header{color:white;background:linear-gradient(130deg,#243567,#514591);border-radius:1rem;padding:1rem}header a{color:white}header h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:.3rem 0}section{margin-top:12px;background:white;border:1px solid #d5dced;border-radius:1rem;padding:clamp(.85rem,3vw,1.3rem)}h2{font-size:clamp(1.25rem,4vw,1.65rem);line-height:1.25;margin:.35rem 0}h3{margin:.5rem 0}p{margin:.55rem 0}button,select{min-height:44px;font:inherit;color:var(--ink);border:2px solid #8896b8;border-radius:.65rem;background:white;padding:.5rem .72rem;cursor:pointer;text-align:left}button:disabled{opacity:.64;cursor:default}.primary{background:var(--indigo);color:white;border-color:var(--indigo);font-weight:700}.mode{font-weight:700}.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}.grid,.choices{display:grid;gap:.5rem;margin:.75rem 0}.grid button{font-weight:700;min-height:3.3rem;background:var(--mist)}.grid small{display:block;color:#434f69}.choices button{min-height:49px}.card{padding:.75rem;border-radius:.7rem;background:var(--mist);font-weight:620}.feedback{padding:.75rem;border-radius:.7rem;border-left:5px solid #bc7028;background:#fff0df;margin:.75rem 0}.feedback.good{border-color:#478866;background:#e4f6e8}.tokens button[aria-pressed=true],.tokens button.chosen{color:white;background:var(--indigo);border-color:var(--indigo);opacity:1}.subtle,.muted{color:#485674}.subtle{font-size:.92em}.prominent{font-size:1.25em;line-height:1.6}.marker{font-size:.88em;font-weight:800;color:#414085}.status:empty{display:none}.screen-heading:focus{outline:none}progress{width:100%;accent-color:var(--indigo)}:focus-visible{outline:3px solid #9a5010;outline-offset:3px}fieldset{min-width:0;border:1px solid #d3dbef;border-radius:.8rem;margin:.75rem 0}legend{font-weight:700}.modes{display:flex;flex-wrap:wrap;gap:.4rem}.modes label{display:flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid #bec9e1;border-radius:.6rem;padding:.3rem .6rem}.modes input{width:1.1em;height:1.1em}details{margin:.75rem 0}summary{cursor:pointer;font-weight:670;padding:.45rem 0}@media(max-width:440px){.row>.primary{width:100%}}
 .issued-list{padding-inline-start:1.55rem}.issued-list>li{padding:.5rem .3rem}.issued-list>li+li{border-top:1px solid #d5e0e6}.issued-list p{margin:.35rem 0}.issued-list ol{padding-inline-start:1.45rem}.issued-summary{margin:1rem 0}
-</style></head><body><main><header><a id="course" href="nyelvtankaland-7.html">← NyelvtanKaland 7.</a><h1>Interaktív munkafüzet</h1><p>Nyelvtani küldetések · 7. osztály</p></header><section id="app" aria-label="Munkafüzet"></section><noscript>Az interaktív feladatokhoz JavaScript szükséges.</noscript></main><script src="muhely-audio.js?v=20261202-female-only"></script><script>
+</style></head><body><main><header><a id="course" href="nyelvtankaland-7.html">← NyelvtanKaland 7.</a><h1>Interaktív munkafüzet</h1><p>Nyelvtani küldetések · 7. osztály</p></header><section id="app" aria-label="Munkafüzet"></section><noscript>Az interaktív feladatokhoz JavaScript szükséges.</noscript></main><script src="https://lajkogabor1968.github.io/magyar-orosz/audio/elevenlabs-pilot.js?v=20261205-nyelvtan7"></script><script src="muhely-audio.js?v=20261202-female-only"></script><script>
 
 const pick=(ask,scene,answers,why,tip)=>({type:'pick',ask,scene,answers,why,tip});
 const mark=(ask,parts,key,why,tip,miss)=>({type:'mark',ask,parts,key,why,tip,miss});
@@ -67,12 +67,15 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 const keep=()=>{try{localStorage.setItem(STORE,mode);}catch{}course.href='nyelvtankaland-7.html?mode='+mode;};
 function stop(){if(window.MuhelyAudio?.cancel)window.MuhelyAudio.cancel();else window.speechSynthesis?.cancel();}
 function speak(t,status,rate=1){
- stop();const engine=window.speechSynthesis;
- if(!engine||!window.SpeechSynthesisUtterance){status.textContent='Ezen az eszközön nincs felolvasás. A szöveg itt olvasható.';return;}
- const voice=engine.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
- if(!voice){status.textContent='Nem találok magyar készülékhangot. A beállításoknál bekapcsolhatod; a szöveg itt olvasható.';return;}
- const u=new SpeechSynthesisUtterance(t);u.lang='hu-HU';u.voice=voice;u.rate=rate;u.onstart=()=>{status.textContent='Felolvasás folyamatban.';};u.onend=()=>{status.textContent='A felolvasás véget ért.';};u.onerror=()=>{status.textContent='A hang nem szólalt meg. A szöveg itt olvasható.';};
- try{if(window.MuhelyAudio?.speak)window.MuhelyAudio.speak(u);else engine.speak(u);}catch{status.textContent='Nem sikerült elindítani a felolvasást.';}
+ stop();
+ const audio=window.MuhelyAudio;
+ const u={text:t,lang:'hu-HU',rate,
+  onstart:()=>{status.textContent='ElevenLabs női hang.';},
+  onend:()=>{status.textContent='A felolvasás véget ért.';},
+  onerror:()=>{status.textContent='A felvétel nem játszható le. A szöveg itt olvasható.';}
+ };
+ if(!audio?.clipFor(u)){status.textContent='Ehhez még nincs elérhető női ElevenLabs-felvétel. A szöveg itt olvasható.';return;}
+ try{audio.speak(u);}catch{u.onerror();}
 }
 function voice(p,label,text,rate=1){
  const box=put(p,'div',undefined,'row');const status=put(box,'span','','subtle status');status.setAttribute('role','status');
@@ -133,10 +136,10 @@ function question(){
    options:Array.from(options),tip:mode==='normal'?'Kérésre':'Kezdettől látható'
   };
  }
- function feedback(isCorrect,explanation){
+ function feedback(isCorrect,explanation,spoken=explanation){
   stop();response.replaceChildren();const box=put(response,'div',undefined,isCorrect?'feedback good':'feedback');const message=put(box,'p',isCorrect?'✓ Sikerült!':'Még nem pontos.');
   put(box,'p',explanation);
-  voice(box,'🔊 Magyarázat meghallgatása',()=>explanation,mode==='sni'?.85:1);
+  voice(box,'🔊 Magyarázat meghallgatása',()=>spoken,mode==='sni'?.85:1);
   if(isCorrect){
    locked=true;if(!failed&&!tipShown)run.correct++;
    if(failed||tipShown)run.missed.push(index);
@@ -186,7 +189,7 @@ function question(){
    const good=keys.length===task.key.length&&keys.every((n,k)=>n===task.key[k]);
    const extra=keys.filter(i=>!task.key.includes(i)),missing=task.key.length-keys.filter(i=>task.key.includes(i)).length;
    const clue=extra.length?'A kiválasztott „'+extra.map(i=>task.parts[i]).join('”, „')+'” nem ide tartozik. ':missing>0?'Még hiányzik '+missing+' elem. ':task.type==='build'&&!good?'Az elemek megvannak, de a sorrendjük nem jó. ':'';
-   feedback(good,good?task.why:clue+task.miss);
+   feedback(good,good?task.why:clue+task.miss,good?task.why:task.miss);
   },'primary');choices.push(check);refresh();
  }
  paint();focus(h);

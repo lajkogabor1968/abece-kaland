@@ -12,9 +12,9 @@ class El{
  scrollIntoView(){}
 }
 function start(mode,group){
- const root=new El('section'), course=new El('a'),writes=[];
+ const root=new El('section'), course=new El('a'),writes=[],played=[];
  const context=vm.createContext({
-  window:{addEventListener(){}},location:{search:'?mode='+mode},URLSearchParams,confirm:()=>true,
+  window:{addEventListener(){},MuhelyAudio:{cancel(){},clipFor:u=>u.text?'sample.mp3':null,speak:u=>{played.push(u);u.onstart();}}},location:{search:'?mode='+mode},URLSearchParams,confirm:()=>true,
   document:{getElementById:id=>id==='app'?root:course,createElement:n=>new El(n)},
   localStorage:{getItem:()=>null,setItem:(...args)=>writes.push(args)}
  });
@@ -41,7 +41,7 @@ function start(mode,group){
    click('Ellenőrzés');
   }
  }
- return {root,click,ev,writes,tasks,verifyTask,correct};
+ return {root,click,ev,writes,tasks,verifyTask,correct,played};
 }
 let total=0;
 for(const mode of ['normal','btmn','sni'])for(let group=0;group<5;group++){
@@ -61,6 +61,14 @@ for(const mode of ['normal','btmn','sni'])for(let group=0;group<5;group++){
  for(let i=0;i<6;i++)assert.equal(list.children[i].children[0].textContent,p.tasks[i].ask);
  assert(p.writes.every(x=>x[0]==='dtm-nyelvtan7-mf-tamogatas-v1'&&x[1]===mode));
 }
+const audible=start('sni',0);
+audible.click('🔊 Feladat felolvasása');
+assert.equal(audible.played[0].rate,.85);
+assert(audible.played[0].text.includes(audible.tasks[0].ask));
+const first=audible.verifyTask(0);
+audible.click(first.task.answers[1][0],first.block);
+audible.click('🔊 Magyarázat meghallgatása');
+assert.equal(audible.played[1].text,first.task.answers[1][1]);
 const p=start('normal',0);
 const {task,block,opts}=p.verifyTask(0);
 p.click('Tippet kérek');p.click(task.answers[1][0],block);p.click('Újra megpróbálom');
