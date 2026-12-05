@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Költői képek nyomában | Irodalom 8.</title><style>
+<title>Költői képek nyomában | Irodalom 8.</title><script defer src="./evfolyam68-hang.js?v=1"></script><style>
 :root{color-scheme:light;--text:#172539;--sub:#43526b;--line:#c3d0e0;--blue:#174e83;--bg:#edf3fa;--card:#fff;--focus:#ad4e00}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1.08rem/1.55 system-ui,sans-serif}.wrap{max-width:48rem;margin:auto;padding:1rem clamp(.8rem,4vw,2rem)}nav a,a{color:var(--blue)}h1,h2,h3{line-height:1.18;margin:.4em 0}h1{font-size:clamp(1.7rem,5vw,2.4rem)}h2{font-size:1.45rem}.info,.counter,summary{color:var(--sub)}.info,.counter{font-size:.92em}.panel{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.5rem);margin:.7rem 0}.sample{margin:.8rem 0;padding:.6rem 1rem;border-inline-start:.35rem solid var(--blue);background:#eff6fc;white-space:pre-line;font-weight:650}.controls,.choices{display:flex;gap:.55rem;flex-wrap:wrap;margin:.6rem 0}.choices{display:grid}.controls button{flex:0 1 auto}button{font:inherit;text-align:start;padding:.55rem .85rem;min-height:44px;background:white;border:1px solid var(--blue);border-radius:.5rem;color:var(--blue);cursor:pointer}button:disabled{opacity:.74;cursor:default}.primary,.choices .right{font-weight:700;background:var(--blue);color:#fff}.choices button{width:100%}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.hint{margin:.7rem 0}.hint[open]{background:#f6f7ed;padding:.6rem;border-radius:.5rem}summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem 0}.status:empty{margin:0}.status:not(:empty){border-radius:.45rem;background:#edf3fa;padding:.5rem .7rem}.status.ok{background:#e2f5e8}.status.try{background:#ffeeca}.stamps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}.stamps li{border:1px solid var(--line);border-radius:.5rem;padding:.3rem;text-align:center}.stamps .found{background:#e2f5e8;border-color:#427650;font-weight:bold}.sni{font-size:1.2rem}.sni button{min-height:50px}@media(max-width:31rem){.primary{width:100%}}[hidden]{display:none!important}
 </style></head>
 <body><main class="wrap"><nav aria-label="Vissza a Tanulóműhelybe"><a href="./#lit/8">← Digitális Tanulóműhely</a></nav><header><p class="info">Irodalom · 8. osztály</p><h1>Költői képek nyomában</h1></header>
@@ -33,16 +33,14 @@ const game=[
 ];
 function el(tag,txt='',cls=''){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
 function btn(label,fn,cls=''){const b=el('button',label,cls);b.type='button';b.onclick=fn;return b}
-function stop(){reading++;window.speechSynthesis?.cancel()}
+function stop(){reading++;window.Evfolyam68Hang?.stop()}
 window.addEventListener('pagehide',stop);
 function sound(target,text){const row=el('div','','controls'),status=el('p','','info');status.setAttribute('role','status');
  const button=btn('🔊 Meghallgatom',()=>play(1)),slow=btn('Lassabban',()=>play(.8)),cancel=btn('Leállítás',()=>{stop();status.textContent='A felolvasást leállítottad.'});
  function play(speed){
-  stop();const voice=window.speechSynthesis?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));
-  if(!voice||!window.SpeechSynthesisUtterance){status.textContent='Ezen az eszközön most nem érhető el magyar felolvasóhang. A szöveget itt elolvashatod.';return}
-  rate=speed;const token=reading;const u=new window.SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=rate;
-  u.onend=()=>{if(token===reading)status.textContent='A felolvasás véget ért.'};u.onerror=()=>{if(token===reading)status.textContent='A felolvasás nem indult el. Próbáld újra később.'};
-  try{window.speechSynthesis.speak(u);status.textContent='Felolvasás az eszköz magyar hangján.'}catch{status.textContent='A felolvasás nem indult el.'}
+  stop();const token=reading;const show=s=>{if(token===reading)status.textContent=s;};
+  show('A hang betöltése…');const player=window.Evfolyam68Hang;
+  if(player)player.play(text,speed,show);else show('Most nincs hang. A szöveg itt olvasható.');
  }
  row.append(button,slow,cancel);target.append(row,status)
 }
@@ -64,5 +62,5 @@ function exercise(isGame){stage=isGame?'game':'practice';const bank=isGame?game:
 }
 function finish(){stage='finish';screen('A jelenet összeállt!');app.append(progress(),el('p','Helyreállított képek: '+seals+'/4.'),el('p','Első válaszra helyes: '+score+'/8 ('+Math.round(score*100/8)+'%).'),el('p','Első válasz előtt megnyitott vagy automatikus súgók: '+helped+'/8.','info'),el('p','Mutasd meg az eredményt a tableten, ha a tanárod kéri. A lap újratöltése új gyakorlást indít.','info'));
  const extra=el('details');extra.append(el('summary','Ráadás: írj két sort!'),el('p','Képzeld el ugyanezt az utcát másnap reggel. Írj a füzetedbe két sort: az egyikben legyen hasonlat, a másikban megszemélyesítés. Olvasd vissza: mitől más a hangulat, mint este?'));app.append(extra,btn('Vissza a kezdéshez',()=>home()))}
-window.speechSynthesis?.getVoices();home(false);
+home(false);
 </script></body></html>

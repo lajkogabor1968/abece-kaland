@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mondatmentő állomás · NyelvtanKaland 8.</title>
-<script defer src="https://lajkogabor1968.github.io/magyar-orosz/audio/elevenlabs-pilot.js?v=20261203-core-syntax"></script><script defer src="./muhely-audio.js?v=20261202-female-only"></script>
+<script defer src="./evfolyam68-hang.js?v=1"></script>
 <style>
 :root{color-scheme:dark;--bg:#101927;--panel:#1a293c;--line:#7392a8;--accent:#a9f4d0;--ink:#f7fbff;--dim:#b8cddd;--wrong:#ffe0cc}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.53 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:17px}a{color:var(--accent)}button,select{font:inherit;color:inherit;min-height:44px;background:#233b4d;border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:left}button,summary,select{cursor:pointer}button:disabled{opacity:.83;cursor:default}summary{min-height:44px;padding:9px 0;font-weight:650}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fece86;outline-offset:3px}h1,h2{line-height:1.16;font-size:clamp(1.55rem,5vw,2.4rem);margin:.55em 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,4vw,25px);margin:10px 0 15px}.step{color:var(--accent);font-weight:700;letter-spacing:.04em}.subtitle,.meta,footer{color:var(--dim)}.sentence{font-size:clamp(1.13rem,4vw,1.52rem);border-left:4px solid var(--accent);padding:4px 11px;background:#142134;border-radius:4px}.choices{display:grid;gap:8px;margin:12px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.primary{background:var(--accent);color:#08261d;border-color:var(--accent);font-weight:750}.full{display:block;width:100%;margin-top:14px;text-align:center}.good{border:2px solid var(--accent)}.bad{border:2px solid #ffbd96}.feedback:empty,.audio-status:empty{display:none}.feedback{border-left:3px solid var(--accent);padding-left:12px}.feedback.error{border-color:var(--wrong);color:var(--wrong)}.map{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0}.map li{padding:5px 9px;border:1px solid var(--line);border-radius:20px}.map li[aria-current=step]{background:var(--accent);color:#08261d;font-weight:750}.map .done{border-color:var(--accent)}.larger .card{font-size:1.18em}.larger .sentence{font-size:1.13em}.settings{border-top:1px solid var(--line);margin:12px 0}.settings label{display:block}.settings select{max-width:100%}footer{margin-top:16px;font-size:.94rem}@media(max-width:420px){main{padding:12px}.actions{gap:6px}.actions button{font-size:.92em}} 
 </style></head>
@@ -36,14 +36,13 @@ function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.text
 function button(txt,action,cls=''){const e=el('button',txt,cls);e.type='button';e.onclick=action;return e;}
 let phase=0,index=0,score=0,previousWrong=false,answered=false,failedOpts=new Set(),fixedOpts=null,voiceToken=0;
 const selectedMode=new URLSearchParams(location.search).get('mode');if(['normal','btmn','sni'].includes(selectedMode))profile.value=selectedMode;
-function stop(){voiceToken++;window.MuhelyAudio?.cancel();window.speechSynthesis?.cancel();}
+function stop(){voiceToken++;window.Evfolyam68Hang?.stop();}
 function audio(p,description){
  const row=el('div','','actions'),status=el('p','','audio-status');status.setAttribute('role','status');
  function say(rate){stop();const token=voiceToken;const text=description.replace(/\|/g,', itt válik ketté: ');
  const show=s=>{if(token===voiceToken)status.textContent=s;};
- function fallback(){if(token!==voiceToken)return;const voice=window.speechSynthesis?.getVoices().find(v=>/^hu(?:[-_]|$)/i.test(v.lang));if(!voice||!window.SpeechSynthesisUtterance){show('Ezen az eszközön most nincs magyar hang. A szöveg itt olvasható.');return;}
- const u=new window.SpeechSynthesisUtterance(text);u.lang='hu-HU';u.voice=voice;u.rate=rate;u.onend=()=>show('');u.onerror=()=>show('A hang nem indult el. Koppints újra!');window.speechSynthesis.speak(u);}
- show('Felolvasás…');if(window.MuhelyAudio?.clipFor({text}))window.MuhelyAudio.speak({text,rate,onend:()=>show(''),onerror:fallback});else fallback();
+ show('A hang betöltése…');const player=window.Evfolyam68Hang;
+ if(player)player.play(text,rate,show);else show('Most nincs hang. A szöveg itt olvasható.');
  }
  row.append(button('🔊 Meghallgatom',()=>say(1)),button('Lassabban',()=>say(.75)),button('Leállítás',()=>{stop();status.textContent='';}));p.append(row,status);
 }
