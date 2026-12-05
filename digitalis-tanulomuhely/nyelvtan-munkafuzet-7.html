@@ -1,6 +1,7 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nyelvtankaland 7. · Interaktív munkafüzet</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--ink:#172e43;--indigo:#414085;--mist:#edf1ff}body{margin:0;background:#f2f5fc;color:var(--ink);font:1.04rem/1.53 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:clamp(12px,4vw,25px)}header{color:white;background:linear-gradient(130deg,#243567,#514591);border-radius:1rem;padding:1rem}header a{color:white}header h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:.3rem 0}section{margin-top:12px;background:white;border:1px solid #d5dced;border-radius:1rem;padding:clamp(.85rem,3vw,1.3rem)}h2{font-size:clamp(1.25rem,4vw,1.65rem);line-height:1.25;margin:.35rem 0}h3{margin:.5rem 0}p{margin:.55rem 0}button,select{min-height:44px;font:inherit;color:var(--ink);border:2px solid #8896b8;border-radius:.65rem;background:white;padding:.5rem .72rem;cursor:pointer;text-align:left}button:disabled{opacity:.64;cursor:default}.primary{background:var(--indigo);color:white;border-color:var(--indigo);font-weight:700}.mode{font-weight:700}.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}.grid,.choices{display:grid;gap:.5rem;margin:.75rem 0}.grid button{font-weight:700;min-height:3.3rem;background:var(--mist)}.grid small{display:block;color:#434f69}.choices button{min-height:49px}.card{padding:.75rem;border-radius:.7rem;background:var(--mist);font-weight:620}.feedback{padding:.75rem;border-radius:.7rem;border-left:5px solid #bc7028;background:#fff0df;margin:.75rem 0}.feedback.good{border-color:#478866;background:#e4f6e8}.tokens button[aria-pressed=true],.tokens button.chosen{color:white;background:var(--indigo);border-color:var(--indigo);opacity:1}.subtle,.muted{color:#485674}.subtle{font-size:.92em}.prominent{font-size:1.25em;line-height:1.6}.marker{font-size:.88em;font-weight:800;color:#414085}.status:empty{display:none}.screen-heading:focus{outline:none}progress{width:100%;accent-color:var(--indigo)}:focus-visible{outline:3px solid #9a5010;outline-offset:3px}fieldset{min-width:0;border:1px solid #d3dbef;border-radius:.8rem;margin:.75rem 0}legend{font-weight:700}.modes{display:flex;flex-wrap:wrap;gap:.4rem}.modes label{display:flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid #bec9e1;border-radius:.6rem;padding:.3rem .6rem}.modes input{width:1.1em;height:1.1em}details{margin:.75rem 0}summary{cursor:pointer;font-weight:670;padding:.45rem 0}@media(max-width:440px){.row>.primary{width:100%}}
+.issued-list{padding-inline-start:1.55rem}.issued-list>li{padding:.5rem .3rem}.issued-list>li+li{border-top:1px solid #d5e0e6}.issued-list p{margin:.35rem 0}.issued-list ol{padding-inline-start:1.45rem}.issued-summary{margin:1rem 0}
 </style></head><body><main><header><a id="course" href="nyelvtankaland-7.html">← NyelvtanKaland 7.</a><h1>Interaktív munkafüzet</h1><p>Nyelvtani küldetések · 7. osztály</p></header><section id="app" aria-label="Munkafüzet"></section><noscript>Az interaktív feladatokhoz JavaScript szükséges.</noscript></main><script src="muhely-audio.js?v=20261202-female-only"></script><script>
 
 const pick=(ask,scene,answers,why,tip)=>({type:'pick',ask,scene,answers,why,tip});
@@ -52,6 +53,7 @@ const BOOK=[
 let mode='normal',last=0,run=null;
 const MODE={normal:['Normál','Önálló próbák, tipp kérésre.'],btmn:['BTMN','Lépésenkénti kapaszkodó és tipp.'],sni:['SNI','Nagyobb szöveg és kevesebb zavaró választás.']};
 const STORE='dtm-nyelvtan7-mf-tamogatas-v1';
+const BANK_VERSION='7MF-bb89df7';
 const query=new URLSearchParams(location.search);
 const hasMode=id=>Object.prototype.hasOwnProperty.call(MODE,id);
 try{const remembered=localStorage.getItem(STORE);if(hasMode(remembered))mode=remembered;}catch{}
@@ -102,7 +104,7 @@ function intro(i){
  const row=put(root,'div',undefined,'row');button(row,'Indul a küldetés',()=>start(i), 'primary');button(row,'Vissza a küldetésekhez',menu);focus(h);
 }
 function start(i,review=null){
- last=i;run={items:review||BOOK[i].items.map((_,k)=>k),at:0,correct:0,missed:[],review:review!==null,usedTip:false};question();
+ last=i;run={items:review||BOOK[i].items.map((_,k)=>k),at:0,correct:0,missed:[],review:review!==null,issued:[],mode};question();
 }
 function question(){
  clear();const g=BOOK[last],index=run.items[run.at],task=g.items[index];
@@ -122,6 +124,15 @@ function question(){
  const leave=put(root,'details');put(leave,'summary','Kilépés');
  button(leave,'Vissza a küldetésekhez',()=>{if(confirm('Befejezed ezt a próbát?'))menu()});
  let failed=false,locked=false,choices=[],selected=[];
+ function rememberOptions(options){
+  if(run.issued[run.at])return;
+  run.issued[run.at]={
+   id:'7MF-'+(last+1)+'-'+(index+1),ask:task.ask,
+   scene:task.scene||(task.type==='mark'?task.parts.join(' ')+'.':''),
+   kind:task.type==='pick'?'Válaszok':task.type==='mark'?'Kijelölhető szavak':'Kártyák',
+   options:Array.from(options),tip:mode==='normal'?'Kérésre':'Kezdettől látható'
+  };
+ }
  function feedback(isCorrect,explanation){
   stop();response.replaceChildren();const box=put(response,'div',undefined,isCorrect?'feedback good':'feedback');const message=put(box,'p',isCorrect?'✓ Sikerült!':'Még nem pontos.');
   put(box,'p',explanation);
@@ -141,7 +152,8 @@ function question(){
   if(task.type==='pick'){
    const set=mode==='sni'?task.answers.slice(0,2):task.answers;
    const x=put(pane,'div',undefined,'choices');
-   for(const [choice,wrong] of shuffle(set)){
+   const displayed=shuffle(set);rememberOptions(displayed.map(([label])=>label));
+    for(const [choice,wrong] of displayed){
     const b=button(x,choice,()=>{if(!locked)feedback(!wrong,wrong||task.why);});choices.push(b);
    }
    return;
@@ -150,6 +162,7 @@ function question(){
   const parts=task.parts.map((_,i)=>i);
   const omit=task.type==='build'&&mode==='sni'?parts.filter(i=>!task.key.includes(i)).slice(-1):[];
   const items=task.type==='build'?shuffle(parts.filter(i=>!omit.includes(i))):parts;
+   rememberOptions(items.map(i=>task.parts[i]));
   const refresh=()=>{
    if(output)output.textContent=selected.length?selected.map(i=>task.parts[i]).join(' + '):'Építmény: még üres';
    check.disabled=!selected.length;
@@ -178,10 +191,25 @@ function question(){
  }
  paint();focus(h);
 }
+function showIssued(parent){
+ const details=put(parent,'details',undefined,'issued-summary');
+ put(details,'summary','Megmutatom a kapott feladatokat');
+ put(details,'p',BOOK[last].title+' · '+MODE[run.mode][0]+' · '+BANK_VERSION,'marker');
+ put(details,'p','A feladatok és gombok első megjelenésük sorrendjében. A válaszod nincs a listában. A lista csak ezen az oldalon, a jelenlegi körben látható.','subtle');
+ const list=put(details,'ol',undefined,'issued-list');
+ for(const item of run.issued){
+  const li=put(list,'li');put(li,'strong',item.ask);
+  put(li,'p',item.id+' · Tipp: '+item.tip,'subtle');
+  if(item.scene)put(li,'p',item.scene);
+  put(li,'p',item.kind+':');
+  const options=put(li,'ol');for(const opt of item.options)put(options,'li',opt);
+ }
+}
 function result(){
  clear();const h=heading(run.review?'Javítókör kész!':'Küldetés kész!');
  put(root,'p','Elsőre, külön tipp nélkül: '+run.correct+' / '+run.items.length,'card');
  if(run.missed.length)put(root,'p',run.missed.length+' feladatot újra kipróbálhatsz. A javítás nem írja át az előző próbálkozást.');
+ showIssued(root);
  const row=put(root,'div',undefined,'row');
  if(run.missed.length){const missed=run.missed.slice();button(row,'Újra a nehéz feladatok',()=>start(last,missed),'primary');}
  else put(root,'p','Minden próbán átjutottál!');
