@@ -1182,7 +1182,43 @@ function colorGame(b){
  status();btn(root,'← A szójátékokhoz',()=>wordTopics(b));focus(h);
 }
 
-function classroom(){
+function missionPreview(parent,b,u,expanded){
+ const d=put(parent,'details',undefined,'story');d.open=expanded;
+ put(d,'summary','Tanári előnézet: feladatok és megoldások');
+ put(d,'p','Ez a kiválasztott küldetés áttekintése, nem egy tanuló tényleges feladatsora. A válaszok és a képek sorrendje játék közben változhat.','muted');
+ const steps=[
+  'Szókártyák és képjáték',
+  'Mese és szövegértés',
+  'Nyelvtani minta és gyakorlás',
+  b.volume===1?'Képpárkeresés':b.volume===4?'Mondatkirakó és mesesorrend':'Mondatkirakó',
+  'Beszédpróba',
+  'Betűk és mondatok',
+  'Csillagpróba'
+ ];
+ put(d,'h4','A küldetés sorrendje');
+ const order=put(d,'ol');for(const t of steps)put(order,'li',t);
+ put(d,'h4','A küldetés szavai');
+ const words=put(d,'dl');
+ for(const [en,hu] of u.words){put(words,'dt',en).lang='en-GB';put(words,'dd',hu);}
+ const key=(name,item)=>{
+  if(!item?.answers?.length)return;
+  put(d,'h4',name);
+  put(d,'p',item.q||item.question,'prompt');
+  const opts=put(d,'ul');for(const [i,v] of item.answers.entries())put(opts,'li',i===0?v+' · helyes válasz':v);
+  const explanation=item.why||item.rule;
+  if(explanation)put(d,'p','Magyarázat: '+explanation);
+ };
+ put(d,'h4','A mese szövege');
+ for(const line of u.story)put(d,'p',line).lang='en-GB';
+ key('A mese kérdése',u.storyQuestion);
+ key('Nyelvtani gyakorló',u.grammar);
+ put(d,'h4','Beszédminta');
+ put(d,'p',u.line,'prompt').lang='en-GB';put(d,'p',u.lineHu);
+ put(d,'h4','Csillagpróba értékelése');
+ put(d,'p','Öt kérdés a lecke szavaiból. A helyes első válaszok száma adja az eredményt; a hibás próbálkozások külön látszanak. A ténylegesen kapott sorrend itt nem látható.');
+ return d;
+}
+function classroom(initialBook=books[0],initialIndex=0,expanded=false){
  clear();book=null;unit=null;
  const h=title('Tanórai játékvezető');
  put(root,'p','A játék adja a sorrendet. Te kérdezel és meghallgatod a válaszokat; azután a gyerekek átveszik a szerepeket.');
@@ -1192,19 +1228,20 @@ function classroom(){
  const stage=put(root,'div',undefined,'teacher-stage story');
  const hints=put(root,'p','','muted');
  const choices=put(root,'div',undefined,'row');
- let b=books[0], k=0, stepIndex=0;
+ const preview=put(root,'div');
+ let b=initialBook, k=0, stepIndex=0, previewOpen=expanded;
  for(const v of books){const o=put(level,'option','Young Stars '+v.volume);o.value=String(v.volume);}
- function list(){
+ function list(index=0){
   set.replaceChildren();
   for(const [i,u] of b.units.entries()){const o=put(set,'option',(i+1)+'. '+u.titleHu);o.value=String(i);}
-  set.value='0';k=0;stepIndex=0;render();
+  k=(Number.isInteger(index)&&b.units[index])?index:0;set.value=String(k);stepIndex=0;render();
  }
  level.value=String(b.volume);
  level.onchange=()=>{b=books.find(v=>v.volume===Number(level.value))||books[0];list();};
  set.onchange=()=>{k=Number(set.value)||0;stepIndex=0;render();};
  function render(move=false){
   stopVoice();
-  stage.replaceChildren();choices.replaceChildren();
+  stage.replaceChildren();choices.replaceChildren();preview.replaceChildren();
   const u=b.units[k], [en,hu,icon]=u.words[0];
   const pair=[
    ['Keresd a képet!','Az egyik gyerek mutat vagy mond angolul egy szót, a párja megkeresi a hozzá tartozó képet. Utána cserélnek.','Point to the picture. Your turn!'],
@@ -1233,16 +1270,19 @@ function classroom(){
   link(choices,'Színküldetés', 'young-stars.html?kotet='+b.volume+'&mod=szavak&jatek=szin');
   if(bonusGroup(b)[k])link(choices,'Titkos küldetés megnyitása',base+'&mod=titkos');
   hints.textContent='A játéklinket kivetítheted vagy megoszthatod. A nézet nem tárol tanulói adatot.';
+  const pane=missionPreview(preview,b,u,previewOpen);
+  pane.addEventListener('toggle',()=>{previewOpen=pane.open;});
+  link(preview,'Közvetlen link ehhez az előnézethez',base+'&mod=ora&elonezet=1');
   if(move)focus(phaseTitle);
  }
- list();btn(root,'← A bolygókhoz',home);focus(h);
+ list(initialIndex);btn(root,'← A bolygókhoz',home);focus(h);
 }
 window.speechSynthesis?.getVoices();
 window.addEventListener('pagehide',stopVoice);
 const b=books.find(x=>x.volume===toNumber(path.get('kotet')));
 const j=toNumber(path.get('kuldetes'))-1;
 if(books.length!==4){title('A játéklista nem töltődött be.');put(root,'p','Frissítsd az oldalt, vagy később próbáld újra.');}
-else if(path.get('mod')==='ora')classroom();
+else if(path.get('mod')==='ora')classroom(b||books[0],j,path.get('elonezet')==='1');
 else if(path.get('mod')==='szavak'){
  if(!b)wordHub();
  else if(path.get('jatek')==='szin')colorGame(b);
