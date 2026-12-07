@@ -1645,6 +1645,10 @@ window.YoungStarsData = [
           "Hello! My name is Max.",
           "I am seven. My hat is green."
         ],
+        "storyHu": [
+          "Szia! Maxnak hívnak.",
+          "Hétéves vagyok. Zöld a kalapom."
+        ],
         "storyQuestion": {
           "q": "Milyen színű Max sapkája?",
           "answers": [
@@ -1725,6 +1729,10 @@ window.YoungStarsData = [
         "story": [
           "This is my brother, Ben.",
           "Ben is in the kitchen. The bag is on the sofa."
+        ],
+        "storyHu": [
+          "Ő a testvérem, Ben.",
+          "Ben a konyhában van. A táska a kanapén van."
         ],
         "storyQuestion": {
           "q": "Hol van a táska?",
@@ -1808,6 +1816,10 @@ window.YoungStarsData = [
           "I have got a robot.",
           "My robot has got big eyes and a red nose."
         ],
+        "storyHu": [
+          "Van egy robotom.",
+          "A robotomnak nagy szeme van és piros az orra."
+        ],
         "storyQuestion": {
           "q": "Milyen a robot orra?",
           "answers": [
@@ -1890,6 +1902,10 @@ window.YoungStarsData = [
           "The duck can swim.",
           "The horse can jump."
         ],
+        "storyHu": [
+          "A kacsa tud úszni.",
+          "A ló tud ugrani."
+        ],
         "storyQuestion": {
           "q": "Melyik állat tud úszni a történetben?",
           "answers": [
@@ -1970,6 +1986,10 @@ window.YoungStarsData = [
         "story": [
           "It is three o'clock.",
           "I am hungry. Let's eat!"
+        ],
+        "storyHu": [
+          "Három óra van.",
+          "Éhes vagyok. Együnk!"
         ],
         "storyQuestion": {
           "q": "Hány óra van a történetben?",
@@ -2052,6 +2072,10 @@ window.YoungStarsData = [
           "I like music and bananas.",
           "Mia likes maths. “Water, please,” she says."
         ],
+        "storyHu": [
+          "Szeretem a zenét és a banánt.",
+          "Mia szereti a matekot. „Vizet kérek” – mondja."
+        ],
         "storyQuestion": {
           "q": "Mit kér Mia inni?",
           "answers": [
@@ -2133,6 +2157,10 @@ window.YoungStarsData = [
         "story": [
           "There are two pencils on the desk.",
           "There is a notebook on the chair."
+        ],
+        "storyHu": [
+          "Két ceruza van az asztalon.",
+          "Egy füzet van a széken."
         ],
         "storyQuestion": {
           "q": "Mi van a széken?",
@@ -2217,6 +2245,10 @@ window.YoungStarsData = [
         "story": [
           "It is raining. I am wearing boots.",
           "Dan is wearing a coat and a scarf."
+        ],
+        "storyHu": [
+          "Esik az eső. Csizmát viselek.",
+          "Dan kabátot és sálat visel."
         ],
         "storyQuestion": {
           "q": "Mit visel Dan a kabátja mellett?",
@@ -3358,6 +3390,11 @@ window.YoungStarsData = [
           "A green ruler is in the bag.",
           "Kit puts the ruler next to her tablet."
         ],
+        "storyHu": [
+          "Kit kinyitja az iskolatáskáját.",
+          "A táskában van egy zöld vonalzó.",
+          "Kit a táblagépe mellé teszi a vonalzót."
+        ],
         "storyQuestion": {
           "q": "Mit talál Kit a táskájában?",
           "answers": [
@@ -3438,6 +3475,11 @@ window.YoungStarsData = [
           "Ben and his sister look for a lamp.",
           "It isn't in the kitchen.",
           "It's under the sofa in the bedroom."
+        ],
+        "storyHu": [
+          "Ben és a lánytestvére egy lámpát keresnek.",
+          "Nincs a konyhában.",
+          "A hálószobában van, a kanapé alatt."
         ],
         "storyQuestion": {
           "q": "Hol van a lámpa?",
@@ -3523,6 +3565,11 @@ window.YoungStarsData = [
           "She can draw a plane, but she can't fly it.",
           "Finn is a pilot. He can fly the plane."
         ],
+        "storyHu": [
+          "Ada művész.",
+          "Tud repülőgépet rajzolni, de vezetni nem tudja.",
+          "Finn pilóta. Ő tudja vezetni a repülőgépet."
+        ],
         "storyQuestion": {
           "q": "Ki tudja vezetni a repülőt?",
           "answers": [
@@ -3605,6 +3652,11 @@ window.YoungStarsData = [
           "Nina makes a robot dog.",
           "It has got two green eyes and four feet.",
           "It hasn't got a tail."
+        ],
+        "storyHu": [
+          "Nina robotkutyát készít.",
+          "Két zöld szeme és négy lába van.",
+          "Nincs farka."
         ],
         "storyQuestion": {
           "q": "Mi nincs a robotkutyának?",
@@ -3689,6 +3741,11 @@ window.YoungStarsData = [
           "Mia likes sandwiches, but she doesn't like milk.",
           "Mia has some juice."
         ],
+        "storyHu": [
+          "A pikniken Leónak ízlik a rizs és a bab.",
+          "Mia szereti a szendvicseket, de a tejet nem.",
+          "Miának van egy kis gyümölcsleve."
+        ],
         "storyQuestion": {
           "q": "Melyik italt nem szereti Mia?",
           "answers": [
@@ -3771,6 +3828,11 @@ window.YoungStarsData = [
           "There is a shop next to the park.",
           "The library is between the park and the station.",
           "There's a red bus in front of the station."
+        ],
+        "storyHu": [
+          "A park mellett van egy bolt.",
+          "A könyvtár a park és az állomás között van.",
+          "Az állomás előtt van egy piros busz."
         ],
         "storyQuestion": {
           "q": "Mi van a park és a vasútállomás között?",
@@ -3857,6 +3919,11 @@ window.YoungStarsData = [
           "Sam has breakfast at eight o'clock.",
           "After breakfast, he reads a book."
         ],
+        "storyHu": [
+          "Szombat van, és esik az eső.",
+          "Sam nyolc órakor reggelizik.",
+          "Reggeli után könyvet olvas."
+        ],
         "storyQuestion": {
           "q": "Mikor reggelizik Sam?",
           "answers": [
@@ -3939,6 +4006,11 @@ window.YoungStarsData = [
           "Ella is wearing a yellow cap.",
           "She is reading the parade map.",
           "Tom is wearing red boots."
+        ],
+        "storyHu": [
+          "Ella sárga sapkát visel.",
+          "A felvonulás térképét olvassa.",
+          "Tom piros csizmát visel."
         ],
         "storyQuestion": {
           "q": "Mit csinál éppen Ella?",
@@ -5086,6 +5158,11 @@ window.YoungStarsData = [
           "Mia is happy because she can skate.",
           "She helps Ben on the ice."
         ],
+        "storyHu": [
+          "Ben izgul a bemutató előtt.",
+          "Mia örül, mert tud korcsolyázni.",
+          "Segít Bennek a jégen."
+        ],
         "storyQuestion": {
           "q": "Mit tud Mia?",
           "answers": [
@@ -5169,6 +5246,11 @@ window.YoungStarsData = [
           "Amir's cousin has got a green scarf.",
           "Amir's sister has got red gloves.",
           "The gloves are in Amir's bag."
+        ],
+        "storyHu": [
+          "Amir unokatestvérének zöld sálja van.",
+          "Amir lánytestvérének piros kesztyűje van.",
+          "A kesztyű Amir táskájában van."
         ],
         "storyQuestion": {
           "q": "Kié a piros kesztyű?",
@@ -5255,6 +5337,11 @@ window.YoungStarsData = [
           "Ava is painting a flag.",
           "Leo is running to the pool."
         ],
+        "storyHu": [
+          "Fél négy van.",
+          "Ava zászlót fest.",
+          "Leo az uszodához fut."
+        ],
         "storyQuestion": {
           "q": "Mit csinál Ava?",
           "answers": [
@@ -5338,6 +5425,11 @@ window.YoungStarsData = [
           "The cinema is between the park and the museum.",
           "Ella is waiting behind the museum.",
           "You must not ride your bike inside."
+        ],
+        "storyHu": [
+          "A mozi a park és a múzeum között van.",
+          "Ella a múzeum mögött vár.",
+          "Bent nem szabad biciklizni."
         ],
         "storyQuestion": {
           "q": "Hol vár Ella?",
@@ -5424,6 +5516,11 @@ window.YoungStarsData = [
           "She sometimes draws in her notebook.",
           "Her birthday is in February."
         ],
+        "storyHu": [
+          "Lily vacsora után mindig olvas.",
+          "Néha rajzol a füzetébe.",
+          "Februárban van a születésnapja."
+        ],
         "storyQuestion": {
           "q": "Mit csinál Lily mindig vacsora után?",
           "answers": [
@@ -5507,6 +5604,11 @@ window.YoungStarsData = [
           "There are some grapes in the basket.",
           "There isn't any lemonade.",
           "At the picnic, Ruby asks for a cup of water."
+        ],
+        "storyHu": [
+          "Van egy kis szőlő a kosárban.",
+          "Nincs benne limonádé.",
+          "A pikniken Ruby kér egy pohár vizet."
         ],
         "storyQuestion": {
           "q": "Mit kér Ruby a pikniken?",
@@ -5592,6 +5694,11 @@ window.YoungStarsData = [
           "We saw a big clock near the gate.",
           "We didn't see the king."
         ],
+        "storyHu": [
+          "Tegnap vonattal mentünk egy várhoz.",
+          "A kapu közelében egy nagy órát láttunk.",
+          "A királyt nem láttuk."
+        ],
         "storyQuestion": {
           "q": "Mit láttak a kapu közelében?",
           "answers": [
@@ -5676,6 +5783,11 @@ window.YoungStarsData = [
           "The blue boat is faster than the red boat.",
           "The yellow boat is the fastest.",
           "Tomorrow we are going to take the yellow boat on the river."
+        ],
+        "storyHu": [
+          "A kék hajó gyorsabb a pirosnál.",
+          "A sárga hajó a leggyorsabb.",
+          "Holnap a sárga hajóval fogunk menni a folyón."
         ],
         "storyQuestion": {
           "q": "Melyik csónak a leggyorsabb?",
