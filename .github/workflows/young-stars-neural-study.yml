@@ -1,0 +1,49 @@
+name: Young Stars British study audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/young-stars-neural-study.yml
+      - tools/generate-young-stars-study-audio.py
+      - digitalis-tanulomuhely/young-stars-data.js
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: young-stars-neural-study
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install audio tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' soundfile numpy
+      - name: Generate and verify British MP3s
+        run: python tools/generate-young-stars-study-audio.py
+      - name: Save finished study audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add digitalis-tanulomuhely/young-stars-en-audio.js digitalis-tanulomuhely/young-stars-en-audio/*.mp3
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Generate British Emma Young Stars study recordings"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Request Pages rebuild
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
