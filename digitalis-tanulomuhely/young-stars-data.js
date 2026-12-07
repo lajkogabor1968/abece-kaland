@@ -6960,3 +6960,386 @@ window.YoungStarsData = [
     ]
   }
 ];
+
+// Original autumn-themed progression: concrete objects, location, reasons and comparison.
+window.YoungStarsData.find(book=>book.volume===1).units.push({
+  "title": "One Leaf for Pip",
+  "titleHu": "Pip egy levele",
+  "topic": "Őszi szavak és színek",
+  "words": [
+    [
+      "leaf",
+      "levél",
+      "🍂"
+    ],
+    [
+      "tree",
+      "fa",
+      "🌳"
+    ],
+    [
+      "wind",
+      "szél",
+      "💨"
+    ],
+    [
+      "boot",
+      "csizma",
+      "🥾"
+    ],
+    [
+      "hat",
+      "sapka",
+      "🧢"
+    ]
+  ],
+  "story": [
+    "It is windy.",
+    "Pip finds a yellow leaf."
+  ],
+  "storyHu": [
+    "Fúj a szél.",
+    "Pip egy sárga levelet talál."
+  ],
+  "storyQuestion": {
+    "q": "Mit talál Pip?",
+    "answers": [
+      "Levelet.",
+      "Sapkát.",
+      "Csizmát."
+    ],
+    "why": "Pip egy sárga levelet talál.",
+    "icons": [
+      "🍂",
+      "🧢",
+      "🥾"
+    ]
+  },
+  "line": "I see a leaf.",
+  "lineHu": "Látok egy levelet.",
+  "tiles": [
+    "I",
+    "see",
+    "a",
+    "leaf"
+  ],
+  "grammar": {
+    "title": "a + főnév",
+    "rule": "Egy tárgy előtt az a jelentése itt: egy.",
+    "example": "I see a tree.",
+    "translation": "Látok egy fát.",
+    "question": "Melyik illik a mondatba? I see ___ leaf.",
+    "answers": [
+      "a",
+      "is"
+    ]
+  },
+  "pronunciation": {
+    "leaf": "líf",
+    "tree": "trí",
+    "wind": "vind",
+    "boot": "bút",
+    "hat": "het"
+  },
+  "dialogue": {
+    "question": "What colour is the leaf?",
+    "questionHu": "Milyen színű a levél?",
+    "answer": "Yellow.",
+    "answerHu": "Sárga.",
+    "options": [
+      "Yellow.",
+      "Green."
+    ]
+  }
+});
+
+window.YoungStarsData.find(book=>book.volume===2).units.push({
+  "title": "The Windy Park",
+  "titleHu": "A szeles park",
+  "topic": "Kérdezés és helymegadás",
+  "words": [
+    [
+      "kite",
+      "papírsárkány",
+      "🪁"
+    ],
+    [
+      "fence",
+      "kerítés",
+      "🪵"
+    ],
+    [
+      "gate",
+      "kapu",
+      "🚪"
+    ],
+    [
+      "scarf",
+      "sál",
+      "🧣"
+    ],
+    [
+      "pocket",
+      "zseb",
+      "👖"
+    ]
+  ],
+  "story": [
+    "Mia can't find her scarf.",
+    "Pip sees it by the gate.",
+    "Mia puts it in her pocket."
+  ],
+  "storyHu": [
+    "Mia nem találja a sálját.",
+    "Pip meglátja a kapunál.",
+    "Mia zsebre teszi."
+  ],
+  "storyQuestion": {
+    "q": "Hol találja meg Pip a sálat?",
+    "answers": [
+      "A kapunál.",
+      "A padon.",
+      "Mia táskájában."
+    ],
+    "why": "Pip a kapunál látja meg a sálat.",
+    "icons": [
+      "🚪",
+      "🪑",
+      "🎒"
+    ]
+  },
+  "line": "The scarf is by the gate.",
+  "lineHu": "A sál a kapunál van.",
+  "tiles": [
+    "The",
+    "scarf",
+    "is",
+    "by",
+    "the",
+    "gate"
+  ],
+  "grammar": {
+    "title": "by",
+    "rule": "A by helyet jelölhet: valami mellett vagy valaminél.",
+    "example": "The kite is by the fence.",
+    "translation": "A papírsárkány a kerítésnél van.",
+    "question": "A sál a kapunál van: The scarf is ___ the gate.",
+    "answers": [
+      "by",
+      "in"
+    ]
+  },
+  "pronunciation": {
+    "kite": "kájt",
+    "fence": "fensz",
+    "gate": "géjt",
+    "scarf": "szkáf",
+    "pocket": "pokit"
+  },
+  "dialogue": {
+    "question": "Where's my scarf?",
+    "questionHu": "Hol van a sálam?",
+    "answer": "By the gate.",
+    "answerHu": "A kapunál.",
+    "options": [
+      "By the gate.",
+      "By the tree."
+    ]
+  }
+});
+
+window.YoungStarsData.find(book=>book.volume===3).units.push({
+  "title": "A Windy Afternoon",
+  "titleHu": "Egy szeles délután",
+  "topic": "Terv és indoklás because kötőszóval",
+  "words": [
+    [
+      "gust",
+      "széllökés",
+      "🌬️"
+    ],
+    [
+      "poster",
+      "plakát",
+      "🖼️"
+    ],
+    [
+      "tape",
+      "ragasztószalag",
+      "📼"
+    ],
+    [
+      "window",
+      "ablak",
+      "🪟"
+    ],
+    [
+      "inside",
+      "bent",
+      "🏠"
+    ]
+  ],
+  "story": [
+    "Mia wants to draw a poster in the garden.",
+    "A gust blows her paper off the table.",
+    "She takes her poster inside because it is too windy outside."
+  ],
+  "storyHu": [
+    "Mia a kertben szeretne plakátot rajzolni.",
+    "Egy széllökés lefújja a papírját az asztalról.",
+    "Beviszi a plakátot, mert odakint túl erősen fúj a szél."
+  ],
+  "storyQuestion": {
+    "q": "Miért viszi be Mia a plakátot?",
+    "answers": [
+      "Mert odakint túl erősen fúj a szél.",
+      "Mert elfogyott a papír.",
+      "Mert nem szeret rajzolni."
+    ],
+    "why": "A papírt elfújja a szél, ezért Mia bent folytatja.",
+    "icons": [
+      "🌬️",
+      "📄",
+      "✏️"
+    ]
+  },
+  "line": "We are going inside because it is windy.",
+  "lineHu": "Bemegyünk, mert szeles az idő.",
+  "tiles": [
+    "We",
+    "are",
+    "going",
+    "inside",
+    "because",
+    "it",
+    "is",
+    "windy"
+  ],
+  "grammar": {
+    "title": "because",
+    "rule": "A because után elmondjuk az okot. Magyarul: mert.",
+    "example": "I close the window because it is windy.",
+    "translation": "Becsukom az ablakot, mert fúj a szél.",
+    "question": "I close the window ___ it is windy.",
+    "answers": [
+      "because",
+      "where"
+    ]
+  },
+  "pronunciation": {
+    "gust": "gaszt",
+    "poster": "póusztö",
+    "tape": "téjp",
+    "window": "vindóu",
+    "inside": "inszájd"
+  },
+  "dialogue": {
+    "question": "Why are we going inside?",
+    "questionHu": "Miért megyünk be?",
+    "answer": "Because it is too windy.",
+    "answerHu": "Mert túl erősen fúj a szél.",
+    "options": [
+      "Because it is too windy.",
+      "Because it is too hot."
+    ]
+  }
+});
+
+window.YoungStarsData.find(book=>book.volume===4).units.push({
+  "title": "The Sheltered Route",
+  "titleHu": "Út a szél elől",
+  "topic": "Két útvonal összehasonlítása",
+  "words": [
+    [
+      "route",
+      "útvonal",
+      "🗺️"
+    ],
+    [
+      "wall",
+      "fal",
+      "🧱"
+    ],
+    [
+      "sheltered",
+      "védett",
+      "🏡"
+    ],
+    [
+      "quieter",
+      "csendesebb",
+      "🤫"
+    ],
+    [
+      "warmer",
+      "melegebb",
+      "🧤"
+    ]
+  ],
+  "story": [
+    "Pip and Mia can walk across the square or along the wall.",
+    "The route across the square is shorter, but the wind blows hard there.",
+    "Mia chooses the route along the wall because it is more sheltered.",
+    "They arrive at the library together."
+  ],
+  "storyHu": [
+    "Pip és Mia átvághat a téren, vagy sétálhat a fal mellett.",
+    "A téren át rövidebb az út, de ott erősen fúj a szél.",
+    "Mia a fal melletti útvonalat választja, mert védettebb.",
+    "Együtt érkeznek meg a könyvtárba."
+  ],
+  "storyQuestion": {
+    "q": "Miért választja Mia a fal melletti utat?",
+    "answers": [
+      "Mert az védettebb a széltől.",
+      "Mert az a rövidebb út.",
+      "Mert a könyvtár zárva van."
+    ],
+    "why": "A téren át rövidebb az út, de a fal mellett védettebb.",
+    "icons": [
+      "🧱",
+      "⏱️",
+      "📚"
+    ]
+  },
+  "line": "The route along the wall is more sheltered.",
+  "lineHu": "A fal melletti útvonal védettebb.",
+  "tiles": [
+    "The",
+    "route",
+    "along",
+    "the",
+    "wall",
+    "is",
+    "more",
+    "sheltered"
+  ],
+  "grammar": {
+    "title": "Összehasonlítás: more … than",
+    "rule": "Sok hosszabb melléknév elé more kerül. Amivel összehasonlítjuk, az a than után áll.",
+    "example": "The route along the wall is more sheltered than the route across the square.",
+    "translation": "A fal melletti útvonal védettebb, mint a téren át vezető út.",
+    "question": "The route is more sheltered ___ the route across the square.",
+    "answers": [
+      "than",
+      "because"
+    ]
+  },
+  "pronunciation": {
+    "route": "rút",
+    "wall": "vól",
+    "sheltered": "seltöd",
+    "quieter": "kvájötö",
+    "warmer": "vómö"
+  },
+  "dialogue": {
+    "question": "Which route would you choose on a windy day?",
+    "questionHu": "Melyik útvonalat választanád egy szeles napon?",
+    "answer": "I'd choose the sheltered route.",
+    "answerHu": "A védett útvonalat választanám.",
+    "options": [
+      "I'd choose the sheltered route.",
+      "It opened at nine."
+    ]
+  }
+});
