@@ -566,6 +566,97 @@ function storySentences(text,lang){
  if(current)lines.push(current);
  return lines;
 }
+// Hand-reviewed British spelling approximations for the existing Young Stars stories.
+const STORY_HU_SOUND = {
+ "a":"ö", "across":"ökrosz", "ada":"éjdö", "after":"áftö", "all":"ól", "along":"ölong", "always":"ólvéjz",
+ "am":"em", "amir's":"ömíöz", "an":"en", "and":"end", "animal":"enimöl", "any":"eni", "apples":"epölz",
+ "are":"á", "arrive":"örájv", "arrived":"örájvd", "artist":"átiszt", "asks":"ászksz", "at":"et", "ava":"éjvö",
+ "baby":"béjbi", "bag":"beg", "balloon":"bölún", "bananas":"bönánöz", "basket":"bászkit", "beach":"bícs", "beans":"bínz",
+ "because":"bikoz", "bed":"bed", "bedroom":"bedrúm", "bees":"bíz", "before":"bifó", "behind":"bihájnd", "ben":"ben",
+ "better":"betö", "between":"bitvín", "big":"big", "bike":"bájk", "bin":"bin", "bird":"böd", "birds":"bödz",
+ "birthday":"böthdéj", "blows":"blóuz", "blue":"blú", "boat":"bóut", "book":"buk", "boots":"bútsz", "both":"bóuth",
+ "bought":"bót", "bowl":"bóul", "box":"boksz", "breakfast":"brekföszt", "bring":"bring", "brother":"bradhö", "bus":"basz",
+ "but":"bat", "by":"báj", "camp":"kemp", "can":"ken", "can't":"kánt", "cap":"kep", "car":"ká",
+ "carrots":"kerötsz", "castle":"kászöl", "cat":"ket", "chair":"cseö", "chooses":"csúziz", "cinema":"szinömö", "clap":"klep",
+ "clapped":"klept", "cleans":"klínz", "clock":"klok", "coat":"kóut", "coins":"kojnz", "costs":"kosztsz", "cousin":"kazön",
+ "cream":"krím", "cross":"krosz", "cup":"kap", "dan":"den", "dance":"dánsz", "desk":"deszk", "didn't":"didönt",
+ "dinner":"dinö", "do":"dú", "does":"daz", "doesn't":"dazönt", "dog":"dog", "don't":"dóunt", "drank":"drenk",
+ "draw":"dró", "draws":"dróz", "duck":"dak", "eat":"ít", "egg":"eg", "eight":"éjt", "elephants":"eliföntsz",
+ "ella":"elö", "exit":"ekszit", "eyes":"ájz", "faster":"fásztö", "fastest":"fásztiszt", "february":"februöri", "feels":"fílz",
+ "feet":"fít", "film":"film", "find":"fájnd", "finds":"fájndz", "finished":"finist", "finn":"fin", "five":"fájv",
+ "flag":"fleg", "flour":"fláuö", "flowers":"fláuöz", "fly":"fláj", "football":"futból", "for":"fó", "forest":"foriszt",
+ "found":"fáund", "four":"fó", "friday":"frájdéj", "front":"frant", "funny":"fani", "garden":"gádön", "gate":"géjt",
+ "giraffes":"dzsiráfsz", "glass":"glász", "gloves":"glavz", "go":"góu", "going":"góuing", "good":"gud", "got":"got",
+ "grandma":"grendmá", "grapes":"gréjpsz", "green":"grín", "gust":"gaszt", "had":"hed", "half":"háf", "hands":"hendz",
+ "happy":"hepi", "hard":"hád", "has":"hez", "hasn't":"hezönt", "hat":"het", "have":"hev", "he":"hí",
+ "headache":"hedéjk", "hello":"helóu", "helped":"helpt", "helps":"helpsz", "her":"hö", "here":"hiö", "hill":"hil",
+ "his":"hiz", "history":"hisztöri", "horse":"hósz", "how":"háu", "hungry":"hangri", "i":"áj", "i'm":"ájm",
+ "ice":"ájsz", "in":"in", "inside":"inszájd", "is":"iz", "isn't":"izönt", "it":"it", "it's":"itsz",
+ "juice":"dzsúsz", "jump":"dzsamp", "key":"kí", "king":"king", "kit":"kit", "kitchen":"kicsin", "kite":"kájt",
+ "lake":"léjk", "lamp":"lemp", "laughed":"láft", "leaf":"líf", "left":"left", "lemonade":"lemönéjd", "leo":"líóu",
+ "lesson":"leszön", "let's":"letsz", "library":"lájbröri", "light":"lájt", "like":"lájk", "likes":"lájksz", "lily":"lili",
+ "litter":"litö", "look":"luk", "lost":"loszt", "lunchbox":"lancsboksz", "makes":"méjksz", "many":"meni", "map":"mep",
+ "maths":"methsz", "max":"meksz", "me":"mí", "medal":"medöl", "mia":"míö", "milk":"milk", "mine":"májn",
+ "mixes":"miksziz", "monday":"mandéj", "moon":"mún", "more":"mó", "morning":"móning", "mum":"mam", "museum":"mjúzíöm",
+ "music":"mjúzik", "must":"maszt", "my":"máj", "name":"néjm", "near":"niö", "need":"níd", "nervous":"növösz",
+ "next":"nekszt", "night":"nájt", "nina":"nínö", "nine":"nájn", "no":"nóu", "nose":"nóuz", "not":"not",
+ "notebook":"nóutbuk", "now":"náu", "o'clock":"öklok", "of":"ov", "off":"of", "on":"on", "one":"van",
+ "opened":"óupönd", "opens":"óupönz", "or":"ó", "our":"áuö", "outside":"áutszájd", "painting":"péjnting", "paper":"péjpö",
+ "parade":"pöréjd", "park":"pák", "past":"pászt", "pear":"peö", "pen":"pen", "pencil":"penszöl", "pencils":"penszölz",
+ "phoned":"fóund", "picnic":"piknik", "pilot":"pájlöt", "pink":"pink", "pip":"pip", "plane":"pléjn", "plants":"plántsz",
+ "plates":"pléjtsz", "play":"pléj", "please":"plíz", "pocket":"pokit", "pool":"púl", "postcard":"póusztkád", "poster":"póusztö",
+ "pounds":"páundz", "puppet":"papit", "put":"put", "puts":"putsz", "rabbit":"rebit", "race":"réjsz", "rain":"réjn",
+ "raining":"réjning", "rainy":"réjni", "ran":"ren", "reading":"ríding", "reads":"rídz", "red":"red", "rested":"resztid",
+ "rice":"rájsz", "ride":"rájd", "river":"rivö", "road":"róud", "robot":"róubot", "rockets":"rokitsz", "room":"rúm",
+ "route":"rút", "row":"róu", "ruby":"rúbi", "ruler":"rúlö", "runners":"ranöz", "running":"raning", "said":"szed",
+ "sam":"szem", "sandwiches":"szenvidzsiz", "sat":"szet", "saturday":"szetödéj", "saw":"szó", "says":"szez", "scarf":"szkáf",
+ "school":"szkúl", "schoolbag":"szkúlbeg", "science":"szájönsz", "scoops":"szkúpsz", "second":"szekönd", "see":"szí", "seed":"szíd",
+ "sees":"szíz", "sent":"szent", "seven":"szevön", "she":"sí", "shell":"sel", "shelter":"seltö", "sheltered":"seltöd",
+ "ship":"sip", "shop":"sop", "shorter":"sótö", "show":"sóu", "sister":"szisztö", "six":"sziksz", "skate":"szkéjt",
+ "sky":"szkáj", "slide":"szlájd", "small":"szmól", "snowy":"sznóui", "so":"szóu", "sofa":"szóufö", "some":"szam",
+ "sometimes":"szamtájmz", "square":"szkveö", "star":"sztá", "stars":"sztáz", "started":"sztátid", "starts":"sztátsz", "station":"sztéjsön",
+ "stop":"sztop", "storybooks":"sztóribuksz", "straight":"sztréjt", "strawberry":"sztróböri", "sunday":"szandéj", "sunny":"szani", "swim":"szvim",
+ "swing":"szving", "table":"téjböl", "tablet":"teblöt", "tail":"téjl", "take":"téjk", "takes":"téjksz", "teacher":"tícsö",
+ "teddy":"tedi", "ten":"ten", "than":"dhen", "the":"dhö", "their":"dheö", "them":"dhem", "there":"dheö",
+ "there's":"dheöz", "they":"dhéj", "this":"dhisz", "three":"thrí", "ticket":"tikit", "tired":"tájd", "to":"tú",
+ "today":"tödéj", "together":"tögedhö", "tom":"tom", "tomorrow":"tömoróu", "too":"tú", "took":"tuk", "torch":"tócs",
+ "towel":"táuöl", "toy":"toj", "train":"tréjn", "turn":"tön", "two":"tú", "umbrella":"ambrelö", "under":"andö",
+ "underground":"andögráund", "up":"ap", "use":"júz", "uses":"júziz", "visit":"vizit", "visited":"vizitid", "waiting":"véjting",
+ "waits":"véjtsz", "walk":"vók", "walking":"vóking", "wall":"vól", "want":"vont", "wants":"vontsz", "was":"voz",
+ "wash":"vos", "water":"vótö", "waters":"vótöz", "ways":"véjz", "we":"ví", "wearing":"veöring", "went":"vent",
+ "were":"vö", "when":"ven", "where":"veö", "wind":"vind", "window":"vindóu", "windy":"vindi", "yellow":"jelóu",
+ "yes":"jesz", "yesterday":"jesztödéj", "you":"jú", "your":"jó"
+};
+function sentenceSound(sentence){
+ const words=sentence.toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)*/g)||[];
+ if(!words.length||words.some(w=>!STORY_HU_SOUND[w]))return '';
+ const vowel=w=>!!w&&/^[aeiou]/.test(w)&&!['one','use','uses'].includes(w);
+ return words.map((w,i)=>{
+  if(w==='the'&&vowel(words[i+1]))return 'dhí';
+  return STORY_HU_SOUND[w];
+ }).join(' ');
+}
+function sentencePractice(row,sentence){
+ const p=sentenceSound(sentence);
+ if(p){
+  const help=put(row,'details',undefined,'sentence-pronunciation');
+  put(help,'summary','Kiejtés magyar betűkkel');
+  put(help,'p',p,'story-phonetic').lang='hu';
+ }
+ const status=put(row,'p','','muted sentence-audio-status');status.setAttribute('role','status');
+ const button=btn(row,'🔊 Meghallgatom',()=>voice(sentence,status));
+ button.setAttribute('aria-label','A mondat meghallgatása: '+sentence);
+ if(p){
+  const help=row.querySelector('.sentence-pronunciation');
+  btn(help,'🔊 Lassabban',()=>voice(sentence,status,{slow:true}));
+ }
+}
+function storyPronunciationHint(parent){
+ const hint=put(parent,'details',undefined,'story-pronunciation-hint');
+ put(hint,'summary','Hogyan használd a kiejtési segítséget?');
+ put(hint,'p','A magyar betűk csak közelítik az angol hangokat. Először hallgasd meg a mondatot. A th hangnál érintsd finoman a nyelved a fogaidhoz; a dh jel ugyanott képzett, zöngés hang.');
+ put(hint,'p','Az angol felolvasást a böngésződ vagy készüléked angol hangja adja. Ha nincs elérhető angol hang, a betűs segítség akkor is megmarad.');
+}
 function pairedStory(parent,u){
  u.story.forEach((en,i)=>{
   const hu=u.storyHu?.[i];
@@ -574,10 +665,12 @@ function pairedStory(parent,u){
   pairs.forEach(([sentence,translation])=>{
    const row=put(parent,'div',undefined,'story-sentence');
    put(row,'p',sentence).lang='en-GB';
-   if(!translation)return;
-   const d=put(row,'details',undefined,'sentence-translation');
-   put(d,'summary','Magyarul');
-   put(d,'p',translation,'story-translate').lang='hu';
+   if(translation){
+    const d=put(row,'details',undefined,'sentence-translation');
+    put(d,'summary','Magyarul');
+    put(d,'p',translation,'story-translate').lang='hu';
+   }
+   sentencePractice(row,sentence);
   });
  });
 }
@@ -586,11 +679,12 @@ function storyHungarianAudio(parent,u){
  if(translation&&hungarianClip(translation))sound(parent,'🔊 A mese magyarul',()=>translation,'hu-HU');
 }
 function studyStoryRoute(b,i){
- clear();const u=b.units[i];
+ clear();book=b;const u=b.units[i];
  put(root,'p',b.volume+'. kötet · '+(i+1)+'. küldetés','marker');
  const h=title(u.titleHu+' · Olvasmány');
  put(root,'p','A magyar fordításhoz koppints a mondat alatti Magyarul feliratra.');
  sound(root,'🔊 Mesét hallgatok',()=>u.story.join(' '));
+ storyPronunciationHint(root);
  pairedStory(put(root,'div',undefined,'story'),u);
  storyHungarianAudio(root,u);
  link(root,'A teljes küldetés megnyitása','young-stars.html?kotet='+b.volume+'&kuldetes='+(i+1));
@@ -602,6 +696,7 @@ function story(){
  let writtenStory;
  const showWritten=book.volume===1?()=>{writtenStory.open=true;}:undefined;
  const status=sound(root,'🔊 Mesét hallgatok',()=>unit.story.join(' '),'en-GB',showWritten);
+ storyPronunciationHint(root);
  if(book.volume>1){
   pairedStory(put(root,'div',undefined,'story'),unit);
  }else{
