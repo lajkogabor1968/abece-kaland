@@ -1375,6 +1375,9 @@ window.addEventListener('pagehide',stopVoice);
 const b=books.find(x=>x.volume===toNumber(path.get('kotet')));
 const j=toNumber(path.get('kuldetes'))-1;
 if(books.length!==4){title('A játéklista nem töltődött be.');put(root,'p','Frissítsd az oldalt, vagy később próbáld újra.');}
+else if(path.get('mod')==='kezdo'&&(!b||b.volume===1)){
+ const first=books[0];beginnerRoute(first,Number.isInteger(j)&&first.units[j]?j:0);
+}
 else if(path.get('mod')==='ora')classroom(b||books[0],j,path.get('elonezet')==='1');
 else if(path.get('mod')==='szavak'){
  if(!b)wordHub();
