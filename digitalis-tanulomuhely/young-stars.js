@@ -556,22 +556,58 @@ function listenPictures(){
  }
  draw();
 }
+function storySentences(text,lang){
+ if(typeof Intl.Segmenter==='function')return [...new Intl.Segmenter(lang,{granularity:'sentence'}).segment(text)].map(x=>x.segment.trim()).filter(Boolean);
+ const lines=[];let current='';
+ for(const word of text.trim().split(/\s+/u)){
+  if(/[.!?][”’"]?$/u.test(current)&&/^[„“"A-ZÁÉÍÓÖŐÚÜŰ]/u.test(word)){lines.push(current);current='';}
+  current+=(current?' ':'')+word;
+ }
+ if(current)lines.push(current);
+ return lines;
+}
+function pairedStory(parent,u){
+ u.story.forEach((en,i)=>{
+  const hu=u.storyHu?.[i];
+  const a=storySentences(en,'en'), b=hu?storySentences(hu,'hu'):[];
+  const pairs=a.length===b.length?a.map((x,j)=>[x,b[j]]):[[en,hu]];
+  pairs.forEach(([sentence,translation])=>{
+   const row=put(parent,'div',undefined,'story-sentence');
+   put(row,'p',sentence).lang='en-GB';
+   if(!translation)return;
+   const d=put(row,'details',undefined,'sentence-translation');
+   put(d,'summary','Magyarul');
+   put(d,'p',translation,'story-translate').lang='hu';
+  });
+ });
+}
+function storyHungarianAudio(parent,u){
+ const translation=u.storyHu?.join(' ');
+ if(translation&&hungarianClip(translation))sound(parent,'🔊 A mese magyarul',()=>translation,'hu-HU');
+}
+function studyStoryRoute(b,i){
+ clear();const u=b.units[i];
+ put(root,'p',b.volume+'. kötet · '+(i+1)+'. küldetés','marker');
+ const h=title(u.titleHu+' · Olvasmány');
+ put(root,'p','A magyar fordításhoz koppints a mondat alatti Magyarul feliratra.');
+ sound(root,'🔊 Mesét hallgatok',()=>u.story.join(' '));
+ pairedStory(put(root,'div',undefined,'story'),u);
+ storyHungarianAudio(root,u);
+ link(root,'A teljes küldetés megnyitása','young-stars.html?kotet='+b.volume+'&kuldetes='+(i+1));
+ btn(root,'← A térképhez',()=>world(b));
+ focus(h);
+}
 function story(){
  step=2;shell('Hallgasd meg a mesét!');
  let writtenStory;
  const showWritten=book.volume===1?()=>{writtenStory.open=true;}:undefined;
  const status=sound(root,'🔊 Mesét hallgatok',()=>unit.story.join(' '),'en-GB',showWritten);
  if(book.volume>1){
-  const box=put(root,'div',undefined,'story');for(const line of unit.story)put(box,'p',line).lang='en-GB';
+  pairedStory(put(root,'div',undefined,'story'),unit);
  }else{
-  writtenStory=put(root,'details');put(writtenStory,'summary','A mese leírva');for(const line of unit.story)put(writtenStory,'p',line).lang='en-GB';
+  writtenStory=put(root,'details');put(writtenStory,'summary','A mese leírva');pairedStory(writtenStory,unit);
  }
- if(Array.isArray(unit.storyHu)){
-  const d=put(root,'details'), translation=unit.storyHu.join(' ');
-  put(d,'summary',hungarianClip(translation)?'Magyar segítség':'Magyar segítség (írásban)');
-  for(const line of unit.storyHu)put(d,'p',line,'story-translate');
-  if(hungarianClip(translation))sound(d,'🔊 Magyarul is meghallgatom',()=>translation,'hu-HU');
- }
+ storyHungarianAudio(root,unit);
  const q=unit.storyQuestion;
  kidAudio('Hallgasd meg a rövid angol mesét, aztán koppints egy válaszra! '+q.q);
  put(root,'h3',q.q);
@@ -1302,7 +1338,7 @@ function missionPreview(parent,b,u,expanded){
   if(explanation)put(d,'p','Magyarázat: '+explanation);
  };
  put(d,'h4','A mese szövege');
- for(const line of u.story)put(d,'p',line).lang='en-GB';
+ pairedStory(d,u);
  key('A mese kérdése',u.storyQuestion);
  key('Nyelvtani gyakorló',u.grammar);
  put(d,'h4','Beszédminta');
@@ -1378,6 +1414,7 @@ if(books.length!==4){title('A játéklista nem töltődött be.');put(root,'p','
 else if(path.get('mod')==='kezdo'&&(!b||b.volume===1)){
  const first=books[0];beginnerRoute(first,Number.isInteger(j)&&first.units[j]?j:0);
 }
+else if(path.get('mod')==='mese'&&b&&Number.isInteger(j)&&b.units[j])studyStoryRoute(b,j);
 else if(path.get('mod')==='ora')classroom(b||books[0],j,path.get('elonezet')==='1');
 else if(path.get('mod')==='szavak'){
  if(!b)wordHub();
