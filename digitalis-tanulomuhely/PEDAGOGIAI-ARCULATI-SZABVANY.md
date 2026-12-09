@@ -47,3 +47,6 @@ Minden tantárgyban, évfolyamon és kapcsolt alkalmazásban a magyar nyelvű ma
 - Legalább 48 CSS-pixel magas, egymástól elkülönített fő érintőgombok, jól olvasható betűk, látható fókusz, vízszintes görgetés nélküli tablet- és mobilnézet. A felolvasás választható, nem automatikus; a jóváhagyott narrátorhang szabályai érvényesek.
 - Mindig látható legyen, hol tart a tanuló (pl. 2/5), mit tegyen most, és mi történik a gomb megnyomásakor. A segítségből visszatérve maradjon meg a válasz, pontszám és haladás. Hibánál konkrét, rövid javítási segítség.
 - Átvételi próba: önálló leckeindítás, tananyag megnyitása, első feladat megoldása, hibajavítás, segítség és visszatérés, eredmény megkeresése. Ellenőrizni kell keskeny és tablet nézetben, billentyűzettel, valamint szövegértési nehézséggel élő tanulók megfigyelt használatával. Utóbbi nélkül a pedagógiai használhatóság csak előzetesen értékelhető. Védett vizsgák szabályai változatlanok.
+
+## Kötelező játékminőségi átvétel
+Minden játékra alkalmazandó a [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md) két nézőpontú és bizonyítékalapú minőségi kapurendszere. A kiadási állapotot a közös minőségi naplóban kell rögzíteni. A valódi próbaórát és eszköztesztet nem helyettesíti a forráskód-ellenőrzés.
