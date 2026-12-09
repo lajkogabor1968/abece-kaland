@@ -12,3 +12,8 @@ Szabvány: [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md). Kódteszt nem jel
 - 5. évfolyam nyelvtan és irodalom összes külön játékoldala (betűkovács, hangtörvények, hanglabor, hangrendi birodalom, j-ly birodalom, helyesírás, könyvtári kincsvadászat, Biblia-kaland, mesegyár, szövegértés stb.).
 - 6–8. évfolyam nyelvtan, irodalom, kapcsolt angol 7/8, Young Stars és más angoljátékok; OlvasásKaland, Magyar–orosz Tanműhely, Play Áruházba szánt változat.
 - A portál teljes katalógusából és a kapcsolt repókból egészítsd ki ezt a listát. Minden játékot külön azonosíts, a tényleges teszt eredményét rögzítsd. Nincs automatikusan megadott minőségi százalék.
+
+## 2026-12-09 – Portal Rift szobakódos hálózati változat
+- Új közös világ `e8-2`, 30 Second Conditional/ismétlő feladat: `930e89ef757cdc2771d02eb833dcacc9ae4f3518`; közös indító `eb02066b084b439f24789cf1ec90e880ff7a3396`; Portal Rift kezdőmenü `angolapp-8:38670d670e18a2227531115319c64764146f74ff`.
+- Szerver: a meglévő `kaland_room_v1` bankjához új világ hozzáadva, egyéb játékszabályok változatlanok. 30 kliens–szerver válasz és régi tudás jelző egyezése igazolt. 9 adatbázis-tesztszoba (3 mód × 2/3/4 játékos), belépés, 8 karakteres kód, egyéni sorszám, közös rajt, minden forduló, hibás válasz és ismételt beküldés pontvédelme sikeres; tesztszobák törölve.
+- Hálózati mód a közös Kalandvilágok ötszektoros motorján működik, nem a helyi hárompályás játék szinkronizált másolata. Pontozása első válasz alapú, javítás külön. Nyitott: valós böngészős HTTP és külön tabletes próba, tényleges 45 perces teljesíthetőség, egyéni kilépőkártya, jóváhagyott hang. T2 részben igazolt; nem teljes minősítés.
