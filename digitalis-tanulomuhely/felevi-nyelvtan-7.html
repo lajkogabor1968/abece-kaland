@@ -1,33 +1,72 @@
-<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Félévi felmérés – 7. nyelvtan</title><style>body{font:18px system-ui;color:#172334;background:#f3f5f8;margin:0}main{max-width:900px;margin:auto;padding:20px}section{background:white;border:1px solid #ccd3dc;border-radius:8px;padding:20px;margin:16px 0}input,textarea,select,button{font:inherit;padding:10px;border:1px solid #8995a5;border-radius:5px;box-sizing:border-box}textarea{width:100%;min-height:75px}button{cursor:pointer;background:#fff}button.primary{background:#173d66;color:white}label{display:block;margin:12px 0}header{position:sticky;top:0;background:#173d66;color:white;padding:12px;z-index:2}p{line-height:1.55}.word{margin:3px}.A{text-decoration:underline;color:#174e94}.P{text-decoration:underline double;color:#a21c28}.easy{border-left:5px solid #527a65;padding-left:12px}small{display:block;color:#526174}svg{width:120px;height:95px} .diagrams{display:flex;flex-wrap:wrap;gap:12px} button[aria-pressed=true]{background:#173d66;color:white} section{scroll-margin-top:110px} nav{position:sticky;top:48px;background:#f3f5f8;padding:8px;z-index:1;display:flex;gap:6px;flex-wrap:wrap} [hidden]{display:none!important}
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="felevi-start-mode" content="code"><title>Félévi felmérés – 7. nyelvtan</title><style>body{font:18px system-ui;color:#172334;background:#f3f5f8;margin:0}main{max-width:900px;margin:auto;padding:20px}section{background:white;border:1px solid #ccd3dc;border-radius:8px;padding:20px;margin:16px 0}input,textarea,select,button{font:inherit;padding:10px;border:1px solid #8995a5;border-radius:5px;box-sizing:border-box}textarea{width:100%;min-height:75px}button{cursor:pointer;background:#fff}button.primary{background:#173d66;color:white}label{display:block;margin:12px 0}header{position:sticky;top:0;background:#173d66;color:white;padding:12px;z-index:2}p{line-height:1.55}.word{margin:3px}.A{text-decoration:underline;color:#174e94}.P{text-decoration:underline double;color:#a21c28}.easy{border-left:5px solid #527a65;padding-left:12px}small{display:block;color:#526174}svg{width:120px;height:95px} .diagrams{display:flex;flex-wrap:wrap;gap:12px} button[aria-pressed=true]{background:#173d66;color:white} section{scroll-margin-top:110px} nav{position:sticky;top:48px;background:#f3f5f8;padding:8px;z-index:1;display:flex;gap:6px;flex-wrap:wrap} [hidden]{display:none!important}
 input,select{max-width:100%}button{min-height:44px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #30699d;outline-offset:3px}
 #clock{font-variant-numeric:tabular-nums}nav button,.graph-buttons button{margin:2px}.easy small{font-weight:bold}
 .graph-buttons{display:flex;flex-wrap:wrap;margin:8px 0}.graph-preview svg{display:block;width:100%;height:auto;max-height:210px}
 #confirm-submit{border:2px solid #435877;padding:12px;margin:12px 0}#confirm-submit button,#result button{margin:5px}
 @media(max-width:600px){main{padding:10px}section{padding:13px}nav{gap:0;top:44px}section{scroll-margin-top:150px}}
-</style><header>Félévi felmérés • 60 pont <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><label>Név <input id="name" maxlength="100" autocomplete="off"></label><label>Osztály <input id="cls" maxlength="32" autocomplete="off"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option value="Normál">Egyik sem</option><option>SNI</option><option>BTMN</option></select></label><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A vizsgát internetkapcsolattal indítsd.</p><p>A feladatszámokkal közvetlenül odaugorhatsz egy feladathoz. A válaszaidat a beadásig bármikor átírhatod. Ha maradt üres válasz, a beadás előtt még visszatérhetsz a dolgozathoz.</p><button class="primary" id="start">Dolgozat indítása</button><p id="startstatus" role="status"></p></section><div id="exam" hidden></div><section id="result" hidden></section></main>
+</style><header>Félévi felmérés • 60 pont <span id="network-status" role="status" title="A dolgozat folytatható." hidden> · Nincs internet</span> <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><label>Név <input id="name" maxlength="100" autocomplete="off"></label><label>Osztály <input id="cls" maxlength="32" autocomplete="off"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option value="Normál">Egyik sem</option><option>SNI</option><option>BTMN</option></select></label><div id="code-entry"><label>Írd be a tanártól kapott kezdőkódot! <input id="start-code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p>A feladatok és a 45 perces időmérő az érvényes kezdőkód megadása után jelennek meg.</p></div><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A vizsgát internetkapcsolattal indítsd. Ha közben megszakad az internet, ugyanebben a böngészőfülben folytathatod a dolgozatot. A válaszok mentődnek, és a kapcsolat helyreállása után a böngésző újra megpróbálja elküldeni őket.</p><p>A feladatszámokkal közvetlenül odaugorhatsz egy feladathoz. A válaszaidat a beadásig bármikor átírhatod. Ha maradt üres válasz, a beadás előtt még visszatérhetsz a dolgozathoz.</p><button class="primary" id="start">Dolgozat indítása</button><p id="startstatus" role="status"></p></section><div id="exam" hidden></div><section id="result" hidden></section></main>
 <script>
-function build(){if(byId('mode').value!=='Normál'){
+function build(material){if(byId('mode').value!=='Normál'){
     var guidance=add('p','Ha segítség a sorrend, kezdd a „Kijelölt alapfeladat” jelzésű kérdésekkel. Ezek együtt 18 pontot érnek. Az eredményedet a teljes 60 pontból számítjuk.',byId('exam'));
     guidance.className='easy-guidance';
   }
-  let a=section('1. Olvasd el a következő szöveget! – 15 pont');a.insertAdjacentHTML('beforeend',`<h3>Óriások az Újvilágban</h3><p>Már az ókorban is nagy hagyománya volt a gigantikus szobrok készítésének. Gondolj csak az egyiptomi 21 méter magas és 74 méter hosszú szfinxre vagy a 20 méteres fáraószobrokra!</p><p>Ugorjunk néhány évezredet, és ismerd meg a legújabb kor kolosszusainak érdekes történetét. 1886. október 28-án avatták fel Észak-Amerika legismertebb szobrát, a Szabadság-szobrot. A műalkotást Párizsban tervezték és állították össze, majd szétszedték, és a darabokat hajókon szállították New Yorkba, ahol egy talapzatra helyezve Bedloe [bidló] szigetén (ma Szabadság-sziget) állították fel. A szobrot 1884. július 4-én, az amerikai függetlenség napján adták át Párizsban. Az alkotás 1885-ben érkezett New Yorkba. A franciák így tisztelegtek az óceánon túli demokrácia előtt.</p><p>A 46 méteres szobor a 47 méter magas talapzatra került. A nőalak egyik lába láncon áll, ami az elnyert szabadságot jelképezi, bal kezében pedig a Függetlenségi nyilatkozat kőtábláját tartja ezzel a felirattal: JULY IV MDCCLXXVI. A korona hét sugarának egyik elterjedt értelmezése szerint a hét kontinensre utalnak.</p><p>New Yorktól nyugatra, a Fekete-hegységben négy amerikai elnök 18 méter magas arcképét vésték a sziklafalba: George Washingtonét [dzsordzs vasinkton], Thomas Jeffersonét [tomasz dzseferszon], Theodore Rooseveltét [teodór rózevelt] és Abraham Lincolnét [ébrehem linkoln]. Az emlékmű ötlete Doane Robinson [gyuén robinzon] amerikai történetírótól származik. A cél az volt, hogy vonzóvá tegyék a turisták számára a Fekete-hegységet. A terv 1924-ben felkeltette a nagy hazafi, Gutzon Borglum [gudzán borglám] szobrász érdeklődését. 1927-ben fogott hozzá a munkához. A művész az alakokat először egészen derékig ki akarta bontani a sziklából. Szerencse, hogy a fejekkel kezdte, mert tervét az állandó pénzhiány és a zord időjárás miatt nem tudta teljes egészében megvalósítani. A munkálatok befejezése előtt nem sokkal, 1941-ben a szobrász meghalt, ezért a monumentális alkotást a fia, Lincoln fejezte be. Utoljára Roosevelt portréját avatták fel, 1939-ben. A munkálatok 1941-ben értek véget.</p>`);
-let reading=document.createElement('details');reading.open=true;let summary=document.createElement('summary');summary.textContent='Olvasmány megjelenítése / elrejtése';reading.append(summary);Array.from(a.querySelectorAll('h3,p')).forEach(e=>reading.append(e));a.append(reading);
-item(a,'a) Írd le teljes pontossággal, hol található napjainkban a Szabadság-szobor!',4,true);
-item(a,'b) Kik és miért ajándékozták a hatalmas szobrot az Egyesült Államoknak?',2,true);
-item(a,'c) Becsüld meg, hányszor magasabb a Szabadság-szobor a Szfinxnél!',1,true);
-item(a,'d) Mit jelképez a láncon álló láb?',1,true);item(a,'Mire utal a korona hét sugara?',1,true);item(a,'Milyen eseményre utal a kőtábla felirata?',1,true);
-item(a,'e) Ki volt az ötletadó, hogy amerikai elnökök arcát sziklába véssék?',1,true);item(a,'Mi volt ezzel a célja?',1,true);item(a,'Miért tartott 14 évig a sziklafal vésése?',2,true);item(a,'Hogy hívták azt, aki befejezte a monumentális alkotást?',1,true);
-let b=section('2. Jelöld az állítmányt és az alanyt! – 15 pont');
-add('p','Kattints az Alany vagy az Állítmány gombra, majd a mondatban a megjelölendő szóra. Ugyanazzal a gombbal több szót is megjelölhetsz.',b);
-add('p','Ha tévesztettél, kattints a Radír gombra, majd arra a szóra, amelyikről törölni szeretnéd a jelölést. A szó a helyén marad. Ha újra jelölni szeretnél, válaszd ki ismét az Alany vagy az Állítmány gombot.',b);
-marks(b,'A fiúk a játszótéren fociznak, kosaraznak.');marks(b,'Az udvar tiszta és rendes.');marks(b,'A nagymama és a nagypapa feledékeny lett.');marks(b,'El kell mennem a húgomért az oviba.');marks(b,'Valaki bekukkantott az ajtón.');marks(b,'Bárki megmondhatja.');
-let c=section('2/a. Írj egy-egy példát a fenti mondatok állítmányai közül az állítmány fajtáira! – 6 pont');for(let i=1;i<=3;i++)item(c,'Az állítmány fajtája és példa '+i,2);
-let d=section('2/b. Írj példát a fenti mondatok alanyai közül! – 4 pont');item(d,'Határozott alany',1,true);item(d,'Általános alany',1,true);item(d,'Határozatlan alany',1,true);item(d,'Szófaja főnévi igenév',1);
-let e=section('3. Alakítsd át a következő határozatlan tárgyú mondatokat úgy, hogy határozottak legyenek bennük a tárgyak! – 5 pont');['A kiskutya papucsot rágcsál.','Olvassatok el egy szöveget!','Az asszonyok ablakot tisztítanak.','Zsuzsi kikerül egy tócsát a járdán.','Mondj el egy verset!'].forEach(s=>item(e,s,1));
-let f=section('4. Elemezd az alábbi mondatokat, és válaszd ki a megfelelő ágrajz sorszámát! A kimaradt mondatnak te készítsd el az ágrajzát! – 15 pont');let graphHelp=document.createElement('p');graphHelp.textContent='Az Á az állítmány, az A az alany, a (A) a rejtett alany, a T a tárgy. Minden számozott ágrajzot egyszer használj.';f.append(graphHelp);let diagrams=document.createElement('div');diagrams.className='diagrams';[['A','T'],['(A)','T'],['A','[T–T]'],['(A)','T₁']].forEach((x,i)=>{let box=document.createElement('div');box.setAttribute('role','img');box.setAttribute('aria-label',(i+1)+'. ágrajz: az Á-hoz '+x[0]+' és '+x[1]+' kapcsolódik'+(i===3?', a T₁-hez T₂ kapcsolódik.':'.'));box.innerHTML=(i+1)+'.<svg viewBox="0 0 120 95"><text x="60" y="18" text-anchor="middle">Á</text><path d="M56 24L30 49M64 24L90 49" stroke="currentColor" fill="none"/><text x="30" y="65" text-anchor="middle">'+x[0]+'</text><text x="90" y="65" text-anchor="middle">'+x[1]+'</text>'+(i===3?'<path d="M90 69V77" stroke="currentColor"/><text x="90" y="93" text-anchor="middle">T₂</text>':'')+'</svg>';diagrams.append(box)});f.append(diagrams);
+  var readingSection=section(material.titles[0]);
+  var reading=add('details','',readingSection);
+  reading.open=true;
+  add('summary','Olvasmány megjelenítése / elrejtése',reading);
+  add('h3',material.reading.title,reading);
+  material.reading.paragraphs.forEach(function(text){add('p',text,reading);});
+  function addItems(parent,questions){
+    questions.forEach(function(q){item(parent,q[0],q[1],q[2]);});
+  }
+  addItems(readingSection,material.readingItems);
 
-  ['Anya húst és burgonyát süt.','Kata és Laura beszélget.','Szeretek verset olvasni.',
-    'Piroska levelet ír.','Nyisd ki a könyvet!'].forEach(function(sentence){ graphItem(f,sentence); });
+  var markedSection=section(material.titles[1]);
+  add('p','Kattints az Alany vagy az Állítmány gombra, majd a mondatban a megjelölendő szóra. Ugyanazzal a gombbal több szót is megjelölhetsz.',markedSection);
+  add('p','Ha tévesztettél, kattints a Radír gombra, majd arra a szóra, amelyikről törölni szeretnéd a jelölést. A szó a helyén marad. Ha újra jelölni szeretnél, válaszd ki ismét az Alany vagy az Állítmány gombot.',markedSection);
+  material.marks.forEach(function(sentence){marks(markedSection,sentence);});
+  addItems(section(material.titles[2]),material.predicates);
+  addItems(section(material.titles[3]),material.subjects);
+  addItems(section(material.titles[4]),material.objects);
+
+  var graphSection=section(material.titles[5]);
+  add('p','Az Á az állítmány, az A az alany, a (A) a rejtett alany, a T a tárgy. Minden számozott ágrajzot egyszer használj.',graphSection);
+  var diagrams=add('div','',graphSection);
+  diagrams.className='diagrams';
+  material.diagrams.forEach(function(diagram,index){
+    var box=add('div',(index+1)+'.',diagrams);
+    box.setAttribute('role','img');
+    box.setAttribute('aria-label',(index+1)+'. ágrajz: az Á-hoz '+diagram.subject+' és '+diagram.object+' kapcsolódik'+
+      (diagram.subobject?', a '+diagram.object+'-hez '+diagram.subobject+' kapcsolódik.':'.'));
+    var ns='http://www.w3.org/2000/svg';
+    var svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 120 95');
+    function text(value,x,y){
+      var node=document.createElementNS(ns,'text');
+      node.setAttribute('x',x);
+      node.setAttribute('y',y);
+      node.setAttribute('text-anchor','middle');
+      node.textContent=value;
+      svg.append(node);
+    }
+    function line(pathData){
+      var path=document.createElementNS(ns,'path');
+      path.setAttribute('d',pathData);
+      path.setAttribute('stroke','currentColor');
+      path.setAttribute('fill','none');
+      svg.append(path);
+    }
+    line('M56 24L30 49M64 24L90 49');
+    text('Á',60,18);
+    text(diagram.subject,30,65);
+    text(diagram.object,90,65);
+    if(diagram.subobject){
+      line('M90 69V77');
+      text(diagram.subobject,90,93);
+    }
+    box.append(svg);
+  });
+  material.graphSentences.forEach(function(sentence){graphItem(graphSection,sentence);});
   var nav=document.createElement('nav');
   nav.setAttribute('aria-label','Feladatok');
   Array.from($('exam').querySelectorAll('section')).forEach(function(sec,i){
@@ -302,7 +341,7 @@ function showExam(restored){
   byId('name').value=session.name;
   byId('cls').value=session.cls;
   byId('mode').value=session.mode;
-  build();
+  build(session.material);
   if(restored){
     var navigation=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
     var last=session.events[session.events.length-1];
@@ -317,7 +356,7 @@ function showExam(restored){
   }
   if(Array.isArray(session.answers))items.forEach(function(item,i){item.restore(session.answers[i]);});
   byId('intro').hidden=true; byId('exam').hidden=false;
-  active=true; persist();
+  active=true; persist(); showConnectionStatus();
   timer=setInterval(tick,250);
   if(!restored)window.scrollTo(0,0);
   tick();
@@ -328,33 +367,64 @@ function tick(){
   byId('clock').textContent=Math.floor(seconds/60)+':'+('0'+seconds%60).slice(-2);
   if(!seconds)finish('timeout');
 }
-function start(){
-  var name=byId('name').value.trim(), cls=testing?'PRÓBA':byId('cls').value.trim(), mode=byId('mode').value;
+function showConnectionStatus(){
+  byId('network-status').hidden=!active||navigator.onLine;
+}
+function requestStart(code){
+  return rpc('felevi7_start',{attempt_id:session.id,student_name:session.name,class_name:session.cls,
+    student_mode:session.mode,start_code:code});
+}
+function resumeExisting(){
   var status=byId('startstatus');
-  if(name.length<2||!cls||!mode){status.textContent='Töltsd ki mindhárom mezőt!';return;}
+  byId('code-entry').hidden=true;
+  byId('start').textContent='Dolgozat folytatása';
+  byId('start').disabled=true;
+  status.textContent='Megnyitjuk a mentett dolgozatodat…';
+  requestStart(null).then(function(data){
+    session.material=data.material;
+    session.deadline=Math.min(session.deadline,Date.now()+data.remaining_ms);
+    showExam(true);
+  }).catch(function(){
+    status.textContent='A mentett dolgozat betöltéséhez csatlakozz az internethez, majd próbáld újra. A mentett válaszaid megmaradtak.';
+    byId('start').disabled=false;
+  });
+}
+function start(){
+  if(byId('start').disabled)return;
+  if(session&&session.phase==='active'&&!session.material){resumeExisting();return;}
+  var name=byId('name').value.trim(), cls=testing?'PRÓBA':byId('cls').value.trim(), mode=byId('mode').value;
+  var code=byId('start-code').value.trim();
+  var status=byId('startstatus');
+  if(name.length<2||!cls||!mode){status.textContent='Add meg a neved, az osztályod és a besorolásod!';return;}
+  if(!code){status.textContent='Írd be a tanártól kapott kezdőkódot!';byId('start-code').focus();return;}
   if(testing&&name.slice(0,6).toUpperCase()!=='PRÓBA ')name='PRÓBA '+name;
   if(!session||session.phase!=='starting'||session.name!==name||session.cls!==cls||session.mode!==mode){
     session={id:uuid(),phase:'starting',name:name,cls:cls,mode:mode,events:[],testing:testing};
   }
   if(!storeSession()){status.textContent='Engedélyezd a böngésző helyi mentését, majd indítsd újra a dolgozatot.';return;}
   byId('start').disabled=true;
-  status.textContent='Kapcsolódás…';
-  rpc('felevi7_begin',{attempt_id:session.id,student_name:name,class_name:cls,student_mode:mode}).then(function(data){
+  status.textContent='Kezdőkód ellenőrzése…';
+  requestStart(code).then(function(data){
     session.deadline=Date.now()+data.remaining_ms;
+    session.material=data.material;
     session.phase='active';
+    byId('start-code').value='';
     showExam(false);
   }).catch(function(error){
-    status.textContent=error.status===400||error.status===409?error.message:'A dolgozat indításához internetkapcsolat kell. Próbáld újra.';
+    status.textContent=error.status===400||error.status===403||error.status===409?error.message:
+      'A dolgozat indításához internetkapcsolat kell. Próbáld újra.';
     byId('start').disabled=false;
+    if(error.status===403)byId('start-code').focus();
   });
 }
 function finish(reason){
   if(!active)return;
   persist();
-  active=false; clearInterval(timer);
+  active=false; clearInterval(timer); showConnectionStatus();
   session.packet={attempt_id:session.id,answers:session.answers,events:session.events,end_reason:reason};
   session.phase='closed';
   delete session.answers; delete session.events; delete session.name; delete session.cls; delete session.mode;
+  delete session.material;
   storeSession();
   try{localStorage.setItem(outboxPrefix+session.id,JSON.stringify(session.packet));}catch(error){warnStorage();}
   showResult();
@@ -431,6 +501,9 @@ function flushOutbox(){
   }catch(error){}
 }
 byId('start').addEventListener('click',start);
+byId('start-code').addEventListener('keydown',function(event){
+  if(event.key==='Enter'){event.preventDefault();start();}
+});
 if(testing){
   add('p','PRÓBAÜZEM. A beadás elkülönítve, tesztként jelenik meg a tanári felületen.',byId('intro'));
   byId('cls').value='PRÓBA';
@@ -472,13 +545,17 @@ window.addEventListener('pageshow',function(event){
     tick();
   }
 });
-window.addEventListener('online',flushOutbox);
+window.addEventListener('offline',showConnectionStatus);
+window.addEventListener('online',function(){showConnectionStatus();flushOutbox();});
 setInterval(function(){if(navigator.onLine)flushOutbox();},20000);
 try{
   session=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
   if(session&&session.testing!==testing){session=null;}
   if(session&&session.phase==='closed')showResult();
-  if(session&&session.phase==='active')showExam(true);
+  if(session&&session.phase==='active'){
+    if(session.material)showExam(true);
+    else resumeExisting();
+  }
   if(session&&session.phase==='starting'){
     byId('name').value=session.name; byId('cls').value=session.cls; byId('mode').value=session.mode;
   }

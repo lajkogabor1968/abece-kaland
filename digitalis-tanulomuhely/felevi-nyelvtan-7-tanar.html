@@ -13,13 +13,26 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.toolbar label{display:grid;gap:4px}
   .rubric{padding:10px 0;border-top:1px solid #ccd3dc}.rubric input{width:7em}
   details > summary{cursor:pointer;font-weight:600;padding:10px 0}.answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:10px;margin:6px 0}
+  #issued-code{display:block;font:700 28px ui-monospace,monospace;letter-spacing:.08em;margin-top:12px}
   .muted{color:#425369}.status{min-height:1.5em}[hidden]{display:none!important}
   @media(max-width:600px){body{padding:10px}section,article{padding:10px}}
 </style>
 <h1>Félévi nyelvtandolgozat – tanári javítás</h1>
+<p><a href="./felevi-nyelvtan-7.html">Tanulói dolgozat megnyitása</a></p>
 <p id="auth-status" class="status" role="status">A tanári munkamenet ellenőrzése…</p>
 <button id="login" hidden>Tanári Google-belépés</button>
 <main id="workspace" hidden>
+  <section aria-labelledby="gate-title">
+    <h2 id="gate-title">Dolgozat megkezdése</h2>
+    <p>Hozz létre egy kezdőkódot, és mondd be az osztálynak. A kód 10 percig használható a dolgozat indítására. Az új kód felváltja a korábbit. A megkezdett dolgozatok időmérője tovább fut a kód lejárata vagy visszavonása után is.</p>
+    <div class="toolbar">
+      <label>Kezdőkód típusa <select id="code-kind"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
+      <button id="issue-code">Kezdőkód létrehozása</button>
+      <button id="revoke-code" disabled>Kezdőkód visszavonása</button>
+    </div>
+    <output id="issued-code" aria-label="Kezdőkód" hidden></output>
+    <p id="code-status" class="status" role="status"></p>
+  </section>
   <section class="toolbar" aria-label="Dolgozatok szűrése és exportálása">
     <label>Nézet <select id="partition"><option value="real">Éles dolgozatok</option><option value="test">Próbadolgozatok</option></select></label>
     <label>Osztály <select id="class-filter"><option value="">Minden osztály</option></select></label>
@@ -63,6 +76,9 @@ function loggedIn(value){
     ++loadGeneration;
     shownRecords=[];dirty.clear();byId('board').textContent='';
     byId('class-filter').value='';
+    ++codeGeneration;
+    codeBusy=false; savedCode=null;
+    renderCode();
   }
 }
 async function authorize(session){
@@ -78,7 +94,7 @@ async function authorize(session){
     return;
   }
   byId('auth-status').textContent='Tanári hozzáférés ellenőrizve.';
-  if(!allowed){loggedIn(true);load();}
+  if(!allowed){loggedIn(true);load();manageCode('status');}
 }
 if(client){
   client.auth.onAuthStateChange((event,session)=>setTimeout(()=>authorize(session),0));
@@ -97,6 +113,49 @@ if(client){
 }else{
   byId('auth-status').textContent='A belépéshez szükséges kapcsolat nem érhető el. Frissítsd az oldalt.';
 }
+let codeGeneration=0, codeBusy=false, savedCode=null;
+const clockTime=new Intl.DateTimeFormat('hu-HU',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Budapest'});
+function renderCode(message){
+  const output=byId('issued-code');
+  const current=allowed&&savedCode&&Date.parse(savedCode.expires_at)>Date.now()?savedCode:null;
+  output.hidden=!current||!current.code;
+  output.textContent=current?.code??'';
+  byId('issue-code').disabled=codeBusy;
+  byId('code-kind').disabled=codeBusy;
+  byId('revoke-code').disabled=codeBusy||!current;
+  byId('code-status').textContent=message??(current
+    ? 'A kezdőkód '+clockTime.format(new Date(current.expires_at))+'-ig érvényes.'+
+      (current.code?'':' Új kód létrehozásakor a korábbi kód érvényét veszti.')
+    : 'Az adott típushoz jelenleg nincs aktív kezdőkód.');
+}
+async function manageCode(command){
+  if(!allowed||codeBusy)return;
+  const generation=++codeGeneration;
+  const testRun=byId('code-kind').value==='test';
+  codeBusy=true;
+  renderCode('Kapcsolódás…');
+  const {data,error}=await client.rpc('felevi7_manage_start_code',{command,test_run:testRun});
+  if(generation!==codeGeneration||!allowed)return;
+  codeBusy=false;
+  if(error){
+    renderCode('A kezdőkód kezelése nem sikerült. Próbáld újra.');
+    return;
+  }
+  savedCode=data;
+  renderCode(command==='revoke'?'A kezdőkód visszavonva.':undefined);
+}
+byId('code-kind').onchange=()=>{
+  savedCode=null;
+  manageCode('status');
+};
+byId('issue-code').onclick=()=>manageCode('issue');
+byId('revoke-code').onclick=()=>manageCode('revoke');
+setInterval(()=>{
+  if(allowed&&!codeBusy&&savedCode?.expires_at&&Date.parse(savedCode.expires_at)<=Date.now()){
+    savedCode=null;
+    renderCode('A kezdőkód lejárt. Új indításhoz hozz létre új kódot.');
+  }
+},1000);
 function readRecord(source){
   const data=source.payload;
   if(!data||typeof data.name!=='string'||typeof data.cls!=='string'||!Array.isArray(data.rows)||
