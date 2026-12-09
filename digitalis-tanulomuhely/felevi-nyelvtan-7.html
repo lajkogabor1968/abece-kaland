@@ -62,6 +62,7 @@ var session = null;
 var active = false;
 var timer = 0;
 var leaving = null;
+var pageDeparted = false;
 var sending = Object.create(null);
 var writesFailed = false;
 var api = 'https://gxsszmcsqqbyvspcqrvl.supabase.co/rest/v1/rpc/';
@@ -302,10 +303,14 @@ function showExam(restored){
   if(restored){
     var navigation=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
     var last=session.events[session.events.length-1];
-    if(last&&last.type==='Oldal elrejtése'&&last.duration===undefined&&Date.now()-Date.parse(last.time)<2000){
-      session.events.pop();
+    var isReload=(navigation&&navigation.type==='reload')||(!navigation&&performance.navigation&&performance.navigation.type===1);
+    var type=isReload?'Oldal újratöltése':'Dokumentum elhagyása';
+    if(last&&last.type==='Oldal elrejtése'&&last.duration===undefined){
+      last.type=type;
+      completeEvent(last);
+    }else{
+      logEvent(type);
     }
-    logEvent(((navigation&&navigation.type==='reload')||(!navigation&&performance.navigation&&performance.navigation.type===1))?'Oldal újratöltése':'Dokumentum elhagyása');
   }
   if(Array.isArray(session.answers))items.forEach(function(item,i){item.restore(session.answers[i]);});
   byId('intro').hidden=true; byId('exam').hidden=false;
@@ -429,22 +434,39 @@ if(testing){
   byId('cls').readOnly=true;
 }
 byId('exam').addEventListener('input',persist);
+function completeEvent(event){
+  if(event)event.duration=Math.max(0,(Date.now()-Date.parse(event.time))/1000);
+}
+function reportDeparture(){
+  if(leaving)leaving.type='Dokumentum elhagyása';
+  else leaving=logEvent('Dokumentum elhagyása');
+}
 document.addEventListener('visibilitychange',function(){
   if(!active)return;
-  if(document.hidden && !leaving){
+  if(document.hidden&&!leaving){
     leaving=logEvent('Oldal elrejtése');
-  }else if(!document.hidden && leaving){
-    leaving.duration=Math.max(0,(Date.now()-Date.parse(leaving.time))/1000);
+  }else if(!document.hidden&&leaving){
+    completeEvent(leaving);
     leaving=null;
   }
   persist();
   tick();
 });
-window.addEventListener('pagehide',persist);
+window.addEventListener('pagehide',function(event){
+  if(event.persisted&&active){
+    pageDeparted=true;
+    reportDeparture();
+  }
+  persist();
+});
 window.addEventListener('pageshow',function(event){
   if(event.persisted&&active){
-    if(!leaving)logEvent('Dokumentum elhagyása');
-    persist(); tick();
+    if(!pageDeparted)reportDeparture();
+    completeEvent(leaving);
+    leaving=null;
+    pageDeparted=false;
+    persist();
+    tick();
   }
 });
 window.addEventListener('online',flushOutbox);
