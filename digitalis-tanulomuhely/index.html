@@ -46,6 +46,7 @@ for(const level of ['A2','B1'])addToCatalog('hu',level,[level+' · Helyzetgyakor
 const homeChoices=[
  ['betu','🔤','Betűsziget',''],
  ['reading','📚','OlvasásKaland','5–8. osztály'],
+ ['history','🏛️','Történelem',''],
  ['grammar','📘','Magyar nyelvtan',''],
  ['lit','📖','Irodalom',''],
  ['en','🇬🇧','Angol nyelv',''],
@@ -125,7 +126,7 @@ function schoolGrade(grade){
  heading(grade+'. osztály: mit szeretnél tanulni?','#');
  const grid=make('div',null,'choice-grid');
  if(grade==='7')tile(grid,'✏️','Dolgozatok','Tanulói dolgozat és tanári javítás',route('dolgozatok',grade));
- for(const [id,icon,title] of [['grammar','📘','Magyar nyelvtan'],['lit','📖','Irodalom'],['en','🇬🇧','Angol nyelv'],['reading','📚','OlvasásKaland']]){
+ for(const [id,icon,title] of [['grammar','📘','Magyar nyelvtan'],['lit','📖','Irodalom'],['en','🇬🇧','Angol nyelv'],['reading','📚','OlvasásKaland'],['history','🏛️','Történelem']]){
   const bank=catalog.find(g=>g.id===id)?.grades.find(x=>x[0]===grade)?.[2]||[];
   const apps=bank.filter(a=>a[3]);if(!apps.length)continue;
   const primary=id==='grammar'?apps.find(a=>a[3].endsWith('/nyelvtankaland-'+grade+'.html'))||apps[0]:apps[0];
