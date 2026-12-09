@@ -4,7 +4,7 @@ input,select{max-width:100%}button{min-height:44px}button:focus-visible,select:f
 .graph-buttons{display:flex;flex-wrap:wrap;margin:8px 0}.graph-preview svg{display:block;width:100%;height:auto;max-height:210px}
 #confirm-submit{border:2px solid #435877;padding:12px;margin:12px 0}#confirm-submit button,#result button{margin:5px}
 @media(max-width:600px){main{padding:10px}section{padding:13px}nav{gap:0;top:44px}section{scroll-margin-top:150px}}
-</style><header>Félévi felmérés • 60 pont <span id="network-status" role="status" title="A dolgozat folytatható." hidden> · Nincs internet</span> <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><label>Név <input id="name" maxlength="100" autocomplete="off"></label><label>Osztály <input id="cls" maxlength="32" autocomplete="off"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option value="Normál">Egyik sem</option><option>SNI</option><option>BTMN</option></select></label><div id="code-entry"><label>Írd be a tanártól kapott kezdőkódot! <input id="start-code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p>A feladatok és a 45 perces időmérő az érvényes kezdőkód megadása után jelennek meg.</p></div><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A vizsgát internetkapcsolattal indítsd. Ha közben megszakad az internet, ugyanebben a böngészőfülben folytathatod a dolgozatot. A válaszok mentődnek, és a kapcsolat helyreállása után a böngésző újra megpróbálja elküldeni őket.</p><p>A feladatszámokkal közvetlenül odaugorhatsz egy feladathoz. A válaszaidat a beadásig bármikor átírhatod. Ha maradt üres válasz, a beadás előtt még visszatérhetsz a dolgozathoz.</p><button class="primary" id="start">Dolgozat indítása</button><p id="startstatus" role="status"></p></section><div id="exam" hidden></div><section id="result" hidden></section></main>
+</style><header>Félévi felmérés • 60 pont <span id="network-status" role="status" title="A dolgozat folytatható." hidden> · Nincs internet</span> <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><div id="code-entry"><label>Írd be a kivetített kezdőkódot! <input id="start-code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="primary" id="check-code">Kód ellenőrzése</button></div><div id="student-fields" hidden><label>Név <input id="name" maxlength="100" autocomplete="off"></label><label>Osztály <input id="cls" maxlength="32" autocomplete="off"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option value="Normál">Egyik sem</option><option>SNI</option><option>BTMN</option></select></label><button class="primary" id="start">Dolgozat indítása</button></div><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A vizsgát internetkapcsolattal indítsd. Ha közben megszakad az internet, ugyanebben a böngészőfülben folytathatod a dolgozatot. A válaszok mentődnek, és a kapcsolat helyreállása után a böngésző újra megpróbálja elküldeni őket.</p><p>A feladatszámokkal közvetlenül odaugorhatsz egy feladathoz. A válaszaidat a beadásig bármikor átírhatod. Ha maradt üres válasz, a beadás előtt még visszatérhetsz a dolgozathoz.</p><p id="startstatus" role="status"></p></section><div id="exam" hidden></div><section id="result" hidden></section></main>
 <script>
 function build(material){if(byId('mode').value!=='Normál'){
     var guidance=add('p','Ha segítség a sorrend, kezdd a „Kijelölt alapfeladat” jelzésű kérdésekkel. Ezek együtt 18 pontot érnek. Az eredményedet a teljes 60 pontból számítjuk.',byId('exam'));
@@ -100,6 +100,7 @@ var testing = new URLSearchParams(location.search).get('proba') === '1';
 var sessionKey = 'felevi7-session-v3'+(testing?'-test':'');
 var outboxPrefix = 'felevi7-outbox-v3:';
 var session = null;
+var validatedCode = null;
 var active = false;
 var timer = 0;
 var leaving = null;
@@ -377,6 +378,7 @@ function requestStart(code){
 function resumeExisting(){
   var status=byId('startstatus');
   byId('code-entry').hidden=true;
+  byId('student-fields').hidden=false;
   byId('start').textContent='Dolgozat folytatása';
   byId('start').disabled=true;
   status.textContent='Megnyitjuk a mentett dolgozatodat…';
@@ -389,14 +391,44 @@ function resumeExisting(){
     byId('start').disabled=false;
   });
 }
+function showCodeEntry(message){
+  validatedCode=null;
+  byId('student-fields').hidden=true;
+  byId('code-entry').hidden=false;
+  byId('start-code').value='';
+  byId('startstatus').textContent=message;
+  byId('start-code').focus();
+}
+function verifyCode(){
+  var check=byId('check-code'), field=byId('start-code'), status=byId('startstatus');
+  var code=field.value.trim();
+  if(check.disabled)return;
+  if(!code){status.textContent='Írd be a kivetített kezdőkódot!';field.focus();return;}
+  check.disabled=true;
+  status.textContent='Kezdőkód ellenőrzése…';
+  rpc('felevi7_check_start_code',{start_code:code,test_run:testing}).then(function(ok){
+    if(ok!==true){
+      status.textContent='A kezdőkód hibás vagy lejárt. Kérd el az aktuális kódot a tanártól.';
+      field.focus();
+      return;
+    }
+    validatedCode=code;
+    field.value='';
+    byId('code-entry').hidden=true;
+    byId('student-fields').hidden=false;
+    status.textContent='A kezdőkód rendben. Add meg az adataidat, majd indítsd el a dolgozatot.';
+    byId('name').focus();
+  }).catch(function(){
+    status.textContent='A kód ellenőrzéséhez csatlakozz az internethez, majd próbáld újra.';
+  }).then(function(){check.disabled=false;});
+}
 function start(){
   if(byId('start').disabled)return;
   if(session&&session.phase==='active'&&!session.material){resumeExisting();return;}
   var name=byId('name').value.trim(), cls=testing?'PRÓBA':byId('cls').value.trim(), mode=byId('mode').value;
-  var code=byId('start-code').value.trim();
   var status=byId('startstatus');
   if(name.length<2||!cls||!mode){status.textContent='Add meg a neved, az osztályod és a besorolásod!';return;}
-  if(!code){status.textContent='Írd be a tanártól kapott kezdőkódot!';byId('start-code').focus();return;}
+  if(!validatedCode){showCodeEntry('Írd be a kivetített kezdőkódot!');return;}
   if(testing&&name.slice(0,6).toUpperCase()!=='PRÓBA ')name='PRÓBA '+name;
   if(!session||session.phase!=='starting'||session.name!==name||session.cls!==cls||session.mode!==mode){
     session={id:uuid(),phase:'starting',name:name,cls:cls,mode:mode,events:[],testing:testing};
@@ -404,17 +436,17 @@ function start(){
   if(!storeSession()){status.textContent='Engedélyezd a böngésző helyi mentését, majd indítsd újra a dolgozatot.';return;}
   byId('start').disabled=true;
   status.textContent='Kezdőkód ellenőrzése…';
-  requestStart(code).then(function(data){
+  requestStart(validatedCode).then(function(data){
     session.deadline=Date.now()+data.remaining_ms;
     session.material=data.material;
     session.phase='active';
-    byId('start-code').value='';
+    validatedCode=null;
     showExam(false);
   }).catch(function(error){
     status.textContent=error.status===400||error.status===403||error.status===409?error.message:
       'A dolgozat indításához internetkapcsolat kell. Próbáld újra.';
     byId('start').disabled=false;
-    if(error.status===403)byId('start-code').focus();
+    if(error.status===403)showCodeEntry(error.message);
   });
 }
 function finish(reason){
@@ -501,8 +533,9 @@ function flushOutbox(){
   }catch(error){}
 }
 byId('start').addEventListener('click',start);
+byId('check-code').addEventListener('click',verifyCode);
 byId('start-code').addEventListener('keydown',function(event){
-  if(event.key==='Enter'){event.preventDefault();start();}
+  if(event.key==='Enter'){event.preventDefault();verifyCode();}
 });
 if(testing){
   add('p','PRÓBAÜZEM. A beadás elkülönítve, tesztként jelenik meg a tanári felületen.',byId('intro'));

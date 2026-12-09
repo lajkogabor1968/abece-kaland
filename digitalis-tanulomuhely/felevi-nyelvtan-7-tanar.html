@@ -14,6 +14,13 @@
   .rubric{padding:10px 0;border-top:1px solid #ccd3dc}.rubric input{width:7em}
   details > summary{cursor:pointer;font-weight:600;padding:10px 0}.answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:10px;margin:6px 0}
   #issued-code{display:block;font:700 28px ui-monospace,monospace;letter-spacing:.08em;margin-top:12px}
+  #code-projection{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+    border:0;background:#112a43;color:#fff;text-align:center;padding:clamp(16px,5vw,64px)}
+  #code-projection[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+  #code-projection::backdrop{background:#112a43}
+  #code-projection h2{font-size:clamp(25px,4vw,60px);margin:0}
+  #projected-code{font:700 clamp(38px,13vw,200px)/1.1 ui-monospace,monospace;letter-spacing:.04em}
+  #projection-status{font-size:clamp(17px,2.4vw,32px);margin:5px 0}
   .muted{color:#425369}.status{min-height:1.5em}[hidden]{display:none!important}
   @media(max-width:600px){body{padding:10px}section,article{padding:10px}}
 </style>
@@ -24,10 +31,11 @@
 <main id="workspace" hidden>
   <section aria-labelledby="gate-title">
     <h2 id="gate-title">Dolgozat megkezdése</h2>
-    <p>Hozz létre egy kezdőkódot, és mondd be az osztálynak. A kód 10 percig használható a dolgozat indítására. Az új kód felváltja a korábbit. A megkezdett dolgozatok időmérője tovább fut a kód lejárata vagy visszavonása után is.</p>
+    <p>Hozz létre egy kezdőkódot, majd vetítsd ki az osztálynak. Minden tanuló ugyanazt a kódot írja be. A kód 10 percig használható a dolgozat indítására. Az új kód felváltja a korábbit. A megkezdett dolgozatok időmérője tovább fut a kód lejárata vagy visszavonása után is.</p>
     <div class="toolbar">
       <label>Kezdőkód típusa <select id="code-kind"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
       <button id="issue-code">Kezdőkód létrehozása</button>
+      <button id="project-code" disabled>Kód kivetítése</button>
       <button id="revoke-code" disabled>Kezdőkód visszavonása</button>
     </div>
     <output id="issued-code" aria-label="Kezdőkód" hidden></output>
@@ -44,6 +52,12 @@
   <p id="status" class="status" role="status"></p>
   <div id="board"></div>
 </main>
+<dialog id="code-projection" aria-labelledby="projection-title">
+  <h2 id="projection-title">A félévi dolgozat kezdőkódja</h2>
+  <div id="projected-code"></div>
+  <p id="projection-status" role="status"></p>
+  <button id="close-projection" autofocus>Bezárás</button>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p" crossorigin="anonymous"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <script>
@@ -78,6 +92,8 @@ function loggedIn(value){
     byId('class-filter').value='';
     ++codeGeneration;
     codeBusy=false; savedCode=null;
+    const projector=byId('code-projection');
+    if(projector.open)projector.close();
     renderCode();
   }
 }
@@ -123,6 +139,13 @@ function renderCode(message){
   byId('issue-code').disabled=codeBusy;
   byId('code-kind').disabled=codeBusy;
   byId('revoke-code').disabled=codeBusy||!current;
+  byId('project-code').disabled=codeBusy||!current?.code;
+  const projected=byId('projected-code');
+  projected.hidden=!current?.code;
+  projected.textContent=current?.code??'';
+  byId('projection-status').textContent=current?.code
+    ? 'Írd be ezt a kódot a dolgozat oldalán. Érvényes '+clockTime.format(new Date(current.expires_at))+'-ig.'
+    : 'Az indításhoz új kezdőkód szükséges.';
   byId('code-status').textContent=message??(current
     ? 'A kezdőkód '+clockTime.format(new Date(current.expires_at))+'-ig érvényes.'+
       (current.code?'':' Új kód létrehozásakor a korábbi kód érvényét veszti.')
@@ -150,6 +173,8 @@ byId('code-kind').onchange=()=>{
 };
 byId('issue-code').onclick=()=>manageCode('issue');
 byId('revoke-code').onclick=()=>manageCode('revoke');
+byId('project-code').onclick=()=>byId('code-projection').showModal();
+byId('close-projection').onclick=()=>byId('code-projection').close();
 setInterval(()=>{
   if(allowed&&!codeBusy&&savedCode?.expires_at&&Date.parse(savedCode.expires_at)<=Date.now()){
     savedCode=null;
