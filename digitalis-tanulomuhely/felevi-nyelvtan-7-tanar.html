@@ -1,12 +1,352 @@
-<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Félévi dolgozat – tanári javítás</title><style>body{font:16px system-ui;max-width:1100px;margin:auto;padding:20px;color:#172334}section{border:1px solid #ccc;padding:16px;margin:12px 0}input,select,button{font:inherit;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f5f5;padding:10px}label{display:block;margin:8px 0}</style><h1>Félévi nyelvtandolgozat – tanári javítás</h1><p>Helyi, offline adatkezelés. A tanulói JSON válaszfájlokat egyszerre is kiválaszthatod. Az eredeti fájlok nem módosulnak.</p><button id="login">Tanári Google-belépés</button> <button id="load">Központi eredmények betöltése</button> <button id="sync">Javítások központi mentése</button> <input id="files" type="file" accept=".json" multiple><button id="export">Excel-kompatibilis CSV export</button><button id="backup">Javítások mentése JSON-ba</button><p id="status"></p><main id="board"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js">const client=window.supabase?.createClient('https://gxsszmcsqqbyvspcqrvl.supabase.co','sb_publishable_FMQmuakxQorQMwsybj1Xvg_ItXuYkxQ',{auth:{flowType:'pkce',storage:sessionStorage,storageKey:'felevi7-teacher',detectSessionInUrl:true}});$('login').onclick=async()=>{if(!client)return alert('A kapcsolat nem érhető el');await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})};$('load').onclick=async()=>{try{const {data,error}=await client.from('felevi7_results').select('id,payload,correction').order('submitted_at',{ascending:false}).limit(1000);if(error)throw error;for(const x of data){let r=x.payload;if(!valid(r))continue;r.id=x.id;r.mode=Object.hasOwn(limits,x.correction?.mode)?x.correction.mode:Object.hasOwn(limits,r.mode)?r.mode:'Normál';r.points=x.correction?.points??r.rows.map(q=>q.review?null:Math.min(q.max,Math.max(0,Number(q.p)||0)));r.decision=x.correction?.decision??(r.events?.length?'pending':'ok');records.set(JSON.stringify([r.name,r.cls,r.started]),r)}render();$('status').textContent=records.size+' dolgozat betöltve.'}catch(e){$('status').textContent='Betöltési hiba: '+e.message}};$('sync').onclick=async()=>{let n=0;try{for(const r of records.values()){if(!r.id)continue;const {error}=await client.from('felevi7_results').update({correction:{points:r.points,mode:r.mode,decision:r.decision}}).eq('id',r.id).select('id').single();if(error)throw error;n++}$('status').textContent=n+' javítás mentve.'}catch(e){$('status').textContent=n+' mentve; hiba: '+e.message}};</script><script>
-const $=id=>document.getElementById(id),records=new Map(),limits={Normál:[31,51,76,91],SNI:[15,41,71,91],BTMN:[19,46,71,91]};
-function el(tag,txt,parent){let e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
-function calc(r){let complete=r.points.every((p,i)=>typeof p==='number'&&Number.isFinite(p)&&p>=0&&p<=r.rows[i].max),sum=r.points.reduce((a,b)=>a+(b??0),0),pct=sum/60*100;return {sum,pct,grade:complete&&r.decision!=='pending'?(r.decision==='violation'?1:1+limits[r.mode].filter(x=>pct>=x).length):null}}
-function valid(r){return r&&typeof r.name==='string'&&typeof r.cls==='string'&&Array.isArray(r.rows)&&r.rows.length>0&&r.rows.length<100&&r.rows.every(x=>typeof x.question==='string'&&typeof x.answer==='string'&&Number.isInteger(x.max)&&x.max>0)&&r.rows.reduce((a,x)=>a+x.max,0)===60}
-function render(){let host=$('board');host.replaceChildren();for(const r of records.values()){let s=el('section','',host);el('h2',r.name+' – '+r.cls,s);let mode=el('select','',s);for(const k of Object.keys(limits))mode.append(new Option(k,k));mode.value=r.mode;let out=el('p','',s);let refresh=()=>{let x=calc(r);out.textContent=x.grade===null?'Javítás folyamatban – '+x.sum+' pont':'Eredmény: '+x.sum+'/60 – '+x.pct.toFixed(2)+'% – jegy: '+x.grade};mode.onchange=()=>{r.mode=mode.value;refresh()};el('h3','Oldalelhagyási napló',s);el('pre',JSON.stringify(r.events||[],null,2),s);let dec=el('select','',s);for(const [v,t] of [['pending','Ellenőrzésre vár'],['ok','Elfogadva / technikai esemény'],['violation','Igazolt jogosulatlan oldalelhagyás']])dec.append(new Option(t,v));dec.value=r.decision;dec.onchange=()=>{r.decision=dec.value;refresh()};r.rows.forEach((q,i)=>{let l=el('label',q.question+' ('+q.max+' pont)',s);el('pre',q.answer||'Nincs válasz',l);let n=el('input','',l);n.type='number';n.min=0;n.max=q.max;n.step='0.5';n.value=r.points[i]??'';n.oninput=()=>{r.points[i]=n.value!==''&&n.validity.valid?Number(n.value):null;refresh()}});refresh()}}
-$('files').onchange=async()=>{let errors=[];for(const f of $('files').files){try{let obj=JSON.parse(await f.text());for(const r of Array.isArray(obj)?obj:[obj]){if(!valid(r))throw Error('Érvénytelen vagy nem 60 pontos dolgozat');r.mode=Object.hasOwn(limits,r.mode)?r.mode:'Normál';r.points=Array.isArray(r.points)&&r.points.length===r.rows.length?r.points:r.rows.map(q=>q.review?null:Math.min(q.max,Math.max(0,Number(q.p)||0)));r.decision=['pending','ok','violation'].includes(r.decision)?r.decision:(r.events?.length?'pending':'ok');records.set(JSON.stringify([r.name,r.cls,r.started]),r)}}catch(e){errors.push(f.name+': '+e.message)}}$('status').textContent=records.size+' dolgozat. '+errors.join('; ');render()};
-function save(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('backup').onclick=()=>save('javitasok.json',JSON.stringify([...records.values()],null,2),'application/json');
-const cell=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-$('export').onclick=()=>{let rows=[['Név','Osztály','Kategória','Feladat','Válasz','Pont','Maximum','Összpont','Százalék','Jegy','Oldalelhagyás','Tanári döntés']];for(const r of records.values()){let c=calc(r);r.rows.forEach((q,i)=>rows.push([r.name,r.cls,r.mode,q.question,q.answer,r.points[i],q.max,c.sum,c.grade===null?'':c.pct.toFixed(2),c.grade,r.events?.length||0,r.decision]))}save('felevi-eredmenyek.csv','\uFEFF'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')};
-</script></html>
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Félévi dolgozat – tanári javítás</title>
+<style>
+  body{font:16px system-ui;color:#172334;background:#f3f5f8;max-width:1120px;margin:auto;padding:20px}
+  button,input,select{font:inherit;min-height:44px;padding:8px;box-sizing:border-box}
+  button{cursor:pointer;background:white;border:1px solid #687991;border-radius:5px}
+  :focus-visible{outline:3px solid #30699d;outline-offset:3px}
+  section,article{background:white;border:1px solid #ccd3dc;border-radius:8px;padding:16px;margin:12px 0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.toolbar label{display:grid;gap:4px}
+  .rubric{padding:10px 0;border-top:1px solid #ccd3dc}.rubric input{width:7em}
+  details > summary{cursor:pointer;font-weight:600;padding:10px 0}.answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:10px;margin:6px 0}
+  .muted{color:#425369}.status{min-height:1.5em}[hidden]{display:none!important}
+  @media(max-width:600px){body{padding:10px}section,article{padding:10px}}
+</style>
+<h1>Félévi nyelvtandolgozat – tanári javítás</h1>
+<p id="auth-status" class="status" role="status">A tanári munkamenet ellenőrzése…</p>
+<button id="login" hidden>Tanári Google-belépés</button>
+<main id="workspace" hidden>
+  <section class="toolbar" aria-label="Dolgozatok szűrése és exportálása">
+    <label>Nézet <select id="partition"><option value="real">Éles dolgozatok</option><option value="test">Próbadolgozatok</option></select></label>
+    <label>Osztály <select id="class-filter"><option value="">Minden osztály</option></select></label>
+    <label>Rendezés <select id="sort"><option value="date">Legutóbbi beadás</option><option value="name">Tanuló neve</option><option value="class">Osztály és név</option><option value="score">Pontszám</option></select></label>
+    <button id="load">Frissítés</button>
+    <button id="export" disabled>Kijelzett eredmények exportálása XLSX-be</button>
+    <button id="logout">Kijelentkezés</button>
+  </section>
+  <p id="status" class="status" role="status"></p>
+  <div id="board"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p" crossorigin="anonymous"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const categories={Normál:[31,51,76,91],SNI:[15,41,71,91],BTMN:[19,46,71,91]};
+const decisions={pending:'Ellenőrzésre vár',ok:'Elfogadva / technikai esemény',violation:'Igazolt jogosulatlan oldalelhagyás'};
+const selection=(value,display)=>new Option(display,value);
+const format=value=>value.toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hasCategory=mode=>Object.prototype.hasOwnProperty.call(categories,mode);
+const categoryLabel=mode=>mode==='Normál'?'Egyik sem':mode;
+const collator=new Intl.Collator('hu',{numeric:true});
+const classKey=cls=>cls.toLocaleLowerCase('hu').replace(/[.\s]/g,'');
+const classLabel=cls=>/^\d+[a-z]$/i.test(classKey(cls))?classKey(cls).replace(/(\d+)([a-z])/i,'$1. $2'):cls;
+const asDate=value=>new Date(value).toLocaleString('hu-HU',{timeZone:'Europe/Budapest'});
+const client=window.supabase&&window.supabase.createClient(
+  'https://gxsszmcsqqbyvspcqrvl.supabase.co','sb_publishable_FMQmuakxQorQMwsybj1Xvg_ItXuYkxQ',
+  {auth:{flowType:'pkce',storage:sessionStorage,storageKey:'felevi7-teacher',detectSessionInUrl:true}}
+);
+let allowed=false, loadGeneration=0, authGeneration=0, shownRecords=[], dirty=new Map();
+function el(tag,text,parent){
+  const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+function status(text){byId('status').textContent=text;}
+function loggedIn(value){
+  allowed=value;
+  byId('workspace').hidden=!value;
+  byId('login').hidden=value;
+  if(!value){
+    ++loadGeneration;
+    shownRecords=[];dirty.clear();byId('board').textContent='';
+    byId('class-filter').value='';
+  }
+}
+async function authorize(session){
+  const generation=++authGeneration;
+  if(!session){
+    loggedIn(false);byId('auth-status').textContent='A név szerinti dolgozatokhoz tanári Google-belépés szükséges.';return;
+  }
+  const {data,error}=await client.rpc('is_workshop_teacher');
+  if(generation!==authGeneration)return;
+  if(error||data!==true){
+    loggedIn(false);
+    byId('auth-status').textContent=error?'A tanári jogosultság most nem ellenőrizhető.':'Ez a Google-fiók nem jogosult a dolgozatok megtekintésére.';
+    return;
+  }
+  byId('auth-status').textContent='Tanári hozzáférés ellenőrizve.';
+  if(!allowed){loggedIn(true);load();}
+}
+if(client){
+  client.auth.onAuthStateChange((event,session)=>setTimeout(()=>authorize(session),0));
+  byId('login').onclick=async()=>{
+    byId('login').disabled=true;
+    const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+    if(error){byId('auth-status').textContent='A Google-belépés nem indult el. Próbáld újra.';byId('login').disabled=false;}
+  };
+  byId('logout').onclick=async()=>{
+    if(dirty.size&&!confirm('Van még mentetlen javítás. Kijelentkezel?'))return;
+    ++authGeneration;
+    const {error}=await client.auth.signOut({scope:'local'});
+    if(error){status('A kijelentkezés nem sikerült. Próbáld újra.');return;}
+    loggedIn(false);
+  };
+}else{
+  byId('auth-status').textContent='A belépéshez szükséges kapcsolat nem érhető el. Frissítsd az oldalt.';
+}
+function readRecord(source){
+  const data=source.payload;
+  if(!data||typeof data.name!=='string'||typeof data.cls!=='string'||!Array.isArray(data.rows)||
+    data.rows.some(q=>!q||typeof q.question!=='string'||typeof q.answer!=='string'||!Number.isInteger(q.max)||q.max<1)||
+    data.rows.reduce((sum,row)=>sum+row.max,0)!==60)return null;
+  const correction=source.correction||{};
+  const suggested=data.rows.map(q=>data.version===3&&typeof q.p==='number'?Math.max(0,Math.min(q.max,q.p)):null);
+  const events=Array.isArray(data.events)?data.events:[];
+  const points=Array.isArray(correction.points)&&correction.points.length===data.rows.length?
+    correction.points.slice():suggested.map((score,i)=>data.rows[i].review?null:score);
+  return {
+    id:source.id,test:source.is_test,submitted:source.submitted_at,revision:source.corrected_at,
+    name:data.name,cls:data.cls,mode:hasCategory(correction.mode)?correction.mode:hasCategory(data.mode)?data.mode:'Normál',
+    initialMode:data.mode,reason:data.reason,rows:data.rows,events,points,suggested,
+    decision:Object.prototype.hasOwnProperty.call(decisions,correction.decision)?correction.decision:events.length?'pending':'ok',
+    savedGrade:typeof correction.grade==='number'?correction.grade:null,
+    savedPct:typeof correction.pct==='number'?correction.pct:null
+  };
+}
+async function load(silent=false){
+  if(!allowed)return;
+  const generation=++loadGeneration;
+  const isTest=byId('partition').value==='test';
+  const collected=[];
+  let invalid=0;
+  if(!silent)status('Dolgozatok betöltése…');
+  for(let offset=0;;offset+=250){
+    const {data,error}=await client.from('felevi7_results')
+      .select('id,submitted_at,is_test,payload,correction,corrected_at')
+      .eq('is_test',isTest).order('submitted_at',{ascending:false}).order('id').range(offset,offset+249);
+    if(generation!==loadGeneration||!allowed)return;
+    if(error){status('A dolgozatok betöltése sikertelen. Próbáld újra.');return;}
+    for(const entry of data){const r=readRecord(entry);if(r)collected.push(r);else invalid++;}
+    if(data.length<250)break;
+  }
+  const changed=collected.length!==shownRecords.length||collected.some((r,i)=>{
+    const old=shownRecords[i];return !old||r.id!==old.id||r.revision!==old.revision;
+  });
+  shownRecords=collected;
+  if(!silent||changed){updateClasses();render();}
+  if(!silent||changed)status(collected.length+' '+(isTest?'próbadolgozat':'éles dolgozat')+
+    (invalid?'. '+invalid+' korábbi rekord külön kézi ellenőrzést igényel.':'.'));
+}
+function updateClasses(){
+  const select=byId('class-filter'), old=select.value;
+  select.textContent='';select.append(selection('','Minden osztály'));
+  const keys=new Map();
+  shownRecords.forEach(r=>keys.set(classKey(r.cls),classLabel(r.cls)));
+  [...keys.keys()].sort(collator.compare).forEach(key=>select.append(selection(key,keys.get(key))));
+  if(keys.has(old))select.value=old;
+}
+function calculate(r){
+  const sum=r.points.reduce((s,n)=>s+(n===null?0:n),0);
+  const complete=r.points.every(n=>n!==null);
+  const pct=Math.floor((sum*10000)/60)/100;
+  const grade=r.decision==='violation'?1:!complete||r.decision==='pending'?null:
+    1+categories[r.mode].filter(threshold=>sum*100>=threshold*60).length;
+  return {sum,pct,grade};
+}
+function activeRows(includeEdits=true){
+  const key=byId('class-filter').value, order=byId('sort').value;
+  const rows=shownRecords.filter(r=>!key||classKey(r.cls)===key).map(r=>includeEdits&&dirty.has(r.id)?dirty.get(r.id):r);
+  const byName=(a,b)=>collator.compare(a.name,b.name);
+  if(order==='name')rows.sort(byName);
+  if(order==='class')rows.sort((a,b)=>collator.compare(classLabel(a.cls),classLabel(b.cls))||byName(a,b));
+  if(order==='score')rows.sort((a,b)=>calculate(b).sum-calculate(a).sum||byName(a,b));
+  return rows;
+}
+function displayAnswer(question){
+  if(!question.answer.trim())return 'Üres válasz';
+  if(!question.question.endsWith('– ágrajz'))return question.answer;
+  if(/^[1-4]$/.test(question.answer))return question.answer+'. ágrajz';
+  try{
+    const graph=JSON.parse(question.answer);
+    if(!Array.isArray(graph.nodes)||!Array.isArray(graph.links))return question.answer;
+    const nodes=graph.nodes.map((node,i)=>(i+1)+'. '+node);
+    return 'Csomópontok: '+nodes.join(', ')+'\nKapcsolatok: '+graph.links.map(link=>{
+      const edge=typeof link==='string'?link.split('>').map(Number):link;
+      return nodes[edge[0]]+' → '+nodes[edge[1]];
+    }).join(', ');
+  }catch(error){return question.answer;}
+}
+function render(){
+  const host=byId('board');
+  const open=new Set([...host.querySelectorAll('details.open-record[open]')].map(e=>e.dataset.record));
+  host.textContent='';
+  const rows=activeRows();
+  byId('export').disabled=!rows.length||!window.XLSX;
+  if(!rows.length)el('p','Ebben a nézetben még nincs beadott dolgozat.',host);
+  rows.forEach(original=>{
+    const r=dirty.has(original.id)?original:{...original,points:original.points.slice()};
+    const article=el('article','',host);
+    const detail=el('details','',article);
+    detail.className='open-record';detail.dataset.record=r.id;
+    const summary=el('summary','',detail);
+    const note=el('p','',detail);
+    function summaryText(){
+      const c=calculate(r);
+      summary.textContent=r.name+' · '+classLabel(r.cls)+' · '+c.sum+'/60 pont'+
+        (dirty.has(r.id)?' · Mentetlen javítás':r.savedGrade===null?' · Előzetes':' · Végleges · '+r.savedGrade);
+      note.textContent='Javítási állapot: '+c.sum+'/60 pont, '+format(c.pct)+'%. '+
+        (c.grade===null?'Az érdemjegy még függőben van.':
+          dirty.has(r.id)||r.savedGrade===null?'Jóváhagyás után: '+c.grade+'.':'Végleges érdemjegy: '+r.savedGrade+'.');
+    }
+    function edit(){dirty.set(r.id,r);summaryText();}
+    summaryText();
+    detail.open=open.has(r.id);
+    let populated=false;
+    function populate(){
+      if(populated)return;populated=true;
+      el('p','Beérkezett: '+asDate(r.submitted)+(r.reason==='timeout'?' · Időlejárat':'')+
+        (r.test?' · PRÓBA':'')+'. Eredeti besorolás: '+categoryLabel(r.initialMode)+'.',detail).className='muted';
+      const category=el('select','',el('label','Értékelési besorolás ',detail));
+      Object.keys(categories).forEach(mode=>category.append(selection(mode,categoryLabel(mode))));
+      category.value=r.mode;
+      category.onchange=()=>{r.mode=category.value;edit();};
+      el('h3','Oldalelhagyási napló',detail);
+      if(!r.events.length)el('p','Nincs naplózott esemény.',detail);
+      else{
+        const list=el('ul','',detail);
+        r.events.forEach(e=>el('li',asDate(e.time)+' · '+e.type+
+          (typeof e.duration==='number'?' · '+format(e.duration)+' mp':''),list));
+      }
+      const decision=el('select','',el('label','Tanári döntés ',detail));
+      Object.keys(decisions).forEach(key=>decision.append(selection(key,decisions[key])));
+      decision.value=r.decision;decision.onchange=()=>{r.decision=decision.value;edit();};
+      el('h3','Eredeti válaszok és pontok',detail);
+      const fields=[];
+      r.rows.forEach((q,i)=>{
+        const area=el('div','',detail);area.className='rubric';
+        const question=el('p',q.question+' ('+q.max+' pont)',area);
+        question.id='q-'+r.id+'-'+i;
+        el('div',displayAnswer(q),area).className='answer';
+        const label=el('label','Pont  ',area);
+        const field=el('input','',label);
+        fields.push(field);
+        field.type='number';field.min='0';field.max=q.max;field.step='0.5';
+        field.setAttribute('aria-describedby',question.id);
+        field.value=r.points[i]===null?'':r.points[i];
+        if(q.review||r.suggested[i]===null){
+          el('span',r.suggested[i]===null?' Tanári pontozás szükséges.':' Javaslat: '+r.suggested[i]+'/'+q.max+' pont.',area);
+        }
+        field.oninput=()=>{r.points[i]=field.value!==''&&field.validity.valid?Number(field.value):null;edit();};
+      });
+      const save=el('button','Javítás mentése',detail);
+      const saveStatus=el('p','',detail);saveStatus.setAttribute('role','status');
+      save.onclick=async()=>{
+        const invalid=fields.find(field=>!field.validity.valid);
+        if(invalid){invalid.reportValidity();return;}
+        if(r.decision==='violation'&&!confirm('Igazolod a jogosulatlan oldalelhagyást? A végleges érdemjegy elégtelen lesz.'))return;
+        save.disabled=true;
+        saveStatus.textContent='Mentés folyamatban…';
+        const buttons=[...detail.querySelectorAll('input,select')];
+        buttons.forEach(field=>{field.disabled=true;});
+        const query=client.from('felevi7_results').update({correction:{points:r.points,mode:r.mode,decision:r.decision}}).eq('id',r.id);
+        if(r.revision)query.eq('corrected_at',r.revision);else query.is('corrected_at',null);
+        const {data,error}=await query.select('correction,corrected_at').maybeSingle();
+        save.disabled=false;
+        buttons.forEach(field=>{field.disabled=false;});
+        if(error||!data){
+          saveStatus.textContent=error?'A mentés nem sikerült. Ellenőrizd a kapcsolatot és a pontokat.':
+            'A rekord időközben változott. A beírt pontok megmaradtak ezen az oldalon, mentés előtt egyeztesd a módosítást.';
+          return;
+        }
+        r.revision=data.corrected_at;r.savedGrade=data.correction.grade;r.savedPct=data.correction.pct;
+        const base=shownRecords.findIndex(row=>row.id===r.id);
+        if(base>=0)shownRecords[base]=r;
+        dirty.delete(r.id);
+        saveStatus.textContent=r.savedGrade===null?'A javítás állapota mentve.':'A végleges eredmény mentve.';
+        summaryText();
+      };
+    }
+    detail.addEventListener('toggle',()=>{if(detail.open)populate();});
+    if(detail.open)populate();
+  });
+}
+byId('partition').onchange=()=>{
+  byId('class-filter').value='';shownRecords=[];render();load();
+};
+byId('class-filter').onchange=render;
+byId('sort').onchange=render;
+byId('load').onclick=()=>load();
+setInterval(()=>{if(allowed&&!document.hidden)load(true);},20000);
+function exportXlsx(){
+  if(!allowed||!window.XLSX)return;
+  const records=activeRows(false);
+  if(!records.length)return;
+  const workbook=XLSX.utils.book_new();
+  const summary=[['Azonosító','Tanuló','Osztály','Besorolás','Beadva','Próba','Pont','Maximum','Százalék','Jegy','Állapot','Tanári döntés','Javítva']];
+  const answers=[['Azonosító','Tanuló','Osztály','Feladat sorszáma','Feladat','Eredeti válasz']];
+  const scores=[['Azonosító','Tanuló','Osztály','Feladat sorszáma','Feladat','Automatikus pontjavaslat','Mentett pont','Maximum','Állapot']];
+  const events=[['Azonosító','Tanuló','Osztály','Esemény','Időpont','Időtartam (mp)','Tanári döntés']];
+  const stats=[['Szint','Osztály','Feladat sorszáma','Feladat','Dolgozatok száma','Válaszok száma','Pontozott / végleges darab','Átlagpont','Maximum','Átlagos teljesítmény (%)']];
+  const groups=new Map();
+  records.forEach(r=>{
+    const c=calculate(r);
+    const cls=classLabel(r.cls);
+    const final=r.savedGrade!==null;
+    const label=final?'Végleges':r.revision?'Javítás folyamatban':'Előzetes';
+    summary.push([r.id,r.name,cls,categoryLabel(r.mode),r.submitted,r.test?'PRÓBA':'',c.sum,60,
+      final?r.savedPct:c.pct,r.savedGrade,label,decisions[r.decision],r.revision]);
+    r.rows.forEach((q,i)=>{
+      answers.push([r.id,r.name,cls,i+1,q.question,q.answer]);
+      scores.push([r.id,r.name,cls,i+1,q.question,r.suggested[i],r.revision?r.points[i]:null,q.max,
+        r.revision?(r.points[i]===null?'Javításra vár':final?'Végleges':'Mentve'):'Előzetes']);
+    });
+    r.events.forEach(e=>events.push([r.id,r.name,cls,e.type,e.time,e.duration??null,decisions[r.decision]]));
+    const key=classKey(r.cls);
+    if(!groups.has(key))groups.set(key,{label:cls,rows:[]});
+    groups.get(key).rows.push(r);
+  });
+  const decimal=n=>Math.round(n*100)/100;
+  const average=values=>values.length?values.reduce((sum,n)=>sum+n,0)/values.length:null;
+  groups.forEach(group=>{
+    const rows=group.rows;
+    const finalScores=rows.filter(r=>r.savedGrade!==null&&r.savedPct!==null);
+    const mean=average(finalScores.map(r=>calculate(r).sum));
+    const meanPct=average(finalScores.map(r=>r.savedPct));
+    stats.push(['Osztály',group.label,null,'Összesített eredmény',rows.length,
+      rows.filter(r=>r.rows.some(q=>q.answer.trim())).length,finalScores.length,
+      mean===null?null:decimal(mean),60,meanPct===null?null:decimal(meanPct)]);
+    const questions=new Map();
+    rows.forEach(r=>r.rows.forEach((q,i)=>{
+      const key=JSON.stringify([i,q.question,q.max]);
+      if(!questions.has(key))questions.set(key,{index:i+1,text:q.question,max:q.max,count:0,answers:0,points:[]});
+      const item=questions.get(key);
+      item.count++;
+      if(q.answer.trim())item.answers++;
+      if(r.revision&&r.points[i]!==null)item.points.push(r.points[i]);
+    }));
+    questions.forEach(q=>{
+      const mean=average(q.points);
+      stats.push(['Feladat',group.label,q.index,q.text,q.count,q.answers,q.points.length,
+        mean===null?null:decimal(mean),q.max,mean===null?null:decimal(mean*100/q.max)]);
+    });
+  });
+  [
+    ['Osztályösszesítő',summary,[40,26,12,12,26,10,10,10,12,8,24,34,26]],
+    ['Tanulói válaszok',answers,[40,26,12,13,56,70]],
+    ['Feladatonkénti pontszámok',scores,[40,26,12,13,56,18,14,10,16]],
+    ['Oldalelhagyási napló',events,[40,26,12,30,26,14,34]],
+    ['Feladat- és osztálystatisztika',stats,[12,12,13,56,16,14,19,12,10,22]]
+  ].forEach(([name,data,widths])=>{
+    const sheet=XLSX.utils.aoa_to_sheet(data);
+    sheet['!cols']=widths.map(wch=>({wch}));
+    sheet['!autofilter']={ref:sheet['!ref']};
+    XLSX.utils.book_append_sheet(workbook,sheet,name);
+  });
+  XLSX.writeFile(workbook,byId('partition').value==='test'?'felevi7-PROBA.xlsx':'felevi7-eredmenyek.xlsx',{compression:true});
+}
+byId('export').onclick=exportXlsx;
+</script>
+</html>

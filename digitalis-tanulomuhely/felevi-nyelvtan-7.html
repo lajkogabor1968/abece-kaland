@@ -1,28 +1,468 @@
-<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Félévi felmérés – 7. nyelvtan</title><style>body{font:18px system-ui;color:#172334;background:#f3f5f8;margin:0}main{max-width:900px;margin:auto;padding:20px}section{background:white;border:1px solid #ccd3dc;border-radius:8px;padding:20px;margin:16px 0}input,textarea,select,button{font:inherit;padding:10px;border:1px solid #8995a5;border-radius:5px;box-sizing:border-box}textarea{width:100%;min-height:75px}button{cursor:pointer;background:#fff}button.primary{background:#173d66;color:white}label{display:block;margin:12px 0}header{position:sticky;top:0;background:#173d66;color:white;padding:12px;z-index:2}p{line-height:1.55}.word{margin:3px}.A{text-decoration:underline;color:#174e94}.P{text-decoration:underline double;color:#a21c28}.easy{border-left:5px solid #527a65;padding-left:12px}small{display:block;color:#526174}svg{width:120px;height:95px} .diagrams{display:flex;flex-wrap:wrap;gap:12px} button[aria-pressed=true]{background:#173d66;color:white} section{scroll-margin-top:110px} nav{position:sticky;top:48px;background:#f3f5f8;padding:8px;z-index:1;display:flex;gap:6px;flex-wrap:wrap} [hidden]{display:none!important}</style><header>Félévi felmérés • 60 pont <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><label>Név <input id="name" autocomplete="off"></label><label>Osztály <input id="cls"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option>Normál</option><option>SNI</option><option>BTMN</option></select></label><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A beadásig javíthatod a válaszaidat.</p><button class="primary" id="start">Dolgozat indítása</button></section><div id="exam" hidden></div><section id="result" hidden></section></main><script>
-const $=id=>document.getElementById(id), items=[], events=[];let active=false,deadline,started, timer, hiddenAt=null;const draftKey='felevi7-draft-v2';function persist(){if(!active)return;try{sessionStorage.setItem(draftKey,JSON.stringify({name:$('name').value,cls:$('cls').value,mode:$('mode').value,started,deadline,events,answers:items.map(x=>x.get())}))}catch(e){$('clock').title='A helyi mentés nem elérhető'}}const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-function section(title){let e=document.createElement('section');e.innerHTML='<h2>'+title+'</h2>';$('exam').append(e);return e}
-function item(parent,q,max,groups,easy=false){let d=document.createElement('div');if(easy&&$('mode').value!=='Normál'){d.className='easy';d.innerHTML='<small>Kijelölt alapfeladat</small>'}let l=document.createElement('label');l.textContent=q+' ('+max+' pont)';let a=document.createElement('textarea');l.append(a);d.append(l);parent.append(d);items.push({q,max,get:()=>a.value,restore:v=>{a.value=v||''},score:()=>{let v=norm(a.value);if(!v)return {p:0,review:false};return {p:0,review:true}}});}
-function marks(parent,s,keys){let d=document.createElement('div'), state={};let tool='A';let p=document.createElement('p');for(const [k,t] of [['A','Alany'],['P','Állítmány'],['','Radír']]){let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(k===tool));b.onclick=()=>{tool=k;for(const x of p.children)x.setAttribute('aria-pressed',String(x===b))};p.append(b)}d.append(p);s.split(' ').forEach((w,i)=>{let b=document.createElement('button');b.type='button';b.className='word';b.textContent=w;b.onclick=()=>{state[i]=tool;b.className='word '+state[i];b.setAttribute('aria-label',w+' '+(state[i]==='A'?'alany':state[i]==='P'?'állítmány':'nincs jelölés'))};d.append(b)});parent.append(d);items.push({q:s,max:Object.keys(keys).length,answered:()=>Object.values(state).some(Boolean),restore:v=>{let words=s.split(' '),rest=v||'';Array.from(d.querySelectorAll('.word')).forEach((b,i)=>{let prefix=words[i];if(rest.startsWith(prefix)){rest=rest.slice(prefix.length);let m=rest.match(/^ \[([AP])\]/);if(m){state[i]=m[1];b.className='word '+m[1];rest=rest.slice(m[0].length)}rest=rest.trimStart()}})},get:()=>s.split(' ').map((w,i)=>state[i]?w+' ['+state[i]+']':w).join(' '),score:()=>({p:Math.max(0,Object.entries(keys).filter(([i,k])=>state[i]===k).length-Object.keys(state).filter(i=>state[i]&&state[i]!==keys[i]).length),review:false})})}
-function build(){let a=section('1. Olvasd el a következő szöveget! – 15 pont');a.insertAdjacentHTML('beforeend',`<h3>Óriások az Újvilágban</h3><p>Már az ókorban is nagy hagyománya volt a gigantikus szobrok készítésének. Gondolj csak az egyiptomi 21 méter magas és 74 méter hosszú szfinxre vagy a 20 méteres fáraószobrokra!</p><p>Ugorjunk néhány évezredet, és ismerd meg a legújabb kor kolosszusainak érdekes történetét. 1886. október 28-án avatták fel Észak-Amerika legismertebb szobrát, a Szabadság-szobrot. A műalkotást Párizsban tervezték és állították össze, majd szétszedték, és a darabokat hajókon szállították New Yorkba, ahol egy talapzatra helyezve Bedloe [bidló] szigetén (ma Szabadság-sziget) állították fel. Az óriási alkotás eredetileg 1884. július 4-én, a függetlenség napján érkezett az Egyesült Államokba. A franciák így tisztelegtek az óceánon túli demokrácia előtt.</p><p>A 46 méteres szobor a 47 méter magas talapzatra került. A nőalak egyik lába láncon áll, ami az elnyert szabadságot jelképezi, bal kezében pedig a Függetlenségi nyilatkozat kőtábláját tartja ezzel a felirattal: JULY IV MDCCLXXVI. A korona hét sugara a kontinensekre utal.</p><p>New Yorktól nyugatra, a Fekete-hegységben négy amerikai elnök 18 méter magas arcképét vésték a sziklafalba: George Washingtonét [dzsordzs vasinkton], Thomas Jeffersonét [tomasz dzseferszon], Theodore Rooseveltét [teodór rózevelt] és Abraham Lincolnét [ébrehem linkoln]. Az emlékmű ötlete Doane Robinson [gyuén robinzon] amerikai történetírótól származik. A cél az volt, hogy vonzóvá tegyék a turisták számára a Fekete-hegységet. A terv 1924-ben felkeltette a nagy hazafi, Gutzon Borglum [gudzán borglám] szobrász érdeklődését. 1927-ben, 56 évesen fogott hozzá a munkához. A művész az alakokat először egészen derékig ki akarta bontani a sziklából. Szerencse, hogy a fejekkel kezdte, mert tervét az állandó pénzhiány és a zord időjárás miatt nem tudta teljes egészében megvalósítani. A munkálatok befejezése előtt nem sokkal, 1941-ben a szobrász meghalt, ezért a monumentális alkotást a fia, Lincoln fejezte be. Utoljára Roosevelt portréját avatták fel 1941-ben.</p>`);
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Félévi felmérés – 7. nyelvtan</title><style>body{font:18px system-ui;color:#172334;background:#f3f5f8;margin:0}main{max-width:900px;margin:auto;padding:20px}section{background:white;border:1px solid #ccd3dc;border-radius:8px;padding:20px;margin:16px 0}input,textarea,select,button{font:inherit;padding:10px;border:1px solid #8995a5;border-radius:5px;box-sizing:border-box}textarea{width:100%;min-height:75px}button{cursor:pointer;background:#fff}button.primary{background:#173d66;color:white}label{display:block;margin:12px 0}header{position:sticky;top:0;background:#173d66;color:white;padding:12px;z-index:2}p{line-height:1.55}.word{margin:3px}.A{text-decoration:underline;color:#174e94}.P{text-decoration:underline double;color:#a21c28}.easy{border-left:5px solid #527a65;padding-left:12px}small{display:block;color:#526174}svg{width:120px;height:95px} .diagrams{display:flex;flex-wrap:wrap;gap:12px} button[aria-pressed=true]{background:#173d66;color:white} section{scroll-margin-top:110px} nav{position:sticky;top:48px;background:#f3f5f8;padding:8px;z-index:1;display:flex;gap:6px;flex-wrap:wrap} [hidden]{display:none!important}
+input,select{max-width:100%}button{min-height:44px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #30699d;outline-offset:3px}
+#clock{font-variant-numeric:tabular-nums}nav button,.graph-buttons button{margin:2px}.easy small{font-weight:bold}
+.graph-buttons{display:flex;flex-wrap:wrap;margin:8px 0}.graph-preview svg{display:block;width:100%;height:auto;max-height:210px}
+#confirm-submit{border:2px solid #435877;padding:12px;margin:12px 0}#confirm-submit button,#result button{margin:5px}
+@media(max-width:600px){main{padding:10px}section{padding:13px}nav{gap:0;top:44px}section{scroll-margin-top:150px}}
+</style><header>Félévi felmérés • 60 pont <span id="clock" style="float:right"></span></header><main><section id="intro"><h1>Magyar nyelvtan – 7. osztály</h1><label>Név <input id="name" maxlength="100" autocomplete="off"></label><label>Osztály <input id="cls" maxlength="32" autocomplete="off"></label><label>Melyik igaz rád? <select id="mode"><option value="">Válassz!</option><option value="Normál">Egyik sem</option><option>SNI</option><option>BTMN</option></select></label><p>45 perc. Az oldalelhagyásokat naplózzuk; a jogosulatlan oldalelhagyás elégtelent eredményez. Technikai eseményről a tanár dönt. A beadásig javíthatod a válaszaidat. A vizsgát internetkapcsolattal indítsd.</p><button class="primary" id="start">Dolgozat indítása</button><p id="startstatus" role="status"></p></section><div id="exam" hidden></div><section id="result" hidden></section></main>
+<script>
+function build(){if(byId('mode').value!=='Normál'){
+    var guidance=add('p','Ha segítség a sorrend, kezdd a „Kijelölt alapfeladat” jelzésű kérdésekkel. Ezek együtt 18 pontot érnek. Az eredményedet a teljes 60 pontból számítjuk.',byId('exam'));
+    guidance.className='easy-guidance';
+  }
+  let a=section('1. Olvasd el a következő szöveget! – 15 pont');a.insertAdjacentHTML('beforeend',`<h3>Óriások az Újvilágban</h3><p>Már az ókorban is nagy hagyománya volt a gigantikus szobrok készítésének. Gondolj csak az egyiptomi 21 méter magas és 74 méter hosszú szfinxre vagy a 20 méteres fáraószobrokra!</p><p>Ugorjunk néhány évezredet, és ismerd meg a legújabb kor kolosszusainak érdekes történetét. 1886. október 28-án avatták fel Észak-Amerika legismertebb szobrát, a Szabadság-szobrot. A műalkotást Párizsban tervezték és állították össze, majd szétszedték, és a darabokat hajókon szállították New Yorkba, ahol egy talapzatra helyezve Bedloe [bidló] szigetén (ma Szabadság-sziget) állították fel. A szobrot 1884. július 4-én, az amerikai függetlenség napján adták át Párizsban. Az alkotás 1885-ben érkezett New Yorkba. A franciák így tisztelegtek az óceánon túli demokrácia előtt.</p><p>A 46 méteres szobor a 47 méter magas talapzatra került. A nőalak egyik lába láncon áll, ami az elnyert szabadságot jelképezi, bal kezében pedig a Függetlenségi nyilatkozat kőtábláját tartja ezzel a felirattal: JULY IV MDCCLXXVI. A korona hét sugarának egyik elterjedt értelmezése szerint a hét kontinensre utalnak.</p><p>New Yorktól nyugatra, a Fekete-hegységben négy amerikai elnök 18 méter magas arcképét vésték a sziklafalba: George Washingtonét [dzsordzs vasinkton], Thomas Jeffersonét [tomasz dzseferszon], Theodore Rooseveltét [teodór rózevelt] és Abraham Lincolnét [ébrehem linkoln]. Az emlékmű ötlete Doane Robinson [gyuén robinzon] amerikai történetírótól származik. A cél az volt, hogy vonzóvá tegyék a turisták számára a Fekete-hegységet. A terv 1924-ben felkeltette a nagy hazafi, Gutzon Borglum [gudzán borglám] szobrász érdeklődését. 1927-ben fogott hozzá a munkához. A művész az alakokat először egészen derékig ki akarta bontani a sziklából. Szerencse, hogy a fejekkel kezdte, mert tervét az állandó pénzhiány és a zord időjárás miatt nem tudta teljes egészében megvalósítani. A munkálatok befejezése előtt nem sokkal, 1941-ben a szobrász meghalt, ezért a monumentális alkotást a fia, Lincoln fejezte be. Utoljára Roosevelt portréját avatták fel, 1939-ben. A munkálatok 1941-ben értek véget.</p>`);
 let reading=document.createElement('details');reading.open=true;let summary=document.createElement('summary');summary.textContent='Olvasmány megjelenítése / elrejtése';reading.append(summary);Array.from(a.querySelectorAll('h3,p')).forEach(e=>reading.append(e));a.append(reading);
-item(a,'a) Írd le teljes pontossággal, hol található napjainkban a Szabadság-szobor!',4,[['egyesult allamok','usa'],['amerika'],['new york'],['szabadsag sziget','szabadsag-sziget','liberty island']],true);
-item(a,'b) Kik és miért ajándékozták a hatalmas szobrot az Egyesült Államoknak?',2,[['francia'],['demokracia','szabadsag']],true);
-item(a,'c) Becsüld meg, hányszor magasabb a Szabadság-szobor a Szfinxnél!',1,[['ket','2','dupla']],true);
-item(a,'d) Láncon álló láb jelentése',1,[['szabadsag']],true);item(a,'A korona hét sugara',1,[['kontinens','foldresz']],true);item(a,'Függetlenségi nyilatkozat',1,[['fuggetlenseg','1776']],true);
-item(a,'e) Ki volt az ötletadó, hogy amerikai elnökök arcát sziklába véssék?',1,[['robinson']],true);item(a,'Mi volt ezzel a célja?',1,[['turist','idegenforgalom']],true);item(a,'Miért tartott 14 évig a sziklafal vésése?',2,[['penz'],['idojaras','zord']],true);item(a,'Hogy hívták azt, aki befejezte a monumentális alkotást?',1,[['lincoln']],true);
-let b=section('2. Húzd alá a mondatokban található állítmányt és alanyt! – 15 pont');marks(b,'A fiúk a játszótéren fociznak, kosaraznak.',{1:'A',4:'P',5:'P'});marks(b,'Az udvar tiszta és rendes.',{1:'A',2:'P',4:'P'});marks(b,'A nagymama és a nagypapa feledékeny lett.',{1:'A',4:'A',5:'P',6:'P'});marks(b,'El kell mennem a húgomért az oviba.',{0:'P',1:'P',2:'A'});marks(b,'Valaki bekukkantott az ajtón.',{0:'A',1:'P'});marks(b,'Bárki megmondhatja.',{0:'A',1:'P'});
-// Original allocation 15: compound verbal predicate/subject units are counted as one each; normalize section below.
-let markItems=items.slice(-6);markItems[3].max=2;markItems[3].score=()=>{let v=markItems[3].get();return {p:(v.includes('El [P]')&&v.includes('kell [P]')?1:0)+(v.includes('mennem [A]')?1:0),review:true}};markItems[2].max=3;markItems[2].score=()=>{let v=markItems[2].get();return {p:Number(v.includes('nagymama [A]'))+Number(v.includes('nagypapa [A]'))+Number(v.includes('feledékeny [P]')&&v.includes('lett. [P]')),review:true}};
-let c=section('2/a. Írj egy-egy példát a fenti mondatok állítmányai közül az állítmány fajtáira! – 6 pont');for(let i=1;i<=3;i++)item(c,'Az állítmány fajtája és példa '+i,2,null);
-let d=section('2/b. Írj példát a fenti mondatok alanyai közül! – 4 pont');item(d,'Határozott alany',1,[['fiuk','udvar','nagymama','nagypapa']],true);item(d,'Általános alany',1,[['barki']],true);item(d,'Határozatlan alany',1,[['valaki']],true);item(d,'Szófaja főnévi igenév',1,[['mennem']]);
-let e=section('3. Alakítsd át a következő határozatlan tárgyú mondatokat úgy, hogy határozottak legyenek bennük a tárgyak! – 5 pont');['A kiskutya papucsot rágcsál.','Olvassatok el egy szöveget!','Az asszonyok ablakot tisztítanak.','Zsuzsi kikerül egy tócsát a járdán.','Mondj el egy verset!'].forEach(s=>item(e,s,1,null));
-let f=section('4. Elemezd az alábbi mondatokat, és írd a megfelelő ágrajz sorszámát! A kimaradt mondatnak te készítsd el az ágrajzát! – 15 pont');let diagrams=document.createElement('div');diagrams.className='diagrams';[['A','T'],['(A)','T'],['A','[T–T]'],['(A)','T₁']].forEach((x,i)=>{let box=document.createElement('div');box.innerHTML=(i+1)+'.<svg viewBox="0 0 120 95"><text x="60" y="18" text-anchor="middle">Á</text><path d="M56 24L30 49M64 24L90 49" stroke="currentColor" fill="none"/><text x="30" y="65" text-anchor="middle">'+x[0]+'</text><text x="90" y="65" text-anchor="middle">'+x[1]+'</text>'+(i===3?'<path d="M90 69V77" stroke="currentColor"/><text x="90" y="93" text-anchor="middle">T₂</text>':'')+'</svg>';diagrams.append(box)});f.append(diagrams);
-['Anya húst és burgonyát süt.','Kata és Laura beszélget.','Szeretek verset olvasni.','Piroska levelet ír.','Nyisd ki a könyvet!'].forEach((sentence,i)=>{let d=document.createElement('div');let l=document.createElement('label');l.textContent=sentence+' (3 pont)';let sel=document.createElement('select');for(const [v,t] of [['','Válassz ágrajzot'],['1','1. ágrajz'],['2','2. ágrajz'],['3','3. ágrajz'],['4','4. ágrajz'],['own','Saját ágrajz']]){let o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)}l.append(sel);d.append(l);let own=document.createElement('div');own.hidden=true;let nodes=[],links=[],selected=-1;let preview=document.createElement('div');let controls=document.createElement('div');function draw(){preview.replaceChildren();let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 320 180');svg.style.width='100%';svg.style.height='180px';const pos=j=>[40+(j%4)*80,35+Math.floor(j/4)*75];for(let [a,b] of links){let line=document.createElementNS(svg.namespaceURI,'line'),p=pos(a),q=pos(b);for(let [k,v] of Object.entries({x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'currentColor'}))line.setAttribute(k,v);svg.append(line)}nodes.forEach((n,j)=>{let t=document.createElementNS(svg.namespaceURI,'text'),p=pos(j);t.setAttribute('x',p[0]);t.setAttribute('y',p[1]);t.setAttribute('text-anchor','middle');t.textContent=n;svg.append(t)});preview.append(svg);controls.replaceChildren();nodes.forEach((n,j)=>{let b=document.createElement('button');b.textContent=(j+1)+'. '+n;b.setAttribute('aria-pressed',String(selected===j));b.onclick=()=>{if(selected<0)selected=j;else{if(selected!==j&&!links.some(x=>x[0]===selected&&x[1]===j))links.push([selected,j]);selected=-1}draw()};controls.append(b)})}let hint=document.createElement('p');hint.textContent='Adj hozzá mondatrészeket, majd válassz két csomópontot a kapcsolat megrajzolásához.';own.append(hint);for(const n of ['Á','A','T','(A)','T₁','T₂']){let b=document.createElement('button');b.textContent='+ '+n;b.onclick=()=>{if(nodes.length<8){nodes.push(n);draw()}};own.append(b)}let clear=document.createElement('button');clear.textContent='Ágrajz törlése';clear.onclick=()=>{nodes=[];links=[];selected=-1;draw()};own.append(clear,controls,preview);d.append(own);f.append(d);sel.onchange=()=>{own.hidden=sel.value!=='own';draw()};items.push({q:sentence+' – ágrajz',max:3,get:()=>sel.value==='own'?JSON.stringify({nodes,links}):sel.value,answered:()=>sel.value==='own'?nodes.length>0:!!sel.value,restore:v=>{if(v?.startsWith('{')){try{let a=JSON.parse(v);nodes=a.nodes;links=a.links;sel.value='own'}catch(e){}}else sel.value=v||'';own.hidden=sel.value!=='own';draw()},score:()=>sel.value==='own'?{p:0,review:nodes.length>0}:{p:sel.value&&sel.value===['3','','4','1','2'][i]?3:0,review:false}})});let nav=document.createElement('nav');nav.setAttribute('aria-label','Feladatok');Array.from($('exam').querySelectorAll('section')).forEach((sec,i)=>{let b=document.createElement('button');b.textContent=['1','2','2/a','2/b','3','4'][i];b.onclick=()=>sec.scrollIntoView({block:'start'});nav.append(b)});$('exam').prepend(nav);let readButton=document.createElement('button');readButton.textContent='Olvasmány';readButton.onclick=()=>{reading.open=true;reading.scrollIntoView({block:'start'})};nav.append(readButton);let submit=document.createElement('button');submit.className='primary';submit.textContent='Dolgozat beadása';submit.onclick=()=>{let missing=items.filter(x=>x.answered?!x.answered():!x.get().trim()).length;if(confirm((missing?missing+' üres válasz maradt. ':'')+'Biztosan beadod? Ezután nem módosíthatod.'))finish()};$('exam').append(submit)}
-function tick(){persist();let t=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(!t)finish()}
-$('start').onclick=()=>{if(!$('name').value.trim()||!$('cls').value.trim()||!$('mode').value)return alert('Töltsd ki mindhárom mezőt!');build();$('intro').hidden=true;$('exam').hidden=false;started=Date.now();deadline=started+45*60000;active=true;timer=setInterval(tick,1000);tick()};
-try{let draft=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(draft){$('name').value=draft.name;$('cls').value=draft.cls;$('mode').value=draft.mode;build();$('intro').hidden=true;$('exam').hidden=false;started=draft.started;deadline=draft.deadline;events.push(...draft.events,{time:new Date().toISOString(),type:'Oldal újratöltése'});items.forEach((x,i)=>x.restore?.(draft.answers[i]));active=true;timer=setInterval(tick,1000);tick()}}catch(e){}
-document.addEventListener('input',persist);document.addEventListener('click',persist);
-document.addEventListener('visibilitychange',()=>{if(!active)return;if(document.hidden){hiddenAt=Date.now();events.push({time:new Date().toISOString(),type:'Oldal elrejtése'})}else if(hiddenAt){events[events.length-1].duration=Math.round((Date.now()-hiddenAt)/1000);hiddenAt=null}persist()});
-window.addEventListener('beforeunload',e=>{if(active){e.preventDefault();e.returnValue=''}});
-function finish(){if(!active)return;active=false;try{sessionStorage.removeItem(draftKey)}catch(e){};clearInterval(timer);let rows=items.map(x=>({question:x.q,max:x.max,answer:x.get(),...x.score()}));let pending=rows.filter(r=>r.review).reduce((s,r)=>s+r.max,0);let total=rows.filter(r=>!r.review).reduce((s,r)=>s+r.p,0),mode=$('mode').value, thresholds={Normál:[31,51,76,91],SNI:[15,41,71,91],BTMN:[19,46,71,91]}[mode],pct=total/60*100,grade=1+thresholds.filter(t=>pct>=t).length;let data={id:crypto.randomUUID(),name:$('name').value,cls:$('cls').value,mode,started:new Date(started).toISOString(),ended:new Date().toISOString(),total,pct:pending?null:pct,grade:pending||events.length?null:grade,pending,events,rows};$('exam').hidden=true;$('result').hidden=false;$('result').innerHTML='<h2>Dolgozat lezárva</h2><p id="sendstatus">Központi beküldés folyamatban…</p><button id="retry">Újraküldés</button><p>Automatikusan jóváírt pont: '+total+' / '+(60-pending)+'. Tanári ellenőrzésre vár: '+pending+' pontnyi feladat. A végleges százalék és jegy a javítás után jelenik meg.</p><p>Oldalelhagyások: '+events.length+'. '+(events.length?'Szabálysértés ellenőrzése szükséges.':'')+'</p><button id="save">Válaszfájl mentése a tanárnak</button>';try{sessionStorage.setItem('felevi7-outbox',JSON.stringify(data))}catch(e){};async function send(){try{let res=await fetch('https://gxsszmcsqqbyvspcqrvl.supabase.co/rest/v1/felevi7_results',{method:'POST',headers:{apikey:'sb_publishable_FMQmuakxQorQMwsybj1Xvg_ItXuYkxQ','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:data.id,payload:data})});if(!res.ok)throw Error('HTTP '+res.status);$('sendstatus').textContent='Sikeresen beküldve a tanárnak.';$('retry').hidden=true;sessionStorage.removeItem('felevi7-outbox')}catch(e){$('sendstatus').textContent='A központi beküldés nem igazolt. Próbáld újra, vagy mentsd a válaszfájlt.'}}$('retry').onclick=send;send();$('save').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='felevi-valasz-'+Date.now()+'.json';a.click();URL.revokeObjectURL(u)}}
+item(a,'a) Írd le teljes pontossággal, hol található napjainkban a Szabadság-szobor!',4,true);
+item(a,'b) Kik és miért ajándékozták a hatalmas szobrot az Egyesült Államoknak?',2,true);
+item(a,'c) Becsüld meg, hányszor magasabb a Szabadság-szobor a Szfinxnél!',1,true);
+item(a,'d) Mit jelképez a láncon álló láb?',1,true);item(a,'Mire utal a korona hét sugara?',1,true);item(a,'Milyen eseményre utal a kőtábla felirata?',1,true);
+item(a,'e) Ki volt az ötletadó, hogy amerikai elnökök arcát sziklába véssék?',1,true);item(a,'Mi volt ezzel a célja?',1,true);item(a,'Miért tartott 14 évig a sziklafal vésése?',2,true);item(a,'Hogy hívták azt, aki befejezte a monumentális alkotást?',1,true);
+let b=section('2. Jelöld az állítmányt és az alanyt! – 15 pont');
+let markHelp=document.createElement('p');markHelp.textContent='Válassz alanyt vagy állítmányt, majd koppints a megfelelő szóra. Több szót is megjelölhetsz. A Radír törli a jelölést.';b.append(markHelp);marks(b,'A fiúk a játszótéren fociznak, kosaraznak.');marks(b,'Az udvar tiszta és rendes.');marks(b,'A nagymama és a nagypapa feledékeny lett.');marks(b,'El kell mennem a húgomért az oviba.');marks(b,'Valaki bekukkantott az ajtón.');marks(b,'Bárki megmondhatja.');
+let c=section('2/a. Írj egy-egy példát a fenti mondatok állítmányai közül az állítmány fajtáira! – 6 pont');for(let i=1;i<=3;i++)item(c,'Az állítmány fajtája és példa '+i,2);
+let d=section('2/b. Írj példát a fenti mondatok alanyai közül! – 4 pont');item(d,'Határozott alany',1,true);item(d,'Általános alany',1,true);item(d,'Határozatlan alany',1,true);item(d,'Szófaja főnévi igenév',1);
+let e=section('3. Alakítsd át a következő határozatlan tárgyú mondatokat úgy, hogy határozottak legyenek bennük a tárgyak! – 5 pont');['A kiskutya papucsot rágcsál.','Olvassatok el egy szöveget!','Az asszonyok ablakot tisztítanak.','Zsuzsi kikerül egy tócsát a járdán.','Mondj el egy verset!'].forEach(s=>item(e,s,1));
+let f=section('4. Elemezd az alábbi mondatokat, és írd a megfelelő ágrajz sorszámát! A kimaradt mondatnak te készítsd el az ágrajzát! – 15 pont');let graphHelp=document.createElement('p');graphHelp.textContent='Az Á az állítmány, az A az alany, a (A) a rejtett alany, a T a tárgy. Minden számozott ágrajzot egyszer használj.';f.append(graphHelp);let diagrams=document.createElement('div');diagrams.className='diagrams';[['A','T'],['(A)','T'],['A','[T–T]'],['(A)','T₁']].forEach((x,i)=>{let box=document.createElement('div');box.setAttribute('role','img');box.setAttribute('aria-label',(i+1)+'. ágrajz: az Á-hoz '+x[0]+' és '+x[1]+' kapcsolódik'+(i===3?', a T₁-hez T₂ kapcsolódik.':'.'));box.innerHTML=(i+1)+'.<svg viewBox="0 0 120 95"><text x="60" y="18" text-anchor="middle">Á</text><path d="M56 24L30 49M64 24L90 49" stroke="currentColor" fill="none"/><text x="30" y="65" text-anchor="middle">'+x[0]+'</text><text x="90" y="65" text-anchor="middle">'+x[1]+'</text>'+(i===3?'<path d="M90 69V77" stroke="currentColor"/><text x="90" y="93" text-anchor="middle">T₂</text>':'')+'</svg>';diagrams.append(box)});f.append(diagrams);
+
+  ['Anya húst és burgonyát süt.','Kata és Laura beszélget.','Szeretek verset olvasni.',
+    'Piroska levelet ír.','Nyisd ki a könyvet!'].forEach(function(sentence){ graphItem(f,sentence); });
+  var nav=document.createElement('nav');
+  nav.setAttribute('aria-label','Feladatok');
+  Array.from($('exam').querySelectorAll('section')).forEach(function(sec,i){
+    var b=button(['1','2','2/a','2/b','3','4'][i],nav,function(){sec.scrollIntoView({block:'start'});});
+    b.setAttribute('aria-label',['1. Szövegértés','2. Mondatrészjelölés','2/a. Az állítmány fajtái','2/b. Az alany fajtái','3. A tárgy','4. Ágrajzok'][i]);
+  });
+  $('exam').insertBefore(nav,$('exam').firstChild);
+  button('Olvasmány',nav,function(){reading.open=true;reading.scrollIntoView({block:'start'});});
+  var submit=button('Dolgozat beadása',$('exam'),function(){
+    var missing=items.filter(function(item){return !item.answered();}).length;
+    byId('missing').textContent=missing ? missing+' üres válasz maradt. Beadás után a válaszaid zárolódnak.' : 'Beadás után a válaszaid zárolódnak.';
+    confirmPanel.hidden=false;
+    confirmPanel.scrollIntoView({block:'nearest'});
+    byId('confirm-yes').focus();
+  });
+  submit.className='primary';
+  var confirmPanel=document.createElement('div');
+  confirmPanel.id='confirm-submit'; confirmPanel.hidden=true; confirmPanel.setAttribute('role','group');
+  confirmPanel.setAttribute('aria-label','Beadás megerősítése');
+  $('exam').append(confirmPanel);
+  var missing=document.createElement('p'); missing.id='missing'; missing.setAttribute('role','status');
+  confirmPanel.append(missing);
+  button('Vissza a dolgozathoz',confirmPanel,function(){confirmPanel.hidden=true;submit.focus();});
+  var yes=button('Beadom',confirmPanel,function(){finish('manual');}); yes.id='confirm-yes'; yes.className='primary';
+}
+'use strict';
+var byId = function(id){return document.getElementById(id);};
+var $ = byId;
+var items = [];
+var testing = new URLSearchParams(location.search).get('proba') === '1';
+var sessionKey = 'felevi7-session-v3'+(testing?'-test':'');
+var outboxPrefix = 'felevi7-outbox-v3:';
+var session = null;
+var active = false;
+var timer = 0;
+var leaving = null;
+var sending = Object.create(null);
+var writesFailed = false;
+var api = 'https://gxsszmcsqqbyvspcqrvl.supabase.co/rest/v1/rpc/';
+var publishableKey = 'sb_publishable_FMQmuakxQorQMwsybj1Xvg_ItXuYkxQ';
+
+function add(tag, text, parent){
+  var e = document.createElement(tag);
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+function button(text,parent,action){
+  var e = add('button',text,parent);
+  e.type = 'button';
+  e.addEventListener('click',action);
+  return e;
+}
+function section(title){
+  var e = add('section','',byId('exam'));
+  add('h2',title,e);
+  return e;
+}
+function item(parent,q,max,easy){
+  var wrapper = add('div','',parent);
+  if(easy && byId('mode').value !== 'Normál'){
+    wrapper.className = 'easy';
+    wrapper.dataset.easy = String(max);
+    add('small','Kijelölt alapfeladat',wrapper);
+  }
+  var label = add('label',q+' ('+max+' pont)',wrapper);
+  var field = add('textarea','',label);
+  field.maxLength = 600;
+  items.push({
+    get:function(){return field.value;},
+    answered:function(){return !!field.value.trim();},
+    restore:function(value){field.value=typeof value==='string'?value:'';}
+  });
+}
+function marks(parent,sentence){
+  var group = add('div','',parent);
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',sentence);
+  var toolbar=add('div','',group);
+  var state={};
+  var selected='A';
+  var tools=[];
+  [['A','Alany'],['P','Állítmány'],['','Radír']].forEach(function(option){
+    var b=button(option[1],toolbar,function(){
+      selected=option[0];
+      tools.forEach(function(tool){tool.setAttribute('aria-pressed',String(tool===b));});
+    });
+    b.setAttribute('aria-pressed',String(selected===option[0]));
+    tools.push(b);
+  });
+  var words=sentence.split(' ');
+  function paint(b,w,i){
+    b.className='word '+(state[i]||'');
+    b.setAttribute('aria-label',w+(state[i]==='A'?' – alany':state[i]==='P'?' – állítmány':''));
+  }
+  var wordButtons=words.map(function(w,i){
+    var b=button(w,group,function(){
+      if(selected)state[i]=selected;
+      else delete state[i];
+      paint(b,w,i);
+      persist();
+    });
+    paint(b,w,i);
+    return b;
+  });
+  items.push({
+    get:function(){return Object.assign({},state);},
+    answered:function(){return Object.keys(state).length>0;},
+    restore:function(value){
+      state=value&&typeof value==='object'?value:{};
+      wordButtons.forEach(function(b,i){paint(b,words[i],i);});
+    }
+  });
+}
+function graphItem(parent,sentence){
+  var wrapper=add('div','',parent);
+  var label=add('label',sentence+' (3 pont) ',wrapper);
+  var select=add('select','',label);
+  [['','Válassz ágrajzot'],['1','1. ágrajz'],['2','2. ágrajz'],['3','3. ágrajz'],['4','4. ágrajz'],['own','Saját ágrajz']].forEach(function(o){
+    select.append(new Option(o[1],o[0]));
+  });
+  var own=add('div','',wrapper);
+  own.hidden=true;
+  var graph={nodes:[],links:[]};
+  var selected=-1;
+  add('p','Adj hozzá mondatrészeket. A kapcsolat megrajzolásához először a fölérendelt, utána a hozzá tartozó csomópontra koppints.',own);
+  var additions=add('div','',own); additions.className='graph-buttons';
+  var controls=add('div','',own); controls.className='graph-buttons';
+  var changes=add('div','',own); changes.className='graph-buttons';
+  var hint=add('p','',own); hint.setAttribute('role','status');
+  var preview=add('div','',own); preview.className='graph-preview';
+  var svgNS='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs,host){
+    var e=document.createElementNS(svgNS,tag);
+    Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});
+    host.append(e);
+    return e;
+  }
+  function pairs(){return graph.links.map(function(link){return link.split('>').map(Number);});}
+  function draw(){
+    preview.textContent='';
+    var svg=svgEl('svg',{viewBox:'0 0 400 210',role:'img','aria-label':'Saját ágrajz előnézete'},preview);
+    var paths=pairs();
+    var positions=[];
+    var layers=[];
+    graph.nodes.forEach(function(n,i){
+      var level=0, cursor=i, edge=paths.find(function(p){return p[1]===cursor;});
+      while(edge&&level<8){level++;cursor=edge[0];edge=paths.find(function(p){return p[1]===cursor;});}
+      if(!layers[level])layers[level]=[];
+      layers[level].push(i);
+    });
+    layers.forEach(function(layer,depth){
+      layer.forEach(function(i,j){positions[i]=[400*(j+1)/(layer.length+1),25+depth*(155/Math.max(3,layers.length-1))];});
+    });
+    paths.forEach(function(p){
+      var a=positions[p[0]],b=positions[p[1]];
+      svgEl('line',{x1:a[0],y1:a[1]+6,x2:b[0],y2:b[1]-16,stroke:'currentColor'},svg);
+    });
+    graph.nodes.forEach(function(n,i){
+      svgEl('text',{x:positions[i][0],y:positions[i][1],'text-anchor':'middle'},svg).textContent=n;
+    });
+    controls.textContent='';
+    graph.nodes.forEach(function(n,i){
+      var b=button((i+1)+'. '+n,controls,function(){
+        if(selected<0){
+          selected=i; hint.textContent='Most válaszd ki az alárendelt csomópontot.';
+        }else{
+          var cursor=selected;
+          var edge=paths.find(function(p){return p[1]===cursor;});
+          while(edge&&cursor!==i){cursor=edge[0];edge=paths.find(function(p){return p[1]===cursor;});}
+          if(cursor===i||paths.some(function(p){return p[1]===i;})){
+            hint.textContent='Ez a kapcsolat hurkot hozna létre, vagy a csomópontnak már van fölérendelt eleme.';
+          }else{
+            graph.links.push(selected+'>'+i);
+            hint.textContent='Kapcsolat: '+graph.nodes[selected]+' → '+n+'.';
+            persist();
+          }
+          selected=-1;
+        }
+        draw();
+        if(controls.children[i])controls.children[i].focus();
+      });
+      b.setAttribute('aria-pressed',String(selected===i));
+    });
+    undo.disabled=!graph.links.length;
+    remove.disabled=!graph.nodes.length;
+  }
+  ['Á','A','T','(A)','T₁','T₂'].forEach(function(n){
+    button('+ '+n,additions,function(){
+      if(graph.nodes.length>=8){hint.textContent='Legfeljebb nyolc csomópontot adhatsz hozzá.';return;}
+      graph.nodes.push(n); draw(); persist();
+    });
+  });
+  var undo=button('Utolsó kapcsolat visszavonása',changes,function(){
+    graph.links.pop(); selected=-1; hint.textContent='Kapcsolat visszavonva.'; draw(); persist();
+  });
+  var remove=button('Utolsó csomópont törlése',changes,function(){
+    var i=graph.nodes.length-1;
+    graph.nodes.pop();
+    graph.links=graph.links.filter(function(l){return l.split('>').indexOf(String(i))===-1;});
+    selected=-1; hint.textContent='Csomópont törölve.'; draw(); persist();
+  });
+  button('Ágrajz törlése',changes,function(){
+    graph={nodes:[],links:[]}; selected=-1; hint.textContent='Ágrajz törölve.'; draw(); persist();
+  });
+  select.addEventListener('change',function(){own.hidden=select.value!=='own'; draw(); persist();});
+  items.push({
+    get:function(){return select.value==='own'?JSON.parse(JSON.stringify(graph)):select.value;},
+    answered:function(){return select.value==='own'?graph.nodes.length>0:!!select.value;},
+    restore:function(value){
+      if(value&&typeof value==='object'&&Array.isArray(value.nodes)&&Array.isArray(value.links)){
+        graph=value; select.value='own';
+      }else select.value=typeof value==='string'?value:'';
+      own.hidden=select.value!=='own';
+      draw();
+    }
+  });
+}
+
+function storeSession(){
+  try{
+    sessionStorage.setItem(sessionKey,JSON.stringify(session));
+    return true;
+  }catch(error){warnStorage(); return false;}
+}
+function warnStorage(){
+  if(writesFailed)return;
+  writesFailed=true;
+  var warning=add('p','A böngésző nem engedi a helyi mentést. Az oldal frissítése előtt szólj a tanárnak.',byId('intro').parentNode);
+  warning.setAttribute('role','alert');
+}
+function persist(){
+  if(!active)return;
+  session.answers=items.map(function(item){return item.get();});
+  storeSession();
+}
+function uuid(){
+  var bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=(bytes[6]&15)|64; bytes[8]=(bytes[8]&63)|128;
+  return Array.from(bytes,function(n){return ('0'+n.toString(16)).slice(-2);}).join('').replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
+}
+function rpc(name,payload){
+  var controller=typeof AbortController==='function'?new AbortController():null;
+  var request={
+    method:'POST',headers:{apikey:publishableKey,'Content-Type':'application/json'},
+    body:JSON.stringify(payload)
+  };
+  if(controller)request.signal=controller.signal;
+  var abort=controller?setTimeout(function(){controller.abort();},12000):0;
+  return fetch(api+name,request).then(function(response){
+    return response.json().then(function(data){
+      if(!response.ok){
+        var error=new Error(data.message||'Kiszolgálóhiba.');
+        error.status=response.status; throw error;
+      }
+      return data;
+    });
+  }).then(function(data){clearTimeout(abort);return data;},function(error){clearTimeout(abort);throw error;});
+}
+function logEvent(type){
+  if(session.events.length>=299){
+    if(session.events.length===299)session.events.push({time:new Date().toISOString(),type:'Napló megtelt'});
+    return null;
+  }
+  var event={time:new Date().toISOString(),type:type};
+  session.events.push(event);
+  return event;
+}
+function showExam(restored){
+  byId('name').value=session.name;
+  byId('cls').value=session.cls;
+  byId('mode').value=session.mode;
+  build();
+  if(restored){
+    var navigation=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var last=session.events[session.events.length-1];
+    if(last&&last.type==='Oldal elrejtése'&&last.duration===undefined&&Date.now()-Date.parse(last.time)<2000){
+      session.events.pop();
+    }
+    logEvent(((navigation&&navigation.type==='reload')||(!navigation&&performance.navigation&&performance.navigation.type===1))?'Oldal újratöltése':'Dokumentum elhagyása');
+  }
+  if(Array.isArray(session.answers))items.forEach(function(item,i){item.restore(session.answers[i]);});
+  byId('intro').hidden=true; byId('exam').hidden=false;
+  active=true; persist();
+  timer=setInterval(tick,250);
+  if(!restored)window.scrollTo(0,0);
+  tick();
+}
+function tick(){
+  if(!active)return;
+  var seconds=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));
+  byId('clock').textContent=Math.floor(seconds/60)+':'+('0'+seconds%60).slice(-2);
+  if(!seconds)finish('timeout');
+}
+function start(){
+  var name=byId('name').value.trim(), cls=testing?'PRÓBA':byId('cls').value.trim(), mode=byId('mode').value;
+  var status=byId('startstatus');
+  if(name.length<2||!cls||!mode){status.textContent='Töltsd ki mindhárom mezőt!';return;}
+  if(testing&&name.slice(0,6).toUpperCase()!=='PRÓBA ')name='PRÓBA '+name;
+  if(!session||session.phase!=='starting'||session.name!==name||session.cls!==cls||session.mode!==mode){
+    session={id:uuid(),phase:'starting',name:name,cls:cls,mode:mode,events:[],testing:testing};
+  }
+  if(!storeSession()){status.textContent='Engedélyezd a böngésző helyi mentését, majd indítsd újra a dolgozatot.';return;}
+  byId('start').disabled=true;
+  status.textContent='Kapcsolódás…';
+  rpc('felevi7_begin',{attempt_id:session.id,student_name:name,class_name:cls,student_mode:mode}).then(function(data){
+    session.deadline=Date.now()+data.remaining_ms;
+    session.phase='active';
+    showExam(false);
+  }).catch(function(error){
+    status.textContent=error.status===400||error.status===409?error.message:'A dolgozat indításához internetkapcsolat kell. Próbáld újra.';
+    byId('start').disabled=false;
+  });
+}
+function finish(reason){
+  if(!active)return;
+  persist();
+  active=false; clearInterval(timer);
+  session.packet={attempt_id:session.id,answers:session.answers,events:session.events,end_reason:reason};
+  session.phase='closed';
+  delete session.answers; delete session.events; delete session.name; delete session.cls; delete session.mode;
+  storeSession();
+  try{localStorage.setItem(outboxPrefix+session.id,JSON.stringify(session.packet));}catch(error){warnStorage();}
+  showResult();
+  flush(session.packet);
+}
+function format(value){return Number(value).toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fillReceipt(){
+  var status=byId('sendstatus');
+  if(!status||!session.receipt)return;
+  status.textContent='Sikeresen beküldve a tanárnak.';
+  byId('retry').hidden=true;
+  byId('next').hidden=false;
+  var r=session.receipt;
+  byId('preliminary').textContent='Előzetes eredmény: '+format(r.pct)+'% ('+r.total+'/60 pont). '+
+    (r.pending?r.pending+' válasz tanári ellenőrzésre vár.':'A válaszok automatikus értékelése elkészült.');
+  byId('check-final').hidden=false;
+  byId('events').textContent=r.events?'Naplózott események: '+r.events+'. A körülményeket a tanár ellenőrzi.':'';
+}
+function readFinal(){
+  if(!session||!session.receipt)return;
+  var id=session.id;
+  rpc('felevi7_receipt',{attempt_id:id}).then(function(result){
+    if(!session||session.id!==id)return;
+    byId('final-score').textContent=result.grade===null
+      ? 'Végleges eredmény: a tanári jóváhagyás után elérhető.'
+      : 'Végleges eredmény: '+format(result.pct)+'%, érdemjegy: '+result.grade+'.';
+  }).catch(function(){
+    if(session&&session.id===id)byId('final-score').textContent='A végleges eredmény most nem kérdezhető le. Próbáld újra.';
+  });
+}
+function showResult(){
+  byId('intro').hidden=true; byId('exam').hidden=true; byId('clock').textContent='';
+  var host=byId('result'); host.hidden=false; host.textContent='';
+  add('h2',(session.endReason||(session.packet&&session.packet.end_reason))==='timeout'?'Az idő lejárt. A dolgozat lezárult.':'Dolgozat lezárva',host);
+  var status=add('p','Központi beküldés folyamatban…',host); status.id='sendstatus'; status.setAttribute('role','status');
+  var preliminary=add('p','Az előzetes százalék a központi beküldés után jelenik meg.',host); preliminary.id='preliminary';
+  var finalScore=add('p','Végleges eredmény: a tanári jóváhagyás után elérhető.',host); finalScore.id='final-score'; finalScore.setAttribute('role','status');
+  add('p','',host).id='events';
+  button('Beküldés újrapróbálása',host,function(){if(session.packet)flush(session.packet);}).id='retry';
+  var check=button('Végleges eredmény lekérése',host,readFinal); check.id='check-final'; check.hidden=true;
+  var next=button('Kijelentkezés a dolgozatból',host,function(){
+    sessionStorage.removeItem(sessionKey); location.reload();
+  }); next.id='next'; next.hidden=true;
+  fillReceipt();
+  if(session.receipt)readFinal();
+}
+function flush(packet){
+  if(!packet||sending[packet.attempt_id])return;
+  var id=packet.attempt_id;
+  sending[id]=true;
+  var own=function(){return session&&session.id===id&&byId('sendstatus');};
+  if(own())byId('sendstatus').textContent='Központi beküldés folyamatban…';
+  rpc('felevi7_submit',packet).then(function(receipt){
+    if(own()){
+      session.receipt=receipt;
+      session.endReason=packet.end_reason;
+      delete session.packet;
+      storeSession();
+      fillReceipt();
+      readFinal();
+    }
+    try{localStorage.removeItem(outboxPrefix+id);}catch(error){}
+  }).catch(function(){
+    if(own())byId('sendstatus').textContent='A beküldés még nem igazolt. A böngésző megőrizte a válaszokat, és újra próbálkozik, amint helyreáll a kapcsolat.';
+  }).then(function(){delete sending[id];});
+}
+function flushOutbox(){
+  if(session&&session.packet)flush(session.packet);
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var key=localStorage.key(i);
+      if(key.indexOf(outboxPrefix)===0)flush(JSON.parse(localStorage.getItem(key)));
+    }
+  }catch(error){}
+}
+byId('start').addEventListener('click',start);
+if(testing){
+  add('p','PRÓBAÜZEM. A beadás elkülönítve, tesztként jelenik meg a tanári felületen.',byId('intro'));
+  byId('cls').value='PRÓBA';
+  byId('cls').readOnly=true;
+}
+byId('exam').addEventListener('input',persist);
+document.addEventListener('visibilitychange',function(){
+  if(!active)return;
+  if(document.hidden && !leaving){
+    leaving=logEvent('Oldal elrejtése');
+  }else if(!document.hidden && leaving){
+    leaving.duration=Math.max(0,(Date.now()-Date.parse(leaving.time))/1000);
+    leaving=null;
+  }
+  persist();
+  tick();
+});
+window.addEventListener('pagehide',persist);
+window.addEventListener('pageshow',function(event){
+  if(event.persisted&&active){
+    if(!leaving)logEvent('Dokumentum elhagyása');
+    persist(); tick();
+  }
+});
+window.addEventListener('online',flushOutbox);
+setInterval(function(){if(navigator.onLine)flushOutbox();},20000);
+try{
+  session=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
+  if(session&&session.testing!==testing){session=null;}
+  if(session&&session.phase==='closed')showResult();
+  if(session&&session.phase==='active')showExam(true);
+  if(session&&session.phase==='starting'){
+    byId('name').value=session.name; byId('cls').value=session.cls; byId('mode').value=session.mode;
+  }
+}catch(error){
+  byId('startstatus').textContent='A mentett dolgozat megnyitása nem sikerült. Jelezd a tanárodnak.';
+}
+flushOutbox();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./felevi-nyelvtan-7-sw.js',{scope:'./felevi-nyelvtan-7.html'}).catch(function(){});
+}
+
 </script></html>
