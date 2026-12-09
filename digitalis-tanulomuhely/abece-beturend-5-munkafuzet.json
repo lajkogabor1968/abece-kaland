@@ -1,0 +1,194 @@
+{
+  "title": "Ábécé és betűrend – munkafüzet 4–8. oldal",
+  "status": "draft",
+  "pages": [
+    {
+      "page": 4,
+      "tasks": [
+        {
+          "number": 1,
+          "instruction": "Pótold írott betűkkel a kisbetűs teljes magyar ábécé hiányzó betűit!",
+          "type": "gaps",
+          "alphabet": [
+            "a",
+            "á",
+            "b",
+            "c",
+            "cs",
+            "d",
+            "dz",
+            "dzs",
+            "e",
+            "é",
+            "f",
+            "g",
+            "gy",
+            "h",
+            "i",
+            "í",
+            "j",
+            "k",
+            "l",
+            "ly",
+            "m",
+            "n",
+            "ny",
+            "o",
+            "ó",
+            "ö",
+            "ő",
+            "p",
+            "q",
+            "r",
+            "s",
+            "sz",
+            "t",
+            "ty",
+            "u",
+            "ú",
+            "ü",
+            "ű",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z",
+            "zs"
+          ],
+          "missing": [
+            "cs",
+            "d",
+            "é",
+            "gy",
+            "j",
+            "l",
+            "n",
+            "ö",
+            "sz",
+            "ú",
+            "v",
+            "zs"
+          ]
+        },
+        {
+          "number": 2,
+          "instruction": "Pótold írott betűkkel a nagybetűs teljes magyar ábécé hiányzó betűit!",
+          "type": "gaps",
+          "alphabet": [
+            "A",
+            "Á",
+            "B",
+            "C",
+            "Cs",
+            "D",
+            "Dz",
+            "Dzs",
+            "E",
+            "É",
+            "F",
+            "G",
+            "Gy",
+            "H",
+            "I",
+            "Í",
+            "J",
+            "K",
+            "L",
+            "Ly",
+            "M",
+            "N",
+            "Ny",
+            "O",
+            "Ó",
+            "Ö",
+            "Ő",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "Sz",
+            "T",
+            "Ty",
+            "U",
+            "Ú",
+            "Ü",
+            "Ű",
+            "V",
+            "W",
+            "X",
+            "Y",
+            "Z",
+            "Zs"
+          ],
+          "missing": [
+            "B",
+            "Cs",
+            "E",
+            "É",
+            "I",
+            "Í",
+            "Ny",
+            "Ó",
+            "P",
+            "R",
+            "S",
+            "Sz",
+            "Ü",
+            "Z"
+          ]
+        },
+        {
+          "number": 3,
+          "instruction": "Másold le írott betűkkel a híres emberek nevét!",
+          "type": "copy",
+          "items": [
+            "Ybl Miklós",
+            "Weöres Sándor",
+            "Egressy Béni",
+            "Quintilianus"
+          ]
+        },
+        {
+          "number": 4,
+          "instruction": "Minden léggömbön egy-egy keresztnév betűit találod. Írd le őket a vonalra!",
+          "type": "anagram",
+          "items": [
+            [
+              "A X D L N E A R A",
+              "Alexandra"
+            ],
+            [
+              "X SZ É R E X",
+              "Xerxész"
+            ],
+            [
+              "E I F DZS N E R",
+              "Dzsenifer"
+            ],
+            [
+              "Q S A U I M O D O",
+              "Quasimodo"
+            ],
+            [
+              "V T T E Y",
+              "Yvett"
+            ]
+          ]
+        },
+        {
+          "number": 5,
+          "instruction": "Keresd meg, és karikázd be a betűhálóban a 7 keresztnevet! Írd le őket! Lehetnek közös betűk a nevekben. Gyűjts még ilyen keresztneveket!",
+          "type": "wordsearch",
+          "grid": [
+            "YVONÁBXÖBC",
+            "HIJEHFACOZ",
+            "ŰLDLÍSVORG",
+            "KLALEXÉNIA",
+            "TŐZIKERYGM"
+          ],
+          "manualReview": true
+        }
+      ]
+    }
+  ]
+}
