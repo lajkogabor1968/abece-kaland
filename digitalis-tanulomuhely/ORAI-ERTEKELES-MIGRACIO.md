@@ -78,3 +78,70 @@ A Mondatmentő és Biblia-kaland korábbi migrációját külön újra kell tesz
 | SNI | 10 | Ugyanaz, egyedi átvétel nyitott |
 
 [biblia-kaland-5.html javítás](https://github.com/lajkogabor1968/abece-kaland/commit/d6f96c20a1d0ef7deafaa888afa52e1144b1b8e3): javított válasz és próbálkozásszám mentése, extra rubrika legfeljebb 6 pont. 4/4 extra függvényteszt (többlet rubrikatétel, tiltott fázis, üres válasz, JSON visszaolvasás), inline JS szintaxis sikeres. A javítási UI és tényleges újratöltés, egyedi ponthatár, időigény, friss bank és három mód böngészős tesztje nyitott. Korábbi eredmények sessionStorage-ban; nem központi mentés. A régi munkamenetek hiányzó próbálkozásszáma nem rekonstruálható.
+
+## 2026-12-09 – központi katalógus útvonal-leltár
+
+Forrás: `index.html`, blob `6cf5b66dbace835b6a923238cab0ec084519a9a7`. Ez útvonal-leltár, nem feladatszintű átvétel. A dinamikus almenük további feltárása szükséges.
+
+| Tantárgy | Évfolyam | Útvonal | Állapot |
+|---|---|---|---|
+| Angol nyelv | Young Stars · 1–4. kötet | Young Stars 1–4 — `abece-kaland/digitalis-tanulomuhely/young-stars.html` | Egyedi átvétel nyitott |
+| Angol nyelv | Young Stars · 1–4. kötet | Young Stars · Szójátékok és színezők — `abece-kaland/digitalis-tanulomuhely/young-stars.html?mod=szavak` | Egyedi átvétel nyitott |
+| Angol nyelv | 5. osztály | AngolApp 5 | Nincs link |
+| Angol nyelv | 6. osztály | AngolApp 6 | Nincs link |
+| Angol nyelv | 7. osztály | AngolApp 7. oszt. — `angolapp-7/` | Egyedi átvétel nyitott |
+| Angol nyelv | 8. osztály | AngolApp 8. oszt. — `angolapp-8/` | Egyedi átvétel nyitott |
+| Angol nyelv | Több évfolyam · felnőttek | English Adventure — `english-adventure/` | Egyedi átvétel nyitott |
+| Angol nyelv | Több évfolyam · felnőttek | Idiom Adventure — `idiom-adventure/` | Egyedi átvétel nyitott |
+| Angol nyelv | Everyday English · Felnőttek | 01 · Speak naturally — `abece-kaland/digitalis-tanulomuhely/real-life-english.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Tankönyvi leckék és ajánlott játékok — `abece-kaland/digitalis-tanulomuhely/nyelvtan-5-72-ora.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | NyelvtanKaland 5 – teljes tanéves tanulási út — `abece-kaland/digitalis-tanulomuhely/nyelvtankaland-5.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Szócska és a hat jelvény — `abece-kaland/digitalis-tanulomuhely/szocska-hat-jelveny-5.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Szövegértés – 5. osztály — `abece-kaland/digitalis-tanulomuhely/szovegertes-5.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Betűsziget — `abece-kaland/betusziget/?osztaly=5` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Ábécé-kaland — `abece-kaland/` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | Bábel tornya — `babel-tornya-jatek/` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 5. osztály | A kiejtés szerinti írásmód — `https://drive.google.com/file/d/1kb2qmDW4frRTJ8r9jYzWJwbu55y-3SeV/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar nyelvtan | 5. osztály | A magyar ábécé — `https://drive.google.com/file/d/1GBRZCYsDkxB8LD3S07HFwrdVVkWLY-1F/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar nyelvtan | 6. osztály | Névmentő expedíció – A főnév: köznév és tulajdonnév — `abece-kaland/digitalis-tanulomuhely/nyelvtankaland-6.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 6. osztály | Az igekötők – rövid lecke — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=igekotok` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 6. osztály | Betűsziget — `abece-kaland/betusziget/?osztaly=6` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 6. osztály | Az igekötők — `https://drive.google.com/file/d/1HTfRgCUf9YCIBz_LRNquilcXI10NiCs-/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar nyelvtan | 7. osztály | Nyelvi Mátrix – 7. osztály — `abece-kaland/digitalis-tanulomuhely/nyelvtankaland-7.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 7. osztály | Interaktív nyelvtani feladatlapok — `abece-kaland/digitalis-tanulomuhely/nyelvtan-munkafuzet-7.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 7. osztály | Az állítmány — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=allitmany` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 7. osztály | Betűsziget — `abece-kaland/betusziget/?osztaly=7` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 7. osztály | Az egyszerű mondat szerkezete — `https://drive.google.com/file/d/1j1cn8_Qep_kSQmqhE0C3hguY8diE4il5/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar nyelvtan | 8. osztály | Mondatmentő állomás – Az összetett mondat és a tagmondathatár — `abece-kaland/digitalis-tanulomuhely/nyelvtankaland-8.html` | Egyedi átvétel nyitott |
+| Magyar nyelvtan | 8. osztály | Betűsziget — `abece-kaland/betusziget/?osztaly=8` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | (B)irodalom — `abece-kaland/digitalis-tanulomuhely/irodalomkaland-5.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | Bibliai kalandtúra – Ószövetség és Újszövetség — `abece-kaland/digitalis-tanulomuhely/biblia-kaland-5.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | A csodaszarvas mondája – rövid lecke — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=csodaszarvas` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | Daidalosz és Ikarosz – rövid lecke — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=daidalosz` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | A népmese — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=nepmese` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | A vízözön története — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=vizozon` | Egyedi átvétel nyitott |
+| Magyar irodalom | 5. osztály | Daidalosz és Ikarosz — `https://drive.google.com/file/d/1DEjguxfS5wo8MhIpznsrt-UvdsMt-rFQ/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar irodalom | 5. osztály | Mondák – A csodaszarvas — `https://drive.google.com/file/d/1V5NBdwLTPWUVshfWb8OjlKO3Isp_G-uG/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar irodalom | 6. osztály | Toldi – A király vitéze — `abece-kaland/digitalis-tanulomuhely/kaland-vilagok.html?app=l6&world=l6-toldi` | Egyedi átvétel nyitott |
+| Magyar irodalom | 6. osztály | A nádas nyomában – Toldi, Negyedik ének — `abece-kaland/digitalis-tanulomuhely/irodalomkaland-6.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | 6. osztály | Toldi – első ének — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=toldi` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | (B)irodalom 7. — `abece-kaland/digitalis-tanulomuhely/irodalomkaland-7.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | Szent Péter esernyője – A vörös esernyő rejtélye — `abece-kaland/digitalis-tanulomuhely/irodalomkaland-7.html#esernyo` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | Kuruc küldetés – A szabadság hangjai — `abece-kaland/digitalis-tanulomuhely/kuruc-kuldetes.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | Janus Pannonius — `abece-kaland/digitalis-tanulomuhely/rovid-leckek.html?lecke=janus` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | Irodalmi kaland — `english-adventure/irodalom7/` | Egyedi átvétel nyitott |
+| Magyar irodalom | 7. osztály | Zrínyi Miklós és a barokk — `https://drive.google.com/file/d/1sf3tmd4dcvzN6ZvZJjfUJNE50mMMbGMJ/view?usp=drivesdk` | Külső dokumentum; nem motor |
+| Magyar irodalom | 8. osztály | Költői képek nyomában — `abece-kaland/digitalis-tanulomuhely/irodalomkaland-8.html` | Egyedi átvétel nyitott |
+| Magyar irodalom | Kiegészítő irodalmi játékok | Tintalabor — `abece-kaland/kosztolanyi-tintalabor/` | Egyedi átvétel nyitott |
+| Magyar irodalom | Kiegészítő irodalmi játékok | Meseország négy őrzője — `meseorszag/` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | Teljes tanfolyam · Весь курс | Magyar–orosz Tanműhely — `magyar-orosz/` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | A1 nyelvi szint | A1 · Napi küldetés — `magyar-orosz/a1-mission.html` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | A1 nyelvi szint | A1 · Gyakorlás leckénként — `magyar-orosz/a1-lesson-practice.html` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | A1 nyelvi szint | A1 · Венгерский язык — `magyar-orosz/?level=A1` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | A2 nyelvi szint | A2 · Венгерский язык — `magyar-orosz/?level=A2` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | B1 nyelvi szint | B1 · Венгерский язык — `magyar-orosz/?level=B1` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | B2 nyelvi szint | B2 · Венгерский язык — `magyar-orosz/?level=B2` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | Kulturális ismeretek · Культура | Magyar kulturális ismeretek — `magyar-kulturalis-ismeretek/` | Egyedi átvétel nyitott |
+| Magyar mint idegen nyelv · Венгерский язык | Kiegészítő anyagok | A Túró Rudi története — `https://drive.google.com/file/d/14q8s9w6HoaRBlNPNBU_ee9h6hkwSYQnA/view?usp=drivesdk` | Külső dokumentum; nem motor |
+
+További dinamikus útvonalak: OlvasásKaland 5–8, Mondatmentő 5, A2/B1 helyzetgyakorló, Mai tanórám. A külső repók között a korábbi listán túl Bábel tornya, Meseország és magyar-kulturalis-ismeretek is szerepel. Ebben a lépésben nem történt futtatási teszt vagy motorjavítás.
