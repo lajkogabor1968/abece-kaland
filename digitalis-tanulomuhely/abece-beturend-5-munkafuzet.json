@@ -189,6 +189,234 @@
           "manualReview": true
         }
       ]
+    },
+    {
+      "page": 5,
+      "tasks": [
+        {
+          "number": 1,
+          "type": "imageNaming",
+          "instruction": "Nevezd meg a rajzok alapján az állatokat!",
+          "items": [
+            "béka",
+            "fecske",
+            "gyík",
+            "kakas",
+            "nyúl",
+            "papagáj",
+            "sün",
+            "tyúk"
+          ],
+          "requiresOriginalImages": true
+        },
+        {
+          "number": "1a",
+          "type": "choice",
+          "instruction": "Húzd alá a megállapítások közül azt, amelyik igaz a leírt szavakra!",
+          "items": [
+            "A szavak nincsenek betűrendbe sorolva.",
+            "A szavak betűrendben állnak."
+          ],
+          "answer": 1
+        },
+        {
+          "number": "1b",
+          "type": "sentenceGaps",
+          "instruction": "Egészítsd ki a következő megállapítást!",
+          "sentence": "A ___ sorolás az az eljárás, amellyel a szavakat a magyar ___ alapján sorrendbe szedjük.",
+          "answers": [
+            "betűrendbe",
+            "ábécé"
+          ]
+        },
+        {
+          "number": 2,
+          "instruction": "Írd le betűrendbe sorolva a következő szavakat!",
+          "type": "sort",
+          "items": [
+            "serény",
+            "szám",
+            "szőnyeg",
+            "Sándor",
+            "szeretet",
+            "Szilvia",
+            "síp"
+          ]
+        },
+        {
+          "number": 3,
+          "instruction": "Számozással állítsd betűrendbe a következő szavakat!",
+          "type": "sort",
+          "items": [
+            "Zente",
+            "zsenge",
+            "Zselyke",
+            "zászló",
+            "zsámoly",
+            "zúzmara",
+            "Zsófia"
+          ]
+        },
+        {
+          "number": 4,
+          "instruction": "Írd le helyesen a hibás betűrendbe sorolást!",
+          "type": "sort",
+          "items": [
+            "Cecília",
+            "Csenge",
+            "cipő",
+            "Csongor",
+            "csomag",
+            "cókmók"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "tasks": [
+        {
+          "number": 5,
+          "instruction": "Írd le betűrendbe sorolva az alábbi számokat betűkkel!",
+          "type": "numberWordsSort",
+          "items": [
+            "tizenegy",
+            "tizenkettő",
+            "tizenhárom",
+            "tizennégy",
+            "tizenöt",
+            "tizenhat",
+            "tizenhét"
+          ],
+          "displayItems": [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17"
+          ]
+        },
+        {
+          "number": 6,
+          "instruction": "Állítsd számozással a lányokat a keresztnevüknek megfelelően betűrendbe, mert az anyuka kérésének megfelelően csak úgy locsolhatják meg őket a fiúk!",
+          "type": "sort",
+          "items": [
+            "Mári",
+            "Marietta",
+            "Matild",
+            "Magdi",
+            "Márti",
+            "Margit",
+            "Mariann"
+          ]
+        },
+        {
+          "number": 7,
+          "instruction": "Sorold betűrendbe a szöveg elolvasása után a Tízek Társasága tagjainak a nevét!",
+          "type": "sort",
+          "items": [
+            "Petőfi Sándor",
+            "Jókai Mór",
+            "Tompa Mihály",
+            "Degré Alajos",
+            "Pálffy Albert",
+            "Bérczy Károly",
+            "Pákh Albert",
+            "Lisznyai Damó Kálmán",
+            "Kerényi Frigyes",
+            "Obernyik Károly"
+          ],
+          "passage": "A fiatal írók, költők csoportját, a Tízek Társaságát Petőfi Sándor szervezte meg 1846-ban. Tagjai voltak még: Jókai Mór, Tompa Mihály, Degré Alajos, Pálffy Albert, Bérczy Károly, Pákh Albert, Lisznyai Damó Kálmán, Kerényi Frigyes, Obernyik Károly. Pesten a belvárosban, a Pilvax kávéházban volt a törzshelyük. Össze akartak fogni, hogy védekezzenek a szerkesztők és kiadók basáskodása ellen. Pesti füzetek címmel lapot szerettek volna indítani, de a hatalom ezt nem engedélyezte nekik."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "tasks": [
+        {
+          "number": 8,
+          "instruction": "Sorold betűrendbe a térképen látható Balaton-parti települések nevét!",
+          "type": "sort",
+          "items": [
+            "Keszthely",
+            "Gyenesdiás",
+            "Badacsony",
+            "Badacsonyörs",
+            "Zánka",
+            "Fonyód",
+            "Balatonföldvár",
+            "Balatonfüred",
+            "Csopak",
+            "Alsóörs",
+            "Balatonfűzfő",
+            "Siófok"
+          ],
+          "requiresOriginalImages": true
+        },
+        {
+          "number": 9,
+          "type": "choice",
+          "instruction": "Karikázd be annak a tanulónak a nevét, aki jól sorolta betűrendbe az anyanyelvi szakkör tagjainak a nevét!",
+          "items": [
+            "Pap Imola: Ábrahám Noémi, Antal Dóra, Nagy Kata, Nagy Katalin, Nagy Károly, Pap Imola, Papp Kornél, Tóth Orsolya, Tóth Ottó, Varga Imre, Varga Imola, Vizvári Ágnes",
+            "Papp Kornél: Ábrahám Noémi, Antal Dóra, Nagy Károly, Nagy Kata, Nagy Katalin, Pap Imola, Papp Kornél, Tóth Orsolya, Tóth Ottó, Varga Imola, Varga Imre, Vizvári Ágnes"
+          ],
+          "answer": 1
+        },
+        {
+          "number": 10,
+          "instruction": "Számozással állítsd betűrendbe a következő szavakat!",
+          "type": "sort",
+          "items": [
+            "fekete",
+            "Fekete-tenger",
+            "Fekete Sándor",
+            "feketefenyő",
+            "fekete-fehér nyomtató"
+          ]
+        },
+        {
+          "number": 11,
+          "type": "extractSort",
+          "instruction": "Karikázd be a szövegben az élőlények, tárgyak, gondolati dolgok nevét, majd írd le őket toldalék nélkül betűrendben!",
+          "passage": "A Márvány-tenger a Fekete-tengert és az Égei-tengert köti össze. A Fekete-tengerhez a Boszporusz, az Égei-tengerhez a Dardanellák tengerszoros kapcsolja. A tenger névadója a Márvány-sziget a híres márványbányáival.",
+          "manualReview": true
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "tasks": [
+        {
+          "number": "12a",
+          "type": "freeText",
+          "instruction": "Hogyan csökkenthetnék a gyerekek a keresgéléssel töltött időt?",
+          "manualReview": true
+        },
+        {
+          "number": "12b",
+          "instruction": "Sorold betűrendbe az istenek nevét! Minek az istene, istennője?",
+          "type": "sortAndDescribe",
+          "items": [
+            "Aphrodité",
+            "Athéné",
+            "Zeusz",
+            "Héra",
+            "Artemisz",
+            "Hermész",
+            "Déméter",
+            "Hesztia",
+            "Hephaisztosz",
+            "Apollón",
+            "Poszeidón",
+            "Árész"
+          ],
+          "requiresOriginalImages": true,
+          "manualReview": true
+        }
+      ]
     }
   ]
 }
