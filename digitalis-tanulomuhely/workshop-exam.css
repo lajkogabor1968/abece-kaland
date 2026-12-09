@@ -1,0 +1,35 @@
+:root{color-scheme:light;--text:#142338;--sub:#43566d;--line:#c7d4e0;--blue:#174e83;--light:#eff4f9;font:17px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:70rem;padding:clamp(.8rem,3vw,2.4rem);color:var(--text);background:var(--light)}
+header,main{max-width:54rem;margin:0 auto}
+.teacher main,.teacher header{max-width:70rem}
+h1{line-height:1.15;font-size:clamp(1.65rem,5vw,2.65rem);margin:.5em 0}
+h2,h3{line-height:1.25}
+a{color:var(--blue)}
+.panel,.question,article{background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:clamp(.8rem,3vw,1.5rem);margin:1rem 0}
+label{display:grid;gap:.2rem;font-weight:600;margin:.55rem 0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{width:100%;border:1px solid #71869b;border-radius:.35rem;background:#fff;padding:.55rem;min-height:44px}
+textarea{resize:vertical;min-height:6rem}
+button{border:1px solid var(--blue);border-radius:.4rem;background:#fff;padding:.45rem .8rem;min-height:44px;cursor:pointer;font-weight:650}
+button.primary{color:#fff;background:var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #157b96;outline-offset:3px}
+[hidden]{display:none!important}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.status{color:var(--sub);margin:.5rem 0}
+.error{color:#8e291c;font-weight:650}
+.note{background:#e8f4f4;border-left:4px solid #176a6a;padding:.7rem;white-space:pre-wrap}
+.reading,.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading{background:var(--light);padding:1rem;border-radius:.4rem}
+.exam-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;position:sticky;top:0;background:#eaf1f8;padding:.5rem;z-index:1;border-bottom:1px solid var(--line);font-size:.92em}
+#clock,#room-code{font-variant-numeric:tabular-nums;font-weight:750}
+#clock{white-space:nowrap}
+#room-code{font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:.1em}
+#projector{width:min(95vw,65rem);padding:3rem;text-align:center;border:0;border-radius:.7rem}
+#projector::backdrop{background:#112837cc}
+#projected-code{font:700 clamp(2.4rem,14vw,10rem)/1.2 ui-monospace,monospace;white-space:nowrap;margin:1rem 0}
+.lesson-answer{border-top:1px solid var(--line);padding:.5rem 0}
+.points{width:7rem}
+details summary{cursor:pointer;font-weight:650;padding:.4rem 0}
+@media (max-width:400px){.exam-bar{font-size:.8rem}#projector{padding:1rem}}

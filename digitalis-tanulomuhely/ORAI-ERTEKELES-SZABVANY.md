@@ -2,6 +2,8 @@
 
 Hatály: minden jelenlegi és új, órai munkaként kijelölhető feladat, játék, teszt, tanulási útvonal, 5–8. évfolyam magyar nyelvtan és irodalom, angol, egyéb kapcsolt tanműhelyek.
 
+A tanár által kezdőkóddal kiadott dolgozatokra a [digitális dolgozatok fejlesztési szabványa](./DIGITALIS-DOLGOZAT-SZABVANY.md) alkalmazandó. Az alábbi órai értékelési szabályok a nyilvános gyakorló- és játékútvonalakra vonatkoznak.
+
 ## Kötelező próbaüzem (visszavonásig)
 - A nyilvános tanulói útvonal kód, név, osztály és bejelentkezés nélkül indítható. A normál mód alapértelmezett, a differenciált mód választható. A tanuló a tablet helyi eredményképernyőjét mutatja meg a tanárnak; személyes adatot ne kérj és ne küldj. A helyi export opcionális, nem központi beküldés.
 - Ez a szabály elsőbbséget élvez a lentebb szereplő beküldési előírásokkal szemben a próbaüzemben. A védett vizsga és tanári adminisztráció jogosultságait, a szerveroldali ellenőrzést és a korábbi adatokat változatlanul kell megőrizni. A védett vizsga helyett külön nyilvános helyi tudáspróba használható.
