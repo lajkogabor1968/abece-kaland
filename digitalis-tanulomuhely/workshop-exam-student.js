@@ -56,6 +56,7 @@
     byId('back').disabled = state.index === 0;
     byId('next').textContent = state.index + 1 === total ? 'Dolgozat beadása' : 'Tovább';
     show('exam');
+    updateStatus();
     if (focus) byId('prompt').focus();
     tick();
   }
@@ -70,8 +71,12 @@
 
   function updateStatus() {
     if (!state?.paper || state.finish) return;
-    byId('sync-status').textContent = state.pending.length
-      ? (navigator.onLine && retryCount === 0 ? 'Helyben mentve' : 'Helyben mentve · küldésre vár')
+    const online = navigator.onLine;
+    answer.disabled = !online;
+    byId('next').disabled = !online;
+    byId('offline-note').hidden = online;
+    byId('sync-status').textContent = !online ? 'Kapcsolat nélkül' : state.pending.length
+      ? (retryCount === 0 ? 'Helyben mentve' : 'Helyben mentve · küldésre vár')
       : 'Mentve';
   }
 
@@ -79,6 +84,11 @@
     if (state?.finish || !state?.paper || readOnly) return;
     if (time() >= Date.parse(state.paper.deadline)) { finish('timeout'); return; }
     const id = state.paper.items[state.index].id;
+    if (!navigator.onLine) {
+      answer.value = state.answers[id] ?? '';
+      updateStatus();
+      return;
+    }
     const value = answer.value;
     if ((state.answers[id] ?? '') === value) return;
     state.answers[id] = value;
@@ -250,7 +260,7 @@
   byId('answer-form').onsubmit = event => {
     event.preventDefault();
     recordAnswer();
-    if (state.finish || readOnly) return;
+    if (state.finish || readOnly || !navigator.onLine) return;
     const missing = state.paper.items.findIndex((q, i) => i <= state.index && !isAnswered(state.answers[q.id]));
     if (missing !== -1) {
       if (state.index !== missing) { state.index = missing; persist(); render(); }
@@ -268,7 +278,7 @@
   document.addEventListener('visibilitychange', () => away(document.hidden));
   window.addEventListener('pagehide', () => away(true));
   window.addEventListener('pageshow', () => { if (!document.hidden) away(false); void flush(); });
-  window.addEventListener('online', () => { nextRetry = 0; void flush(); });
+  window.addEventListener('online', () => { nextRetry = 0; updateStatus(); void flush(); });
   window.addEventListener('offline', updateStatus);
   setInterval(tick, 250);
   setInterval(flush, 1600);

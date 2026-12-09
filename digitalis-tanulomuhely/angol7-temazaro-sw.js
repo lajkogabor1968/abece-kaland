@@ -1,11 +1,11 @@
 'use strict';
 
-const cacheName = 'dtm-angol7-exam-20261209-v1';
+const cacheName = 'dtm-angol7-exam-20261209-v2';
 const examAssets = ['angol7-temazaro.html', 'workshop-exam.css', 'workshop-exam-config.js',
   'workshop-exam.js', 'workshop-exam-student.js'].map(asset => new URL(asset, self.location).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(examAssets)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(examAssets.map(asset => new Request(asset, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
