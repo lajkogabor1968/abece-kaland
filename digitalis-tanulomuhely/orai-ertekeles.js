@@ -1,7 +1,7 @@
 /* Egységes órai értékelés. A kötelező maximum induláskor rögzítendő; extra nem módosítja. */
 (function(g){
  'use strict';
- const defaults=Object.freeze([0,40,60,75,90]);
+ const defaults=Object.freeze([0,31,51,76,91]);
  const teacherThresholds=Object.freeze({normal:Object.freeze([0,31,51,76,91]),BTMN:Object.freeze([0,19,46,71,91]),SNI:Object.freeze([0,15,41,71,91])});
  function rubric(input){const a=Array.isArray(input)?input.map(Number):defaults.slice();if(a.length!==5||a[0]!==0||a.some((x,i)=>!Number.isFinite(x)||x<0||x>100||(i&&x<=a[i-1])))throw new Error('Érvénytelen ponthatárok');return a}
  function evaluate({earned,max,done,total,extraEarned=0,extraMax=0,leaves=null,thresholds=defaults}){
