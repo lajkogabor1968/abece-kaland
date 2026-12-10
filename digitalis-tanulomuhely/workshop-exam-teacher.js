@@ -176,7 +176,11 @@
             const q = { ...item.variants[record.mode], id: item.id, section: item.section, max: item.max,
               passage: item.reading ? version.passage : '' };
             q.answer = record.answers[q.id] ?? '';
-            q.suggested = suggest(q, q.answer);
+            const proposal = !record.revision && record.finished ? record.grading.proposal?.points?.[q.id] : null;
+            const score = proposal?.score;
+            const validProposal = typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= q.max && Number.isInteger(score * 2);
+            q.suggested = validProposal ? score : suggest(q, q.answer);
+            q.proposedNote = validProposal && typeof proposal.note === 'string' ? proposal.note : '';
             return q;
           });
           next.push(record);
@@ -195,7 +199,9 @@
     const article = el('article', null, parent);
     const card = el('details', null, article);
     const saved = record.grading.points ?? {};
+    const hasProposal = !record.revision && record.finished && !!record.grading.proposal;
     const summary = el('summary', null, card);
+    const proposalNotice = hasProposal ? el('p', 'Előzetes javítási javaslat. A pontokat és megjegyzéseket ellenőrizd, szükség esetén módosítsd, majd hagyd jóvá.', card) : null;
     const inputs = new Map();
     const leaves = record.events.filter(event => event.type === 'leave').length;
     el('p', 'Kód ' + displayCode(record.room) + ' · Kezdés ' + localDate(record.started) +
@@ -211,8 +217,8 @@
       const total = values.reduce((sum, value) => sum + Number(value), 0);
       const complete = values.length && values.every(value => value !== '');
       summary.textContent = record.name + ' · ' + record.class + ' · ' + record.mode + ' · ' +
-        (complete ? total + ' / 100 · ' + total + '% · ' + grade(record.mode, total) + '. jegy' : total + ' / 100 · javításra vár') +
-        (dirty.has(record.id) ? ' · mentetlen' : (!record.finished ? ' · szinkronizálásra vár' : (record.revision ? ' · mentve' : ' · előzetes')));
+        (complete ? total + ' / 100 · ' + total + '% · ' + grade(record.mode, total) + (hasProposal && !record.revision ? '. jegyjavaslat' : '. jegy') : total + ' / 100 · javításra vár') +
+        (dirty.has(record.id) ? ' · mentetlen' : (!record.finished ? ' · szinkronizálásra vár' : (record.revision ? ' · mentve' : (hasProposal ? ' · jóváhagyásra váró javítás' : ' · előzetes'))));
     }
     const form = el('form', null, card);
     for (const q of record.questions) {
@@ -227,12 +233,12 @@
       Object.assign(score, { type: 'number', min: '0', max: String(q.max), step: '0.5', required: true,
         className: 'points', value: saved[q.id]?.score ?? q.suggested ?? '', disabled: !record.finished });
       const note = el('input', null, el('label', 'Megjegyzés · ' + q.id, container));
-      Object.assign(note, { maxLength: 1500, value: saved[q.id]?.note ?? '', disabled: !record.finished });
+      Object.assign(note, { maxLength: 1500, value: saved[q.id]?.note ?? q.proposedNote ?? '', disabled: !record.finished });
       inputs.set(q.id, { score, note });
     }
     const note = el('textarea', null, el('label', 'Tanári megjegyzés a dolgozathoz', form));
-    Object.assign(note, { maxLength: 2000, value: record.grading.note ?? '', disabled: !record.finished });
-    const button = el('button', 'Pontozás mentése', form);
+    Object.assign(note, { maxLength: 2000, value: record.grading.note ?? (hasProposal ? record.grading.proposal.note ?? '' : ''), disabled: !record.finished });
+    const button = el('button', hasProposal ? 'Javítás jóváhagyása és mentése' : 'Pontozás mentése', form);
     button.className = 'primary';
     button.disabled = !record.finished;
     const feedback = el('p', '', form);
@@ -251,6 +257,8 @@
         const data = await rpc('grade', { id: record.id, revision: record.revision, points, note: note.value });
         record.revision = data.revision;
         record.grading = data.grading;
+        proposalNotice?.remove();
+        button.textContent = 'Pontozás mentése';
         dirty.delete(record.id);
         feedback.textContent = 'A pontozás és az érdemjegy mentve.';
         updateSummary();

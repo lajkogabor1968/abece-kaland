@@ -10,10 +10,10 @@
   function exportRows(records) {
     const summary = [['Azonosító', 'Név', 'Osztály', 'Kategória', 'Dolgozatkód', 'Feladatsorverzió', 'Kezdés (UTC)',
       'Befejezés (UTC)', 'Lezárás', 'Elért pont', 'Maximális pont', 'Százalék', 'Érdemjegy', 'Oldalelhagyás',
-      'Tanári megjegyzés', 'Pontozás mentése (UTC)', 'Állapot', 'Határidő utáni szinkron']];
+      'Tanári megjegyzés', 'Pontozás mentése (UTC)', 'Állapot', 'Határidő utáni szinkron', 'Összesített javítási javaslat']];
     const detail = [['Azonosító', 'Név', 'Osztály', 'Kategória', 'Dolgozatkód', 'Feladat', 'Feladatrész', 'Teljes feladatszöveg',
       'Soronkénti adatok', 'Tanulói válasz szó szerint', 'Esemény ideje (UTC)', 'Helyes válaszok', 'Maximum',
-      'Automatikus pontjavaslat', 'Tanári pont', 'Összesítésben szereplő pont', 'Tanári megjegyzés', 'Részpontozási útmutató']];
+      'Automatikus pontjavaslat', 'Tanári pont', 'Összesítésben szereplő pont', 'Tanári megjegyzés', 'Részpontozási útmutató', 'Javítási javaslat – megjegyzés']];
     const exits = [['Azonosító', 'Név', 'Osztály', 'Kategória', 'Dolgozatkód', 'Oldalelhagyás sorszáma', 'Oldalelhagyás (UTC)',
       'Visszatérés (UTC)', 'Távol töltött idő (mp)']];
     const analysis = [['Szint', 'Osztály', 'Kategória', 'Verzió', 'Feladat', 'Feladatrész / feladat',
@@ -41,7 +41,7 @@
         const row = detail.length + 1;
         const effective = formula('IF(ISNUMBER(O' + row + '),O' + row + ',IF(ISNUMBER(N' + row + '),N' + row + ',""))', score ?? '', score === null ? 's' : 'n');
         detail.push([...question, 'Rögzített válasz', q.answer, '', q.examples.join('\n'), q.max,
-          q.suggested, correction?.score ?? null, effective, correction?.note ?? '', q.rubric]);
+          q.suggested, correction?.score ?? null, effective, correction?.note ?? '', q.rubric, q.proposedNote ?? '']);
         addGroup(JSON.stringify([record.class, record.mode, record.version, q.id]),
           ['Feladat', record.class, record.mode, record.version, q.id, q.prompt],
           1, isAnswered(q.answer), correction?.score ?? null, q.max);
@@ -80,7 +80,7 @@
         record.reason === 'timeout' ? 'Időlejárat' : (record.finished ? 'Beadva' : 'Idő lejárt, szinkronizálásra vár'),
         hasPoints ? earned : formula('SUM(' + details + '!P' + startRow + ':P' + endRow + ')', 0),
         100, pct, examGrade, leaveCount, record.grading.note ?? '', date(record.grading.at),
-        final ? 'Tanár javította' : 'Előzetes', record.lateSync ? 'Igen' : '']);
+        final ? 'Tanár javította' : (record.grading.proposal ? 'Jóváhagyásra váró javítás' : 'Előzetes'), record.lateSync ? 'Igen' : '', !final ? record.grading.proposal?.note ?? '' : '']);
       addGroup(JSON.stringify([record.class, record.mode, record.version]), ['Osztály', record.class, record.mode, record.version, '',
         'Összesített eredmény'], 1, record.questions.some(q => isAnswered(q.answer)), final ? points : null, 100);
     }
@@ -97,8 +97,8 @@
     write(records, test) {
       const workbook = XLSX.utils.book_new();
       const widths = [
-        [38, 28, 12, 14, 14, 15, 26, 26, 28, 12, 14, 12, 12, 14, 38, 26, 22, 14],
-        [38, 27, 12, 12, 15, 10, 28, 58, 24, 50, 26, 45, 10, 14, 13, 14, 34, 55],
+        [38, 28, 12, 14, 14, 15, 26, 26, 28, 12, 14, 12, 12, 14, 38, 26, 32, 14, 56],
+        [38, 27, 12, 12, 15, 10, 28, 58, 24, 50, 26, 45, 10, 14, 13, 14, 34, 55, 56],
         [38, 27, 12, 12, 15, 16, 26, 26, 16], [13, 13, 13, 12, 12, 58, 14, 16, 18, 12, 12, 16]
       ];
       exportRows(records).forEach((data, i) => {
