@@ -7,6 +7,10 @@
   const answer = byId('answer');
   let state, code, busy = false, inFlight = false, readOnly = false;
   let clockBase = 0, clockOrigin = 0, nextRetry = 0, retryCount = 0;
+  // navigator.onLine describes a network interface, not reachability of our server.
+  // A restored session stays read-only until the actual exam API responds.
+  let networkConfirmed = false, lastContact = 0;
+  const canEdit = () => navigator.onLine && networkConfirmed;
 
   function persist() {
     try {
@@ -71,11 +75,11 @@
 
   function updateStatus() {
     if (!state?.paper || state.finish) return;
-    const online = navigator.onLine;
+    const online = canEdit();
     answer.disabled = !online;
     byId('next').disabled = !online;
     byId('offline-note').hidden = online;
-    byId('sync-status').textContent = !online ? 'Kapcsolat nélkül' : state.pending.length
+    byId('sync-status').textContent = !online ? 'Kapcsolat ellenőrzése · válaszadás zárolva' : state.pending.length
       ? (retryCount === 0 ? 'Helyben mentve' : 'Helyben mentve · küldésre vár')
       : 'Mentve';
   }
@@ -84,7 +88,7 @@
     if (state?.finish || !state?.paper || readOnly) return;
     if (time() >= Date.parse(state.paper.deadline)) { finish('timeout'); return; }
     const id = state.paper.items[state.index].id;
-    if (!navigator.onLine) {
+    if (!canEdit()) {
       answer.value = state.answers[id] ?? '';
       updateStatus();
       return;
@@ -146,7 +150,7 @@
 
   async function flush() {
     if (!state?.paper || inFlight || readOnly || !navigator.onLine || Date.now() < nextRetry) return;
-    if (!state.pending.length && !state.finish) return;
+    if (!state.pending.length && !state.finish && networkConfirmed && Date.now() - lastContact < 8000) return;
     inFlight = true;
     try {
       do {
@@ -156,6 +160,8 @@
         if (readOnly) return;
         retryCount = 0;
         nextRetry = 0;
+        lastContact = Date.now();
+        networkConfirmed = navigator.onLine;
         if (data.finished) {
           if (data.expiredSync || data.acked < state.seq) {
             notice('A központi dolgozat lezárult. Ezen az eszközön maradtak fel nem küldött válaszok. Szólj a tanárnak.');
@@ -171,6 +177,7 @@
       } while (state.pending.length > 30);
       updateStatus();
     } catch (error) {
+      networkConfirmed = false;
       nextRetry = Date.now() + Math.min(30000, 1200 * (2 ** retryCount++));
       if (error.status === 400 || error.status === 403 || error.status === 409) {
         notice(error.message + ' A helyi mentés megmaradt.');
@@ -190,6 +197,8 @@
       const { answers, acked, serverNow, ...paper } = data;
       state = { token: state.token, paper, answers, seq: acked, pending: [], index: 0, away: false, finish: null };
       setClock(serverNow);
+      networkConfirmed = navigator.onLine;
+      lastContact = Date.now();
       persist();
       notice('');
       render(true);
@@ -260,7 +269,7 @@
   byId('answer-form').onsubmit = event => {
     event.preventDefault();
     recordAnswer();
-    if (state.finish || readOnly || !navigator.onLine) return;
+    if (state.finish || readOnly || !canEdit()) return;
     const missing = state.paper.items.findIndex((q, i) => i <= state.index && !isAnswered(state.answers[q.id]));
     if (missing !== -1) {
       if (state.index !== missing) { state.index = missing; persist(); render(); }
@@ -278,8 +287,8 @@
   document.addEventListener('visibilitychange', () => away(document.hidden));
   window.addEventListener('pagehide', () => away(true));
   window.addEventListener('pageshow', () => { if (!document.hidden) away(false); void flush(); });
-  window.addEventListener('online', () => { nextRetry = 0; updateStatus(); void flush(); });
-  window.addEventListener('offline', updateStatus);
+  window.addEventListener('online', () => { networkConfirmed = false; nextRetry = 0; updateStatus(); void flush(); });
+  window.addEventListener('offline', () => { networkConfirmed = false; updateStatus(); });
   setInterval(tick, 250);
   setInterval(flush, 1600);
 

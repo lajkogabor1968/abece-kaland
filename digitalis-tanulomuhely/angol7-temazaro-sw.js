@@ -1,6 +1,6 @@
 'use strict';
 
-const cacheName = 'dtm-angol7-exam-20261210-v3';
+const cacheName = 'dtm-angol7-exam-20261210-v4';
 const examAssets = ['angol7-temazaro.html', 'angol7-forditas-etp3.html', 'workshop-exam-translation-config.js', 'workshop-exam.css', 'workshop-exam-config.js',
   'workshop-exam.js', 'workshop-exam-student.js'].map(asset => new URL(asset, self.location).href);
 
