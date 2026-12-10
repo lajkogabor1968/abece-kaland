@@ -112,81 +112,80 @@
   // column per question. Hidden helper columns keep literal answers and numeric
   // scores separate from the display and drive all recalculating formulas.
   function simpleWorkbook(records) {
-    const ids = [...new Set(records.flatMap(r => r.questions.map(q => q.id)))];
-    const firstQuestion = 10; // zero-based: K
-    const helpers = firstQuestion + ids.length;
+    const count = Math.max(1,...records.map(r => r.questions.length));
+    const firstQuestion = 14; // O: questions are ordinal slots; the actual ID/prompt is in each cell
+    const helpers = firstQuestion + count;
     const col = index => XLSX.utils.encode_col(index);
     const rowCell = (index, row) => col(index) + row;
-    const header = ['Időbélyeg (beadás, magyar idő)', 'Tanuló neve', 'Osztály', 'Kategória',
-      'Összpontszám', 'Max. pont', 'Százalék', 'Osztályzat', 'Oldalelhagyások száma', 'Értékelés állapota',
-      ...ids.map((id, i) => (i + 1) + '. feladat · ' + id),
-      ...ids.map(id => id + ' · pont'), ...ids.map(id => id + ' · maximum'),
-      ...ids.map(id => id + ' · eredeti válasz'), ...ids.map(id => id + ' · feladatszöveg')];
+    const chapter = ['pont','maximum','eredeti válasz','teljes feladatszöveg','javítási megjegyzés','megjelenített feladat'];
+    const header = ['Dátum', 'Számonkérés témája', 'Időbélyeg (beadás, magyar idő)', 'Tanuló neve', 'Osztály (megadott)', 'Kategória', 'Csoport',
+      'Összpontszám', 'Max. pont', 'Százalék', 'Osztályzat', 'Oldalelhagyások száma', 'Értékelés állapota', 'Fejlesztő visszajelzés',
+      ...Array.from({length:count},(_,i)=>(i+1)+'. feladat'),
+      ...chapter.flatMap(name=>Array.from({length:count},(_,i)=>(i+1)+'. '+name))];
     const data = [header];
-    const timestamp = value => value == null ? '' : new Intl.DateTimeFormat('sv-SE', {
-      timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    }).format(new Date(value));
-    for (const record of records) {
-      const n = data.length + 1;
-      const finished = !!record.finished;
-      const questions = new Map(record.questions.map(q => [q.id, q]));
-      const points = ids.map(id => {
-        const q = questions.get(id);
-        if (!q) return null;
-        const value = record.grading?.points?.[id]?.score ?? q.suggested;
-        return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= q.max ? value : null;
-      });
-      const maxima = ids.map(id => questions.get(id)?.max ?? null);
-      const originals = ids.map(id => questions.get(id)?.answer ?? '');
-      const prompts = ids.map(id => questions.has(id) ? subtitle(record, questions.get(id)) : '');
-      const max = maxima.reduce((sum, value) => sum + (value ?? 0), 0);
-      const subtotal = points.reduce((sum, value) => sum + (value ?? 0), 0);
-      const unresolved = maxima.filter((value, i) => value !== null && points[i] === null).length;
-      const complete = finished && unresolved === 0 && max > 0;
-      const total = complete ? subtotal : '';
-      const percent = complete ? subtotal / max : '';
-      const mark = complete ? grade(record.mode, subtotal / max * 100) : '';
-      const scoreRange = rowCell(helpers,n) + ':' + rowCell(helpers+ids.length-1,n);
-      const maxRange = rowCell(helpers+ids.length,n) + ':' + rowCell(helpers+2*ids.length-1,n);
-      const [two, three, four, five] = modes[record.mode].map(x => x / 100);
-      const thresholdFormula = 'IF(G'+n+'>='+five+',5,IF(G'+n+'>='+four+',4,IF(G'+n+'>='+three+',3,IF(G'+n+'>='+two+',2,1))))';
-      const status = !finished ? 'Szinkronizálásra vár' : unresolved ? 'Ellenőrizendő (' + unresolved + ' válasz)' :
-        record.revision > 0 ? 'Tanár javította' : 'Javasolt – jóváhagyásra vár';
-      const finalLabel = record.revision > 0 ? 'Tanár javította' : 'Javasolt – jóváhagyásra vár';
-      const labels = ids.map((id,i) => {
-        const q = questions.get(id);
-        if (!q) return '';
-        const score = points[i];
-        const label = score === null ? '? ELLENŐRIZENDŐ' : score === q.max ? '✓ HELYES' : score === 0 ? '✗ HIBÁS' : '△ RÉSZBEN HELYES';
-        const cached = label + (score === null ? '' : ' · ' + score + '/' + q.max + ' pont') +
-          '\n' + prompts[i] + '\nVálasz: ' + (originals[i] === '' ? '—' : originals[i]);
-        const p = rowCell(helpers+i,n), m = rowCell(helpers+ids.length+i,n),
-          a = rowCell(helpers+2*ids.length+i,n), t = rowCell(helpers+3*ids.length+i,n);
-        const labelFormula = 'IF(NOT(ISNUMBER('+p+')),"? ELLENŐRIZENDŐ",IF('+p+'='+m+',"✓ HELYES",IF('+p+'=0,"✗ HIBÁS","△ RÉSZBEN HELYES"))&" · "&'+p+'&"/"&'+m+'&" pont")';
-        return formula('IF(NOT(ISNUMBER('+m+')),"",'+labelFormula+'&CHAR(10)&'+t+'&CHAR(10)&"Válasz: "&IF('+a+'="","—",'+a+'))',cached,'s');
-      });
-      data.push([timestamp(record.finished), record.name, record.class, record.mode,
-        formula('IF(OR(A'+n+'="",F'+n+'=0,COUNT('+scoreRange+')<>COUNT('+maxRange+')),"",SUM('+scoreRange+'))',total,complete?'n':'s'),
-        formula('SUM('+maxRange+')',max),
-        {...formula('IF(ISNUMBER(E'+n+'),E'+n+'/F'+n+',"")',percent,complete?'n':'s'),z:'0.00%'},
-        formula('IF(ISNUMBER(G'+n+'),'+thresholdFormula+',"")',mark,complete?'n':'s'),
-        record.events.filter(e => e.type === 'leave').length,
-        formula('IF(A'+n+'="","Szinkronizálásra vár",IF(ISNUMBER(E'+n+'),"'+finalLabel+'","Ellenőrizendő ("&(COUNT('+maxRange+')-COUNT('+scoreRange+'))&" válasz)"))',status,'s'),
-        ...labels,...points,...maxima,...originals,...prompts]);
+    function excelLocalDate(value, dayOnly) {
+      if (!value) return '';
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+        timeZone:'Europe/Budapest', year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit',second:'2-digit',hourCycle:'h23'
+      }).formatToParts(new Date(value)).map(x=>[x.type,x.value]));
+      const n=25569+Date.UTC(+parts.year,+parts.month-1,+parts.day,dayOnly?0:+parts.hour,dayOnly?0:+parts.minute,dayOnly?0:+parts.second)/86400000;
+      return {t:'n',v:dayOnly?Math.floor(n):n,z:dayOnly?'yyyy-mm-dd':'yyyy-mm-dd hh:mm:ss'};
     }
-    const book = XLSX.utils.book_new();
-    const sheet = XLSX.utils.aoa_to_sheet(data);
-    const leading = [27, 28, 12, 14, 15, 13, 13, 15, 16, 34];
-    sheet['!cols'] = [...leading.map(wch=>({wch})), ...ids.map(()=>({wch:43})),
-      ...Array.from({length:ids.length*4},()=>({wch:16,hidden:true}))];
-    sheet['!rows'] = [{hpt:32}, ...records.map(r => {
-      const longest = Math.max(0,...r.questions.map(q=>Math.min(400,(subtitle(r,q).length+(q.answer??'').length))));
-      return {hpt: Math.min(190,Math.max(78, 39+14*Math.ceil(longest/42)))};
+    for (const record of records) {
+      const n = data.length+1, finished=!!record.finished;
+      const questions=Array.from({length:count},(_,i)=>record.questions[i]);
+      const points=questions.map(q=>{
+        if(!q) return null;
+        const value=record.grading?.points?.[q.id]?.score??q.suggested;
+        return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=q.max?value:null;
+      });
+      const maxima=questions.map(q=>q?.max??null);
+      const originals=questions.map(q=>q?.answer??'');
+      const fullPrompts=questions.map(q=>q?subtitle(record,q):'');
+      const prompts=questions.map(q=>q?q.id+': '+q.prompt:'');
+      const notes=questions.map(q=>q?(record.grading?.points?.[q.id]?.note??q.proposedNote??''):'');
+      const max=maxima.reduce((s,x)=>s+(x??0),0),subtotal=points.reduce((s,x)=>s+(x??0),0);
+      const unresolved=maxima.filter((v,i)=>v!==null&&points[i]===null).length;
+      const complete=finished&&unresolved===0&&max>0;
+      const total=complete?subtotal:'',percent=complete?subtotal/max:'',mark=complete?grade(record.mode,subtotal/max*100):'';
+      const scoreRange=rowCell(helpers,n)+':'+rowCell(helpers+count-1,n);
+      const maxRange=rowCell(helpers+count,n)+':'+rowCell(helpers+2*count-1,n);
+      const [two,three,four,five]=modes[record.mode].map(x=>x/100);
+      const thresholdFormula='IF(J'+n+'>='+five+',5,IF(J'+n+'>='+four+',4,IF(J'+n+'>='+three+',3,IF(J'+n+'>='+two+',2,1))))';
+      const finalLabel=record.revision>0?'Tanár javította':'Javasolt – jóváhagyásra vár';
+      const status=!finished?'Szinkronizálásra vár':unresolved?'Ellenőrizendő ('+unresolved+' válasz)':finalLabel;
+      const answers=questions.map((q,i)=>{
+        if(!q) return '';
+        const score=points[i],label=score===null?'? ELLENŐRIZENDŐ':score===q.max?'✓ HELYES':score===0?'✗ HIBÁS':'△ RÉSZBEN HELYES';
+        const cached=label+(score===null?'':' · '+score+'/'+q.max+' pont')+'\n'+prompts[i]+'\nVálasz: '+(originals[i]===''?'—':originals[i]);
+        const p=rowCell(helpers+i,n),m=rowCell(helpers+count+i,n),a=rowCell(helpers+count*2+i,n),t=rowCell(helpers+count*5+i,n);
+        const labelFormula='IF(COUNT('+p+')=0,"? ELLENŐRIZENDŐ",IF('+p+'='+m+',"✓ HELYES",IF('+p+'=0,"✗ HIBÁS","△ RÉSZBEN HELYES"))&" · "&'+p+'&"/"&'+m+'&" pont")';
+        return formula('IF(COUNT('+m+')=0,"",'+labelFormula+'&CHAR(10)&'+t+'&CHAR(10)&"Válasz: "&IF('+a+'="","—",'+a+'))',cached,'s');
+      });
+      data.push([excelLocalDate(record.started??record.finished,true),record.title??config.exportTopic??config.exam,
+        excelLocalDate(record.finished,false),record.name,record.class,record.mode,record.group??'',
+        formula('IF(OR(C'+n+'="",I'+n+'=0,COUNT('+scoreRange+')<>COUNT('+maxRange+')),"",SUM('+scoreRange+'))',total,complete?'n':'s'),
+        formula('SUM('+maxRange+')',max),
+        {...formula('IF(COUNT(H'+n+')=0,"",H'+n+'/I'+n+')',percent,complete?'n':'s'),z:'0.00%'},
+        formula('IF(COUNT(J'+n+')=0,"",'+thresholdFormula+')',mark,complete?'n':'s'),
+        record.events.filter(e=>e.type==='leave').length,
+        formula('IF(C'+n+'="","Szinkronizálásra vár",IF(COUNT(H'+n+')=1,"'+finalLabel+'","Ellenőrizendő ("&(COUNT('+maxRange+')-COUNT('+scoreRange+'))&" válasz)"))',status,'s'),
+        record.grading?.note??record.grading?.proposal?.note??'',...answers,...points,...maxima,...originals,...fullPrompts,...notes,...prompts]);
+    }
+    const book=XLSX.utils.book_new(),sheet=XLSX.utils.aoa_to_sheet(data);
+    const leading=[15,28,24,26,13,13,11,13,12,12,12,12,27,48];
+    sheet['!cols']=[...leading.map(wch=>({wch})),...Array.from({length:count},()=>({wch:43})),
+      ...Array.from({length:count*chapter.length},()=>({wch:16,hidden:true}))];
+    sheet['!rows']=[{hpt:34},...records.map(r=>{
+      const longest=Math.max(0,...r.questions.map(q=>Math.min(400,q.prompt.length+(q.answer??'').length)));
+      return {hpt:Math.min(190,Math.max(78,39+14*Math.ceil(longest/42)))};
     })];
-    sheet['!autofilter'] = {ref:'A1:'+col(helpers-1)+(records.length+1)};
+    // Include helpers in the filter/sort range so score and literal answer data
+    // always follow the student when the teacher sorts by topic, name or date.
+    sheet['!autofilter']={ref:sheet['!ref']};
     XLSX.utils.book_append_sheet(book,sheet,'Eredmények');
-    return {book, firstQuestion, helpers, lastRow:records.length+1};
+    return {book,firstQuestion,helpers,lastRow:records.length+1};
   }
 
   function simpleBytes(records) {
@@ -245,9 +244,11 @@
     }
   }
 
-  function downloadSimple(records,test) {
+  function downloadSimple(records,test,group) {
     const bytes = simpleBytes(records);
-    const filename=(config.exportPrefix ?? 'angol7-temazaro')+(test?'-proba':'-eredmenyek')+'.xlsx';
+    const filename=group
+      ? group.replace(/\./g,'').replace(/[^a-zA-Z0-9_-]/g,'_')+'_angol_csoport_'+(test?'proba':'eredmenyei')+'.xlsx'
+      : (config.exportPrefix ?? 'angol7-temazaro')+(test?'-proba':'-eredmenyek')+'.xlsx';
     const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
     const link=document.createElement('a'); link.href=url;link.download=filename;
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -255,6 +256,7 @@
 
   window.WorkshopExamXlsx = {
     write: downloadSimple,
+    writeGroup(records,test,group) { downloadSimple(records,test,group); },
     simpleBytes,
     writeDetailed(records, test) {
       const workbook = XLSX.utils.book_new();

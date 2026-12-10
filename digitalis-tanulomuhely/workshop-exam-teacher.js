@@ -105,7 +105,7 @@
     byId('project').disabled = codesBusy || !active;
     byId('revoke').disabled = codesBusy || !active;
     msg('room-code', active ? displayCode(room.code) : '');
-    const timeLabel = active ? 'Érvényes eddig: ' + localDate(room.expiresAt) : 'Nincs aktív kezdőkód.';
+    const timeLabel = active ? 'Érvényes eddig: ' + localDate(room.expiresAt) + (room.group ? ' · Csoport: '+room.group : '') : 'Nincs aktív kezdőkód.';
     msg('projected-code', active ? displayCode(room.code) : 'Lejárt');
     msg('projected-expiry', timeLabel);
     msg('code-status', status ?? timeLabel);
@@ -128,12 +128,17 @@
 
   async function manageRoom(command) {
     if (codesBusy) return;
+    const group = byId('group-code')?.value.trim() ?? '';
+    if (command === 'issue' && byId('partition').value === 'real' && !group) {
+      showRoom('Éles kezdőkódhoz add meg a csoport nevét (például 7.c).'); return;
+    }
     codesBusy = true;
     const partition = byId('partition').value;
     showRoom('Kapcsolódás…');
     try {
-      const data = await rpc(command);
+      const data = await rpc(command, command === 'issue' ? { group } : {});
       if (allowed && partition === byId('partition').value) room = data.code ? data : null;
+      if (command === 'issue') void loadGroups();
       showRoom();
     } catch (error) { showRoom(error.message); }
     finally { codesBusy = false; showRoomButtons(); }
@@ -159,7 +164,7 @@
       .replace(/[^\p{L}\p{N}]/gu, '');
   }
   function isTranslation(q) {
-    return config.exam === 'angol7-forditas-etp3' || q.id.startsWith('T') || /^Fordítás/i.test(q.section);
+    return (q.exam ?? config.exam) === 'angol7-forditas-etp3' || q.id.startsWith('T') || /^Fordítás/i.test(q.section);
   }
   function suggest(q, text) {
     const comparable = normalize(text.trim());
@@ -170,6 +175,63 @@
       if (key && q.examples.some(example => translationKey(example) === key)) return q.max;
     }
     return null;
+  }
+
+  function prepareRecord(record,version) {
+    record.title = version.title;
+    record.questions = version.items.map(item => {
+            const q = { ...item.variants[record.mode], id: item.id, section: item.section, max: item.max, exam:record.exam ?? config.exam,
+              passage: item.reading ? version.passage : '' };
+            q.answer = record.answers[q.id] ?? '';
+            const proposal = !record.revision && record.finished ? record.grading.proposal?.points?.[q.id] : null;
+            const score = proposal?.score;
+            const validProposal = typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= q.max && Number.isInteger(score * 2);
+            q.suggested = validProposal ? score : suggest(q, q.answer);
+            q.proposedNote = validProposal && typeof proposal.note === 'string' ? proposal.note : '';
+            return q;
+          });
+    return record;
+  }
+
+  let groupBusy=false, groupRevision=0;
+  async function loadGroups() {
+    if (!byId('group-select') || !allowed) return;
+    const revision=++groupRevision, partition=byId('partition').value;
+    try {
+      const result=await rpc('groups');
+      if (!allowed || revision!==groupRevision || partition!==byId('partition').value) return;
+      const select=byId('group-select'), old=select.value;
+      select.replaceChildren();
+      const empty=el('option','Válassz csoportot',select);empty.value='';
+      const list=byId('group-names'); list.replaceChildren();
+      for (const group of result.groups ?? []) {
+        const option=el('option',group,select);option.value=group;
+        const suggestion=el('option',null,list);suggestion.value=group;
+      }
+      if ((result.groups??[]).includes(old)) select.value=old;
+      else if ((result.groups??[]).length===1) select.value=result.groups[0];
+      if (partition==='real' && !byId('group-code').value && select.value) byId('group-code').value=select.value;
+      updateExport();
+    } catch(error) {msg('group-status',error.message);updateExport();}
+  }
+  async function exportGroup() {
+    if(groupBusy||!allowed||dirty.size||!byId('group-select').value) return;
+    const group=byId('group-select').value,partition=byId('partition').value,revision=sessionRevision;
+    groupBusy=true;updateExport();msg('group-status','A csoport dolgozatainak betöltése…');
+    try{
+      const result=[];
+      for(let offset=0;;offset+=50){
+        const data=await rpc('group_list',{group,offset});
+        if(!allowed||revision!==sessionRevision||partition!==byId('partition').value)return;
+        for(const record of data.records) result.push(prepareRecord(record,data.versions[record.version]));
+        if(data.records.length<50)break;
+      }
+      if(dirty.size){msg('group-status','Előbb mentsd a megkezdett javítást.');return;}
+      if(!result.length){msg('group-status','Ehhez a csoporthoz még nincs beadott dolgozat.');return;}
+      WorkshopExamXlsx.writeGroup(result,partition==='test',group);
+      msg('group-status',result.length+' beadás · '+new Set(result.map(r=>r.title)).size+' különböző téma, egy munkalapon.');
+    }catch(error){msg('group-status','A csoportexport nem sikerült. '+error.message);}
+    finally{groupBusy=false;updateExport();}
   }
 
   async function loadRecords() {
@@ -187,17 +249,7 @@
         if (!allowed || id !== listRevision) return;
         for (const record of data.records) {
           const version = data.versions[record.version];
-          record.questions = version.items.map(item => {
-            const q = { ...item.variants[record.mode], id: item.id, section: item.section, max: item.max,
-              passage: item.reading ? version.passage : '' };
-            q.answer = record.answers[q.id] ?? '';
-            const proposal = !record.revision && record.finished ? record.grading.proposal?.points?.[q.id] : null;
-            const score = proposal?.score;
-            const validProposal = typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= q.max && Number.isInteger(score * 2);
-            q.suggested = validProposal ? score : suggest(q, q.answer);
-            q.proposedNote = validProposal && typeof proposal.note === 'string' ? proposal.note : '';
-            return q;
-          });
+          prepareRecord(record, version);
           next.push(record);
         }
         if (data.records.length < 50) break;
@@ -294,6 +346,7 @@
     const disabled = !records.length || !window.XLSX || dirty.size > 0;
     byId('export').disabled = disabled;
     if (byId('export-detailed')) byId('export-detailed').disabled = disabled;
+    if (byId('export-group')) byId('export-group').disabled = !allowed || groupBusy || dirty.size>0 || !window.XLSX || !byId('group-select').value;
   }
   function renderRecords() {
     const parent = byId('results');
@@ -338,6 +391,7 @@
     allowed = true;
     void loadStatus();
     void loadRecords();
+    void loadGroups();
   }
 
   byId('teacher-doc').href = config.documentUrl;
@@ -381,15 +435,19 @@
     records = [];
     room = null;
     byId('filter-code').value = '';
+    if (byId('group-select')) { byId('group-select').replaceChildren(); byId('group-code').value=''; msg('group-status',''); }
     showRoom();
     renderRecords();
     void loadStatus();
     void loadRecords();
+    void loadGroups();
   };
   byId('issue').onclick = () => manageRoom('issue');
   byId('revoke').onclick = () => manageRoom('revoke');
   byId('project').onclick = () => { showRoom(); byId('projector').showModal(); };
   byId('load').onclick = loadRecords;
+  if (byId('group-select')) byId('group-select').onchange=updateExport;
+  if (byId('export-group')) byId('export-group').onclick=exportGroup;
   byId('export').onclick = () => {
     try { WorkshopExamXlsx.write(records, byId('partition').value === 'test'); }
     catch (error) { msg('results-status', 'Az export nem sikerült. ' + error.message); }

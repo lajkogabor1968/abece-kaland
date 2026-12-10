@@ -10,8 +10,8 @@
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <script defer src="./workshop-exam-translation-config.js"></script>
 <script defer src="./workshop-exam.js"></script>
-<script defer src="./workshop-exam-xlsx.js?v=20261210-simple"></script>
-<script defer src="./workshop-exam-teacher.js?v=20261210-simple"></script>
+<script defer src="./workshop-exam-xlsx.js?v=20261210-groups"></script>
+<script defer src="./workshop-exam-teacher.js?v=20261210-groups"></script>
 </head>
 <body class="teacher">
 <header>
@@ -44,6 +44,9 @@
 <section class="panel">
 <h2>Kezdőkód</h2>
 <p>A kezdőkód 10 percig használható. A megkezdett dolgozat ideje a kód lejárata után is tovább fut.</p>
+<label>Csoport (éles kódhoz kötelező) <input id="group-code" maxlength="64" list="group-names" placeholder="pl. 7.c" spellcheck="false"></label>
+<datalist id="group-names"></datalist>
+<p class="note">Ugyanazt a csoportnevet használd a későbbi dolgozatoknál is. A csoportot a tanár kódja határozza meg, a tanuló eredeti osztályjelzése megmarad.</p>
 <label>Dolgozat típusa <select id="partition"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
 <div class="toolbar">
 <button id="issue" class="primary" disabled>Kezdőkód létrehozása</button>
@@ -63,6 +66,13 @@
 </div>
 <p class="note">A fordításnál az azonos jelentésű válasz teljes pontot ér. Helyesírásért nem jár levonás. BTMN/SNI: a mondat lényegét megőrző apró pontatlanság elfogadható. Lényeges jelentésbeli hibánál méltányos részpont jár. Az ellenőrizendő fordítás nem automatikusan hibás.</p>
 <details><summary>Részletes napló és elemzés (opcionális)</summary><button id="export-detailed" type="button" disabled>Részletes Excel letöltése (4 munkalap)</button></details>
+<section class="panel">
+<h3>Csoport összes dolgozata</h3>
+<p>Az ugyanahhoz a csoporthoz tartozó beadások minden számonkérésből, dátummal és témával, egyetlen Excel-munkalapon.</p>
+<label>Csoport <select id="group-select"><option value="">Válassz csoportot</option></select></label>
+<button id="export-group" type="button" disabled>Csoport teljes eredménytáblája (.xlsx)</button>
+<p id="group-status" class="status" role="status"></p>
+</section>
 <p id="results-status" class="status" role="status"></p>
 <div id="results"></div>
 </section>
