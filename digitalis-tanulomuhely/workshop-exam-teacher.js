@@ -151,10 +151,24 @@
       .replace(/\bcan't\b/g, 'can not')
       .replace(/\s*[,;]\s*/g, ',').replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
   }
+  // Hungarian translations measure meaning, not orthography. Do not apply this
+  // normalization to English grammar or spelling tasks. Unknown paraphrases
+  // and possible semantic errors are left for human grading, never assigned 0.
+  function translationKey(value) {
+    return value.normalize('NFKD').toLocaleLowerCase('hu').replace(/\p{M}/gu, '')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+  }
+  function isTranslation(q) {
+    return config.exam === 'angol7-forditas-etp3' || q.id.startsWith('T') || /^Fordítás/i.test(q.section);
+  }
   function suggest(q, text) {
     const comparable = normalize(text.trim());
-    if (!isAnswered(comparable) || comparable === 'nem tudom') return 0;
+    if (!isAnswered(comparable) || translationKey(comparable) === 'nemtudom') return 0;
     if (q.examples.some(example => normalize(example.trim()) === comparable)) return q.max;
+    if (isTranslation(q)) {
+      const key = translationKey(text);
+      if (key && q.examples.some(example => translationKey(example) === key)) return q.max;
+    }
     return null;
   }
 
@@ -165,6 +179,7 @@
     const code = normalizedCode(byId('filter-code').value);
     msg('results-status', 'Az eredmények betöltése…');
     byId('export').disabled = true;
+    if (byId('export-detailed')) byId('export-detailed').disabled = true;
     const next = [];
     try {
       for (let offset = 0; ; offset += 50) {
@@ -229,6 +244,12 @@
       el('p', q.answer || '—', container).className = 'answer-text';
       el('p', 'Mintamegoldás · ' + q.examples.join(' / '), container);
       el('p', 'Részpontozás · ' + q.rubric, container);
+      if (isTranslation(q)) {
+        el('p', 'Fordítás: jelentésazonos megfogalmazás teljes pont; helyesírásért nincs pontlevonás.'
+          + (record.mode === 'BTMN' || record.mode === 'SNI'
+            ? ' Kisebb, a mondat lényegét nem megváltoztató pontatlanság elfogadható; a lényeges jelentéshiba részpontozandó.'
+            : ' A tényleges jelentéshiba méltányosan részpontozandó.'), container);
+      }
       const score = el('input', null, el('label', 'Tanári pont · ' + q.id, container));
       Object.assign(score, { type: 'number', min: '0', max: String(q.max), step: '0.5', required: true,
         className: 'points', value: saved[q.id]?.score ?? q.suggested ?? '', disabled: !record.finished });
@@ -269,7 +290,11 @@
     updateSummary();
   }
 
-  function updateExport() { byId('export').disabled = !records.length || !window.XLSX || dirty.size > 0; }
+  function updateExport() {
+    const disabled = !records.length || !window.XLSX || dirty.size > 0;
+    byId('export').disabled = disabled;
+    if (byId('export-detailed')) byId('export-detailed').disabled = disabled;
+  }
   function renderRecords() {
     const parent = byId('results');
     parent.replaceChildren();
@@ -368,6 +393,10 @@
   byId('export').onclick = () => {
     try { WorkshopExamXlsx.write(records, byId('partition').value === 'test'); }
     catch (error) { msg('results-status', 'Az export nem sikerült. ' + error.message); }
+  };
+  if (byId('export-detailed')) byId('export-detailed').onclick = () => {
+    try { WorkshopExamXlsx.writeDetailed(records, byId('partition').value === 'test'); }
+    catch (error) { msg('results-status', 'A részletes export nem sikerült. ' + error.message); }
   };
   byId('logout').onclick = async () => {
     if (dirty.size && !confirm('A kijelentkezés elveti a mentetlen pontozást. Folytatod?')) return;

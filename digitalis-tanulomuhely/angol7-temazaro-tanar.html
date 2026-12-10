@@ -10,8 +10,8 @@
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
 <script defer src="./workshop-exam-config.js"></script>
 <script defer src="./workshop-exam.js"></script>
-<script defer src="./workshop-exam-xlsx.js?v=20261210-translation"></script>
-<script defer src="./workshop-exam-teacher.js?v=20261210-review"></script>
+<script defer src="./workshop-exam-xlsx.js?v=20261210-simple"></script>
+<script defer src="./workshop-exam-teacher.js?v=20261210-simple"></script>
 </head>
 <body class="teacher">
 <header>
@@ -58,9 +58,11 @@
 <label>Szűrés dolgozatkóddal <input id="filter-code" maxlength="20" placeholder="Üresen minden dolgozat látszik" spellcheck="false"></label>
 <div class="toolbar">
 <button id="load">Eredmények frissítése</button>
-<button id="export" disabled>Excel letöltése (.xlsx)</button>
+<button id="export" disabled>Excel letöltése – egy munkalap (.xlsx)</button>
 <button id="logout">Kijelentkezés</button>
 </div>
+<p class="note">A fordításnál az azonos jelentésű válasz teljes pontot ér. Helyesírásért nem jár levonás. BTMN/SNI: a mondat lényegét megőrző apró pontatlanság elfogadható. Lényeges jelentésbeli hibánál méltányos részpont jár. Az ellenőrizendő fordítás nem automatikusan hibás.</p>
+<details><summary>Részletes napló és elemzés (opcionális)</summary><button id="export-detailed" type="button" disabled>Részletes Excel letöltése (4 munkalap)</button></details>
 <p id="results-status" class="status" role="status"></p>
 <div id="results"></div>
 </section>

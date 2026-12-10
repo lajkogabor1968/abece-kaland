@@ -107,8 +107,156 @@
     return [summary, detail, exits, analysis];
   }
 
+
+  // The primary teacher workbook is deliberately one row per student, one visible
+  // column per question. Hidden helper columns keep literal answers and numeric
+  // scores separate from the display and drive all recalculating formulas.
+  function simpleWorkbook(records) {
+    const ids = [...new Set(records.flatMap(r => r.questions.map(q => q.id)))];
+    const firstQuestion = 10; // zero-based: K
+    const helpers = firstQuestion + ids.length;
+    const col = index => XLSX.utils.encode_col(index);
+    const rowCell = (index, row) => col(index) + row;
+    const header = ['Időbélyeg (beadás, magyar idő)', 'Tanuló neve', 'Osztály', 'Kategória',
+      'Összpontszám', 'Max. pont', 'Százalék', 'Osztályzat', 'Oldalelhagyások száma', 'Értékelés állapota',
+      ...ids.map((id, i) => (i + 1) + '. feladat · ' + id),
+      ...ids.map(id => id + ' · pont'), ...ids.map(id => id + ' · maximum'),
+      ...ids.map(id => id + ' · eredeti válasz'), ...ids.map(id => id + ' · feladatszöveg')];
+    const data = [header];
+    const timestamp = value => value == null ? '' : new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    }).format(new Date(value));
+    for (const record of records) {
+      const n = data.length + 1;
+      const finished = !!record.finished;
+      const questions = new Map(record.questions.map(q => [q.id, q]));
+      const points = ids.map(id => {
+        const q = questions.get(id);
+        if (!q) return null;
+        const value = record.grading?.points?.[id]?.score ?? q.suggested;
+        return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= q.max ? value : null;
+      });
+      const maxima = ids.map(id => questions.get(id)?.max ?? null);
+      const originals = ids.map(id => questions.get(id)?.answer ?? '');
+      const prompts = ids.map(id => questions.has(id) ? subtitle(record, questions.get(id)) : '');
+      const max = maxima.reduce((sum, value) => sum + (value ?? 0), 0);
+      const subtotal = points.reduce((sum, value) => sum + (value ?? 0), 0);
+      const unresolved = maxima.filter((value, i) => value !== null && points[i] === null).length;
+      const complete = finished && unresolved === 0 && max > 0;
+      const total = complete ? subtotal : '';
+      const percent = complete ? subtotal / max : '';
+      const mark = complete ? grade(record.mode, subtotal / max * 100) : '';
+      const scoreRange = rowCell(helpers,n) + ':' + rowCell(helpers+ids.length-1,n);
+      const maxRange = rowCell(helpers+ids.length,n) + ':' + rowCell(helpers+2*ids.length-1,n);
+      const [two, three, four, five] = modes[record.mode].map(x => x / 100);
+      const thresholdFormula = 'IF(G'+n+'>='+five+',5,IF(G'+n+'>='+four+',4,IF(G'+n+'>='+three+',3,IF(G'+n+'>='+two+',2,1))))';
+      const status = !finished ? 'Szinkronizálásra vár' : unresolved ? 'Ellenőrizendő (' + unresolved + ' válasz)' :
+        record.revision > 0 ? 'Tanár javította' : 'Javasolt – jóváhagyásra vár';
+      const finalLabel = record.revision > 0 ? 'Tanár javította' : 'Javasolt – jóváhagyásra vár';
+      const labels = ids.map((id,i) => {
+        const q = questions.get(id);
+        if (!q) return '';
+        const score = points[i];
+        const label = score === null ? '? ELLENŐRIZENDŐ' : score === q.max ? '✓ HELYES' : score === 0 ? '✗ HIBÁS' : '△ RÉSZBEN HELYES';
+        const cached = label + (score === null ? '' : ' · ' + score + '/' + q.max + ' pont') +
+          '\n' + prompts[i] + '\nVálasz: ' + (originals[i] === '' ? '—' : originals[i]);
+        const p = rowCell(helpers+i,n), m = rowCell(helpers+ids.length+i,n),
+          a = rowCell(helpers+2*ids.length+i,n), t = rowCell(helpers+3*ids.length+i,n);
+        const labelFormula = 'IF(NOT(ISNUMBER('+p+')),"? ELLENŐRIZENDŐ",IF('+p+'='+m+',"✓ HELYES",IF('+p+'=0,"✗ HIBÁS","△ RÉSZBEN HELYES"))&" · "&'+p+'&"/"&'+m+'&" pont")';
+        return formula('IF(NOT(ISNUMBER('+m+')),"",'+labelFormula+'&CHAR(10)&'+t+'&CHAR(10)&"Válasz: "&IF('+a+'="","—",'+a+'))',cached,'s');
+      });
+      data.push([timestamp(record.finished), record.name, record.class, record.mode,
+        formula('IF(OR(A'+n+'="",F'+n+'=0,COUNT('+scoreRange+')<>COUNT('+maxRange+')),"",SUM('+scoreRange+'))',total,complete?'n':'s'),
+        formula('SUM('+maxRange+')',max),
+        {...formula('IF(ISNUMBER(E'+n+'),E'+n+'/F'+n+',"")',percent,complete?'n':'s'),z:'0.00%'},
+        formula('IF(ISNUMBER(G'+n+'),'+thresholdFormula+',"")',mark,complete?'n':'s'),
+        record.events.filter(e => e.type === 'leave').length,
+        formula('IF(A'+n+'="","Szinkronizálásra vár",IF(ISNUMBER(E'+n+'),"'+finalLabel+'","Ellenőrizendő ("&(COUNT('+maxRange+')-COUNT('+scoreRange+'))&" válasz)"))',status,'s'),
+        ...labels,...points,...maxima,...originals,...prompts]);
+    }
+    const book = XLSX.utils.book_new();
+    const sheet = XLSX.utils.aoa_to_sheet(data);
+    const leading = [27, 28, 12, 14, 15, 13, 13, 15, 16, 34];
+    sheet['!cols'] = [...leading.map(wch=>({wch})), ...ids.map(()=>({wch:43})),
+      ...Array.from({length:ids.length*4},()=>({wch:16,hidden:true}))];
+    sheet['!rows'] = [{hpt:32}, ...records.map(r => {
+      const longest = Math.max(0,...r.questions.map(q=>Math.min(400,(subtitle(r,q).length+(q.answer??'').length))));
+      return {hpt: Math.min(190,Math.max(78, 39+14*Math.ceil(longest/42)))};
+    })];
+    sheet['!autofilter'] = {ref:'A1:'+col(helpers-1)+(records.length+1)};
+    XLSX.utils.book_append_sheet(book,sheet,'Eredmények');
+    return {book, firstQuestion, helpers, lastRow:records.length+1};
+  }
+
+  function simpleBytes(records) {
+    const {book,firstQuestion,helpers,lastRow} = simpleWorkbook(records);
+    const initial = XLSX.write(book,{type:'array',bookType:'xlsx',compression:true});
+    // SheetJS CE does not emit custom formatting/frozen panes. Add standard
+    // OOXML styles and conditional formats to the generated single-sheet file.
+    // Formula/text status remains available even in viewers without formatting.
+    try {
+      const zip = XLSX.CFB.read(new Uint8Array(initial),{type:'array'});
+      const get = name => {
+        const entry=zip.FileIndex.find(x=>x.name===name);
+        if(!entry) throw new Error('Hiányzó Excel-rész: '+name);
+        return entry;
+      };
+      const read = entry=>new TextDecoder().decode(entry.content);
+      const save = (entry,xml)=>{entry.content=new TextEncoder().encode(xml);entry.size=entry.content.length;};
+      const styleEntry=get('styles.xml'), sheetEntry=get('sheet1.xml');
+      let sx=read(styleEntry), dx=read(sheetEntry);
+      const colors = ['FF9C0006','FF9C6500','FF365F91','FF006100'];
+      const fills = ['FFFFC7CE','FFFFEB9C','FFDDEBF7','FFE2F0D9'];
+      const dxfs=colors.map((c,i)=>'<dxf><font><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+fills[i]+'"/><bgColor indexed="64"/></patternFill></fill></dxf>').join('');
+      if (!/<dxfs count="0"\s*\/>/.test(sx)) throw new Error('Ismeretlen Excel-stílus');
+      sx=sx.replace(/<dxfs count="0"\s*\/>/,'<dxfs count="4">'+dxfs+'</dxfs>');
+      // Duplicate each existing normal/percentage XF to retain number formats,
+      // while adding vertical-top and word wrap. The first clone is header-only.
+      const xfsMatch=sx.match(/<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/);
+      if(!xfsMatch) throw new Error('Hiányzó cellastílus');
+      const oldXfs=Number(xfsMatch[1]);
+      const xfs=xfsMatch[2].match(/<xf\b[^>]*(?:\/>|>[\s\S]*?<\/xf>)/g);
+      if(!xfs||xfs.length!==oldXfs) throw new Error('Ismeretlen cellastílus');
+      const wrapped=xfs.map(x=>x.replace(/\sapplyAlignment="[^"]*"/g,'').replace(/<alignment\b[^>]*\/>/g,'').replace(/\/>$/,' applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>')).join('');
+      // In this workbook SheetJS emits self-closing XFs; fail safely if that changes.
+      if((wrapped.match(/<alignment /g)||[]).length!==oldXfs) throw new Error('Nem támogatott stílus');
+      sx=sx.replace(xfsMatch[0],'<cellXfs count="'+(oldXfs*2)+'">'+xfsMatch[2]+wrapped+'</cellXfs>');
+      dx=dx.replace(/<sheetView workbookViewId="0"\/>|<sheetView workbookViewId="0"><\/sheetView>/,
+        '<sheetView workbookViewId="0"><pane xSplit="4" ySplit="1" topLeftCell="E2" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="E2" sqref="E2"/></sheetView>');
+      dx=dx.replace(/<c\b([^>]*\br="([A-Z]+)\d+"[^>]*)>/g,(all,attrs,letters)=>{
+        if(XLSX.utils.decode_col(letters)>=helpers) return all;
+        const style=attrs.match(/\bs="(\d+)"/);
+        return '<c'+(style?attrs.replace(style[0],'s="'+(Number(style[1])+oldXfs)+'"'):attrs+' s="'+oldXfs+'"')+'>';
+      });
+      if(lastRow>=2&&helpers>firstQuestion){
+        const start=XLSX.utils.encode_col(firstQuestion)+'2';
+        const range=start+':'+XLSX.utils.encode_col(helpers-1)+lastRow;
+        const symbols=['✗','△','?','✓'];
+        const rules=symbols.map((symbol,i)=>'<cfRule type="expression" dxfId="'+i+'" priority="'+(i+1)+'"><formula>LEFT('+start+',1)=&quot;'+symbol+'&quot;</formula></cfRule>').join('');
+        const cf='<conditionalFormatting sqref="'+range+'">'+rules+'</conditionalFormatting>';
+        dx=dx.includes('<ignoredErrors>')?dx.replace('<ignoredErrors>',cf+'<ignoredErrors>'):dx.replace('</worksheet>',cf+'</worksheet>');
+      }
+      save(styleEntry,sx);save(sheetEntry,dx);
+      return new Uint8Array(XLSX.CFB.write(zip,{type:'array',fileType:'zip',compression:true}));
+    } catch(error) {
+      console.warn('Az egyszerű Excel formázásának tartalék útvonala:',error);
+      return new Uint8Array(initial);
+    }
+  }
+
+  function downloadSimple(records,test) {
+    const bytes = simpleBytes(records);
+    const filename=(config.exportPrefix ?? 'angol7-temazaro')+(test?'-proba':'-eredmenyek')+'.xlsx';
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    const link=document.createElement('a'); link.href=url;link.download=filename;
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+
   window.WorkshopExamXlsx = {
-    write(records, test) {
+    write: downloadSimple,
+    simpleBytes,
+    writeDetailed(records, test) {
       const workbook = XLSX.utils.book_new();
       const widths = [
         [38, 28, 12, 14, 14, 15, 26, 26, 28, 12, 14, 12, 12, 14, 38, 26, 32, 14, 56, 20, 20],
@@ -121,7 +269,7 @@
         sheet['!autofilter'] = { ref: sheet['!ref'] };
         XLSX.utils.book_append_sheet(workbook, sheet, labels[i]);
       });
-      XLSX.writeFile(workbook, (config.exportPrefix ?? 'angol7-temazaro') + (test ? '-proba.xlsx' : '-eredmenyek.xlsx'), { compression: true });
+      XLSX.writeFile(workbook, (config.exportPrefix ?? 'angol7-temazaro') + (test ? '-proba-reszletes.xlsx' : '-eredmenyek-reszletes.xlsx'), { compression: true });
     }
   };
 })();
