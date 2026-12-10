@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>7. osztályos angol · ETP 3 – 50 mondatfordítás – tanári központ</title>
+<link rel="stylesheet" href="./workshop-exam.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p" crossorigin="anonymous"></script>
+<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script defer src="./workshop-exam-translation-config.js"></script>
+<script defer src="./workshop-exam.js"></script>
+<script defer src="./workshop-exam-xlsx.js?v=20261210-translation"></script>
+<script defer src="./workshop-exam-teacher.js?v=20261210-review"></script>
+</head>
+<body class="teacher">
+<header>
+<p><a href="./index.html#dolgozatok/7">← Digitális Tanulóműhely</a></p>
+<h1>7. osztályos angol · ETP 3 – 50 mondatfordítás</h1>
+<p><a href="./angol7-forditas-etp3.html">Tanulói felület</a></p>
+<p id="auth" class="status" role="status">A tanári jogosultság ellenőrzése…</p>
+<button id="login" class="primary" hidden>Tanári Google-belépés</button>
+</header>
+<main id="workspace" hidden>
+<section class="panel">
+<h2>Feladatsor ellenőrzése és jóváhagyása</h2>
+<p id="version"></p>
+<p><a id="teacher-doc" target="_blank" rel="noopener noreferrer">Szerkeszthető Google Dokumentum</a></p>
+<details id="import">
+<summary>A Google Dokumentumban elvégzett módosítások átvétele</summary>
+<label>Másold ide a dokumentum szövegét a „DOLGOZAT KEZDETE” és a „DOLGOZAT VÉGE” sorral együtt.
+<textarea id="source" rows="8"></textarea></label>
+<button id="preview-import">Szöveg ellenőrzése és előnézete</button>
+<p id="import-status" class="status" role="status"></p>
+</details>
+<details id="paper-preview">
+<summary>Feladatok, megoldókulcs és részpontozás</summary>
+<label>Kategória <select id="preview-mode"><option>Normál</option><option>BTMN</option><option>SNI</option></select></label>
+<div id="paper"></div>
+</details>
+<div class="toolbar"><button id="approve" class="primary" disabled>Előnézet jóváhagyása éles dolgozathoz</button></div>
+<p id="approval-status" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>Kezdőkód</h2>
+<p>A kezdőkód 10 percig használható. A megkezdett dolgozat ideje a kód lejárata után is tovább fut.</p>
+<label>Dolgozat típusa <select id="partition"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
+<div class="toolbar">
+<button id="issue" class="primary" disabled>Kezdőkód létrehozása</button>
+<button id="project" disabled>Kód kivetítése</button>
+<button id="revoke" disabled>Kód visszavonása</button>
+</div>
+<output id="room-code"></output>
+<p id="code-status" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>Eredmények és javítás</h2>
+<label>Szűrés dolgozatkóddal <input id="filter-code" maxlength="20" placeholder="Üresen minden dolgozat látszik" spellcheck="false"></label>
+<div class="toolbar">
+<button id="load">Eredmények frissítése</button>
+<button id="export" disabled>Excel letöltése (.xlsx)</button>
+<button id="logout">Kijelentkezés</button>
+</div>
+<p id="results-status" class="status" role="status"></p>
+<div id="results"></div>
+</section>
+</main>
+<dialog id="projector">
+<h2>7. osztályos angol · ETP 3 – 50 mondatfordítás · Kezdőkód</h2>
+<p id="projected-code"></p>
+<p id="projected-expiry"></p>
+<form method="dialog"><button>Bezárás</button></form>
+</dialog>
+</body>
+</html>

@@ -20,7 +20,7 @@ main#main:has(> iframe[title="Megnyitott tananyag"]) > #catalog{display:none!imp
 <main class="wrap" id="main" tabindex="-1">
 <div id="catalog"></div>
 <noscript><p>A szűréshez engedélyezd a JavaScriptet. Az alkalmazások közvetlenül is elérhetők:</p><ul><li><a href="https://lajkogabor1968.github.io/angolapp-7/">AngolApp 7</a></li><li><a href="https://lajkogabor1968.github.io/angolapp-8/">AngolApp 8</a></li><li><a href="https://lajkogabor1968.github.io/english-adventure/">English Adventure</a></li><li><a href="https://lajkogabor1968.github.io/idiom-adventure/">Idiom Adventure</a></li><li><a href="https://lajkogabor1968.github.io/abece-kaland/betusziget/">Betűsziget</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/">Magyar–orosz Tanműhely</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/tananyag-utvonalak.html">Közös tananyagtár</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/magyar-szokasok.html">Magyar szokások</a></li></ul></noscript>
-<section class="teacher" aria-labelledby="teacher-title"><h2 id="teacher-title">Tanári központ</h2><p id="teacher-status" role="status"></p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button> <a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a> <a href="./felevi-nyelvtan-7-tanar.html">7. osztály · Nyelvtandolgozat javítása</a> <a href="./angol7-temazaro-tanar.html">7. osztály · Angol témazáró</a></section>
+<section class="teacher" aria-labelledby="teacher-title"><h2 id="teacher-title">Tanári központ</h2><p id="teacher-status" role="status"></p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button> <a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a> <a href="./felevi-nyelvtan-7-tanar.html">7. osztály · Nyelvtandolgozat javítása</a> <a href="./angol7-temazaro-tanar.html">7. osztály · Angol témazáró</a> <a href="./angol7-forditas-etp3-tanar.html">7. osztály · ETP 3 mondatfordítás</a></section>
 </main><footer><div class="wrap">Digitális Tanulóműhely · önálló alkalmazások közös gyűjtőfelülete</div></footer>
 <script src="./mai-tanora-adatok.js?v=20261204-hatodik"></script>
 <script>
@@ -159,6 +159,12 @@ function assessmentScreen(){
  tile(englishGrid,'✏️','Dolgozat megnyitása','Tanulóknak · tanári kezdőkóddal','./angol7-temazaro.html');
  tile(englishGrid,'✓','Angol témazáró · tanári felület','Jóváhagyás, kezdőkód, javítás és Excel-export','./angol7-temazaro-tanar.html');
  english.append(englishGrid);root.append(english);
+ const translation=make('section',null,'home-section');
+ translation.append(make('h3','ETP 3 · 50 mondatfordítás'));
+ const translations=make('div',null,'choice-grid');
+ tile(translations,'✏️','Angol–magyar fordítási dolgozat','50 mondat · 45 perc · a folyamatos múltig','./angol7-forditas-etp3.html');
+ tile(translations,'✓','Mondatfordítás · tanári felület','Jóváhagyás, kezdőkód, javítás és Excel-export','./angol7-forditas-etp3-tanar.html');
+ translation.append(translations);root.append(translation);
 }
 function render(){const [g,v]=parseRoute(location.hash);root.replaceChildren();if(!g){homeScreen();return;}
  if(g==='evfolyam'){schoolGrade(v);return;}
