@@ -36,3 +36,9 @@ Szabvány: [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md). Kódteszt nem jel
 ### 2026-12-11 – Portal Rift: tartalék hibapanel
 - Korábbi, main ágon visszaellenőrzött javítás: `7881c53522fcc5a2df2fef2b884571a9d060be3d`; aktuális blob `ae73f490350108607197f298c9cd8e9bd986617b`. Ha a motor eltávolította az eredeti állapotjelzőt, a catch ág új panelt és role=alert elemet hoz létre, majd fókuszálja az újrapróbáló gombot. A commit diffje és az aktuális forrás egyezik e tekintetben.
 - Tanulói nézőpont (előzetes): helyreállítási lehetőség részleges betöltés után is. Szakértői nézőpont: J4/T1 részben igazolt; T2 korábbi részleges bizonyítékai változatlanok. Ez statikus ellenőrzés, nem futtatott regresszió. Új teljesített kapu nincs. Három mód és 1–4 játékos teljes tesztje, fizikai tablet, hang, 45 perces próbaóra és katalógusleltár nyitott. Nem minősített. Szerver és pontozás nem módosult ebben a körben.
+
+
+### 2026-12-12 – Portal Rift: betöltési időkorlát
+- Commit: `8fa8ccb737e581fdfc0c76e7bd7a97d7dd69f491`; main ágon ellenőrzött blob: `0cb234b0b27ad1328f5334a67343b6443e56792a`. Szkriptenként 12 másodperces időkorlát, egyszeri lezárás, időzítő és eseménykezelők törlése, hibás szkriptelem eltávolítása; a meglévő újrapróbáló felület változatlan.
+- Négy statikus ellenőrzés sikeres: időkorlát, időzítő törlése, egyszeri lezárás, hibás elem eltávolítása. Nem böngészős regresszió; későn érkező szkript tényleges viselkedése és teljes hárommódú/játékosszám-mátrix nyitott.
+- Tanulói nézőpont (előzetes): végtelen várakozás helyett helyreállítási lehetőség. Szakértői nézőpont: T1/J4 részben igazolt, új teljesített kapu nincs. A 12 másodperc mérnöki alapérték, fizikai tableten nem validált. Szerver, pontozás és adatkezelés nem változott. Hang, próbaóra, teljes katalógusleltár nyitott. Nem minősített.
