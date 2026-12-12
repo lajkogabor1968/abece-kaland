@@ -4,7 +4,12 @@
 @media (max-width:600px){audio{max-width:100%}img{max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #547eae;outline-offset:3px}}
 /* Tablet: hosszú válaszok és szövegmezők tördelése */
 button,select,textarea,input{max-width:100%}button{overflow-wrap:anywhere;white-space:normal}textarea{box-sizing:border-box} @media(max-width:768px){input,textarea,select{font-size:inherit}button:focus-visible{outline-offset:3px}}
-</style><link rel="stylesheet" href="feladatlapok/stilus.css"><style>
+</style>
+<style id="tablet-landscape-dec12">/* Tablet landscape: preserve readable line lengths and touch targets. */
+@media (min-width:600px) and (max-width:1280px) and (orientation:landscape){button,select{min-height:48px}button{overflow-wrap:anywhere}input,textarea,select{max-width:100%}audio{max-width:100%}img,svg,video{max-width:100%} :focus-visible{outline-offset:3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+</style>
+<link rel="stylesheet" href="feladatlapok/stilus.css"><style>
 /* NyelvtanKaland: accessible adventure visual system */
 :root{--ink:#20324b;--paper:#fff;--accent:#166f79;--soft:#dff6f3;--border:#d6e3ee}
 body{max-width:1020px;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,#dff6f3 0,transparent 36%),radial-gradient(ellipse at 95% 10%,#fef0cf 0,transparent 35%),#f1f6fb}
