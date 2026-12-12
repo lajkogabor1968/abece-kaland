@@ -12,11 +12,39 @@ header{background:transparent;color:var(--ink);padding:24px 0 10px}header h1{fon
  /* Megnyitott tananyagnál a kezdőoldali tantárgyválasztó ne jelenjen meg. */
 main#main:has(> iframe[title="Megnyitott tananyag"]) > #catalog{display:none!important}
 .drive-access-note{margin:.25rem 0 .45rem;font-size:.88rem;color:var(--muted,var(--ink))}
+
+header{background:white;border-bottom:1px solid var(--line);padding:14px 0}
+header .wrap,h1 a,.finder{display:flex;align-items:center;gap:12px}
+header .wrap{justify-content:space-between}
+h1 a{color:inherit;text-decoration:none;font-size:clamp(1.05rem,3vw,1.55rem)}
+h1 svg{flex:none}
+#toTeacher{color:var(--accent);font-weight:650;font-size:.9rem;min-height:44px}
+#catalog{overflow-wrap:anywhere}
+.finder{gap:6px;margin:0 0 14px}
+.finder #search{margin:0;width:100%;min-width:0;flex:1}
+.finder button,.teacher button,.teacher a,.app-detail summary{min-height:44px}
+.teacher a,.app-detail summary{padding:10px 0}
+.search-status:empty{display:none}
+.app-item .section-label{margin:0 0 10px;font-size:.9rem}
+.choice{box-shadow:0 3px 6px #17344708}
+.choice:after{content:"›";font-size:1.55rem;color:var(--accent);margin-left:auto}
+.home-today,.home-today:hover{background:#115b56;color:white;border:0;padding:17px 22px}
+.home-today:hover{background:#0b4946}
+.home-today small,.home-today:after{color:#e0fff8}
+.home-today strong{font-size:1.24rem}
+.home-grades .choice{border-top:4px solid var(--tone,#177867);min-height:76px}
+.home-grades .choice:nth-child(2){--tone:#366ba5}
+.home-grades .choice:nth-child(3){--tone:#8055a7}
+.home-grades .choice:nth-child(4){--tone:#bf6524}
+.home-grades .choice:after{display:none}
+.home-grades .choice strong{font-size:1.15rem}
+summary:focus-visible{outline:3px solid #b36c00;outline-offset:2px}
+@media(max-width:530px){header .wrap,h1 a{gap:7px}#toTeacher{font-size:.8rem;padding:5px 8px}header{padding:10px 0}.home-grades .choice{min-height:58px}.finder #search{padding:12px 9px}.home-today{padding:12px 14px}}
 </style>
 </head>
 <body>
 <a class="sr skip" id="skip-to-main" href="#main">Ugrás a tananyaghoz</a>
-<header><div class="wrap"><h1>Digitális Tanulóműhely</h1></div></header>
+<header><div class="wrap"><h1><a href="./" aria-label="Digitális Tanulóműhely – kezdőlap"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11695f"/><path fill="white" d="M7 10q6-1 12 3v18q-6-4-12-3Z M33 10q-6-1-12 3v18q6-4 12-3Z"/><path fill="#ffc558" d="M26 9h4v11l-2-2-2 2Z"/></svg>Digitális Tanulóműhely</a></h1><button id="toTeacher">Tanári központ ↓</button></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <div id="catalog"></div>
 <noscript><p>A szűréshez engedélyezd a JavaScriptet. Az alkalmazások közvetlenül is elérhetők:</p><ul><li><a href="https://lajkogabor1968.github.io/angolapp-7/">AngolApp 7</a></li><li><a href="https://lajkogabor1968.github.io/angolapp-8/">AngolApp 8</a></li><li><a href="https://lajkogabor1968.github.io/english-adventure/">English Adventure</a></li><li><a href="https://lajkogabor1968.github.io/idiom-adventure/">Idiom Adventure</a></li><li><a href="https://lajkogabor1968.github.io/abece-kaland/betusziget/">Betűsziget</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/">Magyar–orosz Tanműhely</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/tananyag-utvonalak.html">Közös tananyagtár</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/magyar-szokasok.html">Magyar szokások</a></li></ul></noscript>
@@ -66,61 +94,83 @@ function link(parent,label,href,cls){const a=make('a',label,cls);a.href=href;par
 function tile(parent,icon,title,subtitle,href){const a=link(parent,'',href,'choice');const mark=make('span',icon,'choice-icon');mark.setAttribute('aria-hidden','true');const text=make('span',null,'choice-text');text.append(make('strong',title));if(subtitle)text.append(make('small',subtitle));a.append(mark,text);return a;}
 function heading(title,back){if(back!==null)link(root,'← Vissza',back,'back-link');const h=make('h2',title,'screen-title');h.tabIndex=-1;root.append(h);}
 function entries(parent,items,group){const list=make('div',null,'app-list');for(const [name,tag,desc,path] of items){if(!path)continue;const href=path.startsWith('https://')?path:base+path;const item=make('div',null,'app-item');const a=link(item,name,href,'app-open');a.append(make('span',' →','app-arrow'));if(new URL(href).hostname==='drive.google.com'){const notice=make('p',group==='hu'?'Google Drive · может потребоваться отдельный доступ.':'Külső Drive-anyag · külön hozzáférésre lehet szükség.','drive-access-note');item.append(notice)}const detail=make('details',null,'app-detail');detail.append(make('summary',group==='hu'?'Részletek · Подробнее':'Részletek'),make('p',desc));if(new URL(href).origin===location.origin)link(detail,'Tanári nézet / Tanulóműhelyben megnyitás','?tananyag='+encodeURIComponent(href),'embedded-link');item.append(detail);list.append(item);}parent.append(list);const pending=items.filter(a=>!a[3]);if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Tervezett tananyagok'));pending.forEach(a=>d.append(make('p',a[0])));parent.append(d);}if(!items.length)parent.append(make('p','Nincs találat.'));}
-function searchScreen(){
- heading('Tananyag keresése','#');
- const label=make('label','Írd be, mit keresel!');label.htmlFor='search';
- const input=make('input');input.type='search';input.id='search';input.placeholder='Pl. 7. állítmány, A2 hallásértés';
+document.getElementById('toTeacher').onclick=()=>{
+ const title=document.getElementById('teacher-title');
+ title.tabIndex=-1;title.focus();title.scrollIntoView({block:'start'});
+};
+function searchScreen(menu){
+ if(!menu)heading('Tananyag keresése','#');
+ const bar=make('div',null,'finder');
+ const label=make('label','Tananyag keresése','sr');label.htmlFor='search';
+ const input=make('input');input.type='search';input.id='search';input.placeholder='Keresés pl. 7. állítmány';
+ const clear=make('button','Törlés');clear.hidden=true;
  const status=make('p','','search-status');status.setAttribute('role','status');
- const out=make('div');root.append(label,input,status,out);
- input.oninput=()=>{
-  out.replaceChildren();const q=input.value.trim();status.textContent='';if(!q)return;
-  let count=0;for(const group of catalog)for(const [id,level,apps] of group.grades){
-   const found=apps.filter(a=>a[3]&&searchMatches(q,[group.title,level,...a.slice(0,3)]));
-   if(!found.length)continue;count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
-  }
-  if(!count){
-   const text=norm(q);const gmatch=text.match(/^([5-8])(?:\s*\.\s*|\s+)(?:osztaly\s*)?(.*)$/);
-   const scoped=gmatch&&gmatch[2]&&!/^(ora|lecke)\b/.test(gmatch[2]);
-   const query=scoped?gmatch[2]:q;
-   const byLesson=[];for(const [key,rows] of Object.entries(window.TodayLessonCatalog||{})){
-    const k=key.match(/^(grammar|lit)([5-8])$/);if(!k||(scoped&&gmatch[1]!==k[2])||!Array.isArray(rows))continue;
-    const type=k[1]==='grammar'?'Magyar nyelvtan':'Irodalom';
-    for(const row of rows){
-     if(row.state!=='lesson'||!searchMatches(query,[row.title,type]))continue;
-     const params=new URLSearchParams({subject:k[1],grade:k[2],ora:String(row.n)});
-     byLesson.push({name:row.title,context:k[2]+'. osztály · '+type,href:'./mai-tanora.html?'+params});
-    }
-   }
-   if(byLesson.length){
-    out.append(make('h3','Elérhető tanórák','search-heading'));
-    const ls=make('div',null,'app-list');for(const hit of byLesson.slice(0,12)){
-     const item=make('div',null,'app-item');link(item,hit.name,hit.href,'app-open');item.append(make('p',hit.context,'section-label'));ls.append(item);
-    }
-    out.append(ls);
-    status.textContent=byLesson.length+' tanórai találat.'+(byLesson.length>12?' Az első 12 látszik; pontosítsd a keresést!':'');
-    return;
+ const out=make('div');bar.append(label,input,clear);root.append(bar,status,out);
+ function update(){
+  const q=input.value.trim();
+  clear.hidden=!input.value;
+  if(menu)menu.hidden=!!q;
+  out.replaceChildren();status.textContent='';
+  if(!q)return;
+  const match=norm(q).match(/^([5-8])(?:\s*\.\s*|\s+)(?:osztaly\s*)?(.*)$/);
+  const grade=match&& !/^(ora|lecke)\b/.test(match[2])?match[1]:'';
+  const query=grade?match[2]:q;
+  const lessons=[];
+  for(const [key,rows] of Object.entries(window.TodayLessonCatalog||{})){
+   const k=key.match(/^(grammar|lit)([5-8])$/);
+   if(!k||(grade&&grade!==k[2])||!Array.isArray(rows))continue;
+   const type=k[1]==='grammar'?'Magyar nyelvtan':'Irodalom';
+   for(const row of rows){
+    if(row.state!=='lesson'||(query&&!searchMatches(query,[row.title,type,row.game,row.n+'. óra',row.ref])))continue;
+    const params=new URLSearchParams({subject:k[1],grade:k[2],ora:String(row.n)});
+    lessons.push([row.title,k[2]+'. osztály · '+type+' · '+row.n+'. óra','./mai-tanora.html?'+params]);
    }
   }
-  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb keresést!';
- };
+  if(lessons.length){
+   const list=make('div',null,'app-list'),more=make('button','További tanórák');
+   let shown=0;
+   function next(){
+    const start=shown;
+    for(const [title,context,url] of lessons.slice(start,start+6)){
+     const item=make('div',null,'app-item');link(item,title,url,'app-open');
+     item.append(make('p',context,'section-label'));list.append(item);shown++;
+    }
+    more.hidden=shown===lessons.length;
+    if(start)list.children[start].firstChild.focus();
+   }
+   more.onclick=next;next();out.append(make('h3','Tanórák ('+lessons.length+')','search-heading'),list,more);
+  }
+  let count=lessons.length;
+  for(const group of catalog)for(const [id,level,apps] of group.grades){
+   if(grade&&id!==grade)continue;
+   const found=apps.filter(a=>a[3]&&(!query||searchMatches(query,[group.title,level,...a.slice(0,3)])));
+   if(!found.length)continue;
+   count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
+  }
+  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb szót, például „alany”!';
+ }
+ input.oninput=update;
+ clear.onclick=()=>{input.value='';update();input.focus()};
+ input.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();clear.click()}};
 }
 function homeScreen(){
  heading('Mit szeretnél tanulni?',null);
- tile(root,'📅','Mai tanórám','A mai leckét keresem','./mai-tanora.html').className+=' home-today';
+ const menu=make('div');searchScreen(menu);root.append(menu);
+ tile(menu,'📅','Mai tanórám','Ugrás a mai leckéhez','./mai-tanora.html').className+=' home-today';
  const school=make('section',null,'home-section');school.append(make('h3','Válaszd ki az osztályodat!'));
  const grades=make('div',null,'choice-grid home-grades');
  for(const n of gradeIds)tile(grades,n,n+'. osztály','',route('evfolyam',n));
- school.append(grades);root.append(school);
+ school.append(grades);menu.append(school);
  const other=make('section',null,'home-section');other.append(make('h3','Külön tanulási utak'));
  const ways=make('div',null,'choice-grid');
  tile(ways,'⭐','Young Stars','Angol játékok · 6–9 éveseknek','./young-stars.html');
  tile(ways,'🇭🇺','Magyarul tanulok','Felnőtteknek · Учу венгерский',route('hu'));
- other.append(ways);root.append(other);
- link(root,'Tananyag keresése',route('search'),'quiet-link visible-search');
+ other.append(ways);menu.append(other);
+
  const bySubject=make('details',null,'home-more');bySubject.append(make('summary','Tantárgy szerint keresek'));
  const grid=make('div',null,'choice-grid');
  homeChoices.filter(([id])=>id!=='hu').forEach(([id,icon,title,subtitle])=>tile(grid,icon,title,subtitle,route(id)));
- bySubject.append(grid);root.append(bySubject);
+ bySubject.append(grid);menu.append(bySubject);
 }
 function schoolGrade(grade){
  heading(grade+'. osztály: mit szeretnél tanulni?','#');
@@ -176,3 +226,4 @@ function render(){const [g,v]=parseRoute(location.hash);root.replaceChildren();i
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);root.querySelector('.screen-title')?.focus({preventScroll:true});});render();
 </script><script type="module" src="./tananyag.js?v=20261202-probauzem"></script></body></html>
+
