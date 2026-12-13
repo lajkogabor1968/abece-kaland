@@ -17,15 +17,15 @@
 </header>
 <main>
 <p id="notice" class="status" role="status"></p>
-<form id="gate" class="panel" hidden>
+<form id="gate" class="panel" hidden><p><strong>Éles dolgozat · csak tanári kóddal</strong></p><p>A kód ellenőrzése még nem indítja el az időt. Készítsd elő a tanárodtól kapott kezdőkódot.</p><p><a href="./index.html#dolgozatok/7">← Vissza a dolgozatokhoz</a> · <a href="https://lajkogabor1968.github.io/angolapp-7/">Gyakorlás kód nélkül</a></p>
 <label>Kezdőkód <input id="code" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
 <button class="primary" type="submit">Kód ellenőrzése</button>
 </form>
 <form id="identity" class="panel" hidden>
-<p>A dolgozat elkezdésekor 45 perc indul. A feladatsor 100 pontos.</p>
+<p>Ha készen állsz, nyomd meg a Dolgozat megkezdése gombot. Ekkor indul a 45 perc. A feladatsor 100 pontos.</p>
 <label>Név <input id="name" required maxlength="120" autocomplete="off"></label>
 <label>Osztály <input id="class" required maxlength="32" placeholder="7. a" autocomplete="off"></label>
-<label>Kategória <select id="mode" required><option value="">Válassz</option><option>Normál</option><option>BTMN</option><option>SNI</option></select></label>
+<label>Melyik igaz rád? <select id="mode" required><option value="">Válassz</option><option value="Normál">Egyik sem</option><option>BTMN</option><option>SNI</option></select></label>
 <div class="toolbar"><button type="button" id="new-code">Másik kód</button><button class="primary" type="submit">Dolgozat megkezdése</button></div>
 </form>
 <section id="exam" hidden>
