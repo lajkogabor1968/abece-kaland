@@ -40,15 +40,16 @@ h1 svg{flex:none}
 .home-grades .choice strong{font-size:1.15rem}
 summary:focus-visible{outline:3px solid #b36c00;outline-offset:2px}
 @media(max-width:530px){header .wrap,h1 a{gap:7px}#toTeacher{font-size:.8rem;padding:5px 8px}header{padding:10px 0}.home-grades .choice{min-height:58px}.finder #search{padding:12px 9px}.home-today{padding:12px 14px}}
+ .teacher-group{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:white}.teacher-group a{display:block}.teacher-group p{color:var(--muted)}
 </style>
 </head>
 <body>
 <a class="sr skip" id="skip-to-main" href="#main">Ugrás a tananyaghoz</a>
-<header><div class="wrap"><h1><a href="./" aria-label="Digitális Tanulóműhely – kezdőlap"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11695f"/><path fill="white" d="M7 10q6-1 12 3v18q-6-4-12-3Z M33 10q-6-1-12 3v18q6-4 12-3Z"/><path fill="#ffc558" d="M26 9h4v11l-2-2-2 2Z"/></svg>Digitális Tanulóműhely</a></h1><button id="toTeacher">Tanári központ ↓</button></div></header>
+<header><div class="wrap"><h1><a href="./" aria-label="Digitális Tanulóműhely – kezdőlap"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11695f"/><path fill="white" d="M7 10q6-1 12 3v18q-6-4-12-3Z M33 10q-6-1-12 3v18q6-4 12-3Z"/><path fill="#ffc558" d="M26 9h4v11l-2-2-2 2Z"/></svg>Digitális Tanulóműhely</a></h1><a id="toTeacher" class="quiet-link" href="#teacher">Tanároknak</a></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <div id="catalog"></div>
 <noscript><p>A szűréshez engedélyezd a JavaScriptet. Az alkalmazások közvetlenül is elérhetők:</p><ul><li><a href="https://lajkogabor1968.github.io/angolapp-7/">AngolApp 7</a></li><li><a href="https://lajkogabor1968.github.io/angolapp-8/">AngolApp 8</a></li><li><a href="https://lajkogabor1968.github.io/english-adventure/">English Adventure</a></li><li><a href="https://lajkogabor1968.github.io/idiom-adventure/">Idiom Adventure</a></li><li><a href="https://lajkogabor1968.github.io/abece-kaland/betusziget/">Betűsziget</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/">Magyar–orosz Tanműhely</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/tananyag-utvonalak.html">Közös tananyagtár</a></li><li><a href="https://lajkogabor1968.github.io/magyar-orosz/magyar-szokasok.html">Magyar szokások</a></li></ul></noscript>
-<section class="teacher" aria-labelledby="teacher-title"><h2 id="teacher-title">Tanári központ</h2><p><a href="./jatekgyar.html" style="font-weight:750">🎮 Játékgyár – saját kérdésbankból 10 játék</a></p><p id="teacher-status" role="status"></p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button> <a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a> <a href="./felevi-nyelvtan-7-tanar.html">7. osztály · Nyelvtandolgozat javítása</a> <a href="./angol7-temazaro-tanar.html">7. osztály · Angol témazáró</a> <a href="./angol7-forditas-etp3-tanar.html">7. osztály · ETP 3 mondatfordítás</a></section>
+<section class="teacher" aria-labelledby="teacher-title" hidden><a href="#" class="back-link">← Tanulói nézet</a><h2 id="teacher-title">Tanári központ</h2><p>Az eszközök megtekinthetők. A központi eredményekhez, szerkesztéshez és dolgozatkezeléshez jogosult Google-fiókkal jelentkezz be.</p><p id="teacher-status" role="status">Belépés szükséges a védett műveletekhez.</p><button id="teacher-login" type="button">Tanári belépés Google-fiókkal</button><section class="teacher-group"><h3>Készítés</h3><p>Gyakorlás · helyi kérdésbank</p><a href="./jatekgyar.html">🎮 Játékgyár – saját kérdésbankból 10 játék</a><p>Szerkesztés · belépés szükséges</p><a href="?tananyag=https%3A%2F%2Flajkogabor1968.github.io%2Fabece-kaland%2Fdigitalis-tanulomuhely%2Fnyelvtankaland-5.html">NyelvtanKaland – tanári szerkesztés</a></section><section class="teacher-group"><h3>Dolgozatok</h3><p>Éles dolgozatok · kezdőkód, javítás és export a tanári felületen. Az aktuális állapot belépés után ellenőrizhető.</p><a href="./felevi-nyelvtan-7-tanar.html">7. osztály · Nyelvtandolgozat</a><a href="./angol7-temazaro-tanar.html">7. osztály · Angol témazáró</a><a href="./angol7-forditas-etp3-tanar.html">7. osztály · ETP 3 mondatfordítás</a></section><section class="teacher-group" id="teacher-results"><h3>Eredmények</h3><p>Belépés után jelennek meg az elérhető eredménytáblák és exportok. A Játékgyár eredményei helyben tárolódnak.</p></section></section>
 </main><footer><div class="wrap">Digitális Tanulóműhely · önálló alkalmazások közös gyűjtőfelülete</div></footer>
 <script src="./mai-tanora-adatok.js?v=20261204-hatodik"></script>
 <script>
@@ -89,15 +90,12 @@ function searchMatches(q,parts){
  return words.length>0&&words.every(word=>content.some(token=>/^\d+$/.test(word)?token===word:token.includes(word)));
 }
 function nav(group='',grade=''){const h=route(group,grade);if(location.hash===h)render();else location.hash=h;}
-function parseRoute(hash){try{const [g='',v='',...rest]=hash.replace(/^#/,'').split('/').map(decodeURIComponent);if(rest.length)return ['',''];if(g==='evfolyam')return gradeIds.includes(v)?[g,v]:['',''];if(g==='dolgozatok')return v==='7'?[g,v]:['',''];if(g==='search'||g==='betu')return [g,''];if(g==='young')return ['en','young'];const group=catalog.find(x=>x.id===g);if(!group)return ['',''];return [g,group.grades.some(x=>x[0]===v)?v:''];}catch(e){return ['',''];}}
+function parseRoute(hash){try{const [g='',v='',...rest]=hash.replace(/^#/,'').split('/').map(decodeURIComponent);if(rest.length)return ['',''];if(g==='evfolyam')return gradeIds.includes(v)?[g,v]:['',''];if(g==='dolgozatok')return v==='7'?[g,v]:['',''];if(g==='teacher'||g==='search'||g==='betu')return [g,''];if(g==='young')return ['en','young'];const group=catalog.find(x=>x.id===g);if(!group)return ['',''];return [g,group.grades.some(x=>x[0]===v)?v:''];}catch(e){return ['',''];}}
 function link(parent,label,href,cls){const a=make('a',label,cls);a.href=href;parent.append(a);return a;}
 function tile(parent,icon,title,subtitle,href){const a=link(parent,'',href,'choice');const mark=make('span',icon,'choice-icon');mark.setAttribute('aria-hidden','true');const text=make('span',null,'choice-text');text.append(make('strong',title));if(subtitle)text.append(make('small',subtitle));a.append(mark,text);return a;}
 function heading(title,back){if(back!==null)link(root,'← Vissza',back,'back-link');const h=make('h2',title,'screen-title');h.tabIndex=-1;root.append(h);}
-function entries(parent,items,group){const list=make('div',null,'app-list');for(const [name,tag,desc,path] of items){if(!path)continue;const href=path.startsWith('https://')?path:base+path;const item=make('div',null,'app-item');const a=link(item,name,href,'app-open');a.append(make('span',' →','app-arrow'));if(new URL(href).hostname==='drive.google.com'){const notice=make('p',group==='hu'?'Google Drive · может потребоваться отдельный доступ.':'Külső Drive-anyag · külön hozzáférésre lehet szükség.','drive-access-note');item.append(notice)}const detail=make('details',null,'app-detail');detail.append(make('summary',group==='hu'?'Részletek · Подробнее':'Részletek'),make('p',desc));if(new URL(href).origin===location.origin)link(detail,'Tanári nézet / Tanulóműhelyben megnyitás','?tananyag='+encodeURIComponent(href),'embedded-link');item.append(detail);list.append(item);}parent.append(list);const pending=items.filter(a=>!a[3]);if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Tervezett tananyagok'));pending.forEach(a=>d.append(make('p',a[0])));parent.append(d);}if(!items.length)parent.append(make('p','Nincs találat.'));}
-document.getElementById('toTeacher').onclick=()=>{
- const title=document.getElementById('teacher-title');
- title.tabIndex=-1;title.focus();title.scrollIntoView({block:'start'});
-};
+function entries(parent,items,group){const list=make('div',null,'app-list');for(const [name,tag,desc,path] of items){if(!path)continue;const href=path.startsWith('https://')?path:base+path;const item=make('div',null,'app-item');const a=link(item,name,href,'app-open');a.append(make('span',' →','app-arrow'));if(new URL(href).hostname==='drive.google.com'){const notice=make('p',group==='hu'?'Google Drive · может потребоваться отдельный доступ.':'Külső Drive-anyag · külön hozzáférésre lehet szükség.','drive-access-note');item.append(notice)}const detail=make('details',null,'app-detail');detail.append(make('summary',group==='hu'?'Részletek · Подробнее':'Részletek'),make('p',desc));item.append(detail);list.append(item);}parent.append(list);const pending=items.filter(a=>!a[3]);if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Tervezett tananyagok'));pending.forEach(a=>d.append(make('p',a[0])));parent.append(d);}if(!items.length)parent.append(make('p','Nincs találat.'));}
+if(new URLSearchParams(location.search).has('code')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#teacher');
 function searchScreen(menu){
  if(!menu)heading('Tananyag keresése','#');
  const bar=make('div',null,'finder');
@@ -117,11 +115,11 @@ function searchScreen(menu){
   const query=grade?match[2]:q;
   const lessons=[];
   for(const [key,rows] of Object.entries(window.TodayLessonCatalog||{})){
-   const k=key.match(/^(grammar|lit)([5-8])$/);
+   const k=key.match(/^(grammar|lit|en)([5-8])$/);
    if(!k||(grade&&grade!==k[2])||!Array.isArray(rows))continue;
-   const type=k[1]==='grammar'?'Magyar nyelvtan':'Irodalom';
+   const type=k[1]==='grammar'?'Magyar nyelvtan':k[1]==='en'?'Angol nyelv':'Irodalom';
    for(const row of rows){
-    if(row.state!=='lesson'||(query&&!searchMatches(query,[row.title,type,row.game,row.n+'. óra',row.ref])))continue;
+    if(row.state!=='lesson'||(query&&!searchMatches(query,[row.title,type,row.game,row.n+'. óra',row.ref,row.keywords||'',row.group||''])))continue;
     const params=new URLSearchParams({subject:k[1],grade:k[2],ora:String(row.n)});
     lessons.push([row.title,k[2]+'. osztály · '+type+' · '+row.n+'. óra','./mai-tanora.html?'+params]);
    }
@@ -147,7 +145,7 @@ function searchScreen(menu){
    if(!found.length)continue;
    count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
   }
-  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb szót, például „alany”!';
+  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb szót: alany, állítmány, Life events vagy Future Technology. Töröld az évfolyamot, ha más osztályban is keresnél.';
  }
  input.oninput=update;
  clear.onclick=()=>{input.value='';update();input.focus()};
@@ -175,13 +173,13 @@ function homeScreen(){
 function schoolGrade(grade){
  heading(grade+'. osztály: mit szeretnél tanulni?','#');
  const grid=make('div',null,'choice-grid');
- if(grade==='7')tile(grid,'✏️','Dolgozatok','Tanulói dolgozat és tanári javítás',route('dolgozatok',grade));
+ try{localStorage.setItem('dtm-last-grade',grade)}catch(e){}if(grade==='7'){const first=make('div',null,'choice-grid');let last='';try{last=localStorage.getItem('dtm-last-learning-7')||''}catch(e){}const valid=catalog.filter(g=>['grammar','lit','en','reading'].includes(g.id)).flatMap(g=>g.grades.filter(x=>x[0]==='7').flatMap(x=>x[2])).map(a=>a[3].startsWith('https://')?a[3]:base+a[3]);tile(first,'▶','Folytatom','Utolsó megnyitott tanulási út',valid.includes(last)?last:'./mai-tanora.html?grade=7');tile(first,'🎯','Gyakorlok','Nyelvtan, irodalom, angol',route('grammar','7'));root.append(first);}
  for(const [id,icon,title] of [['grammar','📘','Magyar nyelvtan'],['lit','📖','Irodalom'],['en','🇬🇧','Angol nyelv'],['reading','📚','OlvasásKaland'],['history','🏛️','Történelem']]){
   const bank=catalog.find(g=>g.id===id)?.grades.find(x=>x[0]===grade)?.[2]||[];
   const apps=bank.filter(a=>a[3]);if(!apps.length)continue;
   const primary=id==='grammar'?apps.find(a=>a[3].endsWith('/nyelvtankaland-'+grade+'.html'))||apps[0]:apps[0];
   const subtitle=id==='reading'?'Olvasás és szövegértés':id==='en'?'Leckék és játékok':(grade==='6'||grade==='8')?primary[0]:'Leckék és játékok';
-  tile(grid,icon,title,subtitle,primary[3].startsWith('https://')?primary[3]:base+primary[3]);
+  const href=primary[3].startsWith('https://')?primary[3]:base+primary[3];const card=tile(grid,icon,title,subtitle,href);if(grade==='7')card.addEventListener('click',()=>{try{localStorage.setItem('dtm-last-learning-7',href)}catch(e){}});
  }
  tile(grid,'📚','Hosszabb szövegek','Két olvasmány, játékos feladatokkal',base+'abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly='+grade+'&ut=hosszabb');
  tile(grid,'🔤','Betűsziget','Betűk és helyesírás',base+'abece-kaland/betusziget/?osztaly='+grade);
@@ -194,30 +192,30 @@ function schoolGrade(grade){
  if(grade==='5')tile(more,'!?','Mondatmentő','Mondatkezdés és írásjelek',base+catalog.find(g=>g.id==='grammar').grades.find(x=>x[0]===grade)[2].find(x=>x[0].startsWith('Mondatmentő'))[3]);
  if(grade==='7')tile(more,'✏️','Nyelvtani feladatlapok','',base+'abece-kaland/digitalis-tanulomuhely/nyelvtan-munkafuzet-7.html');
  if(grade==='7')tile(more,'🎮','Mondatvadászok – alany és állítmány','Gyakorlójáték','https://muse.ai/s/alany-es-allitmany-jatek-xll6vfkhvuxkx0/VfLBgwx_s0qtPL-_RSNOJR6E_L2cmeXGatpVi9-P13s');
- extras.append(more);root.append(extras);
+ extras.append(more);root.append(extras);if(grade==='7'){const exams=make('div',null,'grade-secondary');tile(exams,'✏️','Dolgozatok','Éles dolgozat · csak tanári kóddal',route('dolgozatok',grade));root.append(exams);}
 }
 function assessmentScreen(){
- heading('Dolgozatok · 7. osztály',route('evfolyam','7'));
+ heading('Dolgozatok · 7. osztály',route('evfolyam','7'));root.append(make('p','Csak akkor indítsd el az éles dolgozatot, ha a tanárod megadta a kezdőkódot. Gyakorolni kód nélkül is tudsz.'));link(root,'Gyakorlás – vissza a leckékhez',route('evfolyam','7'),'quiet-link');
  const section=make('section',null,'home-section');
  section.append(make('h3','Félévi nyelvtandolgozat'));
  const grid=make('div',null,'choice-grid');
- tile(grid,'✏️','Dolgozat megnyitása','Tanulóknak · tanári kezdőkóddal','./felevi-nyelvtan-7.html');
- tile(grid,'✓','Tanári javítás','Kezdőkód, beadott dolgozatok és pontozás · Google-belépéssel','./felevi-nyelvtan-7-tanar.html');
+ tile(grid,'✏️','Dolgozat megnyitása','Éles dolgozat · csak tanári kóddal','./felevi-nyelvtan-7.html');
+
  section.append(grid);root.append(section);
  const english=make('section',null,'home-section');
  english.append(make('h3','Angol témazáró · 1–3. modul'));
  const englishGrid=make('div',null,'choice-grid');
- tile(englishGrid,'✏️','Dolgozat megnyitása','Tanulóknak · tanári kezdőkóddal','./angol7-temazaro.html');
- tile(englishGrid,'✓','Angol témazáró · tanári felület','Jóváhagyás, kezdőkód, javítás és Excel-export','./angol7-temazaro-tanar.html');
+ tile(englishGrid,'✏️','Dolgozat megnyitása','Éles dolgozat · csak tanári kóddal','./angol7-temazaro.html');
+
  english.append(englishGrid);root.append(english);
  const translation=make('section',null,'home-section');
  translation.append(make('h3','ETP 3 · 50 mondatfordítás'));
  const translations=make('div',null,'choice-grid');
- tile(translations,'✏️','Angol–magyar fordítási dolgozat','50 mondat · 45 perc · a folyamatos múltig','./angol7-forditas-etp3.html');
- tile(translations,'✓','Mondatfordítás · tanári felület','Jóváhagyás, kezdőkód, javítás és Excel-export','./angol7-forditas-etp3-tanar.html');
+ tile(translations,'✏️','Angol–magyar fordítási dolgozat','Éles dolgozat · csak tanári kóddal · 50 mondat','./angol7-forditas-etp3.html');
+
  translation.append(translations);root.append(translation);
 }
-function render(){const [g,v]=parseRoute(location.hash);root.replaceChildren();if(!g){homeScreen();return;}
+function render(){const [g,v]=parseRoute(location.hash);const teacherView=g==='teacher'||new URLSearchParams(location.search).has('tananyag')||new URLSearchParams(location.search).has('code');document.querySelector('.teacher').hidden=!teacherView;root.hidden=g==='teacher';document.getElementById('toTeacher').hidden=teacherView;root.replaceChildren();if(g==='teacher')return;if(!g){homeScreen();return;}
  if(g==='evfolyam'){schoolGrade(v);return;}
  if(g==='dolgozatok'){assessmentScreen();return;}
  if(g==='search'){searchScreen();return;}
