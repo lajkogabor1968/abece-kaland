@@ -138,7 +138,7 @@ function openPredicateSprint(){
 }
 function openPredicateLesson(lesson=0,bonusTasks=null){
  view('vault');const p=$('vault'),m=mode();p.dataset.activeLab='predicateLesson';p.dataset.predicateLessonId=String(lesson);
- if(!bonusTasks)p.append(btn('Rövid játék: Jelmentés (6 próba)',openPredicateSprint,'room-entry'));
+ if(!bonusTasks)p.append(btn('Rövid játék: Jelmentés (6 próba)',openPredicateSprint,'room-entry'),m7Mondatvadaszok());
  const selected=predicateLessonRooms.filter(g=>lesson<=0||g.id===lesson),isBonus=Array.isArray(bonusTasks),single=lesson>0,plan=single?matrixLessonPlan(selected[0],m,4):null;
  const tasks=isBonus?bonusTasks.map(t=>({g:selected[0],t})):single?plan.core.map(t=>({g:selected[0],t})):[];let index=0,points=0;
  p.append(el('small','MONDATDIAGNOSZTIKA / ÁLLÍTMÁNYLABOR 2.0'),el('h2','Állítmánylabor – óránkénti küldetések'),el('p','Azonosítsd, alakítsd át és javítsd a teljes állítmányt! '+profiles[m].label+' mód · '+(lesson===0?'válassz egy tanórát':tasks.length+(isBonus?' választható feladat':' kötelező gyakorlófeladat'))+'. Nincs időkorlát.'));
@@ -215,7 +215,7 @@ const subjectLessonRooms=[{"id":41,"title":"Alanyradar","topic":"Az alany felism
 function openSubjectLesson(lesson=0,bonusTasks=null){
  if(lesson===43&&!bonusTasks&&typeof openAlanyDetektiv43==='function')return openAlanyDetektiv43();
  if(lesson===41&&!bonusTasks&&typeof openAlanyRadar45==='function')return openAlanyRadar45();
- view('vault');const p=$('vault'),m=mode();p.dataset.activeLab='subjectLesson';p.dataset.subjectLessonId=String(lesson);
+ view('vault');const p=$('vault'),m=mode();p.dataset.activeLab='subjectLesson';p.dataset.subjectLessonId=String(lesson);if(!bonusTasks)p.append(m7Mondatvadaszok());
  const selected=subjectLessonRooms.filter(g=>lesson<=0||g.id===lesson),isBonus=Array.isArray(bonusTasks),single=lesson>0,plan=single?(lesson===43?{core:selected[0].tasks.slice(0,m==='sni'?12:m==='btmn'?18:24),bonus:selected[0].tasks.slice(m==='sni'?12:m==='btmn'?18:24)}:matrixLessonPlan(selected[0],m,4)):null;
  const tasks=isBonus?bonusTasks.map(t=>({g:selected[0],t})):single?plan.core.map(t=>({g:selected[0],t})):[];let index=0,points=0;
  p.append(el('small','MONDATDIAGNOSZTIKA / ALANYLABOR 2.0'),el('h2','Alanylabor – óránkénti küldetések'),el('p','Találd meg az alanyt, ismerd fel a fajtáját és javítsd az egyeztetést! '+profiles[m].label+' mód · '+(lesson===0?'válassz egy tanórát':tasks.length+(isBonus?' választható feladat':' kötelező gyakorlófeladat'))+'. Nincs időkorlát.'));
@@ -804,6 +804,7 @@ function m7Norm(a){return String(a).toLocaleLowerCase('hu').normalize('NFD').rep
 function m7Link(title,href,cls){const a=el('a',title,cls);a.href=href;return a;}
 function m7Tasks(l){const seen=new Set(),out=[];for(const q of l.questions){if(!q||!q.q||!Array.isArray(q.a)||q.a.length<2)continue;const key=m7Norm(q.q);if(seen.has(key))continue;seen.add(key);out.push(q);}return out;}
 function m7Audio(p,text){const row=el('div',undefined,'m7-card-section');matrixSprintAudio(row,text);p.append(row);}
+function m7Mondatvadaszok(){const a=m7Link('🎮 Mondatvadászok – alany és állítmány','https://muse.ai/s/alany-es-allitmany-jatek-xll6vfkhvuxkx0/VfLBgwx_s0qtPL-_RSNOJR6E_L2cmeXGatpVi9-P13s','room-entry');a.target='_blank';a.rel='noopener';return a;}
 function m7Workbook(){return m7Link('Interaktív munkafüzet megnyitása','./nyelvtan-munkafuzet-7.html?mode='+encodeURIComponent(mode()),'room-entry');}
 function renderHome(){
  stats();const home=$('home');home.replaceChildren();
@@ -812,7 +813,7 @@ function renderHome(){
  const start=el('section',undefined,'m7-start'),title=el('h2','Merre indulsz?'),nav=el('div',undefined,'controls');
  start.append(title,el('p','Egy küldetés, egy lépés egyszerre. Nincs időkorlát.','muted'));
  if(next){const resume=checkpoint&&checkpoint.part!=='done';nav.append(btn(resume?'Folytatom':checkpoint?.part==='done'&&checkpoint.id===72?'Záróküldetés újra':next.id===1&&!checkpoint?'Első küldetés':'Következő küldetés',()=>openGuided(next,resume),'primary'));start.append(el('p',next.id+'. óra: '+next.title));}
- nav.append(btn('Témát választok',openM7Topics),btn('Gyakorlok',openM7Practice),btn('41. óra – Alanyradar · űrküldetés',()=>openSubjectLesson(41),'room-entry'),btn('43. óra – Alanydetektív · Az alany fajtái',()=>openSubjectLesson(43),'room-entry'));start.append(nav);home.append(start);
+ nav.append(btn('Témát választok',openM7Topics),btn('Gyakorlok',openM7Practice),btn('41. óra – Alanyradar · űrküldetés',()=>openSubjectLesson(41),'room-entry'),btn('43. óra – Alanydetektív · Az alany fajtái',()=>openSubjectLesson(43),'room-entry'));nav.append(m7Mondatvadaszok());start.append(nav);home.append(start);
  const older=el('details',undefined,'m7-secondary');older.append(el('summary','Minden lecke, játék és tanári kiegészítő'));const ref=el('div');renderLegacyHome(ref);older.append(ref);home.append(older);
 }
 function openM7Topics(){
@@ -823,11 +824,11 @@ function openM7Topics(){
  const card=l=>{const b=btn('',()=>openGuided(l));b.append(el('strong',l.id+'. óra · '+l.title),el('small','Tankönyv: '+l.tk+'. nyomtatott oldal'));return b;};
  function draw(){
   const q=m7Norm(input.value);result.replaceChildren();
-  if(!q){count.textContent='Nyiss meg egy témakört, aztán koppints egy leckére!';for(const [title,first,last] of m7groups){const d=el('details'),list=el('div',undefined,'choices');d.append(el('summary',title+' · '+first+'–'+last+'. óra'));list.append(...lessons.slice(first-1,last).map(card));d.append(list);result.append(d);}return;}
+  if(!q){count.textContent='Nyiss meg egy témakört, aztán koppints egy leckére!';for(const [title,first,last] of m7groups){const d=el('details'),list=el('div',undefined,'choices');d.append(el('summary',title+' · '+first+'–'+last+'. óra'));for(const l of lessons.slice(first-1,last)){list.append(card(l));if(l.id===40)list.append(m7Mondatvadaszok());}d.append(list);result.append(d);}return;}
   const number=q.match(/^(\d+)\.?\s*(ora)?$/),page=q.match(/^tk\.?\s*(\d+)(?:\.?\s*(o|oldal)\.?)?$/);
   const hits=lessons.filter(l=>{if(number)return l.id===Number(number[1]);if(page){const n=String(l.tk).match(/\d+/g)?.map(Number)||[];return n.length&&Number(page[1])>=n[0]&&Number(page[1])<=n[n.length-1];}return q.split(/\s+/).every(word=>m7Norm(l.title+' '+matrixRecommendedLab(l.id)).includes(word));});
   count.textContent=hits.length?hits.length+' találat.':'Nincs találat. Próbálj rövidebb címet, például: alany!';
-  const list=el('div',undefined,'choices');list.append(...hits.map(card));result.append(list);
+  const list=el('div',undefined,'choices');list.append(...hits.map(card));if(hits.some(l=>l.id>=37&&l.id<=44)||['mondatvadaszok','alany es allitmany','allitmany es alany'].some(t=>t.includes(q)))list.append(m7Mondatvadaszok());result.append(list);
  }
  input.addEventListener('input',draw);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){const items=result.querySelectorAll('button');if(items.length===1){e.preventDefault();items[0].click();}}});
@@ -836,7 +837,7 @@ function openM7Topics(){
 function openM7Practice(){
  view('vault');const p=$('vault');p.dataset.activeLab='m7Practice';
  const h=el('h2','Mit gyakorolsz?'),work=m7Workbook();
- p.append(h,el('p','Az interaktív munkafüzet a fejezetekhez készült saját próbákat és segítséget ad.'),work,btn('Jelmentés – állítmányjáték',openPredicateSprint,'room-entry'));
+ p.append(h,el('p','Az interaktív munkafüzet a fejezetekhez készült saját próbákat és segítséget ad.'),work,btn('Jelmentés – állítmányjáték',openPredicateSprint,'room-entry'),m7Mondatvadaszok());
  const more=el('details');more.append(el('summary','Még több feladat és játék'),m7Link('Korábbi interaktív feladatlapok','./interaktiv-feladatlapok-7.html','room-entry'),m7Link('Betűsziget – helyesírás','../betusziget/?osztaly=7','room-entry'),m7Link('Mátrix: bizonyítékvadászat','./kuldetes-arena.html?mod=g7','room-entry'),btn('Saját gyakorlási napló',openMatrixResults,'room-entry'));p.append(more);m7Focus(h);
 }
 function openGuided(l,resume=true){
@@ -853,7 +854,7 @@ function openGuided(l,resume=true){
  ref.append(el('p','Tankönyv: '+l.tk+'. nyomtatott oldal · Munkafüzet: '+l.mf+'. nyomtatott oldal. Az oldalszám hivatkozás; az alkalmazás feladatai saját példák.'),
  m7Workbook(),btn('Részletes óra és választható laborok',()=>openLesson(l),'room-entry'));
  const share=m7Link('Lecke közvetlen linkje','?ora='+l.id+'&uj=1','room-entry');ref.append(share);
- p.append(el('small',l.id+'. óra / 72'),head,panel,ref);
+ p.append(el('small',l.id+'. óra / 72'),head,panel,ref);if(l.id>=37&&l.id<=44)ref.append(m7Mondatvadaszok());
  function heading(progress,title){panel.append(el('p',progress,'m7-step'));const h=el('h3',title,'m7-title');panel.append(h);return h;}
  function state(part){st.part=part;m7Write(st);draw();}
  function work(n,first){st.q=n;st.first=first;m7Write(st);draw();}
