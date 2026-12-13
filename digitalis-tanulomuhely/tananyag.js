@@ -495,7 +495,7 @@ async function start() {
   const resultLink=el('button','Központi tanári eredménytábla');resultLink.type='button';document.querySelector('.teacher').append(resultLink);
   resultLink.onclick=()=>{if(teacher){const panel=document.querySelector('#nk5-dashboard');if(panel){panel.open=true;panel.scrollIntoView({block:'start'});}}else{sessionStorage.setItem('nk5-open-results','1');signIn().catch(e=>status.textContent=e.message);}};
   if(teacher){addResultsDashboard();addMissionBuilder();addIro5Dashboard();addIro5MissionLog();addIro5RosterManager();}
-  if(!allowed)return;
+  if(!allowed){const results=document.querySelector('#teacher-results');const creation=document.querySelector('.teacher-group');if(results){results.append(resultLink);for(const id of ['nk5-dashboard','iro5-dashboard','iro5-mission-log']){const node=document.getElementById(id);if(node)results.append(node);}}if(creation)for(const id of ['nk5-missions','iro5-rosters']){const node=document.getElementById(id);if(node)creation.append(node);}return;}
   const panel=document.querySelector('.teacher');
   document.querySelector('main').prepend(panel);
   const back=el('a','Vissza a tananyagokhoz'); back.href=location.pathname; panel.prepend(back);
