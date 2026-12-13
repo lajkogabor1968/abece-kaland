@@ -804,7 +804,7 @@ function m7Norm(a){return String(a).toLocaleLowerCase('hu').normalize('NFD').rep
 function m7Link(title,href,cls){const a=el('a',title,cls);a.href=href;return a;}
 function m7Tasks(l){const seen=new Set(),out=[];for(const q of l.questions){if(!q||!q.q||!Array.isArray(q.a)||q.a.length<2)continue;const key=m7Norm(q.q);if(seen.has(key))continue;seen.add(key);out.push(q);}return out;}
 function m7Audio(p,text){const row=el('div',undefined,'m7-card-section');matrixSprintAudio(row,text);p.append(row);}
-function m7Mondatvadaszok(){const a=m7Link('🎮 Mondatvadászok – alany és állítmány','https://muse.ai/s/alany-es-allitmany-jatek-xll6vfkhvuxkx0/VfLBgwx_s0qtPL-_RSNOJR6E_L2cmeXGatpVi9-P13s','room-entry');a.target='_blank';a.rel='noopener';return a;}
+function m7Mondatvadaszok(){return m7Link('🎮 Mondatvadászok – alany és állítmány','./mondatvadaszok.html','room-entry');}
 function m7Workbook(){return m7Link('Interaktív munkafüzet megnyitása','./nyelvtan-munkafuzet-7.html?mode='+encodeURIComponent(mode()),'room-entry');}
 function renderHome(){
  stats();const home=$('home');home.replaceChildren();

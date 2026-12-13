@@ -1345,8 +1345,8 @@ function rcLongMenu(){
  stopReadingAudio();active=false;soloSession=false;app.replaceChildren();
  const p=el('section','');p.className='solo-card student-start';
  el('p',grade+'. osztály',p).className='quest-step';
- const h=el('h2','Hosszabb szövegek',p);
- el('p','Válassz olvasmányt! Utána öt feladat vár, köztük egy bizonyítékkereső játék.',p);
+ const h=el('h2','Olvasmányok feladatokkal',p);
+ el('p','Két rövid olvasmány közül választhatsz. Mindegyikhez öt feladat tartozik, köztük egy bizonyítékkereső játék.',p);
  const choices=el('div','',p);choices.className='options rc-sets';
  for(const [index,entry] of rcExtended[grade].entries()){
   btn(entry.title+' · '+rcWordCount(entry.body)+' szó',()=>rcLongPreview(index),choices,index===0);
@@ -1367,7 +1367,7 @@ function rcLongPreview(index){
  const body=el('p',entry.body,p);body.className='reading';
  if(rcLessonMode==='sni')body.style.fontSize='1.7em';
  btn('A feladatokhoz →',()=>rcLongStart(index),p,true);
- btn('Vissza a hosszabb szövegekhez',rcLongMenu,p);
+ btn('Vissza az olvasmányokhoz',rcLongMenu,p);
  soloFocus(h);
 }
 function rcLongStart(index){
@@ -1450,7 +1450,7 @@ function rcLessonEnd(s){
  if(writtenTotal)el('p','Saját válasz: '+written.length+' / '+writtenTotal+'. Ezek külön, automatikus pontozás nélkül jelennek meg.',s);
  if(rcLessonStage==='core')btn('⭐ Pluszküldetés: 12 további feladat',()=>{rcCoreSummary={score,total,written};rcBeginLesson('bonus');},s,true);
  else if(rcLessonStage==='bonus')btn('Vissza az olvasókalandhoz',rcMenu,s,true);
- if(rcLessonStage==='long'){btn('Másik hosszabb szöveget választok',rcLongMenu,s,true);btn('Újraolvasom',()=>rcLongPreview(rcExtendedIndex),s);}
+ if(rcLessonStage==='long'){btn('Másik olvasmányt választok',rcLongMenu,s,true);btn('Újraolvasom',()=>rcLongPreview(rcExtendedIndex),s);}
  else btn('Vissza a szövegekhez',rcMenu,s);
  const d=el('details','',s);el('summary','Eredmény megmutatása a tanárnak',d);
  el('p',grade+'. osztály · '+rcModes[rcLessonMode]+' támogatás · '+(rcLessonStage==='bonus'?'Pluszküldetés':rcLessonStage==='long'?rcExtended[grade][rcExtendedIndex].title:'Órai út')+' · Elsőre: '+score+' / '+total+' pont',d);
@@ -1489,7 +1489,7 @@ function rcMenu(){
  el('p','5 állomás · 24 interaktív feladat (köztük 4 nyomozójáték) · 4 saját válasz',p);
  btn('▶ Indul az olvasókaland',()=>rcBeginLesson(),p,true);
  el('p','Olvass, keresd meg a nyomot, aztán válaszolj!',p);
- btn('📚 Hosszabb szövegek',rcLongMenu,p);
+ btn('📚 Olvasmányok feladatokkal',rcLongMenu,p);
  rcSupportMenu(p);
  el('p','A végén pluszküldetés vár: 3 szöveg, 12 kérdés.',p);
  const arr=rcBank[grade];
@@ -1542,7 +1542,7 @@ function soloMenu(){
  const start=btn('Egyedül gyakorlok · Indulás',()=>{soloChoice='osveny';soloSupport='konnyu';soloStart()},p,true);
  start.setAttribute('aria-label','Egyedül gyakorlok: indítom a küldetést');
  const reading=el('div','',p);reading.className='reading-entry';btn('📖 Szövegértés a mindennapokban',rcMenu,reading);
- const longReading=el('div','',p);longReading.className='reading-entry';btn('📚 Hosszabb szövegek',rcLongMenu,longReading);
+ const longReading=el('div','',p);longReading.className='reading-entry';btn('📚 Olvasmányok feladatokkal',rcLongMenu,longReading);
  const intro=el('details','',p);el('summary','🔊 Hallgasd meg, mit kell csinálni!',intro);
  promptVoice(intro,'Találd meg a négy nyomot! Koppints az Egyedül gyakorlok gombra. Nem kell sietned.','🔊 Útmutató meghallgatása');
  const probe=el('div','',p);probe.className='reading-entry';btn('Melyik gyakorlás segíthet nekem?',probeIntro,probe);
