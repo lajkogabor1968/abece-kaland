@@ -827,8 +827,9 @@ function openM7Topics(){
   if(!q){count.textContent='Nyiss meg egy témakört, aztán koppints egy leckére!';for(const [title,first,last] of m7groups){const d=el('details'),list=el('div',undefined,'choices');d.append(el('summary',title+' · '+first+'–'+last+'. óra'));for(const l of lessons.slice(first-1,last)){list.append(card(l));if(l.id===40)list.append(m7Mondatvadaszok());}d.append(list);result.append(d);}return;}
   const number=q.match(/^(\d+)\.?\s*(ora)?$/),page=q.match(/^tk\.?\s*(\d+)(?:\.?\s*(o|oldal)\.?)?$/);
   const hits=lessons.filter(l=>{if(number)return l.id===Number(number[1]);if(page){const n=String(l.tk).match(/\d+/g)?.map(Number)||[];return n.length&&Number(page[1])>=n[0]&&Number(page[1])<=n[n.length-1];}return q.split(/\s+/).every(word=>m7Norm(l.title+' '+matrixRecommendedLab(l.id)).includes(word));});
-  count.textContent=hits.length?hits.length+' találat.':'Nincs találat. Próbálj rövidebb címet, például: alany!';
-  const list=el('div',undefined,'choices');list.append(...hits.map(card));if(hits.some(l=>l.id>=37&&l.id<=44)||['mondatvadaszok','alany es allitmany','allitmany es alany'].some(t=>t.includes(q)))list.append(m7Mondatvadaszok());result.append(list);
+  const gameHit=hits.some(l=>l.id>=37&&l.id<=44)||['mondatvadaszok','alany es allitmany','allitmany es alany'].some(t=>t.includes(q));const total=hits.length+Number(gameHit);
+  count.textContent=total?total+' találat.':'Nincs találat. Próbálj rövidebb címet, például: alany!';
+  const list=el('div',undefined,'choices');list.append(...hits.map(card));if(gameHit)list.append(m7Mondatvadaszok());result.append(list);
  }
  input.addEventListener('input',draw);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){const items=result.querySelectorAll('button');if(items.length===1){e.preventDefault();items[0].click();}}});
