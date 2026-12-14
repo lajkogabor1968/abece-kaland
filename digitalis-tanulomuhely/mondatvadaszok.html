@@ -2,7 +2,7 @@
 <html lang="hu">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mondatvadászok – alany és állítmány</title>
+<title>Mondatvadászok – alany, állítmány és tárgy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f7f5;color:#182d29;font:1rem/1.55 system-ui,sans-serif}
 main{width:min(100% - 2rem,42rem);margin:1rem auto 3rem}a{color:#07574b}a,button{touch-action:manipulation}
@@ -10,75 +10,65 @@ section{padding:clamp(1rem,5vw,2rem);background:white;border:1px solid #c7dad4;b
 h1,h2{line-height:1.2}h1{font-size:clamp(1.7rem,5vw,2.4rem)}button{border:2px solid #15594f;border-radius:.65rem;background:white;color:#174e45;min-height:44px;padding:.45rem .8rem;font:inherit;font-weight:650;cursor:pointer}
 button.primary{background:#15594f;color:white}button[aria-disabled=true]{cursor:default;border-color:#446c62;background:#e6f4ee}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #94620a;outline-offset:3px}
 #choices{display:flex;flex-wrap:wrap;gap:.55rem}#sentence{font-size:1.3rem;font-weight:650}#feedback:not(:empty){border-left:4px solid #15594f;padding:.45rem .7rem;background:#edf7f3}summary{cursor:pointer} [hidden]{display:none!important}
+ .mark-v{text-decoration:underline double;text-underline-offset:.2em}.mark-a{text-decoration:underline;text-underline-offset:.2em}.mark-t{text-decoration:underline dashed;text-underline-offset:.2em}.mark-v,.mark-a,.mark-t{font-weight:750}.picked{background:#e6f4ee}#modes{display:flex;flex-wrap:wrap;gap:.5rem}#hint{color:#425b55}.large #choices button{font-size:1.2rem;min-height:54px}.large #sentence{font-size:1.55rem}
 </style>
 <main>
 <a href="./#grammar/7">← Vissza a 7. osztályos nyelvtanhoz</a>
 <h1>Mondatvadászok</h1>
-<p>Találd meg az alanyt és az állítmányt hat mondatban. Nincs időkorlát. Ha tévedsz, próbálkozhatsz újra.</p>
-<details><summary>Hogyan keressem meg a két mondatrészt?</summary>
-<p>Először az <strong>állítmányt</strong> keresd: mit állítunk? Utána kérdezz rá az <strong>alanyra</strong>: ki vagy mi teszi ezt?</p>
-<p>Példa: „A kutya ugat.” Mit állítunk? <strong>ugat</strong>. Mi ugat? <strong>kutya</strong>.</p>
+<p>Három nyom, egy mondat: keresd meg az állítmányt, az alanyt és a tárgyat! Nem minden mondatban van tárgy. Nincs időkorlát.</p>
+<details><summary>Hogyan keressem meg a három mondatrészt?</summary>
+<p>Először az <strong>állítmányt</strong> keresd: mit állítunk? Utána az <strong>alanyt</strong>: ki vagy mi + állítmány? Végül a <strong>tárgyat</strong>: kit, mit, kiket, miket + állítmány? A tárgy gyakran -t ragos, de nem minden t végű szó tárgy.</p>
+<p>Példa: „A fiú könyvet olvas.” Mit állítunk? <strong class="mark-v">olvas</strong>. Ki olvas? <strong class="mark-a">fiú</strong>. Mit olvas? <strong class="mark-t">könyvet</strong>. A névelők nem önálló mondatrészek.</p>
 </details>
-<section aria-labelledby="task">
-<p id="progress"></p>
+<section id="setup"><h2>Válassz gyakorlási módot!</h2><div id="modes"><button type="button" data-mode="normal">Normál · 12 mondat</button> <button type="button" data-mode="btmn">BTMN · 8 mondat</button> <button type="button" data-mode="sni">SNI · 6 mondat</button></div><p>Mindhárom módban javíthatsz; BTMN és SNI módban több segítséget kapsz.</p></section>
+<section id="game" hidden aria-labelledby="task">
+<p id="progress"></p><p id="score" aria-live="polite"></p>
 <h2 id="task" tabindex="-1"></h2>
 <p id="sentence"></p>
-<div id="choices"></div>
+<div id="choices"></div><p id="hint"></p>
 <p id="feedback" role="status"></p>
 <button type="button" class="primary" id="next" hidden>Tovább</button>
 </section>
 </main>
 <script>
 'use strict';
-const data=[
- [['A','szél','meglengette','a','zászlót.'],2,1],
- [['A','folyosón','várakoztak','a','diákok.'],2,4],
- [['Reggel','a','busz','késett.'],3,2],
- [['Az','ablakpárkányon','száradt','a','festék.'],2,4],
- [['A','nagymama','becsukta','az','ablakot.'],2,1],
- [['A','patak','mellett','megállt','a','lovas.'],3,5]
-];
+const bank=[["A szél meglengette a zászlót.",2,1,4,"Mit lengetett meg a szél? A zászlót."],["A folyosón várakoztak a diákok.",2,4,null,"A várakoztak mellett nincs tárgy."],["A nagymama becsukta az ablakot.",2,1,4,"Mit csukott be a nagymama? Az ablakot."],["A kutya kergeti a macskát.",2,1,4,"Kit vagy mit kerget a kutya? A macskát."],["Reggel a busz késett.",3,2,null,"A késett mellett nincs tárgy."],["A könyvet Peti olvassa.",3,2,1,"Mit olvas Peti? A könyvet. A tárgy a mondat elején is állhat."],["Az ablakpárkányon száradt a festék.",2,4,null,"A száradt mellett nincs tárgy."],["A kapus elkapta a labdát.",2,1,4,"Mit kapott el a kapus? A labdát."],["A patak mellett megállt a lovas.",3,5,null,"A megállt mellett nincs tárgy."],["A fiú meglátta a barátját.",2,1,4,"Kit látott meg a fiú? A barátját."],["A piros almát Anna megette.",4,3,2,"Mit evett meg Anna? Az almát. A piros jelző."],["A kabát leesett a székről.",2,1,null,"A kabát alany; a kabát végén álló t nem tárgyrag. Nincs tárgy."]];
 const $=id=>document.getElementById(id);
-let index=0, step=0;
+const configs={normal:[0,1,2,3,4,5,6,7,8,9,10,11],btmn:[0,1,2,3,4,5,7,11],sni:[0,1,2,3,4,7]};
+const labels=['állítmány','alany','tárgy'], marks=['mark-v','mark-a','mark-t'];
+const prompts=['Keresd az állítmányt!','Keresd az alanyt!','Keresd a tárgyat!'];
+const hints=['Mit állítunk? Melyik szó fejezi ki a cselekvést vagy történést?','Ki vagy mi? Kik vagy mik? + állítmány.','Kit? Mit? Kiket? Miket? + állítmány. Ha nincs ilyen bővítmény, válaszd: Nincs tárgy.'];
+let mode='normal',data=[],index=0,step=0,score=0,first=true,locked=false;
+function clean(word){return word.replace(/[.!?]$/,'');}
+function start(m){mode=m;data=configs[m].map(n=>bank[n]);index=step=score=0;$('setup').hidden=true;$('game').hidden=false;$('game').classList.toggle('large',m==='sni');draw(true);}
+function sentence(row,completed){const p=$('sentence');p.replaceChildren();if(!row)return;
+ const [s,...ids]=row; s.split(' ').forEach((word,n)=>{if(n)p.append(' ');const span=document.createElement('span');span.textContent=word;for(let j=0;j<completed;j++){if(ids[j]===n)span.classList.add(marks[j]);}p.append(span);});}
 function draw(focus=false){
- const over=index>=data.length;
- $('feedback').textContent='';
- $('choices').replaceChildren();
- $('next').hidden=!over;
- $('next').textContent=over?'Újra játszom':'Tovább';
- $('progress').textContent=over?'6 / 6 mondat kész':(index+1)+' / 6. mondat · '+(step+1)+' / 2. lépés';
- $('task').textContent=over?'Megtaláltad mind a 12 mondatrészt!':step?'Most keresd az alanyt!':'Először keresd az állítmányt!';
- $('sentence').textContent=over?'':'„'+data[index][0].join(' ')+'”';
+ const over=index>=data.length;first=true;locked=false;
+ $('feedback').textContent='';$('hint').textContent='';$('choices').replaceChildren();$('next').hidden=!over;$('next').textContent=over?'Új játék – módválasztás':'Tovább';
+ $('progress').textContent=over?data.length+' / '+data.length+' mondat kész':(index+1)+' / '+data.length+'. mondat · '+(step+1)+' / 3. lépés';
+ $('score').textContent=over?'Eredmény: '+score+' / '+(data.length*3)+' pont · '+Math.round(100*score/(data.length*3))+'% (első próbálkozások)':'Elsőre helyes: '+score+' pont';
+ $('task').textContent=over?'Küldetés teljesítve!':prompts[step];sentence(over?null:data[index],step);
  if(!over){
-  const [words,verb,subject]=data[index];
-  words.forEach((word,n)=>{
-   const b=document.createElement('button');
-   b.type='button';
-   b.textContent=word.replace(/[.!?]$/,'');
-   b.onclick=()=>{
-    if(b.getAttribute('aria-disabled')==='true')return;
-    if(n!==(step?subject:verb)){
-     const verbWord=words[verb].replace(/[.!?]$/,'').toLocaleLowerCase('hu');
-     $('feedback').textContent=step?'Próbáld újra! Ki vagy mi '+verbWord+'?':'Próbáld újra! Melyik szó mondja meg, hogy mi történt?';
-     return;
-    }
-    $('feedback').textContent='Helyes: a(z) „'+b.textContent+'” az '+(step?'alany':'állítmány')+'.';
-    for(const choice of $('choices').children)choice.setAttribute('aria-disabled','true');
-    $('next').textContent=step?(index===data.length-1?'Összegzés':'Következő mondat'):'Most jön az alany';
-    $('next').hidden=false;
-    $('next').focus();
-   };
-   $('choices').append(b);
-  });
+  const row=data[index],words=row[0].split(' '),expected=row[step+1];
+  if(mode!=='normal')$('hint').textContent=hints[step];
+  const options=words.map((w,n)=>[clean(w),n]);if(step===2)options.push(['Nincs tárgy',null]);
+  let visible=options;
+  if(mode==='sni'){const wrong=options.filter(x=>x[1]!==expected&&x[1]!==null&&!['a','az'].includes(x[0].toLocaleLowerCase('hu')));const keep=new Set([expected,...wrong.slice(0,step===2&&expected!==null?1:2).map(x=>x[1])]);if(step===2)keep.add(null);visible=options.filter(x=>keep.has(x[1]));}
+  for(const [label,n] of visible){const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{if(locked||b.getAttribute('aria-disabled')==='true')return;
+    if(n!==expected){first=false;b.setAttribute('aria-disabled','true');$('feedback').textContent='Próbáld újra! '+hints[step];return;}
+    locked=true;if(first)score++;$('score').textContent='Elsőre helyes: '+score+' pont';
+    const explanation=step===2?row[4]:'A(z) „'+label+'” az '+labels[step]+'.';
+    $('feedback').textContent='Helyes! '+explanation;sentence(row,step+1);
+    for(const choice of $('choices').children)choice.setAttribute('aria-disabled','true');b.classList.add('picked',marks[step]);
+    $('next').textContent=step===0?'Most jön az alany':step===1?'Most jön a tárgy':index===data.length-1?'Összegzés':'Következő mondat';$('next').hidden=false;$('next').focus();
+   };$('choices').append(b);}
  }
  if(focus)$('task').focus();
 }
-$('next').onclick=()=>{
- if(index>=data.length){index=step=0;}
- else if(step){step=0;index++;}
- else step=1;
- draw(true);
-};
-draw();
+$('next').onclick=()=>{if(index>=data.length){$('game').hidden=true;$('setup').hidden=false;$('modes').querySelector('button').focus();return;}if(!locked)return;if(step===2){step=0;index++;}else step++;draw(true);};
+for(const b of $('modes').querySelectorAll('button'))b.onclick=()=>start(b.dataset.mode);
+const requested=new URLSearchParams(location.search).get('mode');if(Object.hasOwn(configs,requested))start(requested);
 </script>
 </html>
