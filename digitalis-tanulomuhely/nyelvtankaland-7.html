@@ -142,7 +142,7 @@ function openPredicateLesson(lesson=0,bonusTasks=null){
  const selected=predicateLessonRooms.filter(g=>lesson<=0||g.id===lesson),isBonus=Array.isArray(bonusTasks),single=lesson>0,plan=single?matrixLessonPlan(selected[0],m,4):null;
  const tasks=isBonus?bonusTasks.map(t=>({g:selected[0],t})):single?plan.core.map(t=>({g:selected[0],t})):[];let index=0,points=0;
  p.append(el('small','MONDATDIAGNOSZTIKA / ÁLLÍTMÁNYLABOR 2.0'),el('h2','Állítmánylabor – óránkénti küldetések'),el('p','Azonosítsd, alakítsd át és javítsd a teljes állítmányt! '+profiles[m].label+' mód · '+(lesson===0?'válassz egy tanórát':tasks.length+(isBonus?' választható feladat':' kötelező gyakorlófeladat'))+'. Nincs időkorlát.'));
- const nav=el('div',undefined,'controls');nav.append(btn('Óraválasztó',()=>openPredicateLesson(0),lesson===0?'primary':''));predicateLessonRooms.forEach(g=>nav.append(btn(g.title,()=>openPredicateLesson(g.id),lesson===g.id?'primary':'')));nav.append(btn('Teljes labor – többórás ismétlés (választható)',openPredicateLab));p.append(nav);if(lesson===0){p.append(el('p','Egy tanórára egy állomást válassz! A teljes labor több alkalomra való, nem kötelező.' ));const overview=el('details');overview.open=true;overview.append(el('summary','Tananyag – a négy témakör összefoglalása'));selected.forEach(g=>overview.append(el('h3',g.topic),el('p',lessons[g.id-1].learn)));p.append(overview);return}if(single&&!isBonus){const plan=el('section');plan.append(el('h3','45 perces ajánlott óraterv'));const list=el('ol');['5 perc – ráhangolódás: '+selected[0].topic,'8 perc – tananyag és közös mondatpéldák','15 perc – interaktív állítmányelemzés, igeidőváltás és hibajavítás','12 perc – önálló állítmányelemzés és társas ellenőrzés','5 perc – összegzés, visszajelzés'].forEach(x=>list.append(el('li',x)));plan.append(list,el('small','Ajánlott időbeosztás. Az alapfeladatok után az alkotóküldetés következik; a többi csak szorgalmi. A tudáspróba külön, választható gyakorlás.'));p.append(plan)}
+ const nav=el('div',undefined,'controls');nav.append(btn('Óraválasztó',()=>openPredicateLesson(0),lesson===0?'primary':''));predicateLessonRooms.forEach(g=>nav.append(btn(g.title,()=>openPredicateLesson(g.id),lesson===g.id?'primary':'')));nav.append(btn('Teljes labor – többórás ismétlés (választható)',openPredicateLab));p.append(nav);if(!isBonus)p.append(m7Mondatvadaszok());if(lesson===0){p.append(el('p','Egy tanórára egy állomást válassz! A teljes labor több alkalomra való, nem kötelező.' ));const overview=el('details');overview.open=true;overview.append(el('summary','Tananyag – a négy témakör összefoglalása'));selected.forEach(g=>overview.append(el('h3',g.topic),el('p',lessons[g.id-1].learn)));p.append(overview);return}if(single&&!isBonus){const plan=el('section');plan.append(el('h3','45 perces ajánlott óraterv'));const list=el('ol');['5 perc – ráhangolódás: '+selected[0].topic,'8 perc – tananyag és közös mondatpéldák','15 perc – interaktív állítmányelemzés, igeidőváltás és hibajavítás','12 perc – önálló állítmányelemzés és társas ellenőrzés','5 perc – összegzés, visszajelzés'].forEach(x=>list.append(el('li',x)));plan.append(list,el('small','Ajánlott időbeosztás. Az alapfeladatok után az alkotóküldetés következik; a többi csak szorgalmi. A tudáspróba külön, választható gyakorlás.'));p.append(plan)}
  const guide=el('details');guide.open=true;guide.append(el('summary','Állítmány-kézikönyv'));selected.forEach(g=>guide.append(el('h3',g.topic),el('p',lessons[g.id-1].learn)));p.append(guide);
  const progress=el('p',''),bar=el('progress'),box=el('section');bar.max=tasks.length;bar.value=0;p.append(progress,bar,box);
  function render(){
@@ -804,7 +804,7 @@ function m7Norm(a){return String(a).toLocaleLowerCase('hu').normalize('NFD').rep
 function m7Link(title,href,cls){const a=el('a',title,cls);a.href=href;return a;}
 function m7Tasks(l){const seen=new Set(),out=[];for(const q of l.questions){if(!q||!q.q||!Array.isArray(q.a)||q.a.length<2)continue;const key=m7Norm(q.q);if(seen.has(key))continue;seen.add(key);out.push(q);}return out;}
 function m7Audio(p,text){const row=el('div',undefined,'m7-card-section');matrixSprintAudio(row,text);p.append(row);}
-function m7Mondatvadaszok(){return m7Link('🎮 Mondatvadászok – alany és állítmány','./mondatvadaszok.html','room-entry');}
+function m7Mondatvadaszok(){return m7Link('🎮 Mondatvadászok – alany, állítmány és tárgy','./mondatvadaszok.html','room-entry');}
 function m7Workbook(){return m7Link('Interaktív munkafüzet megnyitása','./nyelvtan-munkafuzet-7.html?mode='+encodeURIComponent(mode()),'room-entry');}
 function renderHome(){
  stats();const home=$('home');home.replaceChildren();
@@ -824,10 +824,10 @@ function openM7Topics(){
  const card=l=>{const b=btn('',()=>openGuided(l));b.append(el('strong',l.id+'. óra · '+l.title),el('small','Tankönyv: '+l.tk+'. nyomtatott oldal'));return b;};
  function draw(){
   const q=m7Norm(input.value);result.replaceChildren();
-  if(!q){count.textContent='Nyiss meg egy témakört, aztán koppints egy leckére!';for(const [title,first,last] of m7groups){const d=el('details'),list=el('div',undefined,'choices');d.append(el('summary',title+' · '+first+'–'+last+'. óra'));for(const l of lessons.slice(first-1,last)){list.append(card(l));if(l.id===40)list.append(m7Mondatvadaszok());}d.append(list);result.append(d);}return;}
+  if(!q){count.textContent='Nyiss meg egy témakört, aztán koppints egy leckére!';for(const [title,first,last] of m7groups){const d=el('details'),list=el('div',undefined,'choices');d.append(el('summary',title+' · '+first+'–'+last+'. óra'));for(const l of lessons.slice(first-1,last)){list.append(card(l));if(l.id===40||l.id===45)list.append(m7Mondatvadaszok());}d.append(list);result.append(d);}return;}
   const number=q.match(/^(\d+)\.?\s*(ora)?$/),page=q.match(/^tk\.?\s*(\d+)(?:\.?\s*(o|oldal)\.?)?$/);
   const hits=lessons.filter(l=>{if(number)return l.id===Number(number[1]);if(page){const n=String(l.tk).match(/\d+/g)?.map(Number)||[];return n.length&&Number(page[1])>=n[0]&&Number(page[1])<=n[n.length-1];}return q.split(/\s+/).every(word=>m7Norm(l.title+' '+matrixRecommendedLab(l.id)).includes(word));});
-  const gameHit=hits.some(l=>l.id>=37&&l.id<=44)||['mondatvadaszok','alany es allitmany','allitmany es alany'].some(t=>t.includes(q));const total=hits.length+Number(gameHit);
+  const gameHit=hits.some(l=>l.id>=37&&l.id<=46)||['mondatvadaszok','alany es allitmany','allitmany es alany','alany allitmany es targy','targy'].some(t=>t.includes(q));const total=hits.length+Number(gameHit);
   count.textContent=total?total+' találat.':'Nincs találat. Próbálj rövidebb címet, például: alany!';
   const list=el('div',undefined,'choices');list.append(...hits.map(card));if(gameHit)list.append(m7Mondatvadaszok());result.append(list);
  }
@@ -855,7 +855,7 @@ function openGuided(l,resume=true){
  ref.append(el('p','Tankönyv: '+l.tk+'. nyomtatott oldal · Munkafüzet: '+l.mf+'. nyomtatott oldal. Az oldalszám hivatkozás; az alkalmazás feladatai saját példák.'),
  m7Workbook(),btn('Részletes óra és választható laborok',()=>openLesson(l),'room-entry'));
  const share=m7Link('Lecke közvetlen linkje','?ora='+l.id+'&uj=1','room-entry');ref.append(share);
- p.append(el('small',l.id+'. óra / 72'),head,panel,ref);if(l.id>=37&&l.id<=44)ref.append(m7Mondatvadaszok());
+ p.append(el('small',l.id+'. óra / 72'),head,panel,ref);if(l.id>=45&&l.id<=46)p.insertBefore(m7Mondatvadaszok(),panel);else if(l.id>=37&&l.id<=44)ref.append(m7Mondatvadaszok());
  function heading(progress,title){panel.append(el('p',progress,'m7-step'));const h=el('h3',title,'m7-title');panel.append(h);return h;}
  function state(part){st.part=part;m7Write(st);draw();}
  function work(n,first){st.q=n;st.first=first;m7Write(st);draw();}
