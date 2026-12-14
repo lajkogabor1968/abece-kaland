@@ -1,74 +1,47 @@
 <!doctype html>
-<html lang="hu">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mondatvadászok – alany, állítmány és tárgy</title>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mondatvadászok – Nyelvi árkád</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f7f5;color:#182d29;font:1rem/1.55 system-ui,sans-serif}
-main{width:min(100% - 2rem,42rem);margin:1rem auto 3rem}a{color:#07574b}a,button{touch-action:manipulation}
-section{padding:clamp(1rem,5vw,2rem);background:white;border:1px solid #c7dad4;border-radius:1rem;margin:1rem 0}
-h1,h2{line-height:1.2}h1{font-size:clamp(1.7rem,5vw,2.4rem)}button{border:2px solid #15594f;border-radius:.65rem;background:white;color:#174e45;min-height:44px;padding:.45rem .8rem;font:inherit;font-weight:650;cursor:pointer}
-button.primary{background:#15594f;color:white}button[aria-disabled=true]{cursor:default;border-color:#446c62;background:#e6f4ee}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #94620a;outline-offset:3px}
-#choices{display:flex;flex-wrap:wrap;gap:.55rem}#sentence{font-size:1.3rem;font-weight:650}#feedback:not(:empty){border-left:4px solid #15594f;padding:.45rem .7rem;background:#edf7f3}summary{cursor:pointer} [hidden]{display:none!important}
- .mark-v{text-decoration:underline double;text-underline-offset:.2em}.mark-a{text-decoration:underline;text-underline-offset:.2em}.mark-t{text-decoration:underline dashed;text-underline-offset:.2em}.mark-v,.mark-a,.mark-t{font-weight:750}.picked{background:#e6f4ee}#modes{display:flex;flex-wrap:wrap;gap:.5rem}#hint{color:#425b55}.large #choices button{font-size:1.2rem;min-height:54px}.large #sentence{font-size:1.55rem}
-</style>
-<main>
-<a href="./#grammar/7">← Vissza a 7. osztályos nyelvtanhoz</a>
-<h1>Mondatvadászok</h1>
-<p>Három nyom, egy mondat: keresd meg az állítmányt, az alanyt és a tárgyat! Nem minden mondatban van tárgy. Nincs időkorlát.</p>
-<details><summary>Hogyan keressem meg a három mondatrészt?</summary>
-<p>Először az <strong>állítmányt</strong> keresd: mit állítunk? Utána az <strong>alanyt</strong>: ki vagy mi + állítmány? Végül a <strong>tárgyat</strong>: kit, mit, kiket, miket + állítmány? A tárgy gyakran -t ragos, de nem minden t végű szó tárgy.</p>
-<p>Példa: „A fiú könyvet olvas.” Mit állítunk? <strong class="mark-v">olvas</strong>. Ki olvas? <strong class="mark-a">fiú</strong>. Mit olvas? <strong class="mark-t">könyvet</strong>. A névelők nem önálló mondatrészek.</p>
-</details>
-<section id="setup"><h2>Válassz gyakorlási módot!</h2><div id="modes"><button type="button" data-mode="normal">Normál · 12 mondat</button> <button type="button" data-mode="btmn">BTMN · 8 mondat</button> <button type="button" data-mode="sni">SNI · 6 mondat</button></div><p>Mindhárom módban javíthatsz; BTMN és SNI módban több segítséget kapsz.</p></section>
-<section id="game" hidden aria-labelledby="task">
-<p id="progress"></p><p id="score" aria-live="polite"></p>
-<h2 id="task" tabindex="-1"></h2>
-<p id="sentence"></p>
-<div id="choices"></div><p id="hint"></p>
-<p id="feedback" role="status"></p>
-<button type="button" class="primary" id="next" hidden>Tovább</button>
-</section>
-</main>
-<script>
+*{box-sizing:border-box}body{margin:0;background:#0b1528;color:#f5f8ff;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:12px 16px 36px}a{color:#8bf2dc}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,5vw,39px)}button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;min-height:44px;border:1px solid #6b95ad;border-radius:12px;background:#1a3650;color:#fff;padding:9px 14px}button:hover{background:#28516a}button:focus-visible,a:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}button[disabled]{opacity:.55;cursor:default}.primary{background:#9df4d7;color:#102b28;border-color:#9df4d7}.panel{background:#13243d;border:1px solid #35516d;border-radius:18px;padding:14px;margin-top:12px}.modes,.missions,.controls{display:flex;flex-wrap:wrap;gap:8px}.missions button{flex:1 1 155px;text-align:left;min-height:85px}.missions button[aria-pressed=true],.modes button[aria-pressed=true]{border:2px solid #9df4d7;background:#205b59}.muted{color:#b9c9de;font-size:.9rem}.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:9px 0}.hud span{background:#1b324b;border-radius:8px;padding:5px 10px}.timer{height:7px;background:#283c51;border-radius:7px;overflow:hidden}.timer>div{height:100%;background:#a7f4ce;width:100%;transition:width .12s linear}.sentence{font-size:clamp(18px,3vw,25px);font-weight:750;margin:12px 0}.arena{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-height:220px;padding:12px;overflow:hidden;border:1px solid #4f7896;border-radius:16px;background:radial-gradient(ellipse at 50% 80%,#203f5b,#071326 75%)}.arena[data-role="1"]{background:radial-gradient(ellipse at 50% 80%,#263c68,#0b142d 75%)}.arena[data-role="2"]{background:repeating-linear-gradient(0deg,#172e3b 0 23px,#1b3744 23px 25px)}.lane{display:grid;place-items:center;min-height:57px;overflow:hidden;border-radius:12px;background:#ffffff06}.target{position:relative;min-width:76px;max-width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#234b6b;border:2px solid #81b9d8;white-space:normal;overflow-wrap:anywhere;line-height:1.15;animation:sway 2.8s ease-in-out infinite alternate}.target:nth-child(odd){animation-direction:alternate-reverse}.arena[data-role="1"] .target{border-color:#b9a2ff;background:#3c356d;animation-name:orbit}.arena[data-role="2"] .target{border-color:#ffc776;background:#594322;animation-name:convey}.arena[data-role="2"] .lane{border-bottom:2px dashed #aa8c5577}.target.hit{background:#21604b;border-color:#a7f4ce;animation:none;transform:scale(1.05)}.target.miss{background:#743a43;border-color:#ffafb4;animation:none;opacity:.65}.calm .target,.paused .target{animation-play-state:paused}.large .target{font-size:1.16rem;min-height:56px}.mark-v{text-decoration:underline double;text-underline-offset:.2em;color:#a8e7ff}.mark-a{text-decoration:underline;text-underline-offset:.2em;color:#d7c6ff}.mark-t{text-decoration:underline dashed;text-underline-offset:.2em;color:#ffd18e}.feedback{min-height:3em;margin:10px 0;color:#e3f5ff}.feedback strong{color:#9df4d7}.reward{font-size:1.2rem;color:#ffe298}.controls{margin-top:8px}.controls button{font-size:.9rem}.stars{letter-spacing:.15em;font-size:1.5rem;color:#ffdc81}.stage{color:#a7f4ce;font-weight:750}.result{font-size:1.25rem}.tag{color:#bed3e7;font-size:.85rem;letter-spacing:.04em}.ship{position:absolute;bottom:3px;left:50%;font-size:25px;pointer-events:none;transition:left .2s ease;filter:drop-shadow(0 0 5px #b4a1ff)}.arena[data-role="1"]{padding-bottom:36px}@keyframes sway{from{transform:translateX(-9px) rotate(-2deg)}to{transform:translateX(9px) rotate(2deg)}}@keyframes orbit{from{transform:translateY(-5px)}to{transform:translateY(5px)}}@keyframes convey{from{transform:translateX(-12px)}to{transform:translateX(12px)}}@media(min-width:650px){.arena{grid-template-columns:repeat(3,minmax(0,1fr));min-height:180px}}@media(prefers-reduced-motion:reduce){.target{animation:none}.ship{transition:none}}[hidden]{display:none!important}
+</style></head><body><main>
+<a href="./nyelvtankaland-7.html">← Vissza a 7. osztályos nyelvtanhoz</a>
+<p class="tag">NYELVI ÁRKÁD · MONDATMENTŐ OSZTAG</p><h1>🎮 Mondatvadászok</h1>
+<section id="setup" class="panel"><h2>Válassz küldetést!</h2><p>A mondatok szétszóródtak. Kapd el a megfelelő szavakat, töltsd fel az energiamagot!</p>
+<div id="missions" class="missions"><button data-mission="predicate">⚡ Villámvadász<br><small>Állítmány – kapd el a mondat motorját!</small></button><button data-mission="subject">🚀 Űrpilóta<br><small>Alany – dokkolj a megfelelő bolygón!</small></button><button data-mission="object">📦 Tárgyfogó<br><small>Tárgy – fogd el a megfelelő rakományt!</small></button><button data-mission="all">💎 Mondatmentő<br><small>Mindhárom pálya egymás után.</small></button></div>
+<p style="margin-top:14px">Játéktempó:</p><div id="modes" class="modes"><button data-mode="normal">Normál</button><button data-mode="btmn">BTMN</button><button data-mode="sni">SNI · nyugodt</button></div>
+<label><input id="calm" type="checkbox"> Időkorlát és mozgás nélkül</label><p class="muted">A hibás találat nem állítja meg a játékot. Három egymást követő elsőre jó találat bónuszt ad. A nyelvtani pont és a játékenergia külön számít.</p><button id="start" class="primary">Indulás! ▶</button>
+<details><summary>Szabályok és nyelvtani segítség</summary><p>Állítmány: mit állítunk? Alany: ki, mi + állítmány? Tárgy: kit, mit, kiket, miket + állítmány? Nem minden mondatban van tárgy. A t végű szó sem mindig tárgy.</p></details></section>
+<section id="game" class="panel" hidden><div class="hud"><span id="progress"></span><span id="energy"></span><span id="combo"></span><span id="time"></span></div><div class="timer"><div id="bar"></div></div><p id="stage" class="stage"></p><h2 id="task" tabindex="-1"></h2><p id="sentence" class="sentence"></p><div id="arena" class="arena" aria-label="Célpontok"></div><p id="feedback" class="feedback" role="status"></p><p id="hint" class="muted"></p><div class="controls"><button id="pause">⏸ Szünet</button><button id="help">💡 Segítség</button><button id="exit">← Kilépés</button><button id="advance" hidden class="primary">Tovább ▶</button></div></section>
+<section id="result" class="panel" hidden><h2>🏆 Küldetésjelentés</h2><p id="stars" class="stars"></p><p id="summary" class="result"></p><p id="loot"></p><div id="review"></div><div class="controls"><button id="again" class="primary">Új küldetés</button><button id="retry">Elrontott célpontok újra</button></div></section>
+</main><script>
 'use strict';
-const bank=[["A szél meglengette a zászlót.",2,1,4,"Mit lengetett meg a szél? A zászlót."],["A folyosón várakoztak a diákok.",2,4,null,"A várakoztak mellett nincs tárgy."],["A nagymama becsukta az ablakot.",2,1,4,"Mit csukott be a nagymama? Az ablakot."],["A kutya kergeti a macskát.",2,1,4,"Kit vagy mit kerget a kutya? A macskát."],["Reggel a busz késett.",3,2,null,"A késett mellett nincs tárgy."],["A könyvet Peti olvassa.",3,2,1,"Mit olvas Peti? A könyvet. A tárgy a mondat elején is állhat."],["Az ablakpárkányon száradt a festék.",2,4,null,"A száradt mellett nincs tárgy."],["A kapus elkapta a labdát.",2,1,4,"Mit kapott el a kapus? A labdát."],["A patak mellett megállt a lovas.",3,5,null,"A megállt mellett nincs tárgy."],["A fiú meglátta a barátját.",2,1,4,"Kit látott meg a fiú? A barátját."],["A piros almát Anna megette.",4,3,2,"Mit evett meg Anna? Az almát. A piros jelző."],["A kabát leesett a székről.",2,1,null,"A kabát alany; a kabát végén álló t nem tárgyrag. Nincs tárgy."]];
+const bank=[["A szél meglengette a zászlót.",2,1,4,"Mit lengetett meg a szél? A zászlót."],["A folyosón várakoztak a diákok.",2,4,null,"A várakoztak mellett nincs tárgy."],["A nagymama becsukta az ablakot.",2,1,4,"Mit csukott be a nagymama? Az ablakot."],["A kutya kergeti a macskát.",2,1,4,"Kit vagy mit kerget a kutya? A macskát."],["Reggel a busz késett.",3,2,null,"A késett mellett nincs tárgy."],["A könyvet Peti olvassa.",3,2,1,"Mit olvas Peti? A könyvet. A tárgy a mondat elején is állhat."],["Az ablakpárkányon száradt a festék.",2,4,null,"A száradt mellett nincs tárgy."],["A kapus elkapta a labdát.",2,1,4,"Mit kapott el a kapus? A labdát."],["A patak mellett megállt a lovas.",3,5,null,"A megállt mellett nincs tárgy."],["A fiú meglátta a barátját.",2,1,4,"Kit látott meg a fiú? A barátját."],["A piros almát Anna megette.",4,3,2,"Mit evett meg Anna? Az almát. A piros jelző."],["A kabát leesett a székről.",2,1,null,"A kabát alany; a kabát végén álló t nem tárgyrag. Nincs tárgy."],["A mérnök hidat tervez.",3,1,2,"Mit tervez a mérnök? Hidat."],["A koncerten a közönség tapsolt.",4,3,null,"A tapsolt mellett nincs tárgy."],["A levelet a postás hozta.",4,3,1,"Mit hozott a postás? A levelet."],["A robot az asztalt tisztítja.",4,1,3,"Mit tisztít a robot? Az asztalt."],["A felhők lassan úsztak.",3,1,null,"Mi úszott? A felhők. Nincs tárgy."],["A lány kinyitotta a dobozt.",2,1,4,"Mit nyitott ki a lány? A dobozt."]];
 const $=id=>document.getElementById(id);
-const configs={normal:[0,1,2,3,4,5,6,7,8,9,10,11],btmn:[0,1,2,3,4,5,7,11],sni:[0,1,2,3,4,7]};
-const labels=['állítmány','alany','tárgy'], marks=['mark-v','mark-a','mark-t'];
-const prompts=['Keresd az állítmányt!','Keresd az alanyt!','Keresd a tárgyat!'];
-const hints=['Mit állítunk? Melyik szó fejezi ki a cselekvést vagy történést?','Ki vagy mi? Kik vagy mik? + állítmány.','Kit? Mit? Kiket? Miket? + állítmány. Ha nincs ilyen bővítmény, válaszd: Nincs tárgy.'];
-let mode='normal',data=[],index=0,step=0,score=0,first=true,locked=false;
-function clean(word){return word.replace(/[.!?]$/,'');}
-function start(m){mode=m;data=configs[m].map(n=>bank[n]);index=step=score=0;$('setup').hidden=true;$('game').hidden=false;$('game').classList.toggle('large',m==='sni');draw(true);}
-function sentence(row,completed){const p=$('sentence');p.replaceChildren();if(!row)return;
- const [s,...ids]=row; s.split(' ').forEach((word,n)=>{if(n)p.append(' ');const span=document.createElement('span');span.textContent=word;for(let j=0;j<completed;j++){if(ids[j]===n)span.classList.add(marks[j]);}p.append(span);});}
-function draw(focus=false){
- const over=index>=data.length;first=true;locked=false;
- $('feedback').textContent='';$('hint').textContent='';$('choices').replaceChildren();$('next').hidden=!over;$('next').textContent=over?'Új játék – módválasztás':'Tovább';
- $('progress').textContent=over?data.length+' / '+data.length+' mondat kész':(index+1)+' / '+data.length+'. mondat · '+(step+1)+' / 3. lépés';
- $('score').textContent=over?'Eredmény: '+score+' / '+(data.length*3)+' pont · '+Math.round(100*score/(data.length*3))+'% (első próbálkozások)':'Elsőre helyes: '+score+' pont';
- $('task').textContent=over?'Küldetés teljesítve!':prompts[step];sentence(over?null:data[index],step);
- if(!over){
-  const row=data[index],words=row[0].split(' '),expected=row[step+1];
-  if(mode!=='normal')$('hint').textContent=hints[step];
-  const options=words.map((w,n)=>[clean(w),n]);if(step===2)options.push(['Nincs tárgy',null]);
-  let visible=options;
-  if(mode==='sni'){const wrong=options.filter(x=>x[1]!==expected&&x[1]!==null&&!['a','az'].includes(x[0].toLocaleLowerCase('hu')));const keep=new Set([expected,...wrong.slice(0,step===2&&expected!==null?1:2).map(x=>x[1])]);if(step===2)keep.add(null);visible=options.filter(x=>keep.has(x[1]));}
-  for(const [label,n] of visible){const b=document.createElement('button');b.type='button';b.textContent=label;
-   b.onclick=()=>{if(locked||b.getAttribute('aria-disabled')==='true')return;
-    if(n!==expected){first=false;b.setAttribute('aria-disabled','true');$('feedback').textContent='Próbáld újra! '+hints[step];return;}
-    locked=true;if(first)score++;$('score').textContent='Elsőre helyes: '+score+' pont';
-    const explanation=step===2?row[4]:'A(z) „'+label+'” az '+labels[step]+'.';
-    $('feedback').textContent='Helyes! '+explanation;sentence(row,step+1);
-    for(const choice of $('choices').children)choice.setAttribute('aria-disabled','true');b.classList.add('picked',marks[step]);
-    $('next').textContent=step===0?'Most jön az alany':step===1?'Most jön a tárgy':index===data.length-1?'Összegzés':'Következő mondat';$('next').hidden=false;$('next').focus();
-   };$('choices').append(b);}
- }
- if(focus)$('task').focus();
+const profiles={normal:{n:12,seconds:13},btmn:{n:8,seconds:20},sni:{n:6,seconds:0}};
+const roles={predicate:[0],subject:[1],object:[2],all:[0,1,2]};
+const titles=['⚡ Villámvadász – állítmány','🚀 Űrpilóta – alany','📦 Tárgyfogó – tárgy'];
+const prompts=['Kapd el a mondat motorját!','Dokkolj az alany bolygóján!','Fogd el a tárgyat!'];
+const hints=['Mit állítunk? Mit csinál? Mi történik?','Ki? Mi? Kik? Mik? + állítmány.','Kit? Mit? Kiket? Miket? + állítmány. Ha nincs tárgy, válaszd az üres rakományt.'];
+const icons=['⚡','🪐','📦'],marks=['mark-v','mark-a','mark-t'];
+let mission='all',mode='normal',rounds=[],at=0,energy=0,combo=0,score=0,first=true,locked=false,paused=false,calm=false,remaining=0,limit=0,ticker=0,nextTimer=0,wrongRounds=[],lastFeedback='',repair=false;
+const clean=s=>s.replace(/[.!?]$/,'');
+function shuffle(xs){const a=xs.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function choose(k,v){if(k==='mission')mission=v;else mode=v;for(const b of $(k==='mission'?'missions':'modes').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[k]===v));if(k==='mode')$('calm').checked=v==='sni'||matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function stop(){clearInterval(ticker);clearTimeout(nextTimer);ticker=nextTimer=0;}
+function begin(replay=false){stop();repair=replay;const p=profiles[mode];calm=$('calm').checked||mode==='sni';rounds=replay?wrongRounds.slice():shuffle(bank).slice(0,p.n).flatMap(row=>roles[mission].map(role=>({row,role})));at=energy=combo=score=0;wrongRounds=[];lastFeedback='';$('setup').hidden=true;$('result').hidden=true;$('game').hidden=false;$('game').classList.toggle('large',mode==='sni');draw();}
+function hud(){ $('progress').textContent='🎯 '+Math.min(at+1,rounds.length)+' / '+rounds.length;$('energy').textContent='💎 '+energy;$('combo').textContent='🔥 '+combo+'×';$('time').textContent=limit?Math.ceil(remaining/1000)+' mp':'Nyugodt tempó';$('bar').style.width=limit?Math.max(0,remaining/limit*100)+'%':'100%';}
+function sentence(row,role,solved){const p=$('sentence');p.replaceChildren();row[0].split(' ').forEach((w,i)=>{if(i)p.append(' ');const s=document.createElement('span');s.textContent=w;if(solved&&i===row[role+1])s.className=marks[role];p.append(s);});}
+function draw(){stop();if(at>=rounds.length)return finish();const {row,role}=rounds[at];first=true;locked=paused=false;limit=calm?0:profiles[mode].seconds*1000;remaining=limit;$('pause').textContent='⏸ Szünet';$('advance').hidden=true;$('help').disabled=false;$('stage').textContent=titles[role];$('task').textContent=prompts[role];$('feedback').textContent=lastFeedback||'Koppints a megfelelő célpontra!';$('hint').textContent=mode==='normal'?'':hints[role];sentence(row,role,false);const arena=$('arena');arena.replaceChildren();arena.dataset.role=role;arena.classList.toggle('calm',calm);arena.classList.remove('paused');
+ const words=row[0].split(' '),expected=row[role+1];let opts=words.map((w,i)=>[clean(w),i]);if(role===2)opts.push(['Nincs tárgy',null]);if(mode==='sni'){const wrong=opts.filter(x=>x[1]!==expected&&x[1]!==null&&!['a','az'].includes(x[0].toLowerCase()));const ids=new Set([expected,...shuffle(wrong).slice(0,2).map(x=>x[1])]);if(role===2)ids.add(null);opts=opts.filter(x=>ids.has(x[1]));}opts=shuffle(opts);if(role===1){const ship=document.createElement('span');ship.className='ship';ship.textContent='🚀';ship.setAttribute('aria-hidden','true');arena.append(ship);}
+ for(const [label,id] of opts){const lane=document.createElement('div');lane.className='lane';const b=document.createElement('button');b.className='target';b.style.animationDelay=(-Math.random()*2)+'s';b.textContent=(id===null?'📭':icons[role])+' '+label;b.setAttribute('aria-label',label);b.onclick=()=>{if(locked||paused||b.disabled)return;if(role===1){const ship=arena.querySelector('.ship');const ar=arena.getBoundingClientRect(),br=b.getBoundingClientRect();ship.style.left=(100*(br.left+br.width/2-ar.left)/ar.width)+'%';}if(id!==expected){first=false;combo=0;b.classList.add('miss');b.disabled=true;$('feedback').textContent='Au! Ez nem a keresett célpont. '+hints[role];hud();return;}
+ locked=true;clearInterval(ticker);if(first){score++;combo++;energy+=10;if(combo%3===0){energy+=15;lastFeedback='🔥 Három találat! +15 bónuszenergia! ';}else lastFeedback='✅ +10 energia! ';}else{wrongRounds.push(rounds[at]);energy+=3;lastFeedback='✅ Megmentetted! +3 energia. ';}const explanation=role===2?row[4]:'A(z) „'+label+'” az '+(role===0?'állítmány':'alany')+'.';lastFeedback+=explanation;$('feedback').textContent=lastFeedback;sentence(row,role,true);b.classList.add('hit');arena.querySelectorAll('button').forEach(x=>x.disabled=true);$('help').disabled=true;$('advance').hidden=false;hud();if(!calm&&mode==='normal')nextTimer=setTimeout(advance,1900);
+ };lane.append(b);arena.append(lane);}
+ hud();if(limit){let last=performance.now();ticker=setInterval(()=>{const now=performance.now();if(!paused&&!locked){remaining-=now-last;if(remaining<=0){remaining=0;limit=0;first=false;combo=0;$('feedback').textContent='⏳ Letelt az időd! Nyugodtan fejezd be a mentést. '+hints[role];clearInterval(ticker);}hud();}last=now;},100);}
 }
-$('next').onclick=()=>{if(index>=data.length){$('game').hidden=true;$('setup').hidden=false;$('modes').querySelector('button').focus();return;}if(!locked)return;if(step===2){step=0;index++;}else step++;draw(true);};
-for(const b of $('modes').querySelectorAll('button'))b.onclick=()=>start(b.dataset.mode);
-const requested=new URLSearchParams(location.search).get('mode');if(Object.hasOwn(configs,requested))start(requested);
-</script>
-</html>
+function advance(){if(!locked)return;stop();at++;draw();}
+function finish(){stop();$('game').hidden=true;$('result').hidden=false;const pct=Math.round(100*score/rounds.length);$('stars').textContent=pct>=90?'★★★':pct>=65?'★★☆':'★☆☆';$('summary').textContent='Nyelvtani eredmény: '+score+' / '+rounds.length+' · '+pct+'%';$('loot').textContent='💎 '+energy+' játékenergia · '+(repair?'Javító küldetés':'Mentőakció befejezve');$('retry').hidden=!wrongRounds.length;$('review').textContent=wrongRounds.length?wrongRounds.length+' célpontot érdemes újra levadászni.':'Minden célpont elsőre megvolt!';}
+$('pause').onclick=()=>{if(locked){clearTimeout(nextTimer);return;}paused=!paused;$('arena').classList.toggle('paused',paused);$('pause').textContent=paused?'▶ Folytatás':'⏸ Szünet';$('arena').querySelectorAll('button').forEach(b=>{if(!b.classList.contains('miss'))b.disabled=paused;});};
+$('help').onclick=()=>{if(locked||paused)return;first=false;combo=0;$('hint').textContent=hints[rounds[at].role];hud();};
+$('advance').onclick=advance;$('start').onclick=()=>begin();$('retry').onclick=()=>begin(true);function menu(){stop();$('game').hidden=true;$('result').hidden=true;$('setup').hidden=false;}$('exit').onclick=menu;$('again').onclick=menu;
+for(const b of $('missions').querySelectorAll('button'))b.onclick=()=>choose('mission',b.dataset.mission);for(const b of $('modes').querySelectorAll('button'))b.onclick=()=>choose('mode',b.dataset.mode);
+const query=new URLSearchParams(location.search);choose('mission',Object.hasOwn(roles,query.get('mission'))?query.get('mission'):'all');choose('mode',Object.hasOwn(profiles,query.get('mode'))?query.get('mode'):'normal');document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('game').hidden&&!paused&&!locked)$('pause').click();});
+</script></body></html>
