@@ -213,7 +213,7 @@ function homeScreen(){
  languageMenu();
  const start=tile(root,'🇭🇺',tr('Учу венгерский · A1–B2','Magyarul tanulok · A1–B2'),tr('Начать или продолжить курс','Kezdés vagy folytatás'),route('hu'));
  start.classList.add('course-entry');start.lang=courseLang;
- heading(tr('Школьные предметы · Mit szeretnél tanulni?','Mit szeretnél tanulni?'),null);
+ heading('Mit szeretnél tanulni?',null);
  const menu=make('div');searchScreen(menu);root.append(menu);
  tile(menu,'▶','Mai tanórám','Ugrás a mai leckéhez','./mai-tanora.html').className+=' home-today';
  const school=make('section',null,'home-section');school.append(make('h3','Válaszd ki az osztályodat!'));
