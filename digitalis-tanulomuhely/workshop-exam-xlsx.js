@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  const { config, labels, modes, grade, date, isAnswered, displayCode } = WorkshopExam;
+  const { config, labels, modes, modesForExam, grade, date, isAnswered, displayCode } = WorkshopExam;
   const subtitle = (record, q) => q.passage ? q.passage + '\n\n' + q.prompt : q.prompt;
   const safeDate = ms => date(ms);
   const formula = (f, v, t = 'n') => ({ f, v, t });
@@ -38,7 +38,7 @@
       const proposalComplete = record.questions.every(q => typeof q.suggested === 'number' && Number.isFinite(q.suggested));
       const proposalPoints = record.questions.reduce((sum, q) => sum + (q.suggested ?? 0), 0);
       const proposedPercent = proposalComplete ? proposalPoints / 100 : '';
-      const proposedGrade = proposalComplete ? grade(record.mode, proposalPoints) : '';
+      const proposedGrade = proposalComplete ? grade(record.mode, proposalPoints, record.exam ?? config.exam) : '';
       for (const q of record.questions) {
         const correction = scores?.[q.id];
         const score = correction?.score ?? q.suggested;
@@ -77,7 +77,7 @@
       const details = worksheetRef(labels[1]);
       const earned = formula('SUM(' + details + '!P' + startRow + ':P' + endRow + ')', points);
       const pct = { ...formula('J' + row + '/K' + row, points / 100), z: '0.00%' };
-      const [two, three, four, five] = modes[record.mode].map(x => x / 100);
+      const [two, three, four, five] = modesForExam(record.mode, record.exam ?? config.exam).map(x => x / 100);
       const thresholds = [five, four, three, two].map((x, i) => 'IF(L' + row + '>=' + x + ',' + (5 - i) + ',');
       const proposalThresholds = [five, four, three, two].map((x, i) => 'IF(T' + row + '>=' + x + ',' + (5 - i) + ',');
       const proposalPct = { ...formula('IF(COUNT(' + details + '!N' + startRow + ':N' + endRow + ')=COUNTA(' + details +
@@ -88,7 +88,7 @@
       const final = record.revision > 0;
       const examGrade = formula('IF(COUNT(' + details + '!P' + startRow + ':P' + endRow + ')<COUNTA(' + details +
         '!F' + startRow + ':F' + endRow + '),"",' + thresholds.join('') + '1)))))',
-        record.questions.every(q => scores?.[q.id]?.score != null || q.suggested !== null) ? grade(record.mode, points) : '', final ? 'n' : 's');
+        record.questions.every(q => scores?.[q.id]?.score != null || q.suggested !== null) ? grade(record.mode, points, record.exam ?? config.exam) : '', final ? 'n' : 's');
       if (examGrade.v !== '') examGrade.t = 'n';
       summary.push([...identity, record.version, date(record.started), date(record.finished ?? record.deadline),
         record.reason === 'timeout' ? 'Időlejárat' : (record.finished ? 'Beadva' : 'Idő lejárt, szinkronizálásra vár'),
@@ -148,10 +148,10 @@
       const max=maxima.reduce((s,x)=>s+(x??0),0),subtotal=points.reduce((s,x)=>s+(x??0),0);
       const unresolved=maxima.filter((v,i)=>v!==null&&points[i]===null).length;
       const complete=finished&&unresolved===0&&max>0;
-      const total=complete?subtotal:'',percent=complete?subtotal/max:'',mark=complete?grade(record.mode,subtotal/max*100):'';
+      const total=complete?subtotal:'',percent=complete?subtotal/max:'',mark=complete?grade(record.mode,subtotal/max*100,record.exam ?? config.exam):'';
       const scoreRange=rowCell(helpers,n)+':'+rowCell(helpers+count-1,n);
       const maxRange=rowCell(helpers+count,n)+':'+rowCell(helpers+2*count-1,n);
-      const [two,three,four,five]=modes[record.mode].map(x=>x/100);
+      const [two,three,four,five]=modesForExam(record.mode, record.exam ?? config.exam).map(x=>x/100);
       const thresholdFormula='IF(J'+n+'>='+five+',5,IF(J'+n+'>='+four+',4,IF(J'+n+'>='+three+',3,IF(J'+n+'>='+two+',2,1))))';
       const finalLabel=record.revision>0?'Tanár javította':'Javasolt – jóváhagyásra vár';
       const status=!finished?'Szinkronizálásra vár':unresolved?'Ellenőrizendő ('+unresolved+' válasz)':finalLabel;
