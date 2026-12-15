@@ -16,7 +16,8 @@
   const isAnswered = text => typeof text === 'string' && /[^\s\u200B-\u200D\uFEFF]/u.test(text);
   const date = value => value == null ? '' : new Date(value).toISOString();
   const localDate = value => value == null ? '' : new Date(value).toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' });
-  const grade = (mode, percent) => 1 + modes[mode].filter(bound => percent >= bound).length;
+  const modesForExam = (mode, exam=config.exam) => exam==='angol-szodolgozat' && mode==='Normál' ? [30,51,76,91] : modes[mode];
+  const grade = (mode, percent, exam=config.exam) => 1 + modesForExam(mode, exam).filter(bound => percent >= bound).length;
 
   async function studentRpc(action, payload) {
     const response = await fetch(config.api + '/rest/v1/rpc/workshop_exam_' + action, {
@@ -30,5 +31,5 @@
     return data;
   }
 
-  window.WorkshopExam = { config, modes, labels, byId, el, normalizedCode, displayCode, isAnswered, date, localDate, grade, studentRpc };
+  window.WorkshopExam = { config, modes, modesForExam, labels, byId, el, normalizedCode, displayCode, isAnswered, date, localDate, grade, studentRpc };
 })();
