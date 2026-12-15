@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Szódolgozatok · 7–8. osztály – tanári központ</title>
+<link rel="stylesheet" href="./workshop-exam.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p" crossorigin="anonymous"></script>
+<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script defer src="./word-exam-config.js"></script>
+<script defer src="./workshop-exam.js"></script>
+<script defer src="./workshop-exam-xlsx.js?v=20261210-groups"></script>
+<script defer src="./word-exam-bank.js"></script><script defer src="./word-exam-teacher.js?v=1"></script>
+</head>
+<body class="teacher">
+<header>
+<p><a href="./index.html#dolgozatok/7">← Digitális Tanulóműhely</a></p>
+<h1>Szódolgozatok · 7–8. osztály</h1>
+<p><a href="./angol-szodolgozat.html">Tanulói felület</a></p>
+<p id="auth" class="status" role="status">A tanári jogosultság ellenőrzése…</p>
+<button id="login" class="primary" hidden>Tanári Google-belépés</button>
+</header>
+<main id="workspace" hidden>
+<section class="panel">
+<h2>1. Szódolgozat összeállítása</h2>
+<p id="version"></p>
+<div id="builder">
+<label>Mentett feladatsor <select id="drafts"><option value="">Új feladatsor</option></select></label>
+<div class="toolbar"><button id="new-draft">Új feladatsor</button><button id="save-draft">Piszkozat mentése</button></div>
+<label>Dolgozat címe <input id="word-title" maxlength="160" placeholder="pl. 7. évfolyam – 4a szókincs"></label>
+<label>Évfolyam <select id="word-grade"><option>7</option><option>8</option></select></label>
+<label>Szóanyag <select id="word-scope"><option value="all">Összes rendelkezésre álló lecke</option><option value="through">Eddig tanult leckék (bezárólag)</option><option value="selected">Kiválasztott leckék</option></select></label>
+<label id="through-wrap" hidden>Utolsó tanult lecke <select id="through"></select></label>
+<div id="lesson-picker" hidden></div>
+<label>Keresés angol vagy magyar szó/kifejezés alapján <input id="word-search" type="search"></label>
+<div class="toolbar"><button id="select-visible">Látható szavak kijelölése</button><button id="clear-words">Kijelölés törlése</button></div>
+<p id="selection-status" role="status"></p><div id="bank-list" style="max-height:440px;overflow:auto;border:1px solid #bbb;padding:8px"></div>
+<details open><summary>Kiválasztott szavak, kifejezések és elfogadott megoldások</summary><div id="selected-words"></div></details>
+<label>Fordítás iránya <select id="word-dir"><option value="enhu">Angol → magyar</option><option value="huen">Magyar → angol</option><option value="mixed">Vegyesen</option></select></label>
+<label>Munkaidő (perc) <input id="word-minutes" type="number" min="5" max="45" value="15"></label>
+<p class="note">5–60 kiválasztott szó vagy kifejezés. A feladatsor 100 pontos; a három kategória az iskolai ponthatárokat követi. A könnyített 30 pont feladatait a tanár jelölheti ki, a többi kötelező.</p>
+<button id="preview-import">Feladatsor előnézete</button><p id="import-status" class="status"></p>
+<textarea id="source" hidden></textarea>
+</div>
+<details id="paper-preview">
+<summary>Feladatok, megoldókulcs és részpontozás</summary>
+<label>Kategória <select id="preview-mode"><option>Normál</option><option>BTMN</option><option>SNI</option></select></label>
+<div id="paper"></div>
+</details>
+<div class="toolbar"><button id="approve" class="primary" disabled>Előnézet jóváhagyása a kiadáshoz</button></div>
+<p id="approval-status" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>2. Kiadás kezdőkóddal</h2>
+<p>A kezdőkód 10 percig használható. A megkezdett dolgozat ideje a kód lejárata után is tovább fut.</p>
+<label>Csoport (éles kódhoz kötelező) <input id="group-code" maxlength="64" list="group-names" placeholder="pl. 7.c" spellcheck="false"></label>
+<datalist id="group-names"></datalist>
+<p class="note">Ugyanazt a csoportnevet használd a későbbi dolgozatoknál is. A csoportot a tanár kódja határozza meg, a tanuló eredeti osztályjelzése megmarad.</p>
+<label>Kiadás címzettjei <select id="audience"><option value="class">Teljes csoport</option><option value="named">Egy vagy több kijelölt tanuló</option></select></label><label id="target-wrap" hidden>Tanulók (soronként Név | Osztály)<textarea id="targets" rows="4" placeholder="Minta Anna | 7.a"></textarea></label><p class="note">A név és osztály egyezését a szerver ellenőrzi; ez nem helyettesíti a személyazonosság ellenőrzését. Külön kódok egyidejűleg is aktívak lehetnek.</p><div id="active-rooms"></div><label>Dolgozat típusa <select id="partition"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
+<div class="toolbar">
+<button id="issue" class="primary" disabled>Kezdőkód létrehozása</button>
+<button id="project" disabled>Kód kivetítése</button>
+<button id="revoke" disabled>Kód visszavonása</button>
+</div>
+<output id="room-code"></output>
+<p id="code-status" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>3. Eredmények és javítás</h2>
+<label>Szűrés dolgozatkóddal <input id="filter-code" maxlength="20" placeholder="Üresen minden dolgozat látszik" spellcheck="false"></label>
+<div class="toolbar">
+<button id="load">Eredmények frissítése</button>
+<button id="export" disabled>Excel letöltése – egy munkalap (.xlsx)</button>
+<button id="google-export" disabled>Google Táblázat – csoport eredményeinek frissítése</button><p id="google-status" role="status"></p><button id="logout">Kijelentkezés</button>
+</div>
+<p class="note">A fordításnál az azonos jelentésű válasz teljes pontot ér. Helyesírásért nem jár levonás. BTMN/SNI: a mondat lényegét megőrző apró pontatlanság elfogadható. Lényeges jelentésbeli hibánál méltányos részpont jár. Az ellenőrizendő fordítás nem automatikusan hibás.</p>
+<details><summary>Részletes napló és elemzés (opcionális)</summary><button id="export-detailed" type="button" disabled>Részletes Excel letöltése (4 munkalap)</button></details>
+<section class="panel">
+<h3>Csoport összes dolgozata</h3>
+<p>Az ugyanahhoz a csoporthoz tartozó beadások minden számonkérésből, dátummal és témával, egyetlen Excel-munkalapon.</p>
+<label>Csoport <select id="group-select"><option value="">Válassz csoportot</option></select></label>
+<button id="export-group" type="button" disabled>Csoport teljes eredménytáblája (.xlsx)</button>
+<p id="group-status" class="status" role="status"></p>
+</section>
+<p id="results-status" class="status" role="status"></p>
+<div id="results"></div>
+</section>
+</main>
+<dialog id="projector">
+<h2>Szódolgozatok · 7–8. osztály · Kezdőkód</h2>
+<p id="projected-code"></p>
+<p id="projected-expiry"></p>
+<form method="dialog"><button>Bezárás</button></form>
+</dialog>
+</body>
+</html>
