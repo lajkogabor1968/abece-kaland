@@ -116,7 +116,7 @@ begin
       if length(coalesce(payload->>'note',''))>2000 then raise sqlstate 'PT400' using message='Túl hosszú a tanári megjegyzés.'; end if;
       update workshop_exam_private.attempts set revision=a.revision+1,
         grading=jsonb_build_object('points',points,'note',payload->>'note','at',clock_timestamp(),'by',auth.uid(),
-          'score',total_score,'percent',total_score,'grade',workshop_exam_private.grade_band(a.mode,total_score))
+          'score',total_score,'percent',total_score,'grade',case when v.exam='angol-szodolgozat' and a.mode='Normál' and total_score>=30 and total_score<31 then 2 else workshop_exam_private.grade_band(a.mode,total_score) end)
         where id=a.id returning grading into result;
       return jsonb_build_object('revision',a.revision+1,'grading',result);
     else raise sqlstate 'PT400' using message='Ismeretlen tanári művelet.';
