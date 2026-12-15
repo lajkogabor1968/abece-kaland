@@ -34,7 +34,7 @@ for each row execute function workshop_exam_private.word_attempt_guard();
 create or replace function workshop_exam_private.word_teacher(command text,payload jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare uid uuid:=auth.uid(); did uuid; d workshop_exam_private.word_drafts%rowtype;
- v bigint; c text; expires timestamptz; targets jsonb; mins integer; grp text; mat jsonb;
+ v bigint; c text; entropy bytea; expires timestamptz; targets jsonb; mins integer; grp text; mat jsonb;
  is_test boolean:=coalesce((payload->>'test')::boolean,false);
 begin
  if uid is null or public.is_workshop_teacher() is distinct from true then raise sqlstate 'PT403' using message='Tanári jogosultság szükséges.'; end if;
@@ -59,7 +59,8 @@ begin
  if jsonb_typeof(targets) is distinct from 'array' or jsonb_array_length(targets)>60 or mins not between 5 and 45 or exists(select 1 from jsonb_array_elements(targets) t where length(btrim(coalesce(t->>'name',''))) not between 1 and 120 or length(btrim(coalesce(t->>'class',''))) not between 1 and 32) then raise sqlstate 'PT400' using message='Ellenőrizd a címzetteket és a munkaidőt.'; end if;
  insert into workshop_exam_private.releases(exam,material,approved_at,approved_by) values('angol-szodolgozat',mat,clock_timestamp(),uid) returning id into v;
  expires:=clock_timestamp()+interval '10 minutes';
- c:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));
+ entropy:=decode(replace(gen_random_uuid()::text,'-',''),'hex');
+ select string_agg(substr('23456789ABCDEFGHJKLMNPQRSTUVWXYZ',(get_byte(entropy,i)&31)+1,1),'' order by i) into c from unnest(array[0,1,2,3,4,5,7,9]) as p(i);
  insert into workshop_exam_private.rooms(code,exam,version,test,expires_at,group_name) values(c,'angol-szodolgozat',v,is_test,expires,grp);
  insert into workshop_exam_private.word_rooms(code,targets,minutes,owner_id) values(c,targets,mins,uid);
  return jsonb_build_object('code',c,'expiresAt',expires,'group',grp,'version',v);
