@@ -340,7 +340,7 @@ function nkTeamPlay(g,count){const room=nkEscapeRooms[g];if(!room||![2,3].includ
 function nkEscapeMenu(p,data){const section=e(p,'div','');section.className='nk-learning-card';e(section,'h3','🔐 Nyelvtani szabadulószobák');e(section,'p','Hét szabadulószoba. A nyelvtani tudásod nyitja ki a zárakat!');nkMenuHint(section,data,'escape');const grid=e(section,'div','');grid.className='map';nkEscapeRooms.forEach((room,g)=>{const x=b(grid,room.icon+' '+room.title,()=>nkEscape(g));x.className='lesson-tile';const best=data.escape?.[g]?.best;if(Number.isFinite(best))e(x,'small','Legjobb: '+best+'%');});}
 
 function nkTrail(p,i,stage,score=100){
- const card=e(p,'div','');card.className='nk-learning-card';card.classList.add('nk-next-card');e(card,'h3','Mi következik?');
+ const card=e(p,'div','');card.className='nk-learning-card';card.classList.add('nk-next-card');e(card,'h3','Mi következik?');e(card,'p','Haladj tovább Szócskával a vadászösvényen!');
  let label,go;
  if(stage==='study'){label='Megértési próba';go=()=>selfTest(i,'quick');}
  else if(stage==='quick'||stage==='repeat'){label='Gyakorló feladatlap';go=()=>nkPracticeAt(i);}
