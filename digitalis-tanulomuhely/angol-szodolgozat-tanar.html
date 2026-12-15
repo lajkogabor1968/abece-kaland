@@ -11,7 +11,7 @@
 <script defer src="./word-exam-config.js"></script>
 <script defer src="./workshop-exam.js"></script>
 <script defer src="./workshop-exam-xlsx.js?v=20261210-groups"></script>
-<script defer src="./word-exam-bank.js"></script><script defer src="./word-exam-teacher.js?v=1"></script>
+<script defer src="./word-exam-bank.js"></script><script defer src="./word-exam-teacher.js?v=2"></script>
 </head>
 <body class="teacher">
 <header>
@@ -35,7 +35,7 @@
 <div id="lesson-picker" hidden></div>
 <label>Keresés angol vagy magyar szó/kifejezés alapján <input id="word-search" type="search"></label>
 <div class="toolbar"><button id="select-visible">Látható szavak kijelölése</button><button id="clear-words">Kijelölés törlése</button></div>
-<p id="selection-status" role="status"></p><div id="bank-list" style="max-height:440px;overflow:auto;border:1px solid #bbb;padding:8px"></div>
+<div class="toolbar"><label>Véletlen válogatás a látható szavakból <input id="random-count" type="number" min="5" max="60" value="20"></label><button id="select-random">Szavak hozzáadása</button></div><p id="selection-status" role="status"></p><div id="bank-list" style="max-height:440px;overflow:auto;border:1px solid #bbb;padding:8px"></div>
 <details open><summary>Kiválasztott szavak, kifejezések és elfogadott megoldások</summary><div id="selected-words"></div></details>
 <label>Fordítás iránya <select id="word-dir"><option value="enhu">Angol → magyar</option><option value="huen">Magyar → angol</option><option value="mixed">Vegyesen</option></select></label>
 <label>Munkaidő (perc) <input id="word-minutes" type="number" min="5" max="45" value="15"></label>
@@ -48,7 +48,7 @@
 <label>Kategória <select id="preview-mode"><option>Normál</option><option>BTMN</option><option>SNI</option></select></label>
 <div id="paper"></div>
 </details>
-<div class="toolbar"><button id="approve" class="primary" disabled>Előnézet jóváhagyása a kiadáshoz</button></div>
+<div class="toolbar"><button id="approve" class="primary" disabled>Jóváhagyás és mentés – kiadásra kész</button></div>
 <p id="approval-status" class="status" role="status"></p>
 </section>
 <section class="panel">
