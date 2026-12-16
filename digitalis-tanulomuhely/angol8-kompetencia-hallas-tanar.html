@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>8. osztály · Angol kompetencia – A2 hallott szövegértés – tanári központ</title>
+<link rel="stylesheet" href="./workshop-exam.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" integrity="sha384-nD3dwv4+ZqdYnmZKe/249ImlV04om7xTCcsoSeQYI+RO+XlKPoqAWaJR1M5SJH9p" crossorigin="anonymous"></script>
+<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script defer src="./kompetencia-hallas-config.js"></script>
+<script defer src="./workshop-exam.js"></script>
+<script defer src="./workshop-exam-xlsx.js?v=20261210-groups"></script>
+<script defer src="./workshop-exam-teacher.js?v=20261210-groups"></script>
+<script defer src="./kompetencia-hallas-tanar.js"></script>
+</head>
+<body class="teacher">
+<header>
+<p><a href="https://lajkogabor1968.github.io/angolapp-8/kompetencia-plusz.html?view=teacher">← Digitális Tanulóműhely</a></p>
+<h1>8. osztály · Angol kompetencia – A2 hallott szövegértés</h1>
+<p><a href="./angol8-kompetencia-hallas.html">Tanulói felület</a></p>
+<p id="auth" class="status" role="status">A tanári jogosultság ellenőrzése…</p>
+<button id="login" class="primary" hidden>Tanári Google-belépés</button>
+</header>
+<main id="workspace" hidden>
+<section class="panel">
+<h2>Feladatsor ellenőrzése és jóváhagyása</h2>
+<p id="version"></p>
+<p><a id="teacher-doc">Ugrás a saját, nem nyilvános feladatsor importálásához</a></p><p class="note">Első használat: illessz be saját, korábban nem nyilvánosan közzétett hallásértési feladatsort. A rendszer 100 pontot és BTMN/SNI változatonként 30 pontnyi könnyített feladatot ellenőriz. FONTOS: az OLVASMÁNY mező csak semleges útmutató legyen (pl. Hallgasd meg a tanár által lejátszott hanganyagot.), mert a tanulók is megkapják. A leiratot ne illeszd be! A kérdésazonosítók H betűvel kezdődjenek, a kérdések jelöljék a megfelelő hanganyag sorszámát.</p>
+<details id="import">
+<summary>Saját, védett feladatsor átvétele</summary>
+<label>Másold ide a saját, nem nyilvános dokumentum szövegét a „DOLGOZAT KEZDETE” és a „DOLGOZAT VÉGE” sorral együtt.
+<textarea id="source" rows="8"></textarea></label>
+<button id="preview-import">Szöveg ellenőrzése és előnézete</button>
+<p id="import-status" class="status" role="status"></p>
+</details>
+<details id="paper-preview">
+<summary>Feladatok, megoldókulcs és részpontozás</summary>
+<label>Kategória <select id="preview-mode"><option>Normál</option><option>BTMN</option><option>SNI</option></select></label>
+<div id="paper"></div>
+</details>
+<div class="toolbar"><button id="approve" class="primary" disabled>Előnézet jóváhagyása éles dolgozathoz</button></div>
+<p id="approval-status" class="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>Kezdőkód</h2>
+<p>A kezdőkód 10 percig használható. A megkezdett dolgozat ideje a kód lejárata után is tovább fut.</p>
+<label>Csoport (éles kódhoz kötelező) <input id="group-code" maxlength="64" list="group-names" placeholder="pl. 8.a" spellcheck="false"></label>
+<datalist id="group-names"></datalist>
+<p class="note">Ugyanazt a csoportnevet használd a későbbi dolgozatoknál is. A csoportot a tanár kódja határozza meg, a tanuló eredeti osztályjelzése megmarad.</p>
+<label>Dolgozat típusa <select id="partition"><option value="real">Éles dolgozat</option><option value="test">Próbadolgozat</option></select></label>
+<div class="toolbar">
+<button id="issue" class="primary" disabled>Kezdőkód létrehozása</button>
+<button id="project" disabled>Kód kivetítése</button>
+<button id="revoke" disabled>Kód visszavonása</button>
+</div>
+<output id="room-code"></output>
+<p id="code-status" class="status" role="status"></p>
+</section>
+<section class="panel"><h2>Hallásértés · tanári hanglejátszó</h2><p>Válaszd ki a feladatsorhoz tartozó saját MP3/WAV hangfájlokat. A hangok csak ezen a tanári eszközön vannak, nem kerülnek az adatbázisba vagy a tanulói felületre. A lejátszást az egész csoport számára te vezérled.</p><p>Először adj időt a kérdések elolvasására. Minden hangot kétszer, a lejátszások között rövid szünettel játssz le. A tanulók válaszolhatnak és visszaléphetnek.</p><div class="panel"><h3>1. hanganyag</h3><label>Helyi hangfájl <input id="clip-file-1" type="file" accept="audio/*"></label><audio id="clip-audio-1" preload="metadata"></audio><button type="button" class="primary" id="clip-play-1" disabled>Lejátszás</button> <button type="button" id="clip-stop-1" disabled>Megállítás</button><p id="clip-status-1" role="status"></p></div><div class="panel"><h3>2. hanganyag</h3><label>Helyi hangfájl <input id="clip-file-2" type="file" accept="audio/*"></label><audio id="clip-audio-2" preload="metadata"></audio><button type="button" class="primary" id="clip-play-2" disabled>Lejátszás</button> <button type="button" id="clip-stop-2" disabled>Megállítás</button><p id="clip-status-2" role="status"></p></div><div class="panel"><h3>3. hanganyag</h3><label>Helyi hangfájl <input id="clip-file-3" type="file" accept="audio/*"></label><audio id="clip-audio-3" preload="metadata"></audio><button type="button" class="primary" id="clip-play-3" disabled>Lejátszás</button> <button type="button" id="clip-stop-3" disabled>Megállítás</button><p id="clip-status-3" role="status"></p></div><button type="button" id="clip-reset">Új csoport · számlálók nullázása</button><p class="note">A megszakított lejátszás nem számít teljes lejátszásnak. Ez helyi tanári vezérlés, nem szerveroldali lejátszásnapló; a tanár ellenőrzi az azonos feltételeket. Egyéni kedvezményeknél külön szervezd a lejátszást.</p></section><section class="panel">
+<h2>Eredmények és javítás</h2>
+<label>Szűrés dolgozatkóddal <input id="filter-code" maxlength="20" placeholder="Üresen minden dolgozat látszik" spellcheck="false"></label>
+<div class="toolbar">
+<button id="load">Eredmények frissítése</button>
+<button id="export" disabled>Excel letöltése – egy munkalap (.xlsx)</button>
+<button id="logout">Kijelentkezés</button>
+</div>
+<p class="note">A fordításnál az azonos jelentésű válasz teljes pontot ér. Helyesírásért nem jár levonás. BTMN/SNI: a mondat lényegét megőrző apró pontatlanság elfogadható. Lényeges jelentésbeli hibánál méltányos részpont jár. Az ellenőrizendő fordítás nem automatikusan hibás.</p>
+<details><summary>Részletes napló és elemzés (opcionális)</summary><button id="export-detailed" type="button" disabled>Részletes Excel letöltése (4 munkalap)</button></details>
+<section class="panel">
+<h3>Csoport összes dolgozata</h3>
+<p>Az ugyanahhoz a csoporthoz tartozó beadások minden számonkérésből, dátummal és témával, egyetlen Excel-munkalapon.</p>
+<label>Csoport <select id="group-select"><option value="">Válassz csoportot</option></select></label>
+<button id="export-group" type="button" disabled>Csoport teljes eredménytáblája (.xlsx)</button>
+<p id="group-status" class="status" role="status"></p>
+</section>
+<p id="results-status" class="status" role="status"></p>
+<div id="results"></div>
+</section>
+</main>
+<dialog id="projector">
+<h2>8. osztály · Angol kompetencia – A2 hallott szövegértés · Kezdőkód</h2>
+<p id="projected-code"></p>
+<p id="projected-expiry"></p>
+<form method="dialog"><button>Bezárás</button></form>
+</dialog>
+</body>
+</html>
