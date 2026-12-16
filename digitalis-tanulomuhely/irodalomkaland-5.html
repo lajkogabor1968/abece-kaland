@@ -119,6 +119,7 @@ function home(){
  el(missionCard,'p','Hallgasd meg a történetet! Keresd meg a nyomokat!');
  btn(missionCard,'Indul a kaland! →',jvDispatch,'primary');
  btn(p,'📚 Leckét választok',choose);btn(p,'🏰 Mozgó Kalandvilágok – egyedül vagy padtársakkal',()=>iroKalandVilag(),'primary');if(typeof iro5Review==='function')btn(p,'🗝️ Összefoglalás – a kezdetektől a Bibliáig',iro5Review,'primary');
+ btn(p,'🔐 Az elveszett történetek birodalma – 35–45 perces szabadulószoba (1–4 fő)',()=>{location.href='./elveszett-tortenetek-5.html'},'primary');
  literatureBookFinder(p);
  const readings=el(p,'details','','dtm-clear-details');el(readings,'summary','📖 Kötelező olvasmányok');
  for(const [label,fn] of [['János vitéz',jvMenu],['A Pál utcai fiúk',palMenu],['A koppányi aga testamentuma',koppanyMenu]])btn(readings,label,fn);
