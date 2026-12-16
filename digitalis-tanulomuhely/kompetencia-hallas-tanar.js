@@ -16,6 +16,16 @@
   slot.clear=clear;slot.reset=()=>{audio.pause();audio.currentTime=0;slot.busy=false;slot.played=0;refresh()};refresh();
  }
  byId('clip-reset').onclick=()=>{if(confirm('Új tanulócsoporthoz nullázod a lejátszásszámlálókat?'))for(const s of slots)s.reset()};
+ const safePassage='Hallgasd meg a tanár által lejátszott hanganyagot.';
+ function validateListeningSource(source){
+  const lines=source.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),start=lines.indexOf('DOLGOZAT KEZDETE'),end=lines.indexOf('DOLGOZAT VÉGE',start+1);
+  if(start<0||end<0)return 'A dolgozat kezdő és záró jelölése hiányzik.';
+  const inside=lines.slice(start+1,end),passages=inside.filter(x=>/^OLVASMÁNY:/.test(x)),questions=inside.filter(x=>/^FELADAT:/.test(x));
+  if(passages.length!==1||passages[0].slice('OLVASMÁNY:'.length).trim()!==safePassage)return 'Az OLVASMÁNY mező pontosan ez legyen: '+safePassage+' A leiratot ne illeszd be.';
+  if(!questions.length||questions.some(x=>!/^FELADAT:\s*H[A-Z0-9_-]*\s*\|/.test(x)))return 'Minden feladatazonosító H betűvel kezdődjön.';
+  return '';
+ }
+ byId('preview-import').addEventListener('click',event=>{const message=validateListeningSource(byId('source').value);if(message){event.preventDefault();event.stopImmediatePropagation();byId('import-status').textContent=message;byId('approve').disabled=true;byId('paper').replaceChildren()}},true);
  const workspace=byId('workspace');new MutationObserver(()=>{if(workspace.hidden){for(const s of slots)s.clear();for(let i=1;i<=3;i++)byId('clip-file-'+i).value=''}}).observe(workspace,{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('pagehide',()=>{for(const s of slots)s.clear()});
 })();
