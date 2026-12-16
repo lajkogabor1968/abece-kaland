@@ -32,3 +32,9 @@ Minden kapu státusza: igazolt / részben igazolt / hibás / nem vizsgált / ind
 - Minden futásban tényleges kódjavítás és regressziós teszt, ha van igazolt javítandó hiba. Ne nevezd befejezettnek a pusztán leírt tervet.
 - Dokumentáld a játékot, a kapukat, a commitot, a tesztet, a megmaradt hiányt és a következő lépést a JATEK-MINOSEG-NAPLO.md-ben. A már igazolt kapukat változtatás után ellenőrizd újra.
 - A 100%-os állapot csak minden alkalmazható kapu igazolása esetén használható belső minősítésként, és akkor is csak az ellenőrzött verzióra. Külön jelezd a valós tanulói próba hiányát.
+
+## Tanári feladatbank – kötelező áttekinthetőség
+- Minden új vagy átdolgozott tananyagjátékhoz legyen külön, közvetlenül elérhető tanári feladatbank. Az összes ténylegesen kiosztható kérdés, feladatutasítás, válaszlehetőség, helyes megoldás, súgó, pontérték, részpontszabály, differenciált változat és extra feladat legyen ellenőrizhető, azonosítóval és témakörrel.
+- A tanári nézet ugyanabból a tényleges feladatforrásból épüljön, mint a játék; véletlen generálásnál a sablonokat, generálási szabályokat és példákat is mutassa. Ne legyen eltérő, kézzel fenntartott másolat.
+- A tanár tudjon feladatonként javítási javaslatot rögzíteni, lehetőleg szerkeszteni. A helyi javaslat nem közzétett módosítás; a mentés és közzététel állapotát egyértelműen jelezni kell. A védett dolgozatok megoldókulcsai csak jogosultságvédett tanári nézetben lehetnek elérhetők.
+- A fejlesztési beszámoló minden új játéknál tartalmazza a játék linkje mellett a teljes tanári feladatbank linkjét is; ha hiányzik vagy nem ellenőrzött, azt egyértelműen jelezd.
