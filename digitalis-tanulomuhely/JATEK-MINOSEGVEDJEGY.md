@@ -38,3 +38,8 @@ Minden kapu státusza: igazolt / részben igazolt / hibás / nem vizsgált / ind
 - A tanári nézet ugyanabból a tényleges feladatforrásból épüljön, mint a játék; véletlen generálásnál a sablonokat, generálási szabályokat és példákat is mutassa. Ne legyen eltérő, kézzel fenntartott másolat.
 - A tanár tudjon feladatonként javítási javaslatot rögzíteni, lehetőleg szerkeszteni. A helyi javaslat nem közzétett módosítás; a mentés és közzététel állapotát egyértelműen jelezni kell. A védett dolgozatok megoldókulcsai csak jogosultságvédett tanári nézetben lehetnek elérhetők.
 - A fejlesztési beszámoló minden új játéknál tartalmazza a játék linkje mellett a teljes tanári feladatbank linkjét is; ha hiányzik vagy nem ellenőrzött, azt egyértelműen jelezd.
+
+## Sikerélmény és optimális kihívás
+- A játék a tanulást szolgálja: a kihívás legyen elérhető, de ne legyen automatikus vagy túl könnyű. A segítség fokozatos: önálló kísérlet, rövid támpont, konkrét példa, majd újrapróbálás. A javított megoldás is játékbeli siker, az első próbálkozás mérését külön őrizzük meg.
+- SNI útvonalnál külön ellenőrzendő egy kilencéves, enyhe értelmi fogyatékossággal élő tanuló feltételezett olvasási, emlékezeti és feladatértési terhelése. Egyéni szükségletek eltérnek; a virtuális bejárás nem valódi tanulói teszt. Rövid utasítások, kisebb lépések, jól látható célok, önkéntes felolvasás és életkorhoz méltó vizuális világ szükséges.
+- Minden útvonalon legyen érdemi döntés, látható előrehaladás, változatos játékmechanika és pozitív, konkrét visszajelzés. A grafikai megoldások szolgálják a játékmenetet, ne zavarják az olvasást vagy az akadálymentes kezelést. A gyorsan végzőknek külön bónusz, a lassabban haladóknak büntetésmentes segítség.
