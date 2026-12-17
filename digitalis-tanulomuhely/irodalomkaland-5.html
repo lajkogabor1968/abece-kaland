@@ -1985,7 +1985,7 @@ async function jvWordQuestCard(i){
 }
 function jvWordQuestPool(){const z=jvWordQuestState();return jvWordQuestBank.map((_,i)=>i).filter(i=>z.learned[i]===true&&jvWordQuestReady(i));}
 function jvWordQuestMatch(memory){
- const p=screen(memory?'🧠 Szókincs-memória':'🃏 Szópárosítás',jvWordQuestMenu),pool=jvWordQuestPool(),size=6;
+ const p=screen(memory?'🧠 Szókincs-memória':'🃏 Szópárosítás',jvWordQuestMenu),pool=jvWordQuestPool(),size=level==='sni'?3:level==='btmn'?4:6;
  if(pool.length<2){el(p,'p','Legalább két szót tanulj meg, és teljesítsd a hozzájuk tartozó énekeket!','reading');btn(p,'Vissza a szókártyákhoz',jvWordQuestMenu,'primary');return;}
  const ids=shuffle(pool).slice(0,size),cards=shuffle(ids.flatMap(i=>[{i,side:0},{i,side:1}])),done=new Set(),a=el(p,'div');let picked=[],tries=0,wrong=false,msg='';const tracker=literatureTrack(p,true);
  el(p,'p',memory?'Fordíts fel két kártyát! Keresd meg a szó és a jelentés párját.':'Koppints egy szóra és a hozzá tartozó jelentésre!','reading');
