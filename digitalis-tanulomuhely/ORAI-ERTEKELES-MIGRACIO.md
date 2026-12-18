@@ -163,3 +163,7 @@ További dinamikus útvonalak: OlvasásKaland 5–8, Mondatmentő 5, A2/B1 helyz
 | janus | Részleges; egyedi böngészős átvétel nyitott |
 
 Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal, oldalelhagyás, extra, friss bank, sorrendi mastery-zár, újratöltési és ponthatár-futtatási teszt. Nem teljes átvétel.
+
+## 2026-12-18 – Rövid leckék: sorrendi zár és oldalelhagyás
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/c90b03913fb7e9328a746952f2005073c6b35b86). A fenti nyolc lecke közös motorja a következő megoldatlan kérdésre korlátozza a válaszadást; legalább 3 másodperces rejtett időszakot helyben számlál és megjelenít. Forrás-visszaolvasás: 5/5 ellenőrzés. Nem böngészős teszt; a tényleges újratöltés, oldalelhagyás és zár UI-átvétele nyitott. Differenciálás, extra, friss bank és archiválás továbbra is nyitott mind a nyolc leckénél. Védett vizsga érintetlen.
