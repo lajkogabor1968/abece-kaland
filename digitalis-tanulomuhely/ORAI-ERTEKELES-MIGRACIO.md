@@ -145,3 +145,21 @@ Forrás: `index.html`, blob `6cf5b66dbace835b6a923238cab0ec084519a9a7`. Ez útvo
 | Magyar mint idegen nyelv · Венгерский язык | Kiegészítő anyagok | A Túró Rudi története — `https://drive.google.com/file/d/14q8s9w6HoaRBlNPNBU_ee9h6hkwSYQnA/view?usp=drivesdk` | Külső dokumentum; nem motor |
 
 További dinamikus útvonalak: OlvasásKaland 5–8, Mondatmentő 5, A2/B1 helyzetgyakorló, Mai tanórám. A külső repók között a korábbi listán túl Bábel tornya, Meseország és magyar-kulturalis-ismeretek is szerepel. Ebben a lépésben nem történt futtatási teszt vagy motorjavítás.
+
+
+## 2026-12-18 – Rövid leckék, részleges migráció
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/462f3b1e43eaa2495281308745533e82fdd56257). A közös motorban rögzített 6 pontos maximum, elsőre 2, javítva 1, megoldatlan 0 pont; helyi próbálkozás- és megoldásmentés, közös jegyindoklás. Forrás-visszaolvasási ellenőrzés: 4/4; nem futtatási teszt.
+
+| Lecke | Állapot |
+|---|---|
+| vizozon | Részleges; egyedi böngészős átvétel nyitott |
+| nepmese | Részleges; egyedi böngészős átvétel nyitott |
+| simple-past | Részleges; egyedi böngészős átvétel nyitott |
+| igekotok | Részleges; egyedi böngészős átvétel nyitott |
+| daidalosz | Részleges; egyedi böngészős átvétel nyitott |
+| csodaszarvas | Részleges; egyedi böngészős átvétel nyitott |
+| toldi | Részleges; egyedi böngészős átvétel nyitott |
+| janus | Részleges; egyedi böngészős átvétel nyitott |
+
+Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal, oldalelhagyás, extra, friss bank, sorrendi mastery-zár, újratöltési és ponthatár-futtatási teszt. Nem teljes átvétel.
