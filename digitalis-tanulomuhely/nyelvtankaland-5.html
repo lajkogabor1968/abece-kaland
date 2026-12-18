@@ -6,6 +6,14 @@
 button,select,textarea,input{max-width:100%}button{overflow-wrap:anywhere;white-space:normal}textarea{box-sizing:border-box} @media(max-width:768px){input,textarea,select{font-size:inherit}button:focus-visible{outline-offset:3px}}
 button,select{max-width:100%;overflow-wrap:anywhere}summary{min-height:48px;display:list-item;padding-block:10px;overflow-wrap:anywhere}/* Tablet: hosszú válaszok és feladatutasítások tördelése */
 section button,section select{max-width:100%;overflow-wrap:anywhere;white-space:normal}section summary{overflow-wrap:anywhere;min-height:44px}section img,section video,section audio{max-width:100%}section pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* tablet-landscape-grid-20261218: a rácselemek ne kényszerítsenek vízszintes görgetést */
+@media (max-width: 1024px) {
+  .map > *, .kingdom-map > *, .lesson-stage > *, .reading > * { min-width: 0; }
+  .map button, .kingdom-map button, .lesson-stage button, .reading button { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+  details > summary { min-height: 44px; overflow-wrap: anywhere; }
+  progress { max-width: 100%; }
+}
 </style>
 <style id="tablet-landscape-dec12">/* Tablet landscape: preserve readable line lengths and touch targets. */
 @media (min-width:600px) and (max-width:1280px) and (orientation:landscape){button,select{min-height:48px}button{overflow-wrap:anywhere}input,textarea,select{max-width:100%}audio{max-width:100%}img,svg,video{max-width:100%} :focus-visible{outline-offset:3px}}
