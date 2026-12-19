@@ -175,3 +175,17 @@ Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal,
 ## 2026-12-19 – Rövid leckék: elkülönített alkalmazási extra
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/62a5a5722c5cf44a93fde043ad614f7caecc6193). Mind a nyolc fenti lecke saját alkalmazási/következtetési kérdést kapott. Az extra az alap befejezése és 71% után nyílik, 0/1/2 ponttal, külön helyi mentéssel; az alapjegy változatlan. A 71%-os nyitási küszöb fejlesztői választás, tanári jóváhagyásra vár. JavaScript szintaxis-ellenőrzés sikeres, forrás-visszaolvasás 4/4. A 0/1/2 pontszabály izolált ellenőrzése sikeres, nem integrációs teszt. Mind a nyolc lecke egyedi hárommódú böngészős átvétele, változó bankja, archiválása, BTMN segítségének finomítása és az extra nehézségének pedagógiai ellenőrzése nyitott. Védett vizsga érintetlen. Nem teljes átvétel.
+
+
+## 2026-12-19 – Mondatvadászok, részleges értékelési migráció
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/eb1274fcb8201ca4c248c74da77db603e0b998fb). Élő helyi pont/max, százalék, teljesítési arány, mód szerinti jegyindoklás és következő küszöb. A meglévő elsőre helyes 1, javított 0 pontos szabály előre közölve. A meglévő helyes válasz utáni zár és véletlen bank megmaradt.
+
+| Küldetés | Normál / BTMN / SNI maximum | Állapot |
+|---|---|---|
+| Állítmány | 12 / 8 / 6 | Részleges |
+| Alany | 12 / 8 / 6 | Részleges |
+| Tárgy | 12 / 8 / 6 | Részleges |
+| Mindhárom | 36 / 24 / 18 | Részleges |
+
+24/24 izolált ponthatárteszt (mindhárom skála minden határa és közvetlenül alatta); inline JS fordítási szintaxis sikeres. Nem böngészős teszt. Nyitott: részállapot és archívum, oldalelhagyás, külön extra, részleges lezárás, javító kör eredeti eredménytől való elkülönítése, bankfrissesség és valamennyi küldetés böngészős átvétele. A védett vizsgák érintetlenek.
