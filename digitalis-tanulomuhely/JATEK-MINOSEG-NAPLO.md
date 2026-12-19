@@ -71,3 +71,8 @@ Szabvány: [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md). Kódteszt nem jel
 - Commit `dec5b529e0f1666050538c908be6bafc86f68834`, visszaolvasott blob `45f099087e18ef0655b1f42f8bba56fc8ee69726`, teljes forrás egyezik. Sikertelen tárolásnál a mentett előzmény nem változik, az eredményképernyő CSV-exportot ajánl; sikeres mentésnél a memóriabeli előzmény is a 200-as tárolási korláthoz igazodik.
 - Hat izolált logikai modellteszt sikeres (siker/hiba × 0/1/200 előzmény); nem a teljes játék futtatása, nem böngészős regresszió. Tanulói nézőpont: látható mentési hiba; szakértői nézőpont: P6/T1 részben javított, nem igazolt teljes kapu. Pontozás, szerver és adatkezelési útvonal változatlan.
 - Portal Rift indító blob változatlan `144e8d20c5870f217b9b4d5eda388a465a8be108`; késői szkript kockázata nyitott. J4/T1/T2 korábbi részleges bizonyítékai. Három mód, játékosszámok, részállapot, fizikai tablet, hang, feladatbank, katalógusleltár, próbaóra nyitott. Új teljesített kapu nincs; nem minősített.
+
+
+### 2026-12-19 – Játékgyár: SNI memória saját tempóban
+- Commit `cd1a974afad8b6089b609d13bf55e3b9a19a0a89`, visszaolvasott blob `676e3e4fa43afbead97620f1fd970f2a843b5329`. SNI hibás pár után kézi Tovább gomb, automatikus visszafordítás nélkül; Normál 850 ms és BTMN 1500 ms változatlan. Öt statikus visszaolvasási ellenőrzés: 5/5. Nem futtatott regresszió.
+- Tanulói nézőpont: előzetesen saját tempójú megfigyelés; szakértői nézőpont: P2/J4 részben javított, új teljesített kapu nincs. Portal Rift indító változatlan, késői szkript nyitott. Pontozás, szerver, adatkezelés változatlan. Három mód tényleges játékpróbája, játékosszám-mátrix, fizikai tablet, hang, részállapot, tanári feladatbank, teljes leltár és próbaóra nyitott. Nem minősített.
