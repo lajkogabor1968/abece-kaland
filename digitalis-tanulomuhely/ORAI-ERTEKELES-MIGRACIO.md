@@ -189,3 +189,7 @@ Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal,
 | Mindhárom | 36 / 24 / 18 | Részleges |
 
 24/24 izolált ponthatárteszt (mindhárom skála minden határa és közvetlenül alatta); inline JS fordítási szintaxis sikeres. Nem böngészős teszt. Nyitott: részállapot és archívum, oldalelhagyás, külön extra, részleges lezárás, javító kör eredeti eredménytől való elkülönítése, bankfrissesség és valamennyi küldetés böngészős átvétele. A védett vizsgák érintetlenek.
+
+## 2026-12-19 – Mondatvadászok: helyi oldalelhagyás
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/bc785b423f2b7d022be86dcd3522803572781d5d). Mind a négy küldetés közös motorja a legalább 3000 ms rejtett időszakokat számolja, visszatéréskor összesíti az időt, a pontozást nem módosítja. Három izolált, az algoritmust reprodukáló teszteset sikeres: 2999 ms kizárása, 3000 ms és ismételt események, két külön elhagyás. Forrás-visszaolvasás sikeres. Nem böngészős teszt. A számláló újratöltési megőrzése, részállapot, archívum, extra, részleges lezárás, javító kör elkülönítése és küldetésenkénti átvétel nyitott. Nem teljes migráció; védett vizsga érintetlen.
