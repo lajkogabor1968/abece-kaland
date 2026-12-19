@@ -167,3 +167,7 @@ Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal,
 ## 2026-12-18 – Rövid leckék: sorrendi zár és oldalelhagyás
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/c90b03913fb7e9328a746952f2005073c6b35b86). A fenti nyolc lecke közös motorja a következő megoldatlan kérdésre korlátozza a válaszadást; legalább 3 másodperces rejtett időszakot helyben számlál és megjelenít. Forrás-visszaolvasás: 5/5 ellenőrzés. Nem böngészős teszt; a tényleges újratöltés, oldalelhagyás és zár UI-átvétele nyitott. Differenciálás, extra, friss bank és archiválás továbbra is nyitott mind a nyolc leckénél. Védett vizsga érintetlen.
+
+## 2026-12-19 – Rövid leckék: választható differenciálás
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/0a1a56b2cd26a4cf35c0add31d40af7e77c68466). Mind a nyolc fenti rövid lecke: normál 6 pont, BTMN 6 pont vázlatsegítséggel, SNI 4 pont kétválaszos feladatokkal. A tanári skálák mód szerint érvényesülnek, külön helyi munkamenetekkel; a normál korábbi mentése megmarad. Forrás-visszaolvasás: 5/5. Nem futtatási teszt. Nyitott: egyedi hárommódú böngészős teszt, részpont és újratöltés, extra, friss bank, archiválás, BTMN segítség pedagógiai finomítása. Nem teljes átvétel.
