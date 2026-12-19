@@ -44,7 +44,7 @@ function share(){if(!save())return;var payload=encode({t:topic,raw:$('bank').val
 function button(label,fn,cls){var b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls||'answer';b.addEventListener('click',fn);return b}
 function stopTimers(){clearInterval(timer);clearInterval(move);clearTimeout(memTimer);timer=move=memTimer=null}
 function showPage(id){page=id;['setup','play','result'].forEach(function(x){$(x).hidden=x!==id});$('editor').hidden=student||id!=='setup';$('history').hidden=id!=='setup';$(id).scrollIntoView({block:'start'})}
-function stats(){var n=(mode==='memory'||mode==='match')?memoryMatched:i+(locked?1:0);$('round').textContent=((mode==='memory'||mode==='match')?'Párok: '+memoryMatched:'Kérdés: '+Math.min(i+1,queue.length))+' / '+queue.length;$('score').textContent='Pont: '+score;$('bar').style.width=(100*Math.min(n,queue.length)/queue.length)+'%'}
+function stats(){var n=(mode==='memory'||mode==='match')?memoryMatched:i+(locked?1:0);$('round').textContent=((mode==='memory'||mode==='match')?'Párok: '+memoryMatched:'Kérdés: '+Math.min(i+1,queue.length))+' / '+queue.length;$('score').textContent='Pont: '+score+' / '+(queue.length*10)+' · '+Math.round(100*score/(queue.length*10))+'% · Teljesítve: '+Math.min(n,queue.length)+' / '+queue.length+' ('+Math.round(100*Math.min(n,queue.length)/queue.length)+'%)';$('bar').style.width=(100*Math.min(n,queue.length)/queue.length)+'%'}
 function distract(q,n){
  if(q.d.length)return shuffle(q.d).slice(0,n);
  // Old two-column banks still work. Prefer similar answer types, but never
