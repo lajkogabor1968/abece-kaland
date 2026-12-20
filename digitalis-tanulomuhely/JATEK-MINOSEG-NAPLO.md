@@ -88,3 +88,9 @@ Szabvány: [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md). Kódteszt nem jel
 - Commit `501aae71cd739b6034f9343641aa9106b59fefac`, visszaolvasott blob `295a05fb0583b3134f3da3d3c9730ddb738b249d`, teljes forrás egyezik. Hibás párosításkor mindkét érintett kérdés bekerül a gyakorlási listába, ismételt hiba nem duplikálja a bejegyzést.
 - 9 izolált logikai ellenőrzés sikeres: Normál/BTMN/SNI (6/4/3 pár), hibás pár, fordított ismétlés, új érintett pár. Nem teljes játékkód- vagy böngészőteszt. Tanulói nézőpont: mindkét bizonytalan pár gyakorolható; szakértői nézőpont: P3 részben javított, a memóriahiba nem bizonyít önmagában tudáshiányt. Pontozás változatlan, P4/P6 nyitott.
 - Portal Rift indító blob `144e8d20c5870f217b9b4d5eda388a465a8be108` változatlan, késői szkript kockázata nyitott. Három mód teljes regressziója, játékosszám-mátrix, részállapot, hang, fizikai tablet, feladatbank, teljes leltár és próbaóra nyitott. Szerver és adatkezelési útvonal változatlan. Új teljesített kapu nincs; nem minősített.
+
+
+### 2026-12-20 – Játékgyár: párosítás első próbás pontja
+- Commit `506026294121179680a695e80e82d6293ae4ce98`, visszaolvasott blob `bbb6ae8085c2469d273edff47eb1c7898a78d1d8`, teljes forrás egyezik. A hibásan párosított kérdés későbbi helyes megoldása növeli a teljesítést, de nem az első próbás pontot; pozitív javítási visszajelzés.
+- 9 izolált logikai modellteszt sikeres (Normál/BTMN/SNI, 6/4/3 pár × nulla/egy/minden pár hibás elsőre). Nem teljes játékkód- vagy böngészőteszt. P6 részben javított; P4 nyitott. Tanulói nézőpont: javítás sikerélménye; szakértői nézőpont: első próbás mérés elkülönítése. Memória pontozása változatlan.
+- Portal Rift indító blob 144e8d20c5870f217b9b4d5eda388a465a8be108 változatlan; késői szkript kockázata nyitott. Három mód teljes regressziója, játékosszám-mátrix, részállapot, hang, tablet, feladatbank, teljes leltár és próbaóra nyitott. Szerver és adatkezelés változatlan. Új teljesített kapu nincs; nem minősített.
