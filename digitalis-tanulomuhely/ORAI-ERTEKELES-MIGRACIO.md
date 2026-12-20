@@ -193,3 +193,16 @@ Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal,
 ## 2026-12-19 – Mondatvadászok: helyi oldalelhagyás
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/bc785b423f2b7d022be86dcd3522803572781d5d). Mind a négy küldetés közös motorja a legalább 3000 ms rejtett időszakokat számolja, visszatéréskor összesíti az időt, a pontozást nem módosítja. Három izolált, az algoritmust reprodukáló teszteset sikeres: 2999 ms kizárása, 3000 ms és ismételt események, két külön elhagyás. Forrás-visszaolvasás sikeres. Nem böngészős teszt. A számláló újratöltési megőrzése, részállapot, archívum, extra, részleges lezárás, javító kör elkülönítése és küldetésenkénti átvétel nyitott. Nem teljes migráció; védett vizsga érintetlen.
+
+## 2026-12-20 – Mondatvadászok: friss mondatok és állapotellenőrzés
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/8973927527d22837ad1a8cd4a002039148635f42). A közös motor ismétléskor előnyben részesíti az előző körben nem szereplő mondatokat, üres javítókört nem indít. 18 mondatos bankból normál módban legalább 6, BTMN és SNI módban minden mondat új lehet az előző körhöz képest. 3/3 izolált algoritmusteszt sikeres (12/8/6 mondat, egyediség, új példák száma); nem böngészős teszt.
+
+| Küldetés | Normál / BTMN / SNI maximum | Átvétel |
+|---|---|---|
+| Állítmány | 12 / 8 / 6 | Részleges |
+| Alany | 12 / 8 / 6 | Részleges |
+| Tárgy | 12 / 8 / 6 | Részleges |
+| Mindhárom | 36 / 24 / 18 | Részleges |
+
+A friss forrásban megtalálható a helyi részállapot, lezárás, archívum, külön extra és oldalelhagyás mentése. Nyitott: hárommódú böngészős átvétel minden küldetésnél, újratöltés és javítási zár, extra elkülönítése, élő link igazolása, normál bank további bővítése. A központ menüje újra beolvasva; a többi útvonal átvétele nem igazolt. Védett vizsga érintetlen.
