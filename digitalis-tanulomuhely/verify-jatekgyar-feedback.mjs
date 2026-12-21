@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=(file)=>fs.readFileSync(new URL(file,import.meta.url),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const script=read('jatekgyar.html');
+const first=script.slice(script.indexOf("var $="),script.indexOf("function install("));
+const {parse,questionLimits,grammar,sample}=new Function(first+";return {parse,questionLimits,grammar,sample};")();
+assert.equal(parse(grammar).length,6);
+assert.equal(parse(sample).length,10);
+for(const row of parse(grammar).concat(parse(sample))) {assert.equal(row.d.length,2);assert.ok(row.explanation)}
+assert.equal(parse(grammar)[4].a,'esik');
+assert.match(parse(grammar)[4].explanation,/esik az állítmány/);
+for(const [count,expected] of [[6,[0]],[10,[0]],[16,[10,0]],[21,[10,20,0]]]) assert.deepEqual(questionLimits(count),expected);
+const legacy=parse("k|v|w|z\nk2|v2|w2|z2");assert.equal(legacy[0].explanation,'');assert.deepEqual(legacy[0].d,['w','z']);
+const tab=parse("a\tb\tc\tMagyarázat: indok\t\nd\te");assert.equal(tab[0].explanation,'indok');assert.deepEqual(tab[0].d,['c']);
+const feedback=new Function(script.slice(script.indexOf('function feedbackText('),script.indexOf('function answer('))+';return feedbackText;')();
+assert.match(feedback(false,parse(grammar)[4]),/Helyes válasz: esik.*esik az állítmány/);
+assert.match(feedback(false,legacy[0]),/próbáld újra/);
+assert.ok(!feedback(false,legacy[0]).includes('undefined'));
+const portal=read('index.html');
+const chunk=portal.slice(portal.indexOf("const christmasGame="),portal.indexOf("const searchAliases="));
+const match=portal.slice(portal.indexOf("function searchMatches("),portal.indexOf("function nav("));
+const norm=portal.slice(portal.indexOf("function norm("),portal.indexOf("function route("));
+const {searchShortcuts,christmasGame,searchMatches}=new Function(norm+match+chunk+";return {searchShortcuts,christmasGame,searchMatches};")();
+const shortcut=searchShortcuts.find(x=>x[2]===christmasGame);assert(shortcut);
+for(const word of ['karácsonyi szabadulószoba','kristálykaland'])assert(searchMatches(word,[shortcut[0],shortcut[4]]));
+assert.deepEqual(shortcut[3].split(','),['7','8']);
+console.log('PASS: sample explanations, old banks, TSV, question limits, feedback and Christmas search');
