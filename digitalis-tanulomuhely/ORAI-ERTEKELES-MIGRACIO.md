@@ -206,3 +206,16 @@ Az állítmány átirányítása változatlan. Nyitott: differenciált útvonal,
 | Mindhárom | 36 / 24 / 18 | Részleges |
 
 A friss forrásban megtalálható a helyi részállapot, lezárás, archívum, külön extra és oldalelhagyás mentése. Nyitott: hárommódú böngészős átvétel minden küldetésnél, újratöltés és javítási zár, extra elkülönítése, élő link igazolása, normál bank további bővítése. A központ menüje újra beolvasva; a többi útvonal átvétele nem igazolt. Védett vizsga érintetlen.
+
+## 2026-12-21 – Mondatvadászok: válaszesemény-védelem
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/6bd74a334ec6b83c50364d6b310a0d14a1b4eb2f). A közös válaszkezelő inaktív, lezárt vagy rejtett munkamenetben nem módosít pontot; a korábbi zár, szünet és letiltott célpont védelme megmaradt. 64/64 izolált logikai kombináció ellenőrzése sikeres, a commit utáni forrás visszaolvasva. Nem böngészős teszt.
+
+| Küldetés | Normál / BTMN / SNI maximum | Átvétel |
+|---|---|---|
+| Állítmány | 12 / 8 / 6 | Részleges |
+| Alany | 12 / 8 / 6 | Részleges |
+| Tárgy | 12 / 8 / 6 | Részleges |
+| Mindhárom | 36 / 24 / 18 | Részleges |
+
+Nyitott: mind a 12 küldetés/mód kombináció böngészős átvétele, mentés, részpont, extra és élő link igazolása. A központ menüje újra beolvasva. Védett vizsga érintetlen. A nyilvános keresés nem adott találatot; nem igazolja az élő verziót.
