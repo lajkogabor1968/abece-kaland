@@ -99,3 +99,8 @@ Szabvány: [JATEK-MINOSEGVEDJEGY.md](JATEK-MINOSEGVEDJEGY.md). Kódteszt nem jel
 ### 2026-12-20 – Játékgyár: önértékelés és memória eredményének pontosítása
 - Commit `2e82884b29a2eed0ded5b57896337aeeb5748a4f`, visszaolvasott blob `84b963a3861bee9c6fee659f1d13d99ed3dd1f7f`, teljes forrás egyezik. Hibamentes kártyás önértékelésnél a lezárás kifejezetten jelzi, hogy nem önálló tudásmérés; memória esetén a megtalált párokat jelzi. Pontozás változatlan.
 - Három üzenet statikus jelenlét-ellenőrzése mindhárom módra megismételve: 9/9, nem kilenc független funkcionális teszt. Tanulói nézőpont: pontosabb visszajelzés; szakértői nézőpont: P4/P6 részben javított, az önértékelés pontozási elkülönítése még hiányzik. Portal Rift indító blob `144e8d20c5870f217b9b4d5eda388a465a8be108` változatlan, késői szkript kockázata nyitott. Három mód és játékosszámok tényleges regressziója, részállapot, hang, tablet, feladatbank, teljes leltár és próbaóra nyitott. Szerver és adatkezelés változatlan. Új teljesített kapu nincs; nem minősített.
+
+
+### 2026-12-21 – Játékgyár: memória első próbás pont
+- Commit `7b5f1cde15770b5321c5a53a06bd237da74b12b2`, main ágon visszaolvasott blob `8bc66e059c366f5d6cf10a2aac1a5f9e17991c10`, módosított feltétel jelen van. Hibával érintett pár későbbi megtalálása teljesítés, de nem első próbás pont. Memória nem önálló tudásmérés.
+- 9 izolált képletmodell-teszt sikeres (6/4/3 pár, 0/1/minden érintett pár); nem böngészős regresszió. Tanulói nézőpont: javított pár továbbra is teljesített. Szakértői nézőpont: P6 részleges, P4 nyitott. Portal Rift késői szkript kockázata változatlan; hárommódú és játékosszám-regresszió, részállapot, hang, tablet, leltár, feladatbank és próbaóra nyitott. Szerver változatlan. Új lezárt kapu nincs, nem minősített.
