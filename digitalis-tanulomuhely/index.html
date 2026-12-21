@@ -138,8 +138,13 @@ const searchShortcuts=[
 ];
 const searchAliases={
  'egyszeru mult':'past simple','egyszeru jelen':'present simple','folyamatos jelen':'present continuous',
- 'jatek gyar':'jatekgyar'
+ 'jatek gyar':'jatekgyar', 'alitmany':'allitmany', 'alítmány':'állítmány'
 };
+function lessonLabel(n){
+ const id=String(n);
+ if(/^\d+$/.test(id))return id+'. óra';
+ return ({indito:'Önálló tanóra',hello:'Ismétlő lecke','hu-famous':'Kiegészítő lecke'})[id]||'Tankönyvi lecke';
+}
 function searchScreen(menu){
  if(!menu)heading('Tananyag keresése','#');
  const bar=make('div',null,'finder');
@@ -158,6 +163,7 @@ function searchScreen(menu){
   const grade=match&& !/^(ora|lecke)\b/.test(match[2])?match[1]:'';
   const rawQuery=grade?match[2]:q;
   const query=searchAliases[norm(rawQuery)]||rawQuery;
+  const spellingHint=norm(rawQuery)==='alitmany'?'Állítmányra gondoltál? ':'';
   const priority=[];
   for(const [name,context,href,level,keywords] of searchShortcuts){
    if(!query||(grade&&grade!==level)||!searchMatches(query,[name,keywords]))continue;
@@ -177,9 +183,9 @@ function searchScreen(menu){
    if(!k||(grade&&grade!==k[2])||!Array.isArray(rows))continue;
    const type=k[1]==='grammar'?'Magyar nyelvtan':k[1]==='en'?'Angol nyelv':'Irodalom';
    for(const row of rows){
-    if(row.state!=='lesson'||(query&&!searchMatches(query,[row.title,type,row.game,row.n+'. óra',row.ref,row.keywords||'',row.group||'',k[1]==='en'?'vocabulary szókincs grammar nyelvtan reading olvasás listening hallásértés writing írás':''])))continue;
+    if(row.state!=='lesson'||(query&&!searchMatches(query,[row.title,type,row.game,lessonLabel(row.n),row.ref,row.keywords||'',row.group||''])))continue;
     const params=new URLSearchParams({subject:k[1],grade:k[2],ora:String(row.n)});
-    lessons.push([row.title,k[2]+'. osztály · '+type+' · '+row.n+'. óra','./mai-tanora.html?'+params]);
+    lessons.push([row.title,k[2]+'. osztály · '+type+' · '+lessonLabel(row.n),'./mai-tanora.html?'+params]);
    }
   }
   if(lessons.length){
@@ -203,7 +209,7 @@ function searchScreen(menu){
    if(!found.length)continue;
    count+=found.length;out.append(make('h3',group.title+' · '+level,'search-heading'));entries(out,found,group.id);
   }
-  status.textContent=count?count+' találat.':'Nincs találat. Próbálj rövidebb szót: alany, állítmány, Life events vagy Future Technology. Töröld az évfolyamot, ha más osztályban is keresnél.';
+  status.textContent=count?spellingHint+count+' találat.':'Nincs találat. Próbálj rövidebb szót: alany, állítmány, Life events vagy Future Technology. Töröld az évfolyamot, ha más osztályban is keresnél.';
  }
  input.oninput=update;
  clear.onclick=()=>{input.value='';update();input.focus()};
@@ -243,13 +249,13 @@ function schoolGrade(grade){
    if(id==='en'&&['5','6'].includes(grade)){
     const card=make('div',null,'choice choice-planned');
     const words=make('span',null,'choice-text');
-    words.append(make('strong','Angol nyelv'),make('small','Ehhez az évfolyamhoz még készül az anyag.'));
+    words.append(make('strong','Angol nyelv'),make('small','Az angol tananyag készül. Addig az OlvasásKaland érhető el magyar nyelvű olvasásgyakorláshoz.'));
     card.append(words);grid.append(card);
    }
    continue;
   }
   const primary=id==='grammar'?apps.find(a=>a[3].endsWith('/nyelvtankaland-'+grade+'.html'))||apps[0]:apps[0];
-  const subtitle=id==='reading'?'Alapozó olvasásgyakorlás · szóolvasás és rövid szövegek':id==='en'?'Leckék és játékok':(['6','8'].includes(grade)&&['grammar','lit'].includes(id))?'Önálló tananyag · az évfolyam anyaga még bővül':'Leckék és játékok';
+  const subtitle=id==='reading'?'Alapozó olvasásgyakorlás · szóolvasás és rövid szövegek':id==='en'?'Leckék és játékok':(['6','8'].includes(grade)&&['grammar','lit'].includes(id))?(window.TodayLessonCatalog?.[id+grade]||[]).filter(row=>row.state==='lesson').length+' önálló tanórai egység · további anyagok készülnek':'Leckék és játékok';
   const href=primary[3].startsWith('https://')?primary[3]:base+primary[3];const card=tile(grid,icon,title,subtitle,href);if(grade==='7')card.addEventListener('click',()=>{try{localStorage.setItem('dtm-last-learning-7',href)}catch(e){}});
  }
  tile(grid,'📚','Olvasmányok feladatokkal','Két rövid olvasmány · szövegenként öt feladat',base+'abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly='+grade+'&ut=hosszabb');
