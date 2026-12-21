@@ -131,7 +131,9 @@ function tile(parent,icon,title,subtitle,href){const a=link(parent,'',href,'choi
 function heading(title,back){if(back!==null)link(root,root.lang==='ru'?'← Назад':'← Vissza',back,'back-link');const h=make('h2',title,'screen-title');h.tabIndex=-1;root.append(h);}
 function entries(parent,items,group){const list=make('div',null,'app-list');for(const [name,tag,desc,path] of items){if(!path)continue;const href=path.startsWith('https://')?path:base+path;const item=make('div',null,'app-item');const a=link(item,name,href,'app-open');a.append(make('span',' →','app-arrow'));if(new URL(href).hostname==='drive.google.com'){const notice=make('p',group==='hu'?'Google Drive · может потребоваться отдельный доступ.':'Külső Drive-anyag · külön hozzáférésre lehet szükség.','drive-access-note');item.append(notice)}const detail=make('details',null,'app-detail');detail.append(make('summary',group==='hu'?tr('Подробнее · Részletek','Részletek'):'Részletek'),make('p',desc));item.append(detail);list.append(item);}parent.append(list);const pending=items.filter(a=>!a[3]);if(pending.length){const d=make('details',null,'pending-list');d.append(make('summary','Tervezett tananyagok'));pending.forEach(a=>d.append(make('p',a[0])));parent.append(d);}if(!items.length)parent.append(make('p','Nincs találat.'));}
 if(new URLSearchParams(location.search).has('code')&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#teacher');
+const christmasGame='https://karacsonyi-kristalykaland.lajkogabor1.chatgpt.site';
 const searchShortcuts=[
+ ['Karácsonyi Kristálykaland','7–8. osztály · karácsonyi szabadulószoba',christmasGame,'7,8','karácsony kristálykaland szabadulószoba labirintus ünnepi játék'],
  ['Játékgyár','Tanári eszköz · saját kérdésbank', './jatekgyar.html','', 'kérdésbank saját játék játékgyár kvízkészítő'],
  ['Dolgozatok · 7. osztály','Éles dolgozat · csak tanári kóddal', '#dolgozatok/7','7','dolgozat témazáró felmérés kezdőkód'],
  ['OlvasásKaland','5–8. osztály · alapozó olvasásgyakorlás','#reading','', 'olvasás olvasáskaland']
@@ -166,7 +168,7 @@ function searchScreen(menu){
   const spellingHint=norm(rawQuery)==='alitmany'?'Állítmányra gondoltál? ':'';
   const priority=[];
   for(const [name,context,href,level,keywords] of searchShortcuts){
-   if(!query||(grade&&grade!==level)||!searchMatches(query,[name,keywords]))continue;
+   if(!query||(grade&&(!level||!level.split(',').includes(grade)))||!searchMatches(query,[name,keywords]))continue;
    if(href==='#reading'&&!['olvasas','olvasaskaland'].includes(norm(query)))continue;
    priority.push([name,context,href]);
   }
@@ -226,6 +228,7 @@ function homeScreen(){
  const grades=make('div',null,'choice-grid home-grades');
  for(const n of gradeIds)tile(grades,n,n+'. osztály','',route('evfolyam',n));
  school.append(grades);menu.append(school);
+ tile(menu,'🎄','Karácsonyi Kristálykaland','Ünnepi szabadulószoba · 7–8. osztály',christmasGame);
  const other=make('section',null,'home-section');other.append(make('h3','Külön tanulási utak'));
  const ways=make('div',null,'choice-grid');
  tile(ways,'⭐','Young Stars','Angol játékok · 6–9 éveseknek','./young-stars.html');
@@ -261,6 +264,7 @@ function schoolGrade(grade){
  tile(grid,'📚','Olvasmányok feladatokkal','Két rövid olvasmány · szövegenként öt feladat',base+'abece-kaland/digitalis-tanulomuhely/olvasaskaland.html?osztaly='+grade+'&ut=hosszabb');
  tile(grid,'🔤','Betűsziget','Betűk és helyesírás',base+'abece-kaland/betusziget/?osztaly='+grade);
  root.append(grid);
+ if(['7','8'].includes(grade))tile(root,'🎄','Karácsonyi Kristálykaland','Ünnepi szabadulószoba',christmasGame);
  const extras=make('details',null,'home-more grade-secondary');extras.append(make('summary','Még több feladat és lecke'));
  const more=make('div',null,'choice-grid grade-grid');
  tile(more,'📘','Minden nyelvtananyag','',route('grammar',grade));
