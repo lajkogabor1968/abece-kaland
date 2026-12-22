@@ -4,6 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=fs.readFileSync(process.argv[2]||__dirname+'/../jatekgyar.html','utf8');
 const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const storeKey='dtm-jatekgyar-results-v1';
+const classworkSource=fs.readFileSync(__dirname+'/../orai-ertekeles.js','utf8');
 class El{
  constructor(tag='div'){this.tagName=tag.toLowerCase();this.children=[];this.dataset={};this.style={};this.hidden=false;this.disabled=false;this.value='';this._text='';this.listeners={};this.classes=new Set();this.classList={add:(...a)=>a.forEach(x=>this.classes.add(x)),remove:(...a)=>a.forEach(x=>this.classes.delete(x)),toggle:(x,v)=>v?this.classes.add(x):this.classes.delete(x)}}
  set textContent(v){this._text=String(v);this.children=[]}
@@ -28,7 +29,7 @@ const make=(legacy=[],deny=false,student=false,opts={})=>{
  const storage=opts.storage||new Map([[storeKey,JSON.stringify(legacy)]]);let blob;
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if((deny&&k===storeKey)||(opts.denyDraft&&k.startsWith('dtm-jatekgyar-draft-v1:')))throw Error('quota');storage.set(k,v)}};
  let timerId=0,timers=new Map();const context={crypto:{randomUUID:()=> 'test-'+(++runSequence)},document,localStorage,location:{hash:student?'#j='+Buffer.from(JSON.stringify({t:opts.title||'Próba',raw:opts.raw||'egy|one|two|three\nkettő|two|one|three\nhárom|three|one|two\nnégy|four|one|two\nöt|five|one|two\nhat|six|one|two\nhét|seven|one|two\nnyolc|eight|one|two\nkilenc|nine|one|two\ntíz|ten|one|two'})).toString('base64url'):'',href:'http://example.test/jatekgyar.html'},console,alert:m=>{throw Error(m)},navigator:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},matchMedia:()=>({matches:true}),TextEncoder,TextDecoder,atob,btoa,Blob:class{constructor(parts){blob=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}}};
- context.window=context;vm.createContext(context);vm.runInContext('Math.random=()=>'+(opts.random??0.999999),context);vm.runInContext(code,context,{filename:'jatekgyar.html inline script'});
+ context.window=context;vm.createContext(context);if(!opts.noAssessment&&html.includes('src="./orai-ertekeles.js"'))vm.runInContext(classworkSource,context,{filename:'orai-ertekeles.js'});vm.runInContext('Math.random=()=>'+(opts.random??0.999999),context);vm.runInContext(code,context,{filename:'jatekgyar.html inline script'});
  const $=id=>ids[id], buttons=()=> $('area').querySelectorAll('button'), tap=t=>{const x=buttons().find(b=>b.textContent===t);assert.ok(x,'button '+t);x.click()};
  return {$,tap,buttons,storage,draft:()=>[...storage.entries()].filter(([k,v])=>k.startsWith('dtm-jatekgyar-draft-v1:')&&v!=='null').map(([k,v])=>[k,JSON.parse(v)]),runTimers:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn())},results:()=>JSON.parse(storage.get(storeKey)),csv:()=>{$('historycsv').click();return blob},oneCSV:()=>{$('download').click();return blob}};
 };
@@ -193,4 +194,31 @@ check('invalid authored new examples rejected, including same prompt, same answe
 check('custom new example overrides built-in, original explanation preserved',()=>{
  const h=make();h.$('bank').value='könyv|book|chair|Magyarázat: Régi példa.|Új példa: A ___ has pages. (A könyvnek lapjai vannak.)|Új megoldás: book|Új téves: pen\nablak|window|door';h.$('save').click();assert.equal(h.$('validation').className,'');assert.match(h.$('transfer-preview').textContent,/has pages/);assert.doesNotMatch(h.$('transfer-preview').textContent,/on the shelf/);start(h,'quiz','normal');wrongQuiz(h);assert.match(h.$('feedback').textContent,/Régi példa/);h.$('close-play').click();h.$('transfer').click();assert.match(h.$('prompt').textContent,/has pages/);assert.equal(h.buttons().length,2);
 });
-console.log(count+' test cases passed (actual inline script, simulated DOM, no browser or server).');
+// A valódi közös DTMClasswork modul fut a szimulált böngészőkörnyezetben.
+function bankOf(h,n){h.$('title').value='Ponthatárpróba '+n;h.$('bank').value=Array.from({length:n},(_,i)=>'Feladat '+(i+1)+'?|Helyes '+(i+1)+'|Téves A|Téves B').join('\n');h.$('save').click();h.$('limit').value='0'}
+function solvePrefix(h,n){for(let j=0;j<n;j++){answerRight(h,'quiz',h.draft()[0][1].queue[j].a);if(j<n-1)h.$('continue').click()}}
+const scales={normal:[31,51,76,91],btmn:[19,46,71,91],sni:[15,41,71,91]};
+for(const [level,thresholds] of Object.entries(scales)){
+ for(const [idx,threshold] of thresholds.entries()){
+  for(const n of [threshold-1,threshold])check(level+' threshold '+threshold+'% at '+n+'%',()=>{
+   const h=make();bankOf(h,100);start(h,'quiz',level);solvePrefix(h,n);h.$('close-play').click();const r=h.results()[0],g=n===threshold?idx+2:idx+1;assert.equal(r.assessment.grade,g);assert.deepEqual(r.assessment.thresholds,[0,...thresholds]);assert.equal(r.assessment.percent,n);assert.equal(r.assessment.total,100);assert.equal(r.assessment.done,n);assert.equal(r.assessment.max,1000);assert.equal(r.score,10*n);assert.match(h.$('grade-panel').textContent,new RegExp('Javasolt jegy: '+g));assert.match(h.$('grade-panel').textContent,/A végső érdemjegyről a tanár dönt/);assert.match(h.$('grade-panel').textContent,/Az el nem végzett kötelező feladatok 0 pontot érnek/);const [header,row]=parseCSV(h.oneCSV());assert.equal(row[header.indexOf('Javasolt jegy')],String(g));assert.equal(row[header.indexOf('Alkalmazott alsó ponthatár (%)')],String([0,...thresholds][g-1]));assert.equal(row[header.indexOf('Következő jegy alsó ponthatára (%)')],g===5?'':String(thresholds[g-1]));assert.equal(row[header.indexOf('Jegy indoklása')],r.assessment.reason);assert.equal(row[header.indexOf('Válaszpont maximum')],'1000');assert.equal(row[header.indexOf('Válaszpont százalék')],String(n));
+  });
+ }
+}
+for(const [level,n,correct,g,display] of [['normal',13,4,1,'30,76'],['btmn',24,11,2,'45,83'],['sni',22,9,2,'40,9']])check(level+' fractional percentage must not round up to next grade',()=>{
+ let h=make();bankOf(h,n);start(h,'quiz',level);solvePrefix(h,correct);assert.match(h.$('live-assessment').textContent,new RegExp('Jelenlegi jegyjavaslat: '+g));h.$('stop').click();h=reopen(h);h.$('close-draft').click();const r=h.results()[0];assert.equal(r.assessment.grade,g);assert.equal(r.assessment.percent,100*correct/n);assert.equal(r.assessment.percentText,display);assert.match(h.$('summary').textContent,new RegExp(display+'%'));assert.equal(r.max,10*n);const [header,row]=parseCSV(h.oneCSV());assert.equal(row[header.indexOf('Válaszpont százalék')],display);
+});
+check('no grade for memory, self assessment, transfer or repeat; original grade retained',()=>{
+ for(const mode of ['memory','flash']){const h=make();start(h,mode,'normal');h.$('close-play').click();const r=h.results()[0];assert.equal(r.assessment,null);assert.doesNotMatch(h.$('grade-panel').textContent,/Javasolt jegy:/);const [head,row]=parseCSV(h.oneCSV());assert.equal(row[head.indexOf('Javasolt jegy')],'')}
+ for(const action of ['transfer','retry']){const h=make();start(h,'quiz','btmn');wrongQuiz(h);h.$('close-play').click();const r=h.results()[0];assert.equal(r.assessment.grade,1);h.$(action).click();const q=h.draft()[0][1].queue[0];answerRight(h,'quiz',q.a);h.$('continue').click();assert.deepEqual(h.results()[0],r);assert.equal(h.results()[1].assessment,null);assert.match(h.$('grade-panel').textContent,/nincs új jegyjavaslat/);const [head,row]=parseCSV(h.oneCSV());assert.equal(row[head.indexOf('Javasolt jegy')],'')}
+});
+check('missing evaluator: scoring, partial closure and CSV survive without guessed grade',()=>{
+ const h=make([],false,false,{noAssessment:true});start(h,'quiz','normal');answerRight(h,'quiz','book');assert.match(h.$('live-assessment').textContent,/nem érhető el/);h.$('close-play').click();const r=h.results()[0];assert.equal(r.score,10);assert.equal(r.assessment,null);assert.match(h.$('grade-panel').textContent,/jegyjavaslat nincs/);const [head,row]=parseCSV(h.oneCSV());assert.equal(row[head.indexOf('Javasolt jegy')],'');assert.equal(row[head.indexOf('Válaszpont')],'10');
+});
+check('legacy unknown retry status draft: no retroactive grade, even after second reload',()=>{
+ let h=make();start(h,'quiz','normal');answerRight(h,'quiz','book');const [key,d]=h.draft()[0];delete d.practice;delete d.firstRoundKnown;h.storage.set(key,JSON.stringify(d));h=reopen(h);h.$('resume-draft').click();assert.match(h.$('live-assessment').textContent,/nem azonosítható biztosan/);assert.equal(h.draft()[0][1].firstRoundKnown,false);h=reopen(h);h.$('close-draft').click();assert.equal(h.results()[0].assessment,null);assert.equal(h.results()[0].score,10);
+});
+check('legacy history CSV has blank grade without rewriting old data',()=>{
+ const old={date:'old',topic:'t',mode:'quiz',level:'normal',score:80,max:100,percent:80,moves:'',errors:[]};const h=make([old]);const [head,row]=parseCSV(h.csv());assert.equal(row[head.indexOf('Javasolt jegy')],'');assert.match(row[head.indexOf('Jegyjavaslat állapota')],/Korábbi/);assert.deepEqual(h.results(),[old]);
+});
+console.log(count+' test cases passed (actual inline script and shared evaluator, simulated DOM, no browser or server).');
