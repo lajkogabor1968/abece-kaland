@@ -20,16 +20,17 @@ class El{
  scrollIntoView(){}
  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}
 }
-const make=(legacy=[],deny=false,student=false)=>{
+let runSequence=0;
+const make=(legacy=[],deny=false,student=false,opts={})=>{
  const ids={};for(const m of html.matchAll(/<([\w-]+)[^>]*\bid="([^"]+)"/g))ids[m[2]]=new El(m[1]);
  Object.assign(ids.level,{value:'normal'});ids.mode.value='mole';ids.limit.value='10';ids.lang.value='hu-HU';
  const body=new El('body');const document={getElementById:id=>ids[id],createElement:t=>new El(t),createTextNode:t=>{let e=new El('#text');e.textContent=t;return e},body};
- const storage=new Map([[storeKey,JSON.stringify(legacy)]]);let blob;
- const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if(deny&&k===storeKey)throw Error('quota');storage.set(k,v)}};
- let timerId=0,timers=new Map();const context={document,localStorage,location:{hash:student?'#j='+Buffer.from(JSON.stringify({t:'Próba',raw:'egy|one|two|three\nkettő|two|one|three\nhárom|three|one|two\nnégy|four|one|two\nöt|five|one|two\nhat|six|one|two\nhét|seven|one|two\nnyolc|eight|one|two\nkilenc|nine|one|two\ntíz|ten|one|two'})).toString('base64url'):'',href:'http://example.test/jatekgyar.html'},console,alert:m=>{throw Error(m)},navigator:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},matchMedia:()=>({matches:true}),TextEncoder,TextDecoder,atob,btoa,Blob:class{constructor(parts){blob=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}}};
- context.window=context;vm.createContext(context);vm.runInContext('Math.random=()=>0.999999',context);vm.runInContext(code,context,{filename:'jatekgyar.html inline script'});
+ const storage=opts.storage||new Map([[storeKey,JSON.stringify(legacy)]]);let blob;
+ const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if((deny&&k===storeKey)||(opts.denyDraft&&k.startsWith('dtm-jatekgyar-draft-v1:')))throw Error('quota');storage.set(k,v)}};
+ let timerId=0,timers=new Map();const context={crypto:{randomUUID:()=> 'test-'+(++runSequence)},document,localStorage,location:{hash:student?'#j='+Buffer.from(JSON.stringify({t:'Próba',raw:'egy|one|two|three\nkettő|two|one|three\nhárom|three|one|two\nnégy|four|one|two\nöt|five|one|two\nhat|six|one|two\nhét|seven|one|two\nnyolc|eight|one|two\nkilenc|nine|one|two\ntíz|ten|one|two'})).toString('base64url'):'',href:'http://example.test/jatekgyar.html'},console,alert:m=>{throw Error(m)},navigator:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},matchMedia:()=>({matches:true}),TextEncoder,TextDecoder,atob,btoa,Blob:class{constructor(parts){blob=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}}};
+ context.window=context;vm.createContext(context);vm.runInContext('Math.random=()=>'+(opts.random??0.999999),context);vm.runInContext(code,context,{filename:'jatekgyar.html inline script'});
  const $=id=>ids[id], buttons=()=> $('area').querySelectorAll('button'), tap=t=>{const x=buttons().find(b=>b.textContent===t);assert.ok(x,'button '+t);x.click()};
- return {$,tap,buttons,runTimers:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn())},results:()=>JSON.parse(storage.get(storeKey)),csv:()=>{$('historycsv').click();return blob},oneCSV:()=>{$('download').click();return blob}};
+ return {$,tap,buttons,storage,draft:()=>[...storage.entries()].filter(([k,v])=>k.startsWith('dtm-jatekgyar-draft-v1:')&&v!=='null').map(([k,v])=>[k,JSON.parse(v)]),runTimers:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn())},results:()=>JSON.parse(storage.get(storeKey)),csv:()=>{$('historycsv').click();return blob},oneCSV:()=>{$('download').click();return blob}};
 };
 const parseRow=line=>line.match(/"(?:[^"]|"")*"/g).map(s=>s.slice(1,-1).replace(/""/g,'"'));
 const parseCSV=s=>s.split('\r\n').map(parseRow);
@@ -76,5 +77,76 @@ check('legacy flash and memory history export, no storage rewrite',()=>{
 });
 check('flash storage failure retains CSV',()=>{
  const h=make([],true,true),{$,tap}=h;$('mode').value='flash';$('start').click();for(let j=0;j<10;j++){tap('Kártya megfordítása');tap('Tudtam ✓');$('continue').click()}assert.ok($('summary').textContent.includes('A helyi mentés sikertelen'));assert.equal(h.results().length,0);assert.deepEqual(parseCSV(h.oneCSV())[1].slice(10,12),['10','10']);
+});
+// Reloads create a fresh program context and share only localStorage.
+const start=(h,mode,level)=>{h.$('mode').value=mode;h.$('level').value=level;h.$('start').click();assert.equal(h.$('play').hidden,false)};
+const reopen=(h,student=false,random=0.15)=>make([],false,student,{storage:h.storage,random});
+const result=(h,completed,total,score)=>{const r=h.results().at(-1);assert.equal(r.completed,completed);assert.equal(r.total,total);assert.equal(r.score,score);assert.equal(r.partial,completed<total);return r};
+function answerRight(h,mode,a){
+ if(mode==='quiz'||mode==='balloon')h.buttons().find(b=>b.textContent===a).click();
+ else if(mode==='mole')h.buttons().find(b=>b.dataset.value===a).click();
+ else if(mode==='type'){h.$('area').querySelectorAll('input')[0].value=a;h.tap('Ellenőrzés')}
+ else if(mode==='tf'){const claim=h.$('prompt').textContent.split(' → ').at(-1);h.tap(claim===a?'Igaz':'Hamis')}
+ else if(mode==='flash'){h.tap('Kártya megfordítása');h.tap('Tudtam ✓')}
+ else if(mode==='letters'||mode==='sentence'){for(const piece of mode==='letters'?Array.from(a):a.split(' ')){h.buttons().find(b=>!b.disabled&&b.textContent===(piece===' '?'␣':piece)).click()}h.tap('Ellenőrzés')}
+}
+for(const level of ['normal','btmn','sni']){
+ for(const mode of ['quiz','balloon','mole','type','tf','flash','letters','sentence']){
+  check(level+' '+mode+' answer, reload, resume, partial close',()=>{
+   let h=make();
+   if(mode==='sentence'){h.$('title').value='Mondatok';h.$('bank').value='egy|I read books|I see books|I read comics\nkettő|You read books|You see books|You read comics\nhárom|We read books|We see books|We read comics';h.$('save').click()}
+   start(h,mode,level);
+   const [[key,d]]=h.draft(),a=d.queue[0].a,total=d.queue.length;
+   answerRight(h,mode,a);assert.equal(h.draft()[0][1].completed,1);
+   // Reload immediately after answering, without tapping Next.
+   h=reopen(h);assert.equal(h.$('draft-panel').hidden,false);assert.equal(h.$('start').disabled,true);h.$('resume-draft').click();
+   assert.ok(h.$('prompt').textContent.startsWith(d.queue[1].q));assert.equal(h.$('play').hidden,false);
+   assert.equal(h.draft()[0][1].completed,1);assert.deepEqual(h.draft()[0][1].queue,d.queue);assert.equal(h.draft()[0][1].id,d.id);
+   // Another correct reply; use the explicit pause then continue.
+   answerRight(h,mode,d.queue[1].a);h.$('stop').click();assert.equal(h.$('setup').hidden,false);assert.match(h.$('draft-info').textContent,/2 \/ /);
+   h.$('close-draft').click();const r=result(h,2,total,mode==='flash'?null:20);assert.equal(r.max,mode==='flash'?null:total*10);assert.equal(r.selfKnown,mode==='flash'?2:null);assert.match(h.$('summary').textContent,/Részben teljesített/);assert.doesNotMatch(h.$('mistakes').textContent,/Minden válasz helyes/);
+   assert.deepEqual(parseCSV(h.oneCSV())[1].slice(-3),['2',String(total),'részben teljesített']);assert.equal(JSON.parse(h.storage.get(key)),null);
+   h=reopen(h);assert.equal(h.$('draft-panel').hidden,true);assert.equal(h.results().length,1);
+  });
+ }
+ for(const game of ['memory','match']){
+  check(level+' '+game+' matched layout, mistakes and points survive reload',()=>{
+   let h=make();start(h,game,level);const d0=h.draft()[0][1],n=d0.queue.length;
+   if(game==='memory'){h.buttons()[0].click();h.buttons()[1].click();h.buttons()[2].click();h.buttons()[4].click()}
+   else{h.buttons()[0].click();h.buttons()[n].click();h.buttons()[1].click();h.buttons()[n+2].click()}
+   const d=h.draft()[0][1];assert.equal(d.completed,1);assert.equal(d.score,10);assert.equal(d.moves,2);
+   h=reopen(h);h.$('resume-draft').click();assert.equal(h.draft()[0][1].moves,2);assert.deepEqual(h.draft()[0][1].errors,d.errors);
+   assert.deepEqual(h.draft()[0][1].deck,d.deck);assert.deepEqual(h.draft()[0][1].order,d.order);
+   assert.equal(h.buttons()[0].disabled,true);assert.equal(h.buttons()[game==='memory'?1:n].disabled,true);
+   for(let j=1;j<n;j++){h.buttons()[game==='memory'?2*j:j].click();h.buttons()[game==='memory'?2*j+1:n+j].click()}
+   const row=result(h,n,n,(n-(game==='memory'?2:1))*10);assert.equal(row.errors.length,game==='memory'?2:1);assert.equal(row.moves,n+1);
+   assert.equal(h.draft().length,0);
+  });
+ }
+}
+check('shared student link reload, wrong answer retained and final result not duplicated',()=>{
+ let h=make([],false,true);start(h,'quiz','normal');const d=h.draft()[0][1];h.buttons().find(b=>b.textContent!==d.queue[0].a).click();
+ h=reopen(h,true);assert.equal(h.$('draft-panel').hidden,false);h.$('resume-draft').click();assert.equal(h.draft()[0][1].errors.length,1);
+ for(let j=1;j<10;j++){answerRight(h,'quiz',d.queue[j].a);if(j<9)h.$('continue').click()}
+ const [k,complete]=h.draft()[0];assert.equal(complete.completed,10);
+ h=reopen(h,true);h.$('resume-draft').click();result(h,10,10,90);assert.equal(h.results().length,1);
+ // Simulate interruption after committing a result, before clearing the checkpoint.
+ h.storage.set(k,JSON.stringify(complete));h=reopen(h,true);assert.equal(h.$('draft-panel').hidden,true);assert.equal(h.results().length,1);
+});
+check('draft write failure: visible warning, same-page pause and partial result',()=>{
+ let h=make([],false,false,{denyDraft:true});start(h,'quiz','sni');answerRight(h,'quiz','book');assert.match(h.$('draft-status').textContent,/Nem sikerült tartósan menteni/);
+ h.$('stop').click();assert.match(h.$('draft-info').textContent,/csak ezen a megnyitott oldalon/);h.$('resume-draft').click();
+ h.$('close-play').click();result(h,1,10,10);
+});
+check('different question bank does not overwrite paused game',()=>{
+ let h=make();start(h,'quiz','normal');answerRight(h,'quiz','book');h.$('stop').click();const old=h.draft()[0];
+ h.$('grammar').click();assert.equal(h.$('draft-panel').hidden,true);start(h,'quiz','normal');h.$('stop').click();assert.equal(h.draft().length,2);
+ h.$('sample').click();assert.equal(h.$('draft-panel').hidden,false);h.$('resume-draft').click();assert.equal(h.draft().find(([k])=>k===old[0])[1].completed,1);
+});
+check('zero-answer closure does not claim success or change denominator',()=>{
+ let h=make();start(h,'quiz','normal');h.$('close-play').click();const r=result(h,0,10,0);assert.equal(r.max,100);assert.equal(r.percent,0);assert.match(h.$('summary').textContent,/0 \/ 10/);assert.doesNotMatch(h.$('mistakes').textContent,/Minden válasz helyes/);
+});
+check('unanswered question retains selected task and true/false claim on reload',()=>{
+ let h=make();start(h,'tf','normal');const prompt=h.$('prompt').textContent;h=reopen(h);h.$('resume-draft').click();assert.equal(h.$('prompt').textContent,prompt);
 });
 console.log(count+' test cases passed (actual inline script, simulated DOM, no browser or server).');
