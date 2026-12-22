@@ -219,3 +219,8 @@ A friss forrásban megtalálható a helyi részállapot, lezárás, archívum, k
 | Mindhárom | 36 / 24 / 18 | Részleges |
 
 Nyitott: mind a 12 küldetés/mód kombináció böngészős átvétele, mentés, részpont, extra és élő link igazolása. A központ menüje újra beolvasva. Védett vizsga érintetlen. A nyilvános keresés nem adott találatot; nem igazolja az élő verziót.
+
+
+## 2026-12-22 – Mondatvadászok: inaktív időmérés védelme
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/da4fa4e7639fb888bf3b1aa50a4135993ed81f37). Rejtett, lezárt vagy inaktív állapotban a számláló nem von le időt; szünetben nincs továbblépés. 32/32 izolált logikai kombináció sikeres (a feltétel reprodukciója), két forrás-visszaolvasási ellenőrzés sikeres. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom küldetés: mindhárom mód részleges; a 12 kombináció integrációs átvétele nyitott. A védett vizsga érintetlen. A nyilvános keresés nem igazolta az élő verziót.
