@@ -27,7 +27,7 @@ const make=(legacy=[],deny=false,student=false,opts={})=>{
  const body=new El('body');const document={getElementById:id=>ids[id],createElement:t=>new El(t),createTextNode:t=>{let e=new El('#text');e.textContent=t;return e},body};
  const storage=opts.storage||new Map([[storeKey,JSON.stringify(legacy)]]);let blob;
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if((deny&&k===storeKey)||(opts.denyDraft&&k.startsWith('dtm-jatekgyar-draft-v1:')))throw Error('quota');storage.set(k,v)}};
- let timerId=0,timers=new Map();const context={crypto:{randomUUID:()=> 'test-'+(++runSequence)},document,localStorage,location:{hash:student?'#j='+Buffer.from(JSON.stringify({t:'Próba',raw:'egy|one|two|three\nkettő|two|one|three\nhárom|three|one|two\nnégy|four|one|two\nöt|five|one|two\nhat|six|one|two\nhét|seven|one|two\nnyolc|eight|one|two\nkilenc|nine|one|two\ntíz|ten|one|two'})).toString('base64url'):'',href:'http://example.test/jatekgyar.html'},console,alert:m=>{throw Error(m)},navigator:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},matchMedia:()=>({matches:true}),TextEncoder,TextDecoder,atob,btoa,Blob:class{constructor(parts){blob=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}}};
+ let timerId=0,timers=new Map();const context={crypto:{randomUUID:()=> 'test-'+(++runSequence)},document,localStorage,location:{hash:student?'#j='+Buffer.from(JSON.stringify({t:opts.title||'Próba',raw:opts.raw||'egy|one|two|three\nkettő|two|one|three\nhárom|three|one|two\nnégy|four|one|two\nöt|five|one|two\nhat|six|one|two\nhét|seven|one|two\nnyolc|eight|one|two\nkilenc|nine|one|two\ntíz|ten|one|two'})).toString('base64url'):'',href:'http://example.test/jatekgyar.html'},console,alert:m=>{throw Error(m)},navigator:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},matchMedia:()=>({matches:true}),TextEncoder,TextDecoder,atob,btoa,Blob:class{constructor(parts){blob=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}}};
  context.window=context;vm.createContext(context);vm.runInContext('Math.random=()=>'+(opts.random??0.999999),context);vm.runInContext(code,context,{filename:'jatekgyar.html inline script'});
  const $=id=>ids[id], buttons=()=> $('area').querySelectorAll('button'), tap=t=>{const x=buttons().find(b=>b.textContent===t);assert.ok(x,'button '+t);x.click()};
  return {$,tap,buttons,storage,draft:()=>[...storage.entries()].filter(([k,v])=>k.startsWith('dtm-jatekgyar-draft-v1:')&&v!=='null').map(([k,v])=>[k,JSON.parse(v)]),runTimers:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn())},results:()=>JSON.parse(storage.get(storeKey)),csv:()=>{$('historycsv').click();return blob},oneCSV:()=>{$('download').click();return blob}};
@@ -148,5 +148,49 @@ check('zero-answer closure does not claim success or change denominator',()=>{
 });
 check('unanswered question retains selected task and true/false claim on reload',()=>{
  let h=make();start(h,'tf','normal');const prompt=h.$('prompt').textContent;h=reopen(h);h.$('resume-draft').click();assert.equal(h.$('prompt').textContent,prompt);
+});
+// A javítás külön gyakorlási kör; a korábbi első próbás eredményt nem írja felül.
+const wrongQuiz=h=>{const a=h.draft()[0][1].queue[h.draft()[0][1].completed].a;const b=h.buttons().find(b=>b.textContent!==a);assert.ok(b);b.click()};
+for(const level of ['normal','btmn','sni']){
+ check(level+' new grammar examples, fixed original, resume with separate score',()=>{
+  let h=make();h.$('grammar').click();start(h,'quiz',level);const originalQueue=h.draft()[0][1].queue;
+  wrongQuiz(h);h.$('continue').click();wrongQuiz(h);h.$('close-play').click();const original=h.results()[0];assert.equal(original.score,0);assert.equal(original.max,60);assert.equal(original.completed,2);assert.equal(h.$('transfer').hidden,false);assert.match(h.$('transfer-info').textContent,/2 új példa/);
+  h.$('transfer').click();let d=h.draft()[0][1];assert.equal(d.mode,'quiz');assert.equal(d.level,level);assert.equal(d.practice.kind,'transfer');assert.equal(d.practice.source,original.runId);assert.equal(d.queue.length,2);assert.deepEqual(d.queue.map(q=>q.a),['A macska','rajzol']);assert.ok(d.queue.every(q=>!originalQueue.some(old=>old.q===q.q)));assert.match(h.$('practice-label').textContent,/külön gyakorlási eredmény/);assert.equal(h.buttons().length,level==='sni'?2:3);
+  answerRight(h,'quiz',d.queue[0].a);h=reopen(h);assert.match(h.$('draft-info').textContent,/Gyakorlás új példákon/);h.$('resume-draft').click();assert.equal(h.draft()[0][1].score,10);assert.equal(h.draft()[0][1].practice.source,original.runId);assert.equal(h.$('prompt').textContent,d.queue[1].q);
+  answerRight(h,'quiz',d.queue[1].a);h.$('continue').click();const [a,b]=h.results();assert.deepEqual(a,original);assert.equal(b.score,20);assert.equal(b.max,20);assert.equal(b.practice.kind,'transfer');assert.equal(b.practice.source,a.runId);assert.match(h.$('summary').textContent,/első játék pontszáma változatlan/);assert.equal(h.$('transfer').hidden,true);
+  const [header,r1,r2]=parseCSV(h.csv());const k=header.indexOf('Gyakorlási kör'),source=header.indexOf('Kiinduló játék azonosítója');assert.ok(k>0);assert.equal(r1[k],'Első játék');assert.equal(r2[k],'Gyakorlás új példákon');assert.equal(r2[source],original.runId);
+ });
+ check(level+' english flash uncertainty leads to new untimed quiz, not self score',()=>{
+  const h=make();start(h,'flash',level);h.tap('Kártya megfordítása');h.tap('Még gyakorlom');h.$('close-play').click();const original=h.results()[0];assert.equal(original.metric,'self');h.$('transfer').click();const d=h.draft()[0][1];assert.equal(d.mode,'quiz');assert.match(d.queue[0].q,/shelf/);assert.equal(d.queue[0].a,'book');assert.equal(h.buttons().length,level==='normal'?4:level==='btmn'?3:2);assert.equal(h.$('clock').textContent,'');answerRight(h,'quiz','book');h.$('continue').click();assert.equal(h.results()[1].metric,'answer');assert.equal(h.results()[1].score,10);assert.equal(h.results()[1].practice.kind,'transfer');assert.deepEqual(h.results()[0],original);
+ });
+}
+for(const [bank,total] of [['sample',10],['grammar',6]]){
+ check(bank+' all built-in new examples visible to teacher and distinct',()=>{
+  const h=make();h.$(bank).click();assert.match(h.$('transfer-preview').textContent,new RegExp(total+' / '+total+' különálló új példa'));start(h,'quiz','normal');const originals=h.draft()[0][1].queue;
+  for(let i=0;i<total;i++){wrongQuiz(h);h.$('continue').click()}
+  h.$('transfer').click();const v=h.draft()[0][1].queue;assert.equal(v.length,total);assert.equal(new Set(v.map(q=>q.q)).size,total);for(const q of v){assert.ok(!originals.some(o=>o.q===q.q));assert.ok(q.d.length>=2);assert.ok(!q.d.includes(q.a));assert.ok(q.explanation);assert.ok(h.$('transfer-preview').textContent.includes(q.q));answerRight(h,'quiz',q.a);h.$('continue').click()}
+  assert.equal(h.results()[1].score,10*total);assert.equal(h.results()[0].score,0);
+ });
+}
+const custom='Mennyi 2+3?|5|4|6|Magyarázat: Összeadás.|Új példa: Mennyi 3+4?|Új megoldás: 7|Új téves: 6|Új téves: 8|Új magyarázat: 3+4=7.\nMennyi 1+1?|2|1|3';
+check('custom TSV shared student link: one new example, one unchanged fallback, reload',()=>{
+ let h=make([],false,true,{raw:custom.replace(/\|/g,'\t'),title:'Számolás'});start(h,'quiz','normal');wrongQuiz(h);h.$('continue').click();wrongQuiz(h);h.$('continue').click();const initial=h.results()[0];assert.match(h.$('transfer-info').textContent,/1 új példa a\(z\) 2/);h.$('transfer').click();let d=h.draft()[0][1];assert.equal(d.queue.length,1);assert.equal(d.queue[0].q,'Mennyi 3+4?');assert.equal(d.queue[0].a,'7');assert.deepEqual(d.queue[0].d,['6','8']);assert.equal(d.queue[0].explanation,'3+4=7.');
+ h=make([],false,true,{storage:h.storage,raw:custom.replace(/\|/g,'\t'),title:'Számolás'});h.$('resume-draft').click();assert.equal(h.$('prompt').textContent,'Mennyi 3+4?');answerRight(h,'quiz','7');assert.match(h.$('feedback').textContent,/3\+4=7/);h.$('continue').click();assert.deepEqual(h.results()[0],initial);assert.equal(h.results()[1].score,10);
+});
+check('custom bank no variants: no false new examples, repeat marked separately',()=>{
+ const h=make([],false,true);start(h,'quiz','sni');const q=h.draft()[0][1].queue[0];wrongQuiz(h);h.$('close-play').click();const old=h.results()[0];assert.equal(h.$('transfer').hidden,true);assert.match(h.$('transfer-info').textContent,/nincs külön új példa/);h.$('retry').click();const d=h.draft()[0][1];assert.equal(d.practice.kind,'repeat');assert.equal(d.practice.source,old.runId);assert.equal(d.queue[0].q,q.q);answerRight(h,'quiz',q.a);h.$('continue').click();assert.deepEqual(h.results()[0],old);assert.equal(h.results()[1].score,10);assert.equal(h.results()[1].practice.kind,'repeat');
+});
+check('invalid authored new examples rejected, including same prompt, same answer, missing fields, duplicate prompts',()=>{
+ const h=make();const invalid=[
+ 'a|b|c|Új példa: a|Új megoldás: e|Új téves: z\nx|y|z',
+ 'a|b|c|Új példa: x|Új megoldás: e|Új téves: z\nx|y|z',
+ 'a|b|c|Új példa: d|Új megoldás: e|Új téves: e\nx|y|z',
+ 'a|b|c|Új példa: d|Új megoldás: e\nx|y|z',
+ 'a|b|c|Új megoldás: e|Új téves: z\nx|y|z',
+ 'a|b|c|Új példa: d|Új megoldás: e|Új téves: z\nx|y|z|Új példa: d|Új megoldás: q|Új téves: p'];
+ for(const row of invalid){h.$('bank').value=row;h.$('save').click();assert.equal(h.$('validation').className,'error');assert.match(h.$('validation').textContent,/új példa|új példához/);assert.match(h.$('transfer-preview').textContent,/nem érvényes/)}
+});
+check('custom new example overrides built-in, original explanation preserved',()=>{
+ const h=make();h.$('bank').value='könyv|book|chair|Magyarázat: Régi példa.|Új példa: A ___ has pages. (A könyvnek lapjai vannak.)|Új megoldás: book|Új téves: pen\nablak|window|door';h.$('save').click();assert.equal(h.$('validation').className,'');assert.match(h.$('transfer-preview').textContent,/has pages/);assert.doesNotMatch(h.$('transfer-preview').textContent,/on the shelf/);start(h,'quiz','normal');wrongQuiz(h);assert.match(h.$('feedback').textContent,/Régi példa/);h.$('close-play').click();h.$('transfer').click();assert.match(h.$('prompt').textContent,/has pages/);assert.equal(h.buttons().length,2);
 });
 console.log(count+' test cases passed (actual inline script, simulated DOM, no browser or server).');
