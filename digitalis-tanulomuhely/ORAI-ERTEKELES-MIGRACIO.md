@@ -229,3 +229,8 @@ Nyitott: mind a 12 küldetés/mód kombináció böngészős átvétele, mentés
 ## 2026-12-24 – Mondatvadászok: javító kör jelölése és százalékkijelzés
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/7c279365f8aef17add931765b17e61a80d59e62f). A javító kör helyi eredménye egyértelműen elkülönül az eredeti órai jegytől; a százalék kijelzése lefelé csonkolt két tizedesre, a jegy továbbra is kerekítetlen értékből számolódik. 24/24 reprodukált ponthatár- és kijelzési kombináció sikeres; két forrás-visszaolvasási ellenőrzés sikeres. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom: 12 mód/küldetés kombináció továbbra is részleges; újratöltés, zár, extra, archiválás és élő link integrációs átvétele nyitott. A központ menüje és szabványa újra beolvasva. Védett vizsga érintetlen.
+
+
+## 2026-12-25 – Mondatvadászok: mondatbank bővítése
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/69d1c31cb0db30804099f99422622be94aae899b). 24 helyett 30 egyedi mondat, hat új példa; a célindexek tartományellenőrzése és az egyediség sikeres. A visszaolvasott bankon 3/3 kapacitásellenőrzés sikeres: 12, 8, 6 mondatos kör után rendelkezésre áll teljesen eltérő következő kör. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom: 12 kombináció részleges; integrációs átvétel, újratöltés, extra, élő link nyitott. Védett vizsga érintetlen. A központ menüje és szabványa beolvasva.
