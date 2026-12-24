@@ -1,6 +1,7 @@
 /* Kalandvilágok v1 – saját karakterek, tudáskapuk, ügyességi játék, 2–4 fős zárt űrliga. */
 (function(){
 'use strict';
+if(window.KALAND_RIFT_BOOT_FAILED===true)return;
 var root=document.getElementById('root'),bank=window.KALAND_VILAGOK||{},params=new URLSearchParams(location.search),apps={bs:['Betűsziget','../betusziget/'],n5:['NyelvtanKaland 5.','nyelvtankaland-5.html'],l5:['(B)irodalom 5.','irodalomkaland-5.html'],l6:['Toldi – A király vitéze','irodalomkaland-6.html'],e7:['Angol 7.','https://lajkogabor1968.github.io/angolapp-7/'],e8:['Angol 8.','https://lajkogabor1968.github.io/angolapp-8/']},appKey=apps[window.KALAND_ENTRY?.app||params.get('app')]?(window.KALAND_ENTRY?.app||params.get('app')):'n5',worldId=null,world=null,mode=['normal','btmn','sni'].indexOf(params.get('mode'))>=0?params.get('mode'):'normal';
 var endpoint='https://gxsszmcsqqbyvspcqrvl.supabase.co/functions/v1/kaland-vilagok-room',profiles={normal:{name:'Normál',n:6},btmn:{name:'BTMN',n:5},sni:{name:'SNI',n:4}},colors=['#e78a36','#4aa6d2','#ad7ad4','#459d72'];
 var state=null,room=null,uid=null,offset=0,pollTimer=null,viewTimer=null,sceneStop=null,busy=false,readyPending=false,sending=false,queue=[],error='',liveHost=null,gameToken=0,styleChoice=0,toldiChar=0,spellingStyle='tiles',phase='menu',viewVersion=0,exitBusy=false,teamTracker=null,profileSlot='',calmMode=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
