@@ -224,3 +224,8 @@ Nyitott: mind a 12 küldetés/mód kombináció böngészős átvétele, mentés
 ## 2026-12-22 – Mondatvadászok: inaktív időmérés védelme
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/da4fa4e7639fb888bf3b1aa50a4135993ed81f37). Rejtett, lezárt vagy inaktív állapotban a számláló nem von le időt; szünetben nincs továbblépés. 32/32 izolált logikai kombináció sikeres (a feltétel reprodukciója), két forrás-visszaolvasási ellenőrzés sikeres. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom küldetés: mindhárom mód részleges; a 12 kombináció integrációs átvétele nyitott. A védett vizsga érintetlen. A nyilvános keresés nem igazolta az élő verziót.
+
+
+## 2026-12-24 – Mondatvadászok: javító kör jelölése és százalékkijelzés
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/7c279365f8aef17add931765b17e61a80d59e62f). A javító kör helyi eredménye egyértelműen elkülönül az eredeti órai jegytől; a százalék kijelzése lefelé csonkolt két tizedesre, a jegy továbbra is kerekítetlen értékből számolódik. 24/24 reprodukált ponthatár- és kijelzési kombináció sikeres; két forrás-visszaolvasási ellenőrzés sikeres. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom: 12 mód/küldetés kombináció továbbra is részleges; újratöltés, zár, extra, archiválás és élő link integrációs átvétele nyitott. A központ menüje és szabványa újra beolvasva. Védett vizsga érintetlen.
