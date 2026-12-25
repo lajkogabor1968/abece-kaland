@@ -234,3 +234,8 @@ Nyitott: mind a 12 küldetés/mód kombináció böngészős átvétele, mentés
 ## 2026-12-25 – Mondatvadászok: mondatbank bővítése
 
 [Commit](https://github.com/lajkogabor1968/abece-kaland/commit/69d1c31cb0db30804099f99422622be94aae899b). 24 helyett 30 egyedi mondat, hat új példa; a célindexek tartományellenőrzése és az egyediség sikeres. A visszaolvasott bankon 3/3 kapacitásellenőrzés sikeres: 12, 8, 6 mondatos kör után rendelkezésre áll teljesen eltérő következő kör. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom: 12 kombináció részleges; integrációs átvétel, újratöltés, extra, élő link nyitott. Védett vizsga érintetlen. A központ menüje és szabványa beolvasva.
+
+
+## 2026-12-25 – Mondatvadászok: billentyűzetes eseményvédelem
+
+[Commit](https://github.com/lajkogabor1968/abece-kaland/commit/25a537331225f429c7ed5ab9724196a890f72378). A billentyűzetes vezérlés inaktív, lezárt, rejtett, szüneteltetett, zárolt állapotban és ismétlődő billentyűeseménynél tiltott. A commit után visszaolvasott tényleges feltétel 256/256 izolált kombinációtesztje sikeres. Nem böngészős teszt. Állítmány, alany, tárgy, mindhárom: 12 mód/küldetés kombináció részleges; újratöltés, részpont, extra és élő integrációs átvétel nyitott. Védett vizsga érintetlen. A központ menüje és szabványa újra beolvasva.
